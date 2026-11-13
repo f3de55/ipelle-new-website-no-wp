@@ -1,0 +1,11 @@
+---
+import ElencoEventi from '../../../components/pagine/ElencoEventi.astro';
+import { categoriaDaPercorso } from '../../../lib/elenco-eventi';
+
+export const prerender = false;
+
+const { categoria, sposta } = categoriaDaPercorso('en', Astro.params.percorso);
+if (sposta) return Astro.redirect(sposta, 301);
+---
+
+<ElencoEventi lingua="en" categoria={categoria} />

@@ -1,0 +1,71 @@
+---
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { datiLingua, linguaPredefinita, lingue, type Lingua } from '../i18n/lingue';
+import type { Seo } from '../i18n/seo';
+import fogli from '../styles/fogli.json';
+
+interface Props {
+  lingua: Lingua;
+  seo: Seo;
+  percorsi: Partial<Record<Lingua, string>>;
+  classiBody: string;
+  stile: keyof typeof fogli;
+}
+
+const { lingua, seo, percorsi, classiBody, stile } = Astro.props;
+const sito = Astro.site!;
+const assoluto = (p: string) => new URL(p, sito).href;
+const canonico = assoluto(percorsi[lingua] ?? Astro.url.pathname);
+const immagine = seo.ogImmagine ? assoluto(seo.ogImmagine) : undefined;
+const alternativi = lingue.filter((l) => percorsi[l]);
+---
+
+<!doctype html>
+<html lang={datiLingua[lingua].locale}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{seo.titolo}</title>
+    {seo.descrizione && <meta name="description" content={seo.descrizione} />}
+    {seo.robots && <meta name="robots" content={seo.robots} />}
+    <link rel="canonical" href={canonico} />
+    {alternativi.length > 1 && alternativi.map((l) => <link rel="alternate" hreflang={l} href={assoluto(percorsi[l]!)} />)}
+    {alternativi.length > 1 && percorsi[linguaPredefinita] && <link rel="alternate" hreflang="x-default" href={assoluto(percorsi[linguaPredefinita]!)} />}
+    <meta property="og:locale" content={datiLingua[lingua].locale.replace('-', '_')} />
+    <meta property="og:type" content={seo.ogTipo ?? 'website'} />
+    <meta property="og:title" content={seo.ogTitolo ?? seo.titolo} />
+    {(seo.ogDescrizione ?? seo.descrizione) && <meta property="og:description" content={seo.ogDescrizione ?? seo.descrizione} />}
+    <meta property="og:url" content={canonico} />
+    <meta property="og:site_name" content="I.Pelle 2 s.r.l.s – Precisione e Innovazione nell’Industria Metalmeccanica" />
+    {immagine && <meta property="og:image" content={immagine} />}
+    {immagine && seo.ogImmagineAlt && <meta property="og:image:alt" content={seo.ogImmagineAlt} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="google-site-verification" content="7Qzzahw5C3P5J6jX0Nm6CChTTKd5cUTpBdM-AIg7Ago" />
+    <link rel="icon" href="/media/2025/01/ipelle-logo-favicon-100x100.png" sizes="32x32" />
+    <link rel="icon" href="/media/2025/01/ipelle-logo-favicon-300x300.png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/media/2025/01/ipelle-logo-favicon-300x300.png" />
+    <link rel="stylesheet" href={fogli[stile]} />
+    <script is:inline src="https://www.googletagmanager.com/gtag/js?id=GT-MBH9XQ72" async></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag('set', 'linker', { domains: ['www.ipelle.eu'] });
+      gtag('js', new Date());
+      gtag('config', 'GT-MBH9XQ72');
+    </script>
+    <script is:inline src="https://embeds.iubenda.com/widgets/1aed0c7c-6a02-4c02-bc5a-06114d4860a4.js"></script>
+    <slot name="head" />
+  </head>
+  <body class={classiBody}>
+    <a class="skip-link screen-reader-text" href="#content">{lingua === 'it' ? 'Vai al contenuto' : 'Skip to content'}</a>
+    <Header lingua={lingua} percorsi={percorsi} />
+    <slot />
+    <Footer lingua={lingua} percorsi={percorsi} />
+    <script>
+      import '../scripts/elementor';
+    </script>
+  </body>
+</html>

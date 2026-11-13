@@ -1,0 +1,125 @@
+---
+import type { Lingua } from '../i18n/lingue';
+import { rotta } from '../i18n/rotte';
+import testi from '../i18n/testi/servizi';
+import CardServizio from '../components/CardServizio.astro';
+import { serviziLingua } from '../data/servizi';
+import Base from '../layouts/Base.astro';
+import { datiPagina } from '../lib/pagina';
+
+interface Props {
+  lingua: Lingua;
+}
+
+const { lingua } = Astro.props;
+const t = testi[lingua];
+const r = rotta(lingua);
+const { seo, percorsi } = datiPagina('servizi', lingua);
+---
+
+<Base lingua={lingua} seo={seo} percorsi={percorsi} classiBody="wp-singular page-template-default page wp-custom-logo wp-embed-responsive wp-theme-hello-elementor wp-child-theme-hello-theme-child-master theme-hello-elementor woocommerce-no-js hello-elementor-default elementor-default elementor-kit-2261 elementor-page elementor-page-300 elementor-page-1623" stile="servizi">
+  <div data-elementor-type="single-page" data-elementor-id="1623" class="elementor elementor-1623 elementor-location-single post-300 page type-page status-publish hentry">
+    <div class="elementor-element elementor-element-b1a5a79 e-con-full e-flex e-con e-parent">
+      <div class="elementor-element elementor-element-498badb e-flex e-con-boxed e-con e-child" style="background-image:url(&quot;/media/2025/08/202-FOTO-SEZIONE-SERVIZI-scaled.jpg&quot;)">
+        <div class="e-con-inner">
+          <div class="elementor-shape elementor-shape-bottom" aria-hidden="true" data-negative="false">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2600 131.1" preserveAspectRatio="none">
+              <path class="elementor-shape-fill" d="M0 0L2600 0 2600 69.1 0 0z"></path>
+              <path class="elementor-shape-fill" style="opacity:0.5" d="M0 0L2600 0 2600 69.1 0 69.1z"></path>
+              <path class="elementor-shape-fill" style="opacity:0.25" d="M2600 0L0 0 0 130.1 2600 69.1z"></path>
+            </svg>
+          </div>
+          <div class="elementor-element elementor-element-962e4b3 elementor-widget elementor-widget-shortcode">
+            <div class="elementor-widget-container">
+              <div class="elementor-shortcode"><nav aria-label="breadcrumbs" class="rank-math-breadcrumb"><p><a href={r('home')}>Home</a><span class="separator"> » </span><span class="last">{t.testo1}</span></p></nav></div>
+            </div>
+          </div>
+          <div class="elementor-element elementor-element-35a76ef elementor-widget elementor-widget-heading">
+            <div class="elementor-widget-container">
+              <h1 class="elementor-heading-title elementor-size-default">{t.testo1}</h1>
+            </div>
+          </div>
+          <div class="elementor-element elementor-element-3afc85c elementor-widget elementor-widget-text-editor">
+            <div class="elementor-widget-container">{t.testo2}</div>
+          </div>
+        </div>
+      </div>
+      <div class="elementor-element elementor-element-e7b552b elementor-widget elementor-widget-theme-post-content">
+        <div class="elementor-widget-container">
+          <div data-elementor-type="wp-page" data-elementor-id="300" class="elementor elementor-300">
+            <div class="elementor-element elementor-element-f7c605d e-flex e-con-boxed e-con e-parent">
+              <div class="e-con-inner">
+                <div class="elementor-element elementor-element-73c2f6b elementor-grid-3 elementor-grid-tablet-2 elementor-grid-mobile-1 elementor-widget elementor-widget-loop-grid">
+                  <div class="elementor-widget-container">
+                    <div class="elementor-loop-container elementor-grid" role="list">{serviziLingua(lingua).map((d) => <CardServizio lingua={lingua} d={d} />)}</div>
+                    <span class="e-load-more-spinner">
+                      <svg aria-hidden="true" class="e-font-icon-svg e-fas-sync-alt" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><path d="M370.72 133.28C339.458 104.008 298.888 87.962 255.848 88c-77.458.068-144.328 53.178-162.791 126.85-1.344 5.363-6.122 9.15-11.651 9.15H24.103c-7.498 0-13.194-6.807-11.807-14.176C33.933 94.924 134.813 8 256 8c66.448 0 126.791 26.136 171.315 68.685L463.03 40.97C478.149 25.851 504 36.559 504 57.941V192c0 13.255-10.745 24-24 24H345.941c-21.382 0-32.09-25.851-16.971-40.971l41.75-41.749zM32 296h134.059c21.382 0 32.09 25.851 16.971 40.971l-41.75 41.75c31.262 29.273 71.835 45.319 114.876 45.28 77.418-.07 144.315-53.144 162.787-126.849 1.344-5.363 6.122-9.15 11.651-9.15h57.304c7.498 0 13.194 6.807 11.807 14.176C478.067 417.076 377.187 504 256 504c-66.448 0-126.791-26.136-171.315-68.685L48.97 471.03C33.851 486.149 8 475.441 8 454.059V320c0-13.255 10.745-24 24-24z"></path></svg>
+                    </span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="elementor-element elementor-element-f2586b9 e-flex e-con-boxed e-con e-parent">
+              <div class="e-con-inner">
+                <div class="elementor-shape elementor-shape-bottom" aria-hidden="true" data-negative="false">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2600 131.1" preserveAspectRatio="none">
+                    <path class="elementor-shape-fill" d="M0 0L2600 0 2600 69.1 0 0z"></path>
+                    <path class="elementor-shape-fill" style="opacity:0.5" d="M0 0L2600 0 2600 69.1 0 69.1z"></path>
+                    <path class="elementor-shape-fill" style="opacity:0.25" d="M2600 0L0 0 0 130.1 2600 69.1z"></path>
+                  </svg>
+                </div>
+                <div class="elementor-element elementor-element-18b9c72 elementor-widget elementor-widget-heading">
+                  <div class="elementor-widget-container">
+                    <h2 class="elementor-heading-title elementor-size-default">{t.titolo1}</h2>
+                  </div>
+                </div>
+                <div class="elementor-element elementor-element-d734bb5 elementor-widget elementor-widget-text-editor">
+                  <div class="elementor-widget-container"><Fragment set:html={t.testo3} /></div>
+                </div>
+                <div class="elementor-element elementor-element-12fd17d elementor-arrows-position-outside elementor-widget elementor-widget-image-carousel">
+                  <div class="elementor-widget-container">
+                    <div class="elementor-image-carousel-wrapper swiper" role="region" aria-roledescription="carousel" aria-label="" dir="ltr">
+                      <div class="elementor-image-carousel swiper-wrapper" aria-live="off">
+                        <div class="swiper-slide" role="group" aria-roledescription="slide" aria-label={t.testoAttr1}><figure class="swiper-slide-inner"><img class="swiper-slide-image swiper-lazy" data-src="/media/2025/05/thumbnail_IMG_0200-e1756825654447.jpg" alt={t.alt1}><div class="swiper-lazy-preloader"></div><figcaption class="elementor-image-carousel-caption">{t.alt1}</figcaption></figure></div><div class="swiper-slide" role="group" aria-roledescription="slide" aria-label={t.testoAttr2}><figure class="swiper-slide-inner"><img class="swiper-slide-image swiper-lazy" data-src="/media/2025/05/202-STAMPAGGIO-A-PASSO-scaled.jpg" alt={t.alt2}><div class="swiper-lazy-preloader"></div><figcaption class="elementor-image-carousel-caption">{t.alt2}</figcaption></figure></div><div class="swiper-slide" role="group" aria-roledescription="slide" aria-label={t.testoAttr3}><figure class="swiper-slide-inner"><img class="swiper-slide-image swiper-lazy" data-src="/media/2025/05/iStock-1339305659-scaled-e1758477449568.jpg" alt={t.alt3}><div class="swiper-lazy-preloader"></div><figcaption class="elementor-image-carousel-caption">{t.alt3}</figcaption></figure></div>
+                      </div>
+                      <div class="elementor-swiper-button elementor-swiper-button-prev" role="button" tabindex="0">
+                        <svg aria-hidden="true" class="e-font-icon-svg e-eicon-chevron-left" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg"><path d="M646 125C629 125 613 133 604 142L308 442C296 454 292 471 292 487 292 504 296 521 308 533L604 854C617 867 629 875 646 875 663 875 679 871 692 858 704 846 713 829 713 812 713 796 708 779 692 767L438 487 692 225C700 217 708 204 708 187 708 171 704 154 692 142 675 129 663 125 646 125Z"></path></svg>
+                      </div>
+                      <div class="elementor-swiper-button elementor-swiper-button-next" role="button" tabindex="0">
+                        <svg aria-hidden="true" class="e-font-icon-svg e-eicon-chevron-right" viewBox="0 0 1000 1000" xmlns="http://www.w3.org/2000/svg"><path d="M696 533C708 521 713 504 713 487 713 471 708 454 696 446L400 146C388 133 375 125 354 125 338 125 325 129 313 142 300 154 292 171 292 187 292 204 296 221 308 233L563 492 304 771C292 783 288 800 288 817 288 833 296 850 308 863 321 871 338 875 354 875 371 875 388 867 400 854L696 533Z"></path></svg>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="elementor-element elementor-element-45cc154 e-flex e-con-boxed e-con e-parent">
+              <div class="e-con-inner">
+                <div class="elementor-element elementor-element-fe49ccd elementor-widget elementor-widget-heading">
+                  <div class="elementor-widget-container">
+                    <h3 class="elementor-heading-title elementor-size-default">{t.titolo2}</h3>
+                  </div>
+                </div>
+                <div class="elementor-element elementor-element-8c400bf elementor-widget elementor-widget-text-editor">
+                  <div class="elementor-widget-container"><Fragment set:html={t.testo4} /></div>
+                </div>
+                <div class="elementor-element elementor-element-573f4fc elementor-widget elementor-widget-button">
+                  <div class="elementor-widget-container">
+                    <div class="elementor-button-wrapper">
+                      <a class="elementor-button elementor-button-link elementor-size-sm" href={r('contatti')}>
+                        <span class="elementor-button-content-wrapper">
+                          <span class="elementor-button-icon">
+                            <svg aria-hidden="true" class="e-font-icon-svg e-fas-arrow-right" viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg"><path d="M190.5 66.9l22.2-22.2c9.4-9.4 24.6-9.4 33.9 0L441 239c9.4 9.4 9.4 24.6 0 33.9L246.6 467.3c-9.4 9.4-24.6 9.4-33.9 0l-22.2-22.2c-9.5-9.5-9.3-25 .4-34.3L311.4 296H24c-13.3 0-24-10.7-24-24v-32c0-13.3 10.7-24 24-24h287.4L190.9 101.2c-9.8-9.3-10-24.8-.4-34.3z"></path></svg>
+                          </span>
+                          <span class="elementor-button-text">{t.bottone1}</span>
+                        </span>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div> <Fragment set:html={t.html2} /></div>
+        </div>
+      </div>
+    </div> <Fragment set:html={t.html1} /></div>
+</Base>

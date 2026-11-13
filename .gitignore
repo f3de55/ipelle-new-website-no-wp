@@ -1,0 +1,13 @@
+dist/
+.astro/
+node_modules/
+.env
+.env.*
+!.env.example
+data/
+migrazione/
+.DS_Store
+Thumbs.db
+.claude/
+public/css/
+src/styles/fogli.json

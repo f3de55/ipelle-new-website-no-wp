@@ -1,0 +1,80 @@
+---
+import type { Lingua } from '../i18n/lingue';
+import Base from '../layouts/Base.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import { briciole, categoria, dataBreve, nomiCategoria, percorsiEvento, seoEvento, type Evento } from '../lib/eventi';
+
+interface Props {
+  lingua: Lingua;
+  evento: Evento;
+}
+
+const { lingua, evento } = Astro.props;
+const testi = evento[lingua]!;
+const classeCategoria = nomiCategoria[lingua][categoria(evento)].slug;
+const dataInizio = evento.inizio ? `${dataBreve(evento.inizio)} &nbsp;&nbsp;-&nbsp;&nbsp;` : '';
+---
+
+<Base lingua={lingua} seo={seoEvento(evento, lingua)} percorsi={percorsiEvento(evento)} classiBody="wp-singular post-template-default single single-post single-format-standard wp-custom-logo wp-embed-responsive wp-theme-hello-elementor wp-child-theme-hello-theme-child-master theme-hello-elementor woocommerce-no-js hello-elementor-default elementor-default elementor-kit-2261 elementor-page-2169" stile="evento">
+  <div data-elementor-type="single-post" data-elementor-id="2169" class={`elementor elementor-2169 elementor-location-single post type-post status-publish format-standard hentry category-${classeCategoria}`}>
+    <div class="elementor-element elementor-element-2513ae5 e-con-full e-flex e-con e-parent">
+      <div class="elementor-element elementor-element-388810f e-flex e-con-boxed e-con e-child" style={`background-image:url("${evento.sfondo}")`}>
+        <div class="e-con-inner">
+          <div class="elementor-shape elementor-shape-bottom" aria-hidden="true" data-negative="false">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2600 131.1" preserveAspectRatio="none">
+              <path class="elementor-shape-fill" d="M0 0L2600 0 2600 69.1 0 0z"></path>
+              <path class="elementor-shape-fill" style="opacity:0.5" d="M0 0L2600 0 2600 69.1 0 69.1z"></path>
+              <path class="elementor-shape-fill" style="opacity:0.25" d="M2600 0L0 0 0 130.1 2600 69.1z"></path>
+            </svg>
+          </div>
+          <div class="elementor-element elementor-element-dc10c20 elementor-widget elementor-widget-shortcode">
+            <div class="elementor-widget-container">
+              <div class="elementor-shortcode"><Breadcrumb voci={briciole(evento, lingua)} /></div>
+            </div>
+          </div>
+          <div class="elementor-element elementor-element-c92bce5 elementor-widget elementor-widget-heading">
+            <div class="elementor-widget-container">
+              <h1 class="elementor-heading-title elementor-size-default">{testi.titolo}</h1>
+            </div>
+          </div>
+          <div class="elementor-element elementor-element-1d397e7 e-con-full e-flex e-con e-child">
+            <div class="elementor-element elementor-element-8193eb3 elementor-icon-list--layout-inline elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list">
+              <div class="elementor-widget-container">
+                <ul class="elementor-icon-list-items elementor-inline-items">
+                  <li class="elementor-icon-list-item elementor-inline-item">
+                    <span class="elementor-icon-list-icon">
+                      <svg aria-hidden="true" class="e-font-icon-svg e-fas-clock" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><path d="M256,8C119,8,8,119,8,256S119,504,256,504,504,393,504,256,393,8,256,8Zm92.49,313h0l-20,25a16,16,0,0,1-22.49,2.5h0l-67-49.72a40,40,0,0,1-15-31.23V112a16,16,0,0,1,16-16h32a16,16,0,0,1,16,16V256l58,42.5A16,16,0,0,1,348.49,321Z"></path></svg>
+                    </span>
+                    <span class="elementor-icon-list-text"><Fragment set:html={dataInizio} /></span>
+                  </li>
+                  <li class="elementor-icon-list-item elementor-inline-item">
+                    <span class="elementor-icon-list-text">{dataBreve(evento.fine)}</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="elementor-element elementor-element-60b32ee elementor-icon-list--layout-traditional elementor-list-item-link-full_width elementor-widget elementor-widget-icon-list">
+              <div class="elementor-widget-container">
+                <ul class="elementor-icon-list-items">
+                  <li class="elementor-icon-list-item">
+                    <span class="elementor-icon-list-icon">
+                      <svg aria-hidden="true" class="e-font-icon-svg e-fas-map-pin" viewBox="0 0 288 512" xmlns="http://www.w3.org/2000/svg"><path d="M112 316.94v156.69l22.02 33.02c4.75 7.12 15.22 7.12 19.97 0L176 473.63V316.94c-10.39 1.92-21.06 3.06-32 3.06s-21.61-1.14-32-3.06zM144 0C64.47 0 0 64.47 0 144s64.47 144 144 144 144-64.47 144-144S223.53 0 144 0zm0 76c-37.5 0-68 30.5-68 68 0 6.62-5.38 12-12 12s-12-5.38-12-12c0-50.73 41.28-92 92-92 6.62 0 12 5.38 12 12s-5.38 12-12 12z"></path></svg>
+                    </span>
+                    <span class="elementor-icon-list-text">{testi.luogo}</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="elementor-element elementor-element-2727459 e-flex e-con-boxed e-con e-child">
+        <div class="e-con-inner">
+          <div class="elementor-element elementor-element-e9e1b11 elementor-widget elementor-widget-theme-post-content">
+            <div class="elementor-widget-container"><Fragment set:html={testi.contenuto} /></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</Base>

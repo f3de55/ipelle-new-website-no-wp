@@ -1,0 +1,12 @@
+---
+import Evento from '../../modelli/Evento.astro';
+import { cercaEvento } from '../../lib/eventi';
+
+export const prerender = false;
+
+const esito = await cercaEvento('it', Astro.params.slug!, Astro.url.pathname);
+if (esito.tipo === 'sposta') return Astro.redirect(esito.verso, 301);
+if (esito.tipo === 'assente') return Astro.rewrite('/404/');
+---
+
+<Evento lingua="it" evento={esito.evento} />

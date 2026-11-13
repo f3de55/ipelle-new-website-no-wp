@@ -1,0 +1,18 @@
+---
+import type { Lingua } from '../i18n/lingue';
+import testi from '../i18n/testi/cardProdotto';
+import type { ProdottoLingua } from '../data/prodotti';
+
+interface Props {
+  lingua: Lingua;
+  d: ProdottoLingua;
+  indice: number;
+}
+
+const { lingua, d, indice } = Astro.props;
+const t = testi[lingua];
+---
+
+<li class:list={[d.cardClass, indice % 4 === 0 && 'first', indice % 4 === 3 && 'last']}>
+  <a href={d.cardLink} class="woocommerce-LoopProduct-link woocommerce-loop-product__link"><img decoding="async" width="300" height="300" src={d.cardImmagine} class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt={d.cardNome} srcset={d.cardSrcset} sizes="(max-width: 300px) 100vw, 300px" title={d.cardTitle}><h2 class="woocommerce-loop-product__title">{d.cardNome}</h2>
+  </a><div class="woocommerce-loop-product__buttons"><a href={d.cardLink} class="button product_type_simple" aria-label={d.cardArialabel} rel="nofollow">{t.testo1}</a></div>  </li>

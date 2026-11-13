@@ -1,0 +1,18 @@
+---
+import type { Lingua } from '../i18n/lingue';
+import type { CategoriaProdottoLingua } from '../data/categorie-prodotto';
+
+interface Props {
+  lingua: Lingua;
+  d: CategoriaProdottoLingua;
+  indice: number;
+}
+
+const { lingua, d, indice } = Astro.props;
+
+---
+
+<li class:list={[d.cardClass, indice % 3 === 0 && 'first', indice % 3 === 2 && 'last']}>
+  <a aria-label={d.cardArialabel} href={d.cardLink}><img fetchpriority="high" src={d.cardImmagine} alt={d.cardNome} width="300" height="300" srcset={d.cardSrcset} sizes="(max-width: 300px) 100vw, 300px">
+    <h2 class="woocommerce-loop-category__title"> {d.cardNome} </h2>
+  </a></li>

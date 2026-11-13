@@ -1,0 +1,21 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { lingue, type Lingua } from '../i18n/lingue';
+import { rotte, type ChiaveRotta } from '../i18n/rotte';
+import { risolviPagina } from '../modelli/indice';
+
+export const getStaticPaths = (() =>
+  (Object.keys(rotte) as ChiaveRotta[]).flatMap((chiave) =>
+    lingue
+      .filter((lingua) => risolviPagina(chiave, lingua))
+      .map((lingua) => ({
+        params: { percorso: rotte[chiave][lingua].replace(/^\/|\/$/g, '') || undefined },
+        props: { chiave, lingua },
+      })),
+  )) satisfies GetStaticPaths;
+
+const { chiave, lingua } = Astro.props as { chiave: ChiaveRotta; lingua: Lingua };
+const { Componente, props } = risolviPagina(chiave, lingua)!;
+---
+
+<Componente {...props} />

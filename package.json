@@ -1,0 +1,42 @@
+{
+  "name": "ipelle",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "css": "node scripts/css.mjs",
+    "predev": "npm run css",
+    "dev": "astro dev",
+    "prebuild": "npm run css",
+    "build": "astro build",
+    "preview": "astro preview",
+    "start": "node --env-file-if-exists=.env ./dist/server/entry.mjs",
+    "precheck": "npm run css",
+    "check": "astro check",
+    "format": "prettier --write src scripts astro.config.mjs",
+    "format:check": "prettier --check src scripts astro.config.mjs"
+  },
+  "prettier": {
+    "printWidth": 160,
+    "singleQuote": true,
+    "trailingComma": "all"
+  },
+  "dependencies": {
+    "@astrojs/node": "^11.1.12",
+    "astro": "^7.3.8",
+    "nodemailer": "^10.5.0",
+    "sharp": "^0.35.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^26.6.6",
+    "@types/nodemailer": "^8.0.2",
+    "lightningcss": "^1.33.0",
+    "prettier": "^3.10.1",
+    "purgecss": "^9.1.0",
+    "typescript": "^6.0.3"
+  }
+}

@@ -1,0 +1,26 @@
+---
+import type { Lingua } from '../../i18n/lingue';
+import { rotte } from '../../i18n/rotte';
+import { seo } from '../../i18n/seo';
+import Eventi from '../../modelli/Eventi.astro';
+import CategoriaEventi from '../../modelli/CategoriaEventi.astro';
+import { categorieEventi } from '../../data/categorie-eventi';
+import { eventiPubblicati, type Categoria } from '../../lib/eventi';
+
+interface Props {
+  lingua: Lingua;
+  categoria?: Categoria;
+}
+
+const { lingua, categoria } = Astro.props;
+const chiave = categoria === 'next' ? 'eventi/categoria/next' : 'eventi/categoria/archivio';
+const eventi = await eventiPubblicati(lingua, categoria);
+---
+
+{
+  categoria ? (
+    <CategoriaEventi lingua={lingua} d={categorieEventi.find((c) => c.chiave === chiave)![lingua]!} seo={seo[chiave][lingua]} percorsi={rotte[chiave]} eventi={eventi} />
+  ) : (
+    <Eventi lingua={lingua} eventi={eventi} />
+  )
+}

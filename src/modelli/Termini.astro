@@ -1,0 +1,62 @@
+---
+import type { Lingua } from '../i18n/lingue';
+import { rotta } from '../i18n/rotte';
+import testi from '../i18n/testi/termini';
+import Base from '../layouts/Base.astro';
+import { datiPagina } from '../lib/pagina';
+
+interface Props {
+  lingua: Lingua;
+}
+
+const { lingua } = Astro.props;
+const t = testi[lingua];
+const r = rotta(lingua);
+const { seo, percorsi } = datiPagina('termini-e-condizioni', lingua);
+---
+
+<Base lingua={lingua} seo={seo} percorsi={percorsi} classiBody="wp-singular page-template-default page wp-custom-logo wp-embed-responsive wp-theme-hello-elementor wp-child-theme-hello-theme-child-master theme-hello-elementor woocommerce-no-js hello-elementor-default elementor-default elementor-kit-2261 elementor-page elementor-page-616 elementor-page-1623" stile="termini">
+  <div data-elementor-type="single-page" data-elementor-id="1623" class="elementor elementor-1623 elementor-location-single post-616 page type-page status-publish hentry">
+    <div class="elementor-element elementor-element-b1a5a79 e-con-full e-flex e-con e-parent">
+      <div class="elementor-element elementor-element-498badb e-flex e-con-boxed e-con e-child" style="background-image:url(&quot;/media/2025/09/privacy-terms-conditions.jpg&quot;)">
+        <div class="e-con-inner">
+          <div class="elementor-shape elementor-shape-bottom" aria-hidden="true" data-negative="false">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2600 131.1" preserveAspectRatio="none">
+              <path class="elementor-shape-fill" d="M0 0L2600 0 2600 69.1 0 0z"></path>
+              <path class="elementor-shape-fill" style="opacity:0.5" d="M0 0L2600 0 2600 69.1 0 69.1z"></path>
+              <path class="elementor-shape-fill" style="opacity:0.25" d="M2600 0L0 0 0 130.1 2600 69.1z"></path>
+            </svg>
+          </div>
+          <div class="elementor-element elementor-element-962e4b3 elementor-widget elementor-widget-shortcode">
+            <div class="elementor-widget-container">
+              <div class="elementor-shortcode"><nav aria-label="breadcrumbs" class="rank-math-breadcrumb"><p><a href={r('home')}>Home</a><span class="separator"> » </span><span class="last">{t.testo1}</span></p></nav></div>
+            </div>
+          </div>
+          <div class="elementor-element elementor-element-35a76ef elementor-widget elementor-widget-heading">
+            <div class="elementor-widget-container">
+              <h1 class="elementor-heading-title elementor-size-default">{t.titolo1}</h1>
+            </div>
+          </div>
+          <div class="elementor-element elementor-element-3afc85c elementor-widget elementor-widget-text-editor">
+            <div class="elementor-widget-container">{t.testo2}</div>
+          </div>
+        </div>
+      </div>
+      <div class="elementor-element elementor-element-e7b552b elementor-widget elementor-widget-theme-post-content">
+        <div class="elementor-widget-container">
+          <div data-elementor-type="wp-page" data-elementor-id="616" class="elementor elementor-616">
+            <div class="elementor-element elementor-element-3a784db e-flex e-con-boxed e-con e-parent">
+              <div class="e-con-inner">
+                <div class="elementor-element elementor-element-991e288 elementor-widget elementor-widget-text-editor">
+                  <div class="elementor-widget-container"><Fragment set:html={t.testo3} /></div>
+                </div>
+                <div class="elementor-element elementor-element-d4e5d50 elementor-widget elementor-widget-text-editor">
+                  <div class="elementor-widget-container"><Fragment set:html={t.testo4} /></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div> <Fragment set:html={t.html1} /></div>
+</Base>

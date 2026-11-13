@@ -1,0 +1,68 @@
+---
+import type { Lingua } from '../i18n/lingue';
+
+interface Props {
+  lingua: Lingua;
+}
+
+const testi = {
+  it: {
+    dialogo: 'Immagine a schermo intero',
+    zoom: 'Zoom avanti/indietro',
+    schermo: 'Attivare o disattivare schermo intero',
+    condividi: 'Condividi',
+    chiudi: 'Chiudi (Esc)',
+    precedente: 'Precedente (freccia a sinistra)',
+    successivo: 'Successivo (freccia destra)',
+  },
+  en: {
+    dialogo: 'Full screen image',
+    zoom: 'Zoom in/out',
+    schermo: 'Toggle fullscreen',
+    condividi: 'Share',
+    chiudi: 'Close (Esc)',
+    precedente: 'Previous (arrow left)',
+    successivo: 'Next (arrow right)',
+  },
+}[Astro.props.lingua];
+---
+
+<div id="photoswipe-fullscreen-dialog" class="pswp" tabindex="-1" role="dialog" aria-modal="true" aria-hidden="true" aria-label={testi.dialogo}>
+  <div class="pswp__bg"></div>
+  <div class="pswp__scroll-wrap">
+    <div class="pswp__container">
+      <div class="pswp__item"></div>
+      <div class="pswp__item"></div>
+      <div class="pswp__item"></div>
+    </div>
+    <div class="pswp__ui pswp__ui--hidden">
+      <div class="pswp__top-bar">
+        <div class="pswp__counter"></div>
+        <button class="pswp__button pswp__button--zoom" aria-label={testi.zoom}></button>
+        <button class="pswp__button pswp__button--fs" aria-label={testi.schermo}></button>
+        <button class="pswp__button pswp__button--share" aria-label={testi.condividi}></button>
+        <button class="pswp__button pswp__button--close" aria-label={testi.chiudi}></button>
+        <div class="pswp__preloader">
+          <div class="pswp__preloader__icn">
+            <div class="pswp__preloader__cut">
+              <div class="pswp__preloader__donut"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="pswp__share-modal pswp__share-modal--hidden pswp__single-tap">
+        <div class="pswp__share-tooltip"></div>
+      </div>
+      <button class="pswp__button pswp__button--arrow--left" aria-label={testi.precedente}></button>
+      <button class="pswp__button pswp__button--arrow--right" aria-label={testi.successivo}></button>
+      <div class="pswp__caption">
+        <div class="pswp__caption__center"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<script is:inline src="/vendor/photoswipe/photoswipe.min.js" defer></script>
+<script is:inline src="/vendor/photoswipe/photoswipe-ui-default.min.js" defer></script>
+<script>
+  import '../scripts/galleria';
+</script>
