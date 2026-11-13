@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import privacy from '../i18n/pagine/privacy';
+import termini from '../i18n/pagine/termini';
+import { comuni } from '../i18n/comuni';
+import { seo } from '../i18n/seo';
+import { pagine } from '../i18n/rotte';
+import type { Lingua } from '../i18n/lingue';
+import { immaginiPagine } from '../data/immagini-pagine';
+import '../styles/pagine/legale.css';
+
+interface Props {
+  lingua: Lingua;
+  pagina: 'privacy' | 'termini';
+}
+
+const { lingua, pagina } = Astro.props;
+const t = { privacy: privacy[lingua], termini: termini[lingua] }[pagina];
+const voce = pagina === 'privacy' ? comuni[lingua].privacy : termini[lingua].breadcrumb;
+const chiusura = 'chiusura' in t ? t.chiusura : undefined;
+---
+
+<Base lingua={lingua} seo={seo[pagina][lingua]} percorsi={pagine[pagina]}>
+  <Hero sfondo={immaginiPagine['legale-hero']} briciole={[{ nome: comuni[lingua].home, href: pagine.home[lingua] }, { nome: voce }]} titolo={t.titolo}>
+    <p class="hero-sottotitolo">{t.sottotitolo}</p>
+  </Hero>
+  <section class="sezione legale">
+    <div class="contenitore">
+      <div class="testo" set:html={t.testo} />
+      {chiusura && <div class="testo" set:html={chiusura} />}
+    </div>
+  </section>
+</Base>

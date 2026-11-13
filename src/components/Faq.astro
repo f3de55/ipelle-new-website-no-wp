@@ -1,0 +1,24 @@
+---
+import Icona from './Icona.astro';
+
+interface Props {
+  voci: { domanda: string; risposta: string }[];
+}
+
+const { voci } = Astro.props;
+---
+
+<div class="faq">
+  {
+    voci.map(({ domanda, risposta }) => (
+      <details class="faq-voce">
+        <summary>
+          <span>{domanda}</span>
+          <Icona nome="sort-down" class="faq-chiusa" />
+          <Icona nome="sort-up" class="faq-aperta" />
+        </summary>
+        <div class="faq-risposta testo testo--compatto" set:html={risposta} />
+      </details>
+    ))
+  }
+</div>

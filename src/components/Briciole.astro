@@ -1,0 +1,23 @@
+---
+export interface Briciola {
+  nome: string;
+  href?: string;
+}
+
+interface Props {
+  voci: Briciola[];
+}
+
+const { voci } = Astro.props;
+---
+
+<nav class="briciole" aria-label="breadcrumbs">
+  {
+    voci.map((v, i) => (
+      <>
+        {i > 0 && <span class="briciole-separatore"> » </span>}
+        {v.href ? <a href={v.href}>{v.nome}</a> : <span aria-current="page">{v.nome}</span>}
+      </>
+    ))
+  }
+</nav>

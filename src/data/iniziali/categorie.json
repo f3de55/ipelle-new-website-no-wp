@@ -1,0 +1,227 @@
+[
+  {
+    "id": "sistemi-sanificazione",
+    "pubblicato": true,
+    "sfondo": {
+      "src": "/media/categorie/sistemi-sanificazione-sfondo",
+      "larghezza": 2560,
+      "altezza": 1440,
+      "larghezze": [
+        480,
+        960,
+        1440,
+        1920,
+        2560
+      ]
+    },
+    "immagine": {
+      "src": "/media/categorie/sistemi-sanificazione",
+      "larghezza": 2560,
+      "altezza": 1707,
+      "larghezze": [
+        480,
+        960,
+        1440,
+        1920,
+        2560,
+        2560
+      ]
+    },
+    "it": {
+      "slug": "01-sistemi-sanificazione",
+      "nome": "Sistemi di sanificazione",
+      "sottotitolo": "Aria, superfici, sicurezza",
+      "seo": {
+        "titolo": "Sistemi di sanificazione - I.Pelle 2 s.r.l.s – Precisione e Innovazione nell’Industria Metalmeccanica"
+      }
+    },
+    "en": {
+      "slug": "01-sanitization-systems",
+      "nome": "Sanitization systems",
+      "sottotitolo": "Air, surfaces, safety",
+      "seo": {
+        "titolo": "Sanitization systems - I.Pelle 2 s.r.l.s – Precision and Innovation in the Metalworking Industry"
+      }
+    }
+  },
+  {
+    "id": "meccanica-specializzata",
+    "pubblicato": true,
+    "sfondo": {
+      "src": "/media/categorie/meccanica-specializzata-sfondo",
+      "larghezza": 2560,
+      "altezza": 1706,
+      "larghezze": [
+        480,
+        960,
+        1440,
+        1920,
+        2560
+      ]
+    },
+    "immagine": {
+      "src": "/media/categorie/meccanica-specializzata",
+      "larghezza": 2560,
+      "altezza": 1706,
+      "larghezze": [
+        480,
+        960,
+        1440,
+        1920,
+        2560,
+        2560
+      ]
+    },
+    "it": {
+      "slug": "02-meccanica-specializzata",
+      "nome": "Meccanica specializzata",
+      "sottotitolo": "Meccanica, innovazione, performance",
+      "seo": {
+        "titolo": "Meccanica specializzata - I.Pelle 2 s.r.l.s – Precisione e Innovazione nell’Industria Metalmeccanica"
+      }
+    },
+    "en": {
+      "slug": "02-specialized-mechanics",
+      "nome": "Specialized mechanics",
+      "sottotitolo": "Mechanics, innovation, performance",
+      "seo": {
+        "titolo": "Specialized mechanics - I.Pelle 2 s.r.l.s – Precision and Innovation in the Metalworking Industry"
+      }
+    }
+  },
+  {
+    "id": "interruttori",
+    "pubblicato": true,
+    "sfondo": {
+      "src": "/media/categorie/interruttori-sfondo",
+      "larghezza": 2560,
+      "altezza": 2560,
+      "larghezze": [
+        480,
+        960,
+        1440,
+        1920,
+        2560
+      ]
+    },
+    "immagine": {
+      "src": "/media/categorie/interruttori",
+      "larghezza": 2560,
+      "altezza": 2560,
+      "larghezze": [
+        480,
+        960,
+        1440,
+        1920,
+        2560,
+        2560
+      ]
+    },
+    "it": {
+      "slug": "03-interruttori",
+      "nome": "Interruttori",
+      "sottotitolo": "Affidabili, sicuri e precisi",
+      "seo": {
+        "titolo": "Interruttori - I.Pelle 2 s.r.l.s – Precisione e Innovazione nell’Industria Metalmeccanica"
+      }
+    },
+    "en": {
+      "slug": "03-switches",
+      "nome": "Switches",
+      "sottotitolo": "Reliable, safe and precise",
+      "seo": {
+        "titolo": "Switches - I.Pelle 2 s.r.l.s – Precision and Innovation in the Metalworking Industry"
+      }
+    }
+  },
+  {
+    "id": "elettronica",
+    "pubblicato": true,
+    "sfondo": {
+      "src": "/media/categorie/elettronica-sfondo",
+      "larghezza": 2560,
+      "altezza": 1709,
+      "larghezze": [
+        480,
+        960,
+        1440,
+        1920,
+        2560
+      ]
+    },
+    "immagine": {
+      "src": "/media/categorie/elettronica",
+      "larghezza": 2560,
+      "altezza": 1709,
+      "larghezze": [
+        480,
+        960,
+        1440,
+        1920,
+        2560,
+        2560
+      ]
+    },
+    "it": {
+      "slug": "04-elettronica",
+      "nome": "Elettronica",
+      "sottotitolo": "Controllo, precisione, integrazione",
+      "seo": {
+        "titolo": "Elettronica - I.Pelle 2 s.r.l.s – Precisione e Innovazione nell’Industria Metalmeccanica"
+      }
+    },
+    "en": {
+      "slug": "04-electronics",
+      "nome": "Electronics",
+      "sottotitolo": "Control, precision, integration",
+      "seo": {
+        "titolo": "Electronics - I.Pelle 2 s.r.l.s – Precision and Innovation in the Metalworking Industry"
+      }
+    }
+  },
+  {
+    "id": "apparati-ventilanti",
+    "pubblicato": true,
+    "sfondo": {
+      "src": "/media/categorie/apparati-ventilanti-sfondo",
+      "larghezza": 2560,
+      "altezza": 1709,
+      "larghezze": [
+        480,
+        960,
+        1440,
+        1920,
+        2560
+      ]
+    },
+    "immagine": {
+      "src": "/media/categorie/apparati-ventilanti",
+      "larghezza": 2560,
+      "altezza": 1709,
+      "larghezze": [
+        480,
+        960,
+        1440,
+        1920,
+        2560,
+        2560
+      ]
+    },
+    "it": {
+      "slug": "05-apparati-ventilanti",
+      "nome": "Apparati ventilanti",
+      "sottotitolo": "Energia, efficienza, sostenibilità",
+      "seo": {
+        "titolo": "Apparati ventilanti - I.Pelle 2 s.r.l.s – Precisione e Innovazione nell’Industria Metalmeccanica"
+      }
+    },
+    "en": {
+      "slug": "05-ventilation-systems",
+      "nome": "Ventilation systems",
+      "sottotitolo": "Energy, efficiency, sustainability",
+      "seo": {
+        "titolo": "Ventilation systems - I.Pelle 2 s.r.l.s – Precision and Innovation in the Metalworking Industry"
+      }
+    }
+  }
+]

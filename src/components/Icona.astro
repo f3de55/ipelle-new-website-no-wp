@@ -1,0 +1,13 @@
+---
+import { icone, type NomeIcona } from '../lib/icone';
+
+interface Props {
+  nome: NomeIcona;
+  class?: string;
+}
+
+const { nome, class: classe } = Astro.props;
+const { viewBox, d } = icone[nome];
+---
+
+<svg class={classe} viewBox={viewBox} aria-hidden="true" focusable="false"><path d={d}></path></svg>

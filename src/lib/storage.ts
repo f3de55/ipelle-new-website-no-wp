@@ -7,8 +7,7 @@ const dataDir = path.resolve(DATA_DIR);
 
 export const percorsi = {
   data: dataDir,
-  eventi: path.join(dataDir, 'eventi.json'),
-  immaginiEventi: path.join(dataDir, 'uploads', 'eventi'),
+  media: path.join(dataDir, 'media'),
 };
 
 export async function leggiJson<T>(file: string, ripiego: T): Promise<T> {

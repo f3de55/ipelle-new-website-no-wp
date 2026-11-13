@@ -1,0 +1,241 @@
+[
+  {
+    "id": "engineering",
+    "pubblicato": true,
+    "sfondo": {
+      "src": "/media/servizi/engineering",
+      "larghezza": 2560,
+      "altezza": 961,
+      "larghezze": [
+        480,
+        960,
+        1440,
+        1920,
+        2560
+      ]
+    },
+    "it": {
+      "slug": "engineering",
+      "nome": "Engineering",
+      "titolo": "Le radici della precisione",
+      "sottotitolo": "Progettiamo, verifichiamo e facciamo produrre per te prodotti industriali. Ti supportiamo con competenze ingegneristiche applicate e trasversali.",
+      "estratto": "Non solo soluzioni tecniche, ma la capacità di vedere il futuro nascosto nei dettagli...",
+      "contenuto": "<h2>L’energia silenziosa che muove il futuro</h2> <p><strong>L’ingegneria </strong>per noi non è solo tecnica: è la<strong> forza invisibile</strong> che scava la roccia dell’innovazione.<br>Grazie a decenni di esperienza nei settori più sfidanti, trasformiamo materiali e componenti in soluzioni tecnologiche di precisione.</p> <p>Il nostro know-how assicura <strong>prodotti affidabili, efficienti e su misura</strong>. Ogni dettaglio è studiato per garantire performance eccellenti, affidabilità e sostenibilità.</p> <h2>Soluzioni che parlano</h2> <p>Le nostre competenze interdisciplinari si intrecciano per dare vita a progetti integrati e innovativi.<br>Ogni prodotto e servizio è un tassello di un puzzle tecnologico, studiato per adattarsi perfettamente alle specifiche esigenze del cliente e spingersi oltre i limiti del possibile.</p> <p></p>",
+      "seo": {
+        "titolo": "Engineering - I.Pelle 2 s.r.l.s – Precisione e Innovazione nell’Industria Metalmeccanica",
+        "descrizione": "Non solo soluzioni tecniche, ma la capacità di vedere il futuro nascosto nei dettagli"
+      }
+    },
+    "en": {
+      "slug": "engineering",
+      "nome": "Engineering",
+      "titolo": "Where precision begins",
+      "sottotitolo": "We design, validate, and oversee the production of industrial products for you. We support you with applied and cross-disciplinary engineering expertise.",
+      "estratto": "Not just technical solutions, but the ability to see the future hidden in the details...",
+      "contenuto": "<h2>The silent energy powering the future</h2> <p>For us, <strong>engineering </strong>is more than just technology: it is the <strong>invisible strenght</strong> that carves through the rock of innovation. Drawing on decades of experience in the most demanding industries, we transform materials and components into precision-engineered technological solutions.</p> <p>Our know-how ensures <strong>reliable, efficient, and tailor-made products</strong>. Every detail is carefully designed to deliver outstanding performance, long-term reliability, and sustainability.</p> <h2>Solutions that speak for themselves</h2> <p>Our interdisciplinary expertise comes together to create integrated and innovative projects.<br>Every product and service is a piece of a technological puzzle, carefully designed to perfectly match each customer’s specific requirements and to push beyond the limits of what is possible.</p>",
+      "seo": {
+        "titolo": "Engineering - I.Pelle 2 s.r.l.s – Precision and Innovation in the Metalworking Industry",
+        "descrizione": "Not just technical solutions, but the ability to see the future hidden in the details"
+      }
+    }
+  },
+  {
+    "id": "marketing",
+    "pubblicato": true,
+    "sfondo": {
+      "src": "/media/servizi/marketing",
+      "larghezza": 2560,
+      "altezza": 1440,
+      "larghezze": [
+        480,
+        960,
+        1440,
+        1920,
+        2560
+      ]
+    },
+    "it": {
+      "slug": "marketing",
+      "nome": "Marketing",
+      "titolo": "L’arte di farsi scegliere",
+      "sottotitolo": "Creiamo strategie su misura per posizionare il tuo prodotto nel mercato europeo. Valorizziamo il tuo brand costruendo visibilità e impatto commerciale.",
+      "estratto": "Raccontiamo la tua unicità con parole che il mercato sa ascoltare...",
+      "contenuto": "<h2>Diamo forza alle tue idee, valore ai tuoi prodotti</h2> <p>In un mondo dove la concorrenza è globale e la comunicazione è immediata,<strong> distinguersi</strong> non è più un’opzione: è una <strong>necessità.</strong></p> <p>Il nostro team marketing lavora a stretto contatto con l’area tecnica e commerciale per creare <strong>strategie su misura</strong>, pensate per posizionare i tuoi prodotti in modo efficace nei mercati italiani ed europei.</p> <p>Con oltre 30 anni di esperienza tecnica e commerciale, i.Pelle² è in grado di comunicare con competenza anche i contenuti relativi ai prodotti più complessi<strong>,</strong> trasformando le loro caratteristiche tecniche in vantaggi concreti e comprensibili.</p> <h2>Coltiviamo la visione, costruiamo il risultato</h2> <p>Ogni prodotto ha una storia da raccontare, e noi siamo qui per darle voce. <br>Partiamo dallo studio del mercato e delle persone che lo animano, per capire come e dove far emergere ciò che ti rende unico. </p> <p><strong>Modelliamo il tuo posizionamento</strong> affinché il tuo brand <strong>trasmetta valore</strong>, affidabilità e competenza al primo sguardo. <br>Coniughiamo il linguaggio tecnico con quello emozionale per dare forza e chiarezza ai tuoi materiali commerciali, raccontando i tuoi prodotti in modo semplice, preciso ed efficace.</p> <p>Non ci limitiamo a fare marketing: accompagniamo le tue vendite con una presenza strategica, multicanale e internazionale, grazie a contenuti forti, relazioni consolidate e una visione concreta del mercato europeo. Perché ogni<strong> crescita </strong>parte da una direzione chiara, e noi siamo qui per <strong>tracciarla con te.</strong></p>",
+      "seo": {
+        "titolo": "Marketing - I.Pelle 2 s.r.l.s – Precisione e Innovazione nell’Industria Metalmeccanica",
+        "descrizione": "Raccontiamo la tua unicità con parole che il mercato sa ascoltare"
+      }
+    },
+    "en": {
+      "slug": "marketing",
+      "nome": "Marketing",
+      "titolo": "The art of being chosen",
+      "sottotitolo": "We create tailored strategies to position your product in the European market. We enhance your brand by building visibility and commercial impact.",
+      "estratto": "We communicate your uniqueness in language the market understands...",
+      "contenuto": "<h2>Strengthening your ideas, enhancing your products</h2> <p>In a world where competition is global and communication is instantaneous, <strong>standing out</strong> is no longer an option — it’s a <strong>necessity</strong>.</p> <p>Our marketing team works closely with the technical and sales departments to create <strong>tailored strategies</strong> designed to effectively position your products in the Italian and European markets.</p> <p>With over 30 years of technical and commercial experience, i.Pelle² is capable of expertly communicating even the most complex product content, transforming technical features into clear and tangible benefits.</p> <h2>Cultivating vision, delivering results</h2> <p>Every product has a story to tell, and we are here to give it a voice.<br>We start by studying the market and the people who drive it, to understand how and where to highlight what makes you unique.</p> <p>We <strong>shape your positioning</strong> so that your brand <strong>conveys value</strong>, reliability, and expertise at first glance.<br>We blend technical language with emotional appeal to give strength and clarity to your commercial materials, presenting your products in a simple, precise, and effective way.</p> <p>We don’t just do marketing: we support your sales with a strategic, multichannel, and international presence, leveraging strong content, established relationships, and a concrete vision of the European market.<br>Because every <strong>growth </strong>begins with a clear direction — and we are here <strong>to chart it with you</strong>.</p>",
+      "seo": {
+        "titolo": "Marketing - I.Pelle 2 s.r.l.s – Precision and Innovation in the Metalworking Industry",
+        "descrizione": "We communicate your uniqueness in language the market understands"
+      }
+    }
+  },
+  {
+    "id": "sales",
+    "pubblicato": true,
+    "sfondo": {
+      "src": "/media/servizi/sales",
+      "larghezza": 2560,
+      "altezza": 1707,
+      "larghezze": [
+        480,
+        960,
+        1440,
+        1920,
+        2560
+      ]
+    },
+    "it": {
+      "slug": "sales",
+      "nome": "Sales",
+      "titolo": "Dove la vendita diventa visione",
+      "sottotitolo": "Tecnologia, strategia e relazione: vendere è creare valore.",
+      "estratto": "Vendere è riconoscere un bisogno prima ancora che venga espresso...",
+      "contenuto": "<h2>Ascoltare il bisogno, offrire la soluzione</h2> <p>Vendere non significa semplicemente proporre un prodotto. Per I.Pelle<em>²</em>, <strong>vendere è una forma d’arte</strong> tecnica e relazionale, un percorso che parte dalla conoscenza profonda dei settori industriali e si concretizza in soluzioni su misura per ogni cliente.</p> <p>Siamo il partner ideale per aziende che desiderano <strong>potenziare la propria presenza </strong>sul mercato, grazie ad un approccio strutturato, flessibile e fortemente orientato ai risultati.</p> <h2>Dove la tecnica diventa opportunità </h2> <p>La nostra proposta commerciale si basa sui tuoi prodotti e su una profonda conoscenza delle applicazioni industriali. Operiamo in vari settori, fornendo una gamma diversificata e sinergica di componenti e soluzioni.</p> <p>Ogni prodotto che vendiamo viene scelto per la sua qualità, affidabilità e innovazione. <br>Offriamo <strong>soluzioni complete</strong>, capaci di rispondere ad esigenze specifiche e settoriali, sempre con uno sguardo rivolto all’efficienza e alla sostenibilità.</p> <h2>Strategia oltre la vendita</h2> <p>Siamo consulenti tecnici e commerciali, con un’esperienza pluridecennale maturata direttamente sul campo. Il nostro metodo di vendita si fonda su un approccio strutturato e orientato al risultato.</p> <p>Il punto di partenza è un’analisi approfondita del cliente e del mercato di riferimento, per comprendere a fondo esigenze, contesto e potenzialità. Da qui sviluppiamo <strong>strategie commerciali personalizzate</strong>, pensate su misura per ogni realtà e offriamo un supporto tecnico completo, sia nella fase pre-vendita che in quella post-vendita, accompagnando spesso anche i processi di progettazione.</p> <p>A rendere il processo ancora più efficace è una relazione diretta e costante, costruita sulla fiducia e sul dialogo, perché per noi vendere significa<strong> crescere insieme.</strong></p> <p>Lavoriamo a stretto contatto con produttori, clienti e partner strategici, costruendo<strong> reti di vendita </strong>strutturate in Italia e in Europa. In Francia e Spagna, ad esempio, collaboriamo con agenti esterni fidelizzati che operano a provvigione e condividono il nostro approccio consulenziale.</p>",
+      "seo": {
+        "titolo": "Sales - I.Pelle 2 s.r.l.s – Precisione e Innovazione nell’Industria Metalmeccanica",
+        "descrizione": "Vendere è riconoscere un bisogno prima ancora che venga espresso"
+      }
+    },
+    "en": {
+      "slug": "sales",
+      "nome": "Sales",
+      "titolo": "Where sales turn into vision",
+      "sottotitolo": "Technology, strategy, and relationships: selling is about creating value.",
+      "estratto": "Selling is recognizing a need even before it's expressed...",
+      "contenuto": "<h2>Hear the need, provide the solution</h2> <p>Selling is not just about offering a product. For I.Pelle², <strong>selling is a technical and relational art</strong> — a journey that begins with deep knowledge of industrial sectors and materializes in tailor-made solutions for each client.</p> <p>We are the ideal partner for companies looking to strengthen their <strong>market presence</strong> through a structured, flexible, and results-driven approach.</p> <h2>Where technology becomes opportunity</h2> <p>Our commercial offering is built around your products and a deep understanding of industrial applications. We operate across various sectors, providing a diversified and synergistic range of components and solutions.</p> <p>Every product we sell is selected for its quality, reliability, and innovation. We offer <strong>comprehensive solutions</strong> tailored to meet specific and sectorial needs, always with a focus on efficiency and sustainability.</p> <h2>Strategy beyond sales</h2> <p>We are technical and commercial consultants with decades of hands-on experience. Our sales method is based on a structured and results-oriented approach.</p> <p>The starting point is a thorough analysis of the client and the target market to deeply understand needs, context, and potential. From there, we develop <strong>customized commercial strategies</strong> tailored to each reality and provide comprehensive technical support both in the pre-sales and post-sales phases, often also assisting in the design processes.</p> <p>What makes the process even more effective is a direct and constant relationship built on trust and dialogue, because for us, selling means <strong>growing together</strong>.</p> <p>We work closely with manufacturers, clients, and strategic partners, building structured sales networks in Italy and across Europe. In France and Spain, for example, we collaborate with loyal external agents who operate on commission and share our consultative approach.</p>",
+      "seo": {
+        "titolo": "Sales - I.Pelle 2 s.r.l.s – Precision and Innovation in the Metalworking Industry",
+        "descrizione": "Selling is recognizing a need even before it's expressed"
+      }
+    }
+  },
+  {
+    "id": "prototyping",
+    "pubblicato": true,
+    "sfondo": {
+      "src": "/media/servizi/prototyping",
+      "larghezza": 2560,
+      "altezza": 1707,
+      "larghezze": [
+        480,
+        960,
+        1440,
+        1920,
+        2560
+      ]
+    },
+    "it": {
+      "slug": "prototyping",
+      "nome": "Prototyping",
+      "titolo": "Prototyping",
+      "sottotitolo": "L’arte di dare forma alle idee",
+      "estratto": "Prototipi funzionali, per validare i progetti prima della produzione...",
+      "contenuto": "<h2>Sviluppare, testare, perfezionare: il prototipo prende vita</h2> <p>La prototipazione secondo I.Pelle² è il<strong> punto d’incontro</strong> tra visione, tecnica e precisione.<br>Diamo forma alle idee trasformandole in prototipi funzionali, realistici e testabili, fondamentali per validare il progetto prima della produzione.</p> <p>Grazie ad un approccio integrato e multidisciplinare, ti accompagniamo in tutte le fasi del processo:<br>dall’analisi del concept, alla realizzazione del prototipo fisico o digitale, con <strong>attenzione ai dettagli</strong>, alle performance e alla coerenza tecnica.</p> <p>Realizziamo <strong>prototipi su misura</strong> per aziende che vogliono innovare, ottimizzare e testare nuovi prodotti con tempi rapidi e massima affidabilità.</p>",
+      "seo": {
+        "titolo": "Prototyping - I.Pelle 2 s.r.l.s – Precisione e Innovazione nell’Industria Metalmeccanica",
+        "descrizione": "Prototipi funzionali, per validare i progetti prima della produzione"
+      }
+    },
+    "en": {
+      "slug": "prototyping",
+      "nome": "Prototyping",
+      "titolo": "Prototyping",
+      "sottotitolo": "The art of shaping ideas",
+      "estratto": "Functional prototypes to validate projects before production...",
+      "contenuto": "<h2>Develop, test, refine: the prototype comes to life</h2> <p>At I.Pelle², prototyping is the <strong>meeting point</strong> between vision, technique, and precision.<br>We shape ideas into functional, realistic, and testable prototypes, essential for validating the project before production.</p> <p>Thanks to an integrated and multidisciplinary approach, we guide you through every phase of the process:<br>from concept analysis to the creation of physical or digital prototypes, with <strong>close attention to detail</strong>, performance, and technical consistency.</p> <p>We create <strong>tailor-made prototypes</strong> for companies looking to innovate, optimize, and test new products with fast turnaround times and maximum reliability.</p>",
+      "seo": {
+        "titolo": "Prototyping - I.Pelle 2 s.r.l.s – Precision and Innovation in the Metalworking Industry",
+        "descrizione": "Functional prototypes to validate projects before production"
+      }
+    }
+  },
+  {
+    "id": "procurement",
+    "pubblicato": true,
+    "sfondo": {
+      "src": "/media/servizi/procurement",
+      "larghezza": 1920,
+      "altezza": 1080,
+      "larghezze": [
+        480,
+        960,
+        1440,
+        1920
+      ]
+    },
+    "it": {
+      "slug": "procurement",
+      "nome": "Procurement",
+      "titolo": "La rete strategica che alimenta l'eccellenza",
+      "sottotitolo": "I fili invisibili dell’eccellenza operativa",
+      "estratto": "Ottimizziamo la gestione degli acquisti per garantirti efficienza, qualità e risparmio...",
+      "contenuto": "<h2>I ponti strategici verso l’innovazione</h2> <p>Il procurement per noi non è solo acquisto; è l’<strong>arte strategica</strong> che intesse le fondamenta del successo aziendale. Grazie a partnership consolidate e una visione globale dei mercati, trasformiamo fornitori e risorse in soluzioni integrate di valore superiore.</p> <p>Il nostro know-how abbraccia <strong>filiere affidabili, efficienti e su misura</strong>. Ogni dettaglio è studiato per garantire performance ottimali, dalla selezione dei partner alla gestione dei flussi di approvvigionamento. Ti supportiamo con competenze strategiche applicate e tracciabilità completa lungo tutta la catena del valore.</p>",
+      "seo": {
+        "titolo": "Procurement - I.Pelle 2 s.r.l.s – Precisione e Innovazione nell’Industria Metalmeccanica",
+        "descrizione": "Ottimizziamo la gestione degli acquisti per garantirti efficienza, qualità e risparmio"
+      }
+    },
+    "en": {
+      "slug": "procurement",
+      "nome": "Procurement",
+      "titolo": "The strategic network that fuels excellence",
+      "sottotitolo": "The invisible threads of operational excellence",
+      "estratto": "We optimize procurement management to ensure efficiency, quality and cost savings...",
+      "contenuto": "<h2>Strategic bridges to innovation</h2> <p>For us, procurement is more than just purchasing; it is the <strong>strategic art</strong> that weaves the foundations of business success. Thanks to solid partnerships and a global market perspective, we transform suppliers and resources into integrated, high-value solutions.</p> <p>Our know-how encompasses <strong>reliable, efficient, and tailor-made supply chains</strong>. Every detail is carefully designed to ensure optimal performance, from partner selection to managing supply flows. We support you with applied strategic expertise and full traceability throughout the entire value chain.</p>",
+      "seo": {
+        "titolo": "Procurement - I.Pelle 2 s.r.l.s – Precision and Innovation in the Metalworking Industry",
+        "descrizione": "We optimize procurement management to ensure efficiency, quality and cost savings"
+      }
+    }
+  },
+  {
+    "id": "business-development",
+    "pubblicato": true,
+    "sfondo": {
+      "src": "/media/servizi/business-development",
+      "larghezza": 2560,
+      "altezza": 1449,
+      "larghezze": [
+        480,
+        960,
+        1440,
+        1920,
+        2560
+      ]
+    },
+    "it": {
+      "slug": "business-development",
+      "nome": "Business development",
+      "titolo": "Dove nasce la crescita",
+      "sottotitolo": "Trasformiamo il potenziale in risultati concreti",
+      "estratto": "Il tuo business si eleva, si espande e trova spazio in nuovi mercati...",
+      "contenuto": "<h2>Radici al valore, ali alla crescita.</h2> <p>In I.Pelle<em>²</em>, il Business Development non è solo una funzione: è <strong>il cuore pulsante</strong> della nostra visione. <br>Sviluppare un business significa per noi creare connessioni strategiche, generare valore e anticipare le sfide del mercato per trasformarle in <strong>opportunità di crescita.</strong> <br>Ci rivolgiamo a tutte quelle aziende, piccole o medie, che vogliono espandere la propria presenza sul mercato, migliorare i processi commerciali e aumentare il proprio fatturato attraverso un <strong>approccio tecnico-commerciale integrato.</strong></p> <p>In I.Pelle<em>²</em>, partiamo sempre da un’attenta <strong>analisi strategica del prodotto </strong>e del suo posizionamento sul mercato, per comprenderne le potenzialità e individuare le leve commerciali più efficaci. <br>Sulla base di questa analisi, definiamo piani commerciali personalizzati e scalabili, pensati per accompagnare la crescita del cliente nel tempo.</p> <p>Il nostro approccio è concreto, operativo e <strong>orientato al risultato</strong>. <br>Il nostro metodo coniuga competenza tecnica, sensibilità commerciale e visione strategica, <strong>per vendere soluzioni, non promesse.</strong></p>",
+      "seo": {
+        "titolo": "Business development - I.Pelle 2 s.r.l.s – Precisione e Innovazione nell’Industria Metalmeccanica",
+        "descrizione": "Il tuo business si eleva, si espande e trova spazio in nuovi mercati"
+      }
+    },
+    "en": {
+      "slug": "business-development",
+      "nome": "Business development",
+      "titolo": "Where growth begins",
+      "sottotitolo": "Turning potential into real outcomes.",
+      "estratto": "Your business rises, expands and finds its place in new markets...",
+      "contenuto": "<h2>Roots to value, wings to growth</h2> <p>At I.Pelle², Business Development is not just a function; it is the <strong>beating heart</strong> of our vision.<br>For us, developing a business means creating strategic connections, generating value, and anticipating market challenges to turn them into <strong>growth opportunities</strong>.<br>We cater to small and medium-sized companies looking to expand their market presence, improve commercial processes, and increase revenue through an <strong>integrated technical-commercial approach</strong>.</p> <p>At I.Pelle², we always start with a careful <strong>strategic analysis of the product</strong> and its market positioning to understand its potential and identify the most effective commercial levers.<br>Based on this analysis, we define customized and scalable commercial plans designed to support the client’s growth over time.</p> <p>Our approach is practical, hands-on, and <strong>results-driven</strong>.<br>Our method combines technical expertise, commercial insight, and strategic vision <strong>to sell solutions, not promises</strong>.</p>",
+      "seo": {
+        "titolo": "Business development - I.Pelle 2 s.r.l.s – Precision and Innovation in the Metalworking Industry",
+        "descrizione": "Your business rises, expands and finds its place in new markets"
+      }
+    }
+  }
+]

@@ -1,18 +1,25 @@
 ---
+import { comuni } from '../i18n/comuni';
 import type { Lingua } from '../i18n/lingue';
-import testi from '../i18n/testi/cardProdotto';
-import type { ProdottoLingua } from '../data/prodotti';
+import { percorso } from '../i18n/rotte';
+import { LATO_QUADRATA, urlQuadrata } from '../lib/immagini';
+import type { Categoria, Prodotto, Tradotto } from '../lib/modello';
 
 interface Props {
   lingua: Lingua;
-  d: ProdottoLingua;
-  indice: number;
+  voce: Tradotto<Prodotto> | Tradotto<Categoria>;
+  tipo: 'prodotto' | 'categoria';
 }
 
-const { lingua, d, indice } = Astro.props;
-const t = testi[lingua];
+const { lingua, voce, tipo } = Astro.props;
+const t = comuni[lingua];
+const href = percorso(tipo, lingua, voce.slug);
 ---
 
-<li class:list={[d.cardClass, indice % 4 === 0 && 'first', indice % 4 === 3 && 'last']}>
-  <a href={d.cardLink} class="woocommerce-LoopProduct-link woocommerce-loop-product__link"><img decoding="async" width="300" height="300" src={d.cardImmagine} class="attachment-woocommerce_thumbnail size-woocommerce_thumbnail" alt={d.cardNome} srcset={d.cardSrcset} sizes="(max-width: 300px) 100vw, 300px" title={d.cardTitle}><h2 class="woocommerce-loop-product__title">{d.cardNome}</h2>
-  </a><div class="woocommerce-loop-product__buttons"><a href={d.cardLink} class="button product_type_simple" aria-label={d.cardArialabel} rel="nofollow">{t.testo1}</a></div>  </li>
+<li class="card-prodotto">
+  <a href={href} aria-label={tipo === 'categoria' ? t.visitaCategoria(voce.nome) : undefined}>
+    <img src={urlQuadrata(voce.immagine)} alt={voce.nome} width={LATO_QUADRATA} height={LATO_QUADRATA} loading="lazy" />
+    <h3>{voce.nome}</h3>
+  </a>
+  {tipo === 'prodotto' && <a class="card-prodotto-bottone" href={href} aria-label={t.leggiDiPiuSu(voce.nome)}>{t.leggiTutto}</a>}
+</li>

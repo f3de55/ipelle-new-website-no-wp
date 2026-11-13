@@ -1,0 +1,273 @@
+.contatti-rapidi {
+  padding: 10px var(--margine);
+  background: var(--giallo);
+}
+
+.contatti-rapidi ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 40px;
+}
+
+.contatti-rapidi a {
+  display: flex;
+  align-items: center;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.contatti-rapidi svg {
+  width: 16px;
+  height: 16px;
+  margin-right: 4px;
+  fill: var(--nero);
+}
+
+.contatti-rapidi span {
+  padding-left: 5px;
+  color: var(--nero);
+  transition: color var(--durata);
+}
+
+.contatti-rapidi a:hover span {
+  color: var(--viola-scuro);
+}
+
+.testata {
+  position: sticky;
+  top: 0;
+  z-index: 99;
+  padding-inline: var(--margine);
+  background: var(--nero);
+  box-shadow: 0 0 30px rgb(0 0 0 / 0.3);
+}
+
+.testata-barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spazio);
+  max-width: var(--contenuto);
+  margin-inline: auto;
+}
+
+.testata-logo img {
+  display: block;
+  width: auto;
+  height: 70px;
+}
+
+.menu {
+  position: relative;
+}
+
+.menu-voci {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+.menu-voci > li {
+  position: relative;
+  display: flex;
+}
+
+.menu-voci a {
+  display: flex;
+  align-items: center;
+  color: var(--chiaro);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 20px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition: color var(--durata);
+}
+
+.menu-voci > li > a {
+  padding: 13px 0;
+  margin-inline: 15px;
+}
+
+.menu-voci > li:first-child > a {
+  margin-left: 0;
+}
+
+.menu-voci > li:last-child > a {
+  margin-right: 0;
+}
+
+.menu-voci a:hover,
+.menu-voci a:focus,
+.menu-voci a[aria-current='page'],
+.menu-lingua.aperto > a {
+  color: var(--giallo);
+}
+
+.menu-lingua img {
+  width: 18px;
+  height: 12px;
+}
+
+.menu-lingua span[lang] {
+  margin-left: 0.3em;
+}
+
+.menu-freccia {
+  display: flex;
+  align-items: center;
+  padding: 10px 0 10px 10px;
+  margin-block: -10px;
+  line-height: 16px;
+}
+
+.menu-freccia svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
+}
+
+.menu-sottomenu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 3;
+  display: none;
+  background: var(--grafite);
+}
+
+.menu-lingua:hover > .menu-sottomenu,
+.menu-lingua:focus-within > .menu-sottomenu,
+.menu-lingua.aperto > .menu-sottomenu {
+  display: block;
+}
+
+.menu-sottomenu a {
+  justify-content: center;
+  padding: 16px;
+  font-size: 15px;
+}
+
+.menu-pulsante {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .contatti-rapidi ul {
+    column-gap: 30px;
+  }
+
+  .testata-barra {
+    padding-block: 10px;
+  }
+
+  .testata-logo img {
+    height: 50px;
+  }
+
+  .menu-pulsante {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5.5px;
+    border: 0;
+    border-radius: 3px;
+    background: rgb(0 0 0 / 0.05);
+    color: var(--chiaro);
+    font-size: 22px;
+    line-height: 1.5;
+    cursor: pointer;
+  }
+
+  .menu-pulsante:hover,
+  .menu-pulsante:focus {
+    background: rgb(0 0 0 / 0.05);
+  }
+
+  .menu-pulsante svg {
+    width: 22px;
+    height: 22px;
+    fill: var(--chiaro);
+  }
+
+  .menu-chiudi,
+  .menu[data-aperto] .menu-apri {
+    display: none;
+  }
+
+  .menu[data-aperto] .menu-chiudi {
+    display: block;
+  }
+
+  .menu-voci {
+    position: absolute;
+    top: calc(100% + 16px);
+    left: var(--menu-sinistra, 0);
+    z-index: 9997;
+    display: block;
+    width: var(--larghezza-menu, 100vw);
+    max-height: 0;
+    overflow-y: auto;
+    background: var(--grafite);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition:
+      max-height 0.3s,
+      transform 0.3s;
+  }
+
+  .menu[data-aperto] .menu-voci {
+    max-height: var(--altezza-menu, 100vh);
+    transform: scaleY(1);
+  }
+
+  .menu-voci > li {
+    flex-direction: column;
+  }
+
+  .menu-voci > li > a,
+  .menu-voci > li:first-child > a,
+  .menu-voci > li:last-child > a {
+    justify-content: center;
+    margin: 0;
+    padding: 15px 20px;
+  }
+
+  .menu-sottomenu {
+    position: static;
+    background: transparent;
+  }
+
+  .menu-lingua:hover > .menu-sottomenu {
+    display: none;
+  }
+
+  .menu-lingua.aperto > .menu-sottomenu {
+    display: block;
+  }
+
+  .menu-sottomenu a {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 550px) {
+  .contatti-rapidi ul {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .contatti-rapidi a {
+    font-size: 14px;
+  }
+
+  .contatti-rapidi svg {
+    width: 12px;
+    height: 12px;
+  }
+
+  .testata-logo img {
+    height: 45px;
+  }
+}

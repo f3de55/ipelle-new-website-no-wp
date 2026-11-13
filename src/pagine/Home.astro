@@ -1,0 +1,105 @@
+---
+import Base from '../layouts/Base.astro';
+import Icona from '../components/Icona.astro';
+import Etichetta from '../components/Etichetta.astro';
+import Sagoma from '../components/Sagoma.astro';
+import CardServizio from '../components/CardServizio.astro';
+import CardProdotto from '../components/CardProdotto.astro';
+import Faq from '../components/Faq.astro';
+import testi from '../i18n/pagine/home';
+import { seo } from '../i18n/seo';
+import { pagine } from '../i18n/rotte';
+import type { Lingua } from '../i18n/lingue';
+import { immaginiPagine } from '../data/immagini-pagine';
+import { srcset, url } from '../lib/immagini';
+import { pubblicati } from '../lib/contenuti';
+import type { NomeIcona } from '../lib/icone';
+import '../styles/pagine/home.css';
+
+interface Props {
+  lingua: Lingua;
+}
+
+const { lingua } = Astro.props;
+const t = testi[lingua];
+const servizi = await pubblicati('servizi', lingua);
+const prodotti = await pubblicati('prodotti', lingua);
+const { 'home-hero': hero, 'home-chi-siamo': foto } = immaginiPagine;
+const iconePunti: NomeIcona[] = ['business-time', 'comment-dollar', 'network-wired'];
+---
+
+<Base lingua={lingua} seo={seo.home[lingua]} percorsi={pagine.home} precarica={{ srcset: srcset(hero), sizes: '100vw' }}>
+  <section class="home-hero sezione">
+    <img class="home-hero-sfondo" src={url(hero)} srcset={srcset(hero)} sizes="100vw" alt="" fetchpriority="high" />
+    <div class="contenitore">
+      <h1>{t.heroTitolo}</h1>
+      <p><a class="bottone bottone--chiaro" href={pagine.servizi[lingua]}>{t.heroBottone}<Icona nome="angle-right" /></a></p>
+    </div>
+    <Sagoma posizione="basso" ridotta />
+  </section>
+
+  <section class="sezione sezione--scura home-punti">
+    <ul class="contenitore">
+      {
+        t.punti.map((p, i) => (
+          <li>
+            <Icona nome={iconePunti[i]} />
+            <h2>{p.titolo}</h2>
+            <p>{p.testo}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <section class="sezione sezione--chiara home-citazione">
+    <Sagoma posizione="alto" ridotta />
+    <div class="contenitore">
+      <blockquote><p>{t.citazione}</p></blockquote>
+    </div>
+  </section>
+
+  <section class="sezione sezione--chiara home-servizi">
+    <div class="contenitore">
+      <Etichetta icona="hand-holding-usd" testo={t.serviziEtichetta} />
+      <h2 class="titolo-sezione">{t.serviziTitolo}</h2>
+      <div class="testo testo--compatto" set:html={t.serviziTesto} />
+      <div class="griglia-servizi">
+        {servizi.map((s) => <CardServizio lingua={lingua} servizio={s} />)}
+      </div>
+    </div>
+    <Sagoma posizione="basso" capovolta />
+  </section>
+
+  <section class="sezione sezione--scura home-chi-siamo">
+    <div class="contenitore">
+      <div class="home-chi-siamo-testo">
+        <Etichetta icona="user-alt" testo={t.chiSiamoEtichetta} />
+        <h2 class="titolo-sezione">This is us</h2>
+        <div class="testo testo--compatto" set:html={t.chiSiamoTesto} />
+      </div>
+      <img src={url(foto, 960)} srcset={srcset(foto)} sizes="(max-width: 550px) 100vw, 372px" alt="" width={foto.larghezza} height={foto.altezza} loading="lazy" />
+    </div>
+  </section>
+
+  <section class="sezione sezione--chiara home-prodotti">
+    <Sagoma posizione="alto" ridotta />
+    <div class="contenitore">
+      <Etichetta icona="tasks" testo={t.prodottiEtichetta} />
+      <h2 class="titolo-sezione">{t.prodottiTitolo}</h2>
+      <div class="testo testo--compatto" set:html={t.prodottiTesto} />
+      <ul class="griglia-prodotti">
+        {prodotti.map((p) => <CardProdotto lingua={lingua} voce={p} tipo="prodotto" />)}
+      </ul>
+    </div>
+    <Sagoma posizione="basso" />
+  </section>
+
+  <section class="sezione sezione--chiara home-faq">
+    <div class="contenitore">
+      <Etichetta icona="question-circle" testo={t.faqEtichetta} />
+      <h2 class="titolo-sezione">{t.faqTitolo}</h2>
+      <Faq voci={t.faq} />
+    </div>
+  </section>
+</Base>

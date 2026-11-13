@@ -1,0 +1,40 @@
+.titolo-sezione {
+  font-size: var(--h2);
+  color: var(--nero);
+}
+
+.sezione--scura .titolo-sezione {
+  color: var(--giallo);
+}
+
+.testo--compatto p {
+  margin-bottom: 0;
+}
+
+.testo strong {
+  font-weight: 700;
+}
+
+.etichetta {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  color: var(--nero);
+}
+
+.etichetta svg {
+  width: 20px;
+  height: 20px;
+  margin-right: 5px;
+  fill: var(--nero);
+}
+
+.etichetta span {
+  padding-left: 5px;
+}
+
+.sezione--scura .etichetta,
+.sezione--scura .etichetta svg {
+  color: var(--chiaro);
+  fill: var(--chiaro);
+}

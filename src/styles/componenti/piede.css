@@ -1,0 +1,144 @@
+.piede {
+  padding-inline: var(--margine);
+  border-top: 2px solid var(--giallo);
+  background: var(--nero);
+}
+
+.piede-interno {
+  display: flex;
+  gap: var(--spazio);
+  max-width: var(--contenuto);
+  margin-inline: auto;
+  padding-block: 30px;
+}
+
+.piede-marchio,
+.piede-colonne {
+  flex: 1;
+}
+
+.piede-logo {
+  width: 50%;
+}
+
+.piede-logo img {
+  width: 100%;
+}
+
+.piede-marchio h2 {
+  margin: 8px 0 16px;
+  color: var(--giallo);
+  font-size: var(--h6);
+  line-height: 1.2;
+}
+
+.piede-marchio p {
+  max-width: 80%;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.piede-colonne {
+  display: flex;
+  gap: var(--spazio);
+}
+
+.piede-colonna {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--spazio);
+}
+
+.piede-colonna h2 {
+  color: var(--giallo);
+  font-size: var(--h6);
+}
+
+.piede-colonna a {
+  display: flex;
+  color: var(--chiaro);
+  font-size: 16px;
+  line-height: 20px;
+  word-break: break-word;
+  transition: color var(--durata);
+}
+
+.piede-colonna a:hover,
+.piede-colonna a:focus,
+.piede-griglia a[aria-current="page"] {
+  color: var(--giallo);
+}
+
+.piede-griglia {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  width: max-content;
+  padding-bottom: 20px;
+}
+
+.piede-elenco {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+@media (max-width: 1054px) {
+  .piede-griglia {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 767px) {
+  .piede-griglia {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 551px) and (max-width: 767px) {
+  .piede-marchio {
+    text-align: center;
+  }
+
+  .piede-logo {
+    margin-inline: auto;
+  }
+
+  .piede-colonna {
+    align-items: center;
+  }
+}
+
+@media (max-width: 550px) {
+  .piede-interno {
+    flex-wrap: wrap;
+  }
+
+  .piede-marchio,
+  .piede-colonne {
+    flex-basis: 100%;
+  }
+
+  .piede-marchio {
+    text-align: center;
+  }
+
+  .piede-logo {
+    margin-inline: auto;
+  }
+
+  .piede-marchio p {
+    max-width: 100%;
+  }
+
+  .piede-colonne {
+    flex-wrap: wrap;
+  }
+
+  .piede-colonna {
+    flex-basis: 100%;
+    align-items: center;
+  }
+}

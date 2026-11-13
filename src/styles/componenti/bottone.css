@@ -1,0 +1,39 @@
+.bottone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 12px 24px;
+  border-radius: var(--raggio-bottone);
+  background: var(--viola);
+  color: var(--chiaro);
+  font-family: var(--font-titoli);
+  font-size: var(--bottone);
+  line-height: 1;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all var(--durata);
+}
+
+.bottone:hover,
+.bottone:focus {
+  background: var(--viola-scuro);
+}
+
+.bottone svg {
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+}
+
+.bottone--chiaro:hover,
+.bottone--chiaro:focus {
+  background: var(--chiaro);
+  color: var(--nero);
+}
+
+@media (max-width: 1024px) {
+  .bottone {
+    letter-spacing: 0.6px;
+  }
+}

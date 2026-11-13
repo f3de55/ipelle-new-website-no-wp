@@ -1,0 +1,86 @@
+---
+import Icona from './Icona.astro';
+import { comuni, contatti, menu } from '../i18n/comuni';
+import { datiLingua, lingue, type Lingua } from '../i18n/lingue';
+import { pagine } from '../i18n/rotte';
+
+interface Props {
+  lingua: Lingua;
+  percorsi: Partial<Record<Lingua, string>>;
+}
+
+const { lingua, percorsi } = Astro.props;
+const t = comuni[lingua];
+const qui = Astro.url.pathname;
+const altre = lingue.filter((l) => l !== lingua && percorsi[l]);
+---
+
+<div class="contatti-rapidi">
+  <ul>
+    <li>
+      <a href={contatti.telefono.link}><Icona nome="phone-alt" /><span>{t.ufficio} {contatti.telefono.numero}</span></a>
+    </li>
+    <li>
+      <a href={contatti.cellulare.link}><Icona nome="phone-alt" /><span>{t.mobile} {contatti.cellulare.numero}</span></a>
+    </li>
+    <li>
+      <a href={`mailto:${contatti.email}`}><Icona nome="envelope" /><span>{contatti.email}</span></a>
+    </li>
+  </ul>
+</div>
+<header class="testata">
+  <div class="testata-barra">
+    <a class="testata-logo" href={pagine.home[lingua]}><img src="/media/logo-ipelle.svg" alt="I.Pelle²" width="350" height="100" /></a>
+    <nav class="menu" aria-label={t.navigazione} data-menu>
+      <button class="menu-pulsante" type="button" aria-label={t.apriMenu} aria-expanded="false" aria-controls="menu-voci">
+        <Icona nome="menu" class="menu-apri" />
+        <Icona nome="chiudi" class="menu-chiudi" />
+      </button>
+      <ul class="menu-voci" id="menu-voci">
+        {
+          menu.map(({ pagina, etichetta }) => {
+            const href = pagine[pagina][lingua];
+            return (
+              <li>
+                <a href={href} aria-current={href === qui ? 'page' : undefined}>
+                  {etichetta[lingua]}
+                </a>
+              </li>
+            );
+          })
+        }
+        <li class="menu-lingua" data-sottomenu>
+          <a href={percorsi[lingua] ?? qui}>
+            <img src={datiLingua[lingua].bandiera} alt="" width="18" height="12" />
+            <span lang={lingua}>{datiLingua[lingua].codice}</span>
+            {
+              altre.length > 0 && (
+                <span class="menu-freccia" data-apri-sottomenu>
+                  <Icona nome="caret-down" />
+                </span>
+              )
+            }
+          </a>
+          {
+            altre.length > 0 && (
+              <ul class="menu-sottomenu">
+                {altre.map((l) => (
+                  <li>
+                    <a href={percorsi[l]} hreflang={l} title={t.passaA(datiLingua[l].codice)} aria-label={t.passaA(datiLingua[l].codice)}>
+                      <img src={datiLingua[l].bandiera} alt="" width="18" height="12" />
+                      <span lang={l}>{datiLingua[l].codice}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )
+          }
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  import '../scripts/menu';
+</script>

@@ -1,21 +1,12 @@
 ---
-import type { GetStaticPaths } from 'astro';
-import { lingue, type Lingua } from '../i18n/lingue';
-import { rotte, type ChiaveRotta } from '../i18n/rotte';
-import { risolviPagina } from '../modelli/indice';
+import Home from '../pagine/Home.astro';
+import Legale from '../pagine/Legale.astro';
+import { risolvi } from '../lib/router';
 
-export const getStaticPaths = (() =>
-  (Object.keys(rotte) as ChiaveRotta[]).flatMap((chiave) =>
-    lingue
-      .filter((lingua) => risolviPagina(chiave, lingua))
-      .map((lingua) => ({
-        params: { percorso: rotte[chiave][lingua].replace(/^\/|\/$/g, '') || undefined },
-        props: { chiave, lingua },
-      })),
-  )) satisfies GetStaticPaths;
-
-const { chiave, lingua } = Astro.props as { chiave: ChiaveRotta; lingua: Lingua };
-const { Componente, props } = risolviPagina(chiave, lingua)!;
+const vista = await risolvi(Astro.url.pathname);
+if (!vista) return new Response('Pagina in costruzione', { status: 404 });
+if (vista.tipo === 'sposta') return Astro.redirect(vista.verso, 301);
 ---
 
-<Componente {...props} />
+{vista.tipo === 'pagina' && vista.pagina === 'home' && <Home lingua={vista.lingua} />}
+{vista.tipo === 'pagina' && (vista.pagina === 'privacy' || vista.pagina === 'termini') && <Legale lingua={vista.lingua} pagina={vista.pagina} />}

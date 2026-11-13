@@ -1,0 +1,174 @@
+.home-hero {
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100vh;
+  background: var(--nero);
+}
+
+.home-hero-sfondo {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.home-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--nero);
+  opacity: 0.7;
+}
+
+.home-hero .contenitore {
+  text-align: center;
+}
+
+.home-hero h1 {
+  color: var(--giallo);
+  font-size: var(--h1);
+}
+
+.home-hero p {
+  margin: 0;
+}
+
+.home-punti {
+  padding-block: var(--sezione-media);
+}
+
+.home-punti .contenitore,
+.azienda-valori .contenitore {
+  flex-direction: row;
+}
+
+.home-punti li,
+.azienda-valori li {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  text-align: center;
+}
+
+.home-punti svg,
+.azienda-valori svg {
+  align-self: center;
+  width: 50px;
+  height: 50px;
+  fill: var(--giallo);
+}
+
+.home-punti h2,
+.azienda-valori h2 {
+  margin-top: 8px;
+  color: var(--giallo);
+  font-size: var(--h4);
+  line-height: 1.2;
+}
+
+.home-punti p,
+.azienda-valori p {
+  margin: 0;
+}
+
+.home-citazione {
+  padding-block: var(--sezione);
+}
+
+.home-citazione blockquote {
+  color: var(--testo-citazione);
+  text-align: center;
+}
+
+.home-citazione blockquote::before {
+  content: '“';
+  display: block;
+  height: 0.6em;
+  color: var(--giallo);
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 100px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.home-citazione blockquote p {
+  margin: 15px 0 0;
+}
+
+.home-servizi {
+  padding-bottom: var(--sezione);
+}
+
+.home-chi-siamo {
+  padding-block: var(--sezione-media);
+}
+
+.home-chi-siamo .contenitore {
+  flex-direction: row;
+}
+
+.home-chi-siamo-testo {
+  display: flex;
+  flex: 0 1 100%;
+  flex-direction: column;
+  gap: var(--spazio);
+}
+
+.home-chi-siamo img {
+  flex: 0 1 574px;
+  min-width: 0;
+  border-radius: var(--raggio-card);
+}
+
+.home-prodotti {
+  padding-block: var(--sezione);
+}
+
+.home-faq {
+  padding-block: var(--sezione-media);
+}
+
+@media (max-width: 1024px) {
+  .home-chi-siamo-testo {
+    justify-content: space-around;
+  }
+}
+
+@media (max-width: 550px) {
+  .home-hero .contenitore {
+    text-align: start;
+  }
+
+  .home-punti .contenitore,
+  .azienda-valori .contenitore {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 40px;
+  }
+
+  .home-punti li,
+  .azienda-valori li {
+    text-align: start;
+  }
+
+  .home-punti svg,
+  .azienda-valori svg {
+    align-self: flex-start;
+  }
+
+  .home-chi-siamo .contenitore {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 40px;
+  }
+
+  .home-chi-siamo-testo,
+  .home-chi-siamo img {
+    flex: none;
+  }
+}

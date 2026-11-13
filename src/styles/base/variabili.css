@@ -1,0 +1,57 @@
+:root {
+  --giallo: #d9ca27;
+  --nero: #0d0e0e;
+  --chiaro: #f8f8f8;
+  --bianco: #fff;
+  --viola: #5627d9;
+  --viola-scuro: #38198c;
+  --grafite: #201f1f;
+  --grigio: #979797;
+  --rosso: #fa5050;
+  --testo-citazione: #3f444b;
+
+  --font-testo: 'Lato', sans-serif;
+  --font-titoli: 'Tilt Warp', sans-serif;
+
+  --testo: 22px;
+  --h1: 60px;
+  --h2: 50px;
+  --h3: 41px;
+  --h4: 33px;
+  --h6: 27px;
+  --bottone: 15px;
+
+  --contenuto: 1140px;
+  --margine: 20px;
+  --spazio: 30px;
+  --sezione: 120px;
+  --sezione-media: 60px;
+
+  --raggio-bottone: 15px;
+  --raggio-card: 20px;
+  --durata: 0.3s;
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --testo: 20px;
+    --h1: 45px;
+    --h2: 36px;
+    --h3: 31px;
+    --h4: 25px;
+    --h6: 20px;
+    --sezione: 80px;
+    --sezione-media: 40px;
+  }
+}
+
+@media (max-width: 550px) {
+  :root {
+    --testo: 18px;
+    --h1: 36px;
+    --h2: 30px;
+    --h3: 26px;
+    --h4: 22px;
+    --h6: 18px;
+  }
+}

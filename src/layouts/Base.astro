@@ -1,21 +1,20 @@
 ---
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
+import '../styles/globale.css';
+import Testata from '../components/Testata.astro';
+import Piede from '../components/Piede.astro';
+import { comuni } from '../i18n/comuni';
 import { datiLingua, linguaPredefinita, lingue, type Lingua } from '../i18n/lingue';
 import type { Seo } from '../i18n/seo';
-import fogli from '../styles/fogli.json';
 
 interface Props {
   lingua: Lingua;
   seo: Seo;
   percorsi: Partial<Record<Lingua, string>>;
-  classiBody: string;
-  stile: keyof typeof fogli;
+  precarica?: { srcset: string; sizes: string };
 }
 
-const { lingua, seo, percorsi, classiBody, stile } = Astro.props;
-const sito = Astro.site!;
-const assoluto = (p: string) => new URL(p, sito).href;
+const { lingua, seo, percorsi, precarica } = Astro.props;
+const assoluto = (p: string) => new URL(p, Astro.site).href;
 const canonico = assoluto(percorsi[lingua] ?? Astro.url.pathname);
 const immagine = seo.ogImmagine ? assoluto(seo.ogImmagine) : undefined;
 const alternativi = lingue.filter((l) => percorsi[l]);
@@ -28,7 +27,7 @@ const alternativi = lingue.filter((l) => percorsi[l]);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{seo.titolo}</title>
     {seo.descrizione && <meta name="description" content={seo.descrizione} />}
-    {seo.robots && <meta name="robots" content={seo.robots} />}
+    <meta name="robots" content={seo.robots ?? 'follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large'} />
     <link rel="canonical" href={canonico} />
     {alternativi.length > 1 && alternativi.map((l) => <link rel="alternate" hreflang={l} href={assoluto(percorsi[l]!)} />)}
     {alternativi.length > 1 && percorsi[linguaPredefinita] && <link rel="alternate" hreflang="x-default" href={assoluto(percorsi[linguaPredefinita]!)} />}
@@ -42,10 +41,12 @@ const alternativi = lingue.filter((l) => percorsi[l]);
     {immagine && seo.ogImmagineAlt && <meta property="og:image:alt" content={seo.ogImmagineAlt} />}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="google-site-verification" content="7Qzzahw5C3P5J6jX0Nm6CChTTKd5cUTpBdM-AIg7Ago" />
-    <link rel="icon" href="/media/2025/01/ipelle-logo-favicon-100x100.png" sizes="32x32" />
-    <link rel="icon" href="/media/2025/01/ipelle-logo-favicon-300x300.png" sizes="192x192" />
-    <link rel="apple-touch-icon" href="/media/2025/01/ipelle-logo-favicon-300x300.png" />
-    <link rel="stylesheet" href={fogli[stile]} />
+    <link rel="icon" href="/media/favicon-32.png" sizes="32x32" />
+    <link rel="icon" href="/media/favicon-192.png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/media/favicon-192.png" />
+    <link rel="preload" href="/fonts/lato-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/tilt-warp-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+    {precarica && <link rel="preload" as="image" imagesrcset={precarica.srcset} imagesizes={precarica.sizes} fetchpriority="high" />}
     <script is:inline src="https://www.googletagmanager.com/gtag/js?id=GT-MBH9XQ72" async></script>
     <script is:inline>
       window.dataLayer = window.dataLayer || [];
@@ -59,13 +60,12 @@ const alternativi = lingue.filter((l) => percorsi[l]);
     <script is:inline src="https://embeds.iubenda.com/widgets/1aed0c7c-6a02-4c02-bc5a-06114d4860a4.js"></script>
     <slot name="head" />
   </head>
-  <body class={classiBody}>
-    <a class="skip-link screen-reader-text" href="#content">{lingua === 'it' ? 'Vai al contenuto' : 'Skip to content'}</a>
-    <Header lingua={lingua} percorsi={percorsi} />
-    <slot />
-    <Footer lingua={lingua} percorsi={percorsi} />
-    <script>
-      import '../scripts/elementor';
-    </script>
+  <body>
+    <a class="salta" href="#contenuto">{comuni[lingua].saltaAlContenuto}</a>
+    <Testata lingua={lingua} percorsi={percorsi} />
+    <main id="contenuto">
+      <slot />
+    </main>
+    <Piede lingua={lingua} />
   </body>
 </html>

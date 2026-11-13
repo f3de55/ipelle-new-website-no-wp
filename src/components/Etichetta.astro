@@ -1,0 +1,13 @@
+---
+import Icona from './Icona.astro';
+import type { NomeIcona } from '../lib/icone';
+
+interface Props {
+  icona: NomeIcona;
+  testo: string;
+}
+
+const { icona, testo } = Astro.props;
+---
+
+<p class="etichetta"><Icona nome={icona} /><span>{testo}</span></p>

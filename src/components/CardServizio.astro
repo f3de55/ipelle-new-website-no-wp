@@ -1,39 +1,20 @@
 ---
+import { comuni } from '../i18n/comuni';
 import type { Lingua } from '../i18n/lingue';
-import testi from '../i18n/testi/cardServizio';
-import type { ServizioLingua } from '../data/servizi';
+import { percorso } from '../i18n/rotte';
+import type { Servizio, Tradotto } from '../lib/modello';
 
 interface Props {
   lingua: Lingua;
-  d: ServizioLingua;
+  servizio: Tradotto<Servizio>;
 }
 
-const { lingua, d } = Astro.props;
-const t = testi[lingua];
+const { lingua, servizio } = Astro.props;
+const href = percorso('servizio', lingua, servizio.slug);
 ---
 
-<div data-elementor-type="loop-item" data-elementor-id="2199" class="elementor elementor-2199 e-loop-item servizio type-servizio status-publish hentry" data-custom-edit-handle="1">
-  <div class="elementor-element elementor-element-e7d1ce2 e-flex e-con-boxed e-con e-parent">
-    <div class="e-con-inner">
-      <div class="elementor-element elementor-element-e0c033c elementor-widget elementor-widget-heading">
-        <div class="elementor-widget-container">
-          <h3 class="elementor-heading-title elementor-size-default"><a href={d.link}>{d.nome}</a></h3>
-        </div>
-      </div>
-      <div class="elementor-element elementor-element-433d6f9 elementor-widget elementor-widget-theme-post-excerpt">
-        <div class="elementor-widget-container"><Fragment set:html={d.estratto} /></div>
-      </div>
-      <div class="elementor-element elementor-element-d6bd2a1 elementor-widget elementor-widget-button">
-        <div class="elementor-widget-container">
-          <div class="elementor-button-wrapper">
-            <a class="elementor-button elementor-button-link elementor-size-sm" href={d.link}>
-              <span class="elementor-button-content-wrapper">
-                <span class="elementor-button-text">{t.bottone1}</span>
-              </span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
+<article class="card-servizio">
+  <h3><a href={href}>{servizio.nome}</a></h3>
+  <p>{servizio.estratto}</p>
+  <a class="bottone" href={href}>{comuni[lingua].leggiTutto}</a>
+</article>

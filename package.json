@@ -7,14 +7,10 @@
     "node": ">=22.12.0"
   },
   "scripts": {
-    "css": "node scripts/css.mjs",
-    "predev": "npm run css",
     "dev": "astro dev",
-    "prebuild": "npm run css",
     "build": "astro build",
     "preview": "astro preview",
     "start": "node --env-file-if-exists=.env ./dist/server/entry.mjs",
-    "precheck": "npm run css",
     "check": "astro check",
     "format": "prettier --write src scripts astro.config.mjs",
     "format:check": "prettier --check src scripts astro.config.mjs"

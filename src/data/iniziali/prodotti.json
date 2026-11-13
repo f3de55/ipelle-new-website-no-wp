@@ -1,0 +1,182 @@
+[
+  {
+    "id": "interruttori",
+    "pubblicato": true,
+    "categoria": "interruttori",
+    "immagine": {
+      "src": "/media/prodotti/interruttori",
+      "larghezza": 2560,
+      "altezza": 2560,
+      "larghezze": [
+        480,
+        960,
+        1440,
+        1920,
+        2560
+      ],
+      "didascalia": "12x12mm tactile switch isolated on white background. Plastic button electronic component."
+    },
+    "it": {
+      "slug": "interruttori",
+      "nome": "Interruttori",
+      "descrizione": "<p>Ti guidiamo nella scelta e ti offriamo i migliori interruttori e micro switch, progettati per garantire sicurezza, precisione e lunga durata.</p>",
+      "seo": {
+        "titolo": "Interruttori - I.Pelle 2 s.r.l.s – Precisione e Innovazione nell’Industria Metalmeccanica",
+        "descrizione": "Ti guidiamo nella scelta e ti offriamo i migliori interruttori e micro switch, progettati per garantire sicurezza, precisione e lunga durata."
+      }
+    },
+    "en": {
+      "slug": "switches",
+      "nome": "Switches",
+      "descrizione": "<p>We guide you in the selection process and offer the best switches and microswitches, designed to ensure safety, precision, and long-lasting performance.</p>",
+      "seo": {
+        "titolo": "Switches - I.Pelle 2 s.r.l.s – Precision and Innovation in the Metalworking Industry",
+        "descrizione": "We guide you in the selection process and offer the best switches and microswitches, designed to ensure safety, precision, and long-lasting performance."
+      }
+    }
+  },
+  {
+    "id": "sanificazione-ambientale",
+    "pubblicato": true,
+    "categoria": "sistemi-sanificazione",
+    "immagine": {
+      "src": "/media/prodotti/sanificazione-ambientale",
+      "larghezza": 2560,
+      "altezza": 1707,
+      "larghezze": [
+        480,
+        960,
+        1440,
+        1920,
+        2560
+      ],
+      "didascalia": "Close up model of corona virus on desk and keyboard in office"
+    },
+    "it": {
+      "slug": "sanificazione-ambientale",
+      "nome": "Sanificazione ambientale",
+      "descrizione": "<p style=\"text-align: left;\">Respira e vivi sicuro. I dispositivi che ti proponiamo sanificano aria e superfici senza utilizzo di sostanze chimiche, proteggendo persone, animali e piante, eliminando agenti patogeni. Utilizzati nell’ambiente alimentare possono aumentare la shelf-life dei prodotti senza alterarne i sapori e le caratteristiche. Nei luoghi di vita comune, invece, diminuiscono il rischio di infezioni virali e garantiscono una migliore qualità di vita.</p>",
+      "seo": {
+        "titolo": "Sanificazione ambientale - I.Pelle 2 s.r.l.s – Precisione e Innovazione nell’Industria Metalmeccanica",
+        "descrizione": "Respira e vivi sicuro. I dispositivi che ti proponiamo sanificano aria e superfici senza utilizzo di sostanze chimiche, proteggendo persone, animali e piante,"
+      }
+    },
+    "en": {
+      "slug": "environmental-sanitation",
+      "nome": "Environmental sanitation",
+      "descrizione": "<p style=\"text-align: left;\">Breathe and live safely. The devices we offer sanitize air and surfaces without using chemicals, protecting people, animals, and plants by eliminating pathogens. When used in food environments, they can extend product shelf life without altering taste or characteristics. In communal living spaces, they reduce the risk of viral infections and ensure a better quality of life.</p>",
+      "seo": {
+        "titolo": "Environmental sanitation - I.Pelle 2 s.r.l.s – Precision and Innovation in the Metalworking Industry",
+        "descrizione": "Breathe and live safely. The devices we offer sanitize air and surfaces without using chemicals, protecting people, animals, and plants by eliminating"
+      }
+    }
+  },
+  {
+    "id": "meccanica-specializzata",
+    "pubblicato": true,
+    "categoria": "meccanica-specializzata",
+    "immagine": {
+      "src": "/media/prodotti/meccanica-specializzata",
+      "larghezza": 2560,
+      "altezza": 1706,
+      "larghezze": [
+        480,
+        960,
+        1440,
+        1920,
+        2560
+      ],
+      "didascalia": "Technician control 3d rendering automation robot in factory"
+    },
+    "it": {
+      "slug": "meccanica-specializzata",
+      "nome": "Meccanica specializzata",
+      "descrizione": "<p data-start=\"365\" data-end=\"643\">Ti affianchiamo nella definizione delle migliori soluzioni meccaniche su misura per applicazioni industriali ad alta precisione, accompagnandoti nella scelta di ingranaggi, componenti e sistemi meccanici ad alte prestazioni, guidandoti tra materiali, tolleranze e tecnologie produttive.</p> <p data-start=\"645\" data-end=\"813\"> </p>",
+      "seo": {
+        "titolo": "Meccanica specializzata - I.Pelle 2 s.r.l.s – Precisione e Innovazione nell’Industria Metalmeccanica",
+        "descrizione": "Ti affianchiamo nella definizione delle migliori soluzioni meccaniche su misura per applicazioni industriali ad alta precisione, accompagnandoti nella scelta"
+      }
+    },
+    "en": {
+      "slug": "specialized-mechanics",
+      "nome": "Specialized mechanics",
+      "descrizione": "<p data-start=\"365\" data-end=\"643\">We support you in defining the most effective tailor-made mechanical solutions for high-precision industrial applications, assisting you in the selection of high-performance gears, components, and mechanical systems, and guiding you through materials, tolerances, and manufacturing technologies.</p>",
+      "seo": {
+        "titolo": "Specialized mechanics - I.Pelle 2 s.r.l.s – Precision and Innovation in the Metalworking Industry",
+        "descrizione": "We support you in defining the most effective tailor-made mechanical solutions for high-precision industrial applications, assisting you in the selection of"
+      }
+    }
+  },
+  {
+    "id": "ventilatori",
+    "pubblicato": true,
+    "categoria": "apparati-ventilanti",
+    "immagine": {
+      "src": "/media/prodotti/ventilatori",
+      "larghezza": 2560,
+      "altezza": 1707,
+      "larghezze": [
+        480,
+        960,
+        1440,
+        1920,
+        2560
+      ],
+      "didascalia": "Electric metal fan retro style"
+    },
+    "it": {
+      "slug": "ventilatori",
+      "nome": "Ventilatori",
+      "descrizione": "<p>Ti orientiamo alla scelta migliore per ogni tua esigenza, proponendoti ventilatori industriali ad alte prestazioni, progettati per garantire efficienza e silenziosità. Disponibili in configurazioni tangenziali, assiali e centrifughi, si adattano a molteplici applicazioni: dalla ventilazione di impianti al raffreddamento di macchinari, garantendo un flusso d’aria costante e ad alta efficienza.</p>",
+      "seo": {
+        "titolo": "Ventilatori - I.Pelle 2 s.r.l.s – Precisione e Innovazione nell’Industria Metalmeccanica",
+        "descrizione": "Ti orientiamo alla scelta migliore per ogni tua esigenza, proponendoti ventilatori industriali ad alte prestazioni, progettati per garantire efficienza e"
+      }
+    },
+    "en": {
+      "slug": "fans",
+      "nome": "Fans",
+      "descrizione": "<p>We guide you toward the best choice for every need, offering high-performance industrial fans designed to ensure efficiency and low noise levels. Available in tangential, axial, and centrifugal configurations, they adapt to a wide range of applications—from plant ventilation to machinery cooling—delivering a constant, high-efficiency airflow.</p>",
+      "seo": {
+        "titolo": "Fans - I.Pelle 2 s.r.l.s – Precision and Innovation in the Metalworking Industry",
+        "descrizione": "We guide you toward the best choice for every need, offering high-performance industrial fans designed to ensure efficiency and low noise levels. Available in"
+      }
+    }
+  },
+  {
+    "id": "elettronica",
+    "pubblicato": true,
+    "categoria": "elettronica",
+    "immagine": {
+      "src": "/media/prodotti/elettronica",
+      "larghezza": 2560,
+      "altezza": 1709,
+      "larghezze": [
+        480,
+        960,
+        1440,
+        1920,
+        2560
+      ],
+      "didascalia": "Close up portrait of computer engineer's hand is holding CPU's computer."
+    },
+    "it": {
+      "slug": "elettronica",
+      "nome": "Elettronica",
+      "descrizione": "<p data-start=\"185\" data-end=\"479\">Ti supportiamo nella progettazione e scelta dell’elettronica per i tuoi apparati.</p>",
+      "seo": {
+        "titolo": "Elettronica - I.Pelle 2 s.r.l.s – Precisione e Innovazione nell’Industria Metalmeccanica",
+        "descrizione": "Ti supportiamo nella progettazione e scelta dell’elettronica per i tuoi apparati."
+      }
+    },
+    "en": {
+      "slug": "electronics",
+      "nome": "Electronics",
+      "descrizione": "<p data-start=\"185\" data-end=\"479\">We support you in the design and selection of the electronics for your equipment.</p>",
+      "seo": {
+        "titolo": "Electronics - I.Pelle 2 s.r.l.s – Precision and Innovation in the Metalworking Industry",
+        "descrizione": "We support you in the design and selection of the electronics for your equipment."
+      }
+    }
+  }
+]

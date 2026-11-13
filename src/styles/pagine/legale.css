@@ -1,0 +1,9 @@
+.legale {
+  padding-block: var(--sezione-media);
+  color: var(--nero);
+}
+
+.legale ol {
+  margin: 0;
+  padding-left: 40px;
+}

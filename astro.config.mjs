@@ -5,11 +5,13 @@ import node from '@astrojs/node';
 export default defineConfig({
   site: 'https://www.ipelle.eu',
 
-  output: 'static',
+  output: 'server',
   adapter: node({ mode: 'standalone' }),
 
   trailingSlash: 'always',
-  build: { format: 'directory', inlineStylesheets: 'never' },
+  build: { format: 'directory' },
+
+  devToolbar: { enabled: false },
 
   prefetch: {
     prefetchAll: true,
