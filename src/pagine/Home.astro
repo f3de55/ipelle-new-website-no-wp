@@ -6,6 +6,7 @@ import Sagoma from '../components/Sagoma.astro';
 import CardServizio from '../components/CardServizio.astro';
 import CardProdotto from '../components/CardProdotto.astro';
 import Faq from '../components/Faq.astro';
+import Citazione from '../components/Citazione.astro';
 import testi from '../i18n/pagine/home';
 import { seo } from '../i18n/seo';
 import { pagine } from '../i18n/rotte';
@@ -55,7 +56,7 @@ const iconePunti: NomeIcona[] = ['business-time', 'comment-dollar', 'network-wir
   <section class="sezione sezione--chiara home-citazione">
     <Sagoma posizione="alto" ridotta />
     <div class="contenitore">
-      <blockquote><p>{t.citazione}</p></blockquote>
+      <Citazione testo={t.citazione} />
     </div>
   </section>
 

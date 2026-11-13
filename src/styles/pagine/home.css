@@ -80,26 +80,6 @@
   padding-block: var(--sezione);
 }
 
-.home-citazione blockquote {
-  color: var(--testo-citazione);
-  text-align: center;
-}
-
-.home-citazione blockquote::before {
-  content: '“';
-  display: block;
-  height: 0.6em;
-  color: var(--giallo);
-  font-family: 'Times New Roman', Times, serif;
-  font-size: 100px;
-  font-weight: 900;
-  line-height: 1;
-}
-
-.home-citazione blockquote p {
-  margin: 15px 0 0;
-}
-
 .home-servizi {
   padding-bottom: var(--sezione);
 }

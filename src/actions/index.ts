@@ -19,10 +19,10 @@ export const server = {
     invia: defineAction({
       accept: 'form',
       input: z.object({
-        'your-name': z.string().trim().min(1).max(400),
-        'your-email': z.email().trim().max(400),
-        'your-message': z.string().trim().min(1).max(2000),
-        'acceptance-1': z.literal('1'),
+        nome: z.string().trim().min(1).max(400),
+        email: z.email().trim().max(400),
+        messaggio: z.string().trim().min(1).max(2000),
+        consenso: z.literal('1'),
         lingua: z.enum(['it', 'en']).default('it'),
         sito: z.string().max(0).optional(),
         inizio: z.coerce.number().optional(),
@@ -35,9 +35,9 @@ export const server = {
           throw new ActionError({ code: 'INTERNAL_SERVER_ERROR', message: 'posta non configurata' });
         }
         await inviaPosta({
-          oggetto: `Nuovo messaggio dal sito (${dati.lingua.toUpperCase()}): ${dati['your-name']}`,
-          rispondiA: dati['your-email'],
-          testo: `Nome: ${dati['your-name']}\nEmail: ${dati['your-email']}\nLingua: ${dati.lingua}\n\n${dati['your-message']}\n\n--\nInviato dal modulo contatti di ipelle.eu`,
+          oggetto: `Nuovo messaggio dal sito (${dati.lingua.toUpperCase()}): ${dati.nome}`,
+          rispondiA: dati.email,
+          testo: `Nome: ${dati.nome}\nEmail: ${dati.email}\nLingua: ${dati.lingua}\n\n${dati.messaggio}\n\n--\nInviato dal modulo contatti di ipelle.eu`,
         });
         return { inviato: true };
       },

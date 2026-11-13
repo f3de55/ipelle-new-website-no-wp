@@ -1,0 +1,37 @@
+.citazione {
+  color: var(--testo-citazione);
+  text-align: center;
+}
+
+.citazione::before {
+  content: '“';
+  display: block;
+  height: 0.6em;
+  color: var(--giallo);
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 100px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.citazione p {
+  margin: 15px 0 0;
+}
+
+.citazione--firmata {
+  color: var(--nero);
+  text-align: start;
+}
+
+.citazione--firmata::before {
+  color: var(--nero);
+}
+
+.citazione--firmata p {
+  margin-top: 8px;
+}
+
+.citazione figcaption {
+  margin-top: 12px;
+  font-weight: 700;
+}

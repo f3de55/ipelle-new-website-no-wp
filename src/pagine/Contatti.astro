@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import ModuloContatti from '../components/ModuloContatti.astro';
+import testi from '../i18n/pagine/contatti';
+import { comuni } from '../i18n/comuni';
+import { seo } from '../i18n/seo';
+import { pagine } from '../i18n/rotte';
+import type { Lingua } from '../i18n/lingue';
+import { immaginiPagine } from '../data/immagini-pagine';
+import { srcset, url } from '../lib/immagini';
+import '../styles/pagine/contatti.css';
+
+interface Props {
+  lingua: Lingua;
+}
+
+const { lingua } = Astro.props;
+const t = testi[lingua];
+const sfondo = immaginiPagine['contatti-recapiti'];
+---
+
+<Base lingua={lingua} seo={seo.contatti[lingua]} percorsi={pagine.contatti}>
+  <Hero sfondo={immaginiPagine.mappa} briciole={[{ nome: comuni[lingua].home, href: pagine.home[lingua] }, { nome: t.titolo }]} titolo={t.titolo} />
+  <section class="sezione contatti">
+    <div class="contenitore contatti-griglia">
+      <div class="contatti-modulo">
+        <ModuloContatti lingua={lingua} />
+      </div>
+      <address class="contatti-recapiti">
+        <img src={url(sfondo, 960)} srcset={srcset(sfondo)} sizes="(max-width: 550px) 100vw, 40vw" alt="" loading="lazy" />
+        <h2>{t.recapitiTitolo}</h2>
+        <div class="testo" set:html={t.recapiti} />
+      </address>
+    </div>
+  </section>
+</Base>

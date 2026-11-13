@@ -1,6 +1,10 @@
 ---
 import Home from '../pagine/Home.astro';
 import Legale from '../pagine/Legale.astro';
+import Servizio from '../pagine/Servizio.astro';
+import Servizi from '../pagine/Servizi.astro';
+import Azienda from '../pagine/Azienda.astro';
+import Contatti from '../pagine/Contatti.astro';
 import { risolvi } from '../lib/router';
 
 const vista = await risolvi(Astro.url.pathname);
@@ -10,3 +14,7 @@ if (vista.tipo === 'sposta') return Astro.redirect(vista.verso, 301);
 
 {vista.tipo === 'pagina' && vista.pagina === 'home' && <Home lingua={vista.lingua} />}
 {vista.tipo === 'pagina' && (vista.pagina === 'privacy' || vista.pagina === 'termini') && <Legale lingua={vista.lingua} pagina={vista.pagina} />}
+{vista.tipo === 'servizio' && <Servizio lingua={vista.lingua} voce={vista.voce} />}
+{vista.tipo === 'pagina' && vista.pagina === 'servizi' && <Servizi lingua={vista.lingua} />}
+{vista.tipo === 'pagina' && vista.pagina === 'azienda' && <Azienda lingua={vista.lingua} />}
+{vista.tipo === 'pagina' && vista.pagina === 'contatti' && <Contatti lingua={vista.lingua} />}

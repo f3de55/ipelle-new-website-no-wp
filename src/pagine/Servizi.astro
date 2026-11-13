@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Sagoma from '../components/Sagoma.astro';
+import CardServizio from '../components/CardServizio.astro';
+import Carosello from '../components/Carosello.astro';
+import Cta from '../components/Cta.astro';
+import testi from '../i18n/pagine/servizi';
+import { comuni } from '../i18n/comuni';
+import { seo } from '../i18n/seo';
+import { pagine } from '../i18n/rotte';
+import type { Lingua } from '../i18n/lingue';
+import { immaginiPagine } from '../data/immagini-pagine';
+import { pubblicati } from '../lib/contenuti';
+import '../styles/pagine/servizi.css';
+
+interface Props {
+  lingua: Lingua;
+}
+
+const { lingua } = Astro.props;
+const t = testi[lingua];
+const c = comuni[lingua];
+const servizi = await pubblicati('servizi', lingua);
+const immaginiTecnologie = [immaginiPagine['tecnologia-sistemi-elettrici'], immaginiPagine['tecnologia-stampi-a-passo'], immaginiPagine['tecnologia-prototipazione-rapida']];
+---
+
+<Base lingua={lingua} seo={seo.servizi[lingua]} percorsi={pagine.servizi}>
+  <Hero sfondo={immaginiPagine['servizi-hero']} briciole={[{ nome: c.home, href: pagine.home[lingua] }, { nome: t.titolo }]} titolo={t.titolo}>
+    <p class="hero-sottotitolo">{t.sottotitolo}</p>
+  </Hero>
+
+  <section class="sezione sezione--chiara servizi-elenco">
+    <div class="contenitore">
+      <div class="griglia-servizi">
+        {servizi.map((s) => <CardServizio lingua={lingua} servizio={s} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="sezione sezione--chiara servizi-tecnologie">
+    <div class="contenitore">
+      <h2 class="titolo-sezione">{t.tecnologieTitolo}</h2>
+      <div class="testo testo--compatto" set:html={t.tecnologieTesto} />
+      <Carosello voci={t.tecnologie.map((didascalia, i) => ({ immagine: immaginiTecnologie[i], didascalia }))} etichette={c} />
+    </div>
+    <Sagoma posizione="basso" ridotta />
+  </section>
+
+  <Cta titolo={t.ctaTitolo} testo={t.ctaTesto} bottone={t.ctaBottone} href={pagine.contatti[lingua]} />
+</Base>

@@ -1,0 +1,41 @@
+---
+import testi from '../i18n/pagine/contatti';
+import type { Lingua } from '../i18n/lingue';
+import { pagine } from '../i18n/rotte';
+
+interface Props {
+  lingua: Lingua;
+}
+
+const { lingua } = Astro.props;
+const t = testi[lingua];
+---
+
+<form class="modulo" aria-label={t.moduloEtichetta} novalidate data-modulo={lingua}>
+  <div class="modulo-trappola" aria-hidden="true">
+    <input type="text" name="sito" tabindex="-1" autocomplete="off" />
+  </div>
+  <input type="hidden" name="lingua" value={lingua} />
+  <input type="hidden" name="inizio" value="" />
+  <p class="modulo-campo">
+    <label class="sr-only" for="modulo-nome">{t.nome}</label>
+    <input id="modulo-nome" type="text" name="nome" placeholder={t.nome} maxlength="400" autocomplete="name" required />
+  </p>
+  <p class="modulo-campo">
+    <label class="sr-only" for="modulo-email">{t.email}</label>
+    <input id="modulo-email" type="email" name="email" placeholder={t.email} maxlength="400" autocomplete="email" required />
+  </p>
+  <p class="modulo-campo">
+    <label class="sr-only" for="modulo-messaggio">{t.messaggio}</label>
+    <textarea id="modulo-messaggio" name="messaggio" placeholder={t.messaggio} rows="10" maxlength="2000" required></textarea>
+  </p>
+  <p class="modulo-campo modulo-consenso">
+    <span><label><input type="checkbox" name="consenso" value="1" required /><span>{t.consenso} <a href={pagine.privacy[lingua]} target="_blank">{t.privacy}<span class="sr-only">{lingua === 'it' ? ' (si apre in una nuova scheda)' : ' (opens in a new tab)'}</span></a></span></label></span>
+  </p>
+  <p class="modulo-invio"><button type="submit" disabled>{t.invia}</button></p>
+  <p class="modulo-esito" role="status" aria-live="polite" hidden></p>
+</form>
+
+<script>
+  import '../scripts/contatti';
+</script>

@@ -1,0 +1,82 @@
+.carosello {
+  --per-vista: 3;
+  position: relative;
+  padding-inline: 30px;
+}
+
+.carosello-finestra {
+  overflow: hidden;
+}
+
+.carosello-binario {
+  display: flex;
+  gap: 20px;
+  transition: transform 0.5s;
+}
+
+.carosello-binario li {
+  flex: 0 0 calc((100% - 20px * (var(--per-vista) - 1)) / var(--per-vista));
+}
+
+.carosello figure {
+  text-align: center;
+}
+
+.carosello img {
+  display: block;
+  width: 100%;
+  border-radius: var(--raggio-card);
+}
+
+.carosello figcaption {
+  margin-top: 8px;
+  color: var(--nero);
+  font-size: 16px;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.carosello-freccia {
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  display: flex;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--nero);
+  font-size: 25px;
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+.carosello-freccia:hover,
+.carosello-freccia:focus {
+  background: none;
+}
+
+.carosello-freccia svg {
+  width: 25px;
+  height: 25px;
+  fill: currentColor;
+}
+
+.carosello-freccia--prec {
+  left: 0;
+}
+
+.carosello-freccia--succ {
+  right: 0;
+}
+
+@media (max-width: 1024px) {
+  .carosello {
+    --per-vista: 2;
+  }
+}
+
+@media (max-width: 550px) {
+  .carosello {
+    --per-vista: 1;
+  }
+}

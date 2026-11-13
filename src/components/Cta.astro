@@ -1,0 +1,20 @@
+---
+import Icona from './Icona.astro';
+
+interface Props {
+  titolo: string;
+  testo: string;
+  bottone: string;
+  href: string;
+}
+
+const { titolo, testo, bottone, href } = Astro.props;
+---
+
+<section class="sezione sezione--scura cta">
+  <div class="contenitore">
+    <h2>{titolo}</h2>
+    <div class="testo" set:html={testo} />
+    <p><a class="bottone bottone--chiaro" href={href}>{bottone}<Icona nome="arrow-right" /></a></p>
+  </div>
+</section>

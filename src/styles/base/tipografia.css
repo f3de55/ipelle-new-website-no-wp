@@ -38,3 +38,9 @@
   color: var(--chiaro);
   fill: var(--chiaro);
 }
+
+@media (max-width: 550px) {
+  .etichetta--centrata-mobile {
+    justify-content: center;
+  }
+}

@@ -37,6 +37,8 @@ export const comuni = {
     visitaCategoria: (nome: string) => `Visita categoria del prodotto ${nome}`,
     scopriDiPiu: 'Scopri di più',
     home: 'Home',
+    precedente: 'Diapositiva precedente',
+    successiva: 'Diapositiva successiva',
   },
   en: {
     saltaAlContenuto: 'Skip to content',
@@ -57,5 +59,7 @@ export const comuni = {
     visitaCategoria: (nome: string) => `Visit product category ${nome}`,
     scopriDiPiu: 'Discover more',
     home: 'Home',
+    precedente: 'Previous slide',
+    successiva: 'Next slide',
   },
 } satisfies Record<Lingua, Record<string, unknown>>;

@@ -1,0 +1,36 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import { comuni } from '../i18n/comuni';
+import { menu } from '../i18n/comuni';
+import { pagine } from '../i18n/rotte';
+import type { Lingua } from '../i18n/lingue';
+import { traduci, urlServizio } from '../lib/contenuti';
+import type { Servizio } from '../lib/modello';
+import { seoVoce } from '../lib/seo';
+import '../styles/pagine/servizio.css';
+
+interface Props {
+  lingua: Lingua;
+  voce: Servizio;
+}
+
+const { lingua, voce } = Astro.props;
+const s = traduci(voce, lingua)!;
+const servizi = menu.find((m) => m.pagina === 'servizi')!.etichetta[lingua];
+---
+
+<Base lingua={lingua} seo={seoVoce(s, voce.sfondo)} percorsi={{ it: urlServizio(voce, 'it'), en: urlServizio(voce, 'en') }}>
+  <Hero
+    sfondo={voce.sfondo}
+    briciole={[{ nome: comuni[lingua].home, href: pagine.home[lingua] }, { nome: servizi, href: pagine.servizi[lingua] }, { nome: s.nome }]}
+    titolo={s.titolo}
+  >
+    <p class="hero-sottotitolo">{s.sottotitolo}</p>
+  </Hero>
+  <section class="sezione sezione--chiara servizio-corpo">
+    <div class="contenitore">
+      <div class="contenuto" set:html={s.contenuto} />
+    </div>
+  </section>
+</Base>

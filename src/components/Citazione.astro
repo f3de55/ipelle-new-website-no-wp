@@ -1,0 +1,13 @@
+---
+interface Props {
+  testo: string;
+  autore?: string;
+}
+
+const { testo, autore } = Astro.props;
+---
+
+<figure class:list={['citazione', { 'citazione--firmata': autore }]}>
+  <blockquote><p>{testo}</p></blockquote>
+  {autore && <figcaption>{autore}</figcaption>}
+</figure>
