@@ -38,6 +38,8 @@ export const comuni = {
     scopriDiPiu: 'Scopri di più',
     home: 'Home',
     precedente: 'Diapositiva precedente',
+    apriGalleria: 'Visualizza la galleria di immagini a schermo intero',
+    chiudi: 'Chiudi (Esc)',
     successiva: 'Diapositiva successiva',
   },
   en: {
@@ -60,6 +62,8 @@ export const comuni = {
     scopriDiPiu: 'Discover more',
     home: 'Home',
     precedente: 'Previous slide',
+    apriGalleria: 'View full-screen image gallery',
+    chiudi: 'Close (Esc)',
     successiva: 'Next slide',
   },
 } satisfies Record<Lingua, Record<string, unknown>>;

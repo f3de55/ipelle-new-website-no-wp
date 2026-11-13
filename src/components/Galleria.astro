@@ -1,0 +1,31 @@
+---
+import { LARGHEZZE, srcset, url, type Immagine } from '../lib/immagini';
+import Icona from './Icona.astro';
+
+interface Props {
+  immagine: Immagine;
+  alt: string;
+  etichette: { apri: string; chiudi: string };
+}
+
+const { immagine, alt, etichette } = Astro.props;
+const grande = url(immagine, LARGHEZZE.at(-1));
+---
+
+<div class="galleria" data-galleria>
+  <button class="galleria-lente" type="button" aria-label={etichette.apri} aria-haspopup="dialog" data-apri></button>
+  <a class="galleria-immagine" href={grande} data-zoom={grande}>
+    <img src={url(immagine, 960)} srcset={srcset(immagine)} sizes="(max-width: 550px) 100vw, 50vw" alt={alt} width={immagine.larghezza} height={immagine.altezza} fetchpriority="high" />
+  </a>
+  <dialog class="galleria-dialogo" aria-label={alt}>
+    <button class="galleria-chiudi" type="button" aria-label={etichette.chiudi} data-chiudi><Icona nome="chiudi" /></button>
+    <figure>
+      <img src={grande} alt={alt} loading="lazy" />
+      {immagine.didascalia && <figcaption>{immagine.didascalia}</figcaption>}
+    </figure>
+  </dialog>
+</div>
+
+<script>
+  import '../scripts/galleria';
+</script>

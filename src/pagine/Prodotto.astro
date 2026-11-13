@@ -1,0 +1,43 @@
+---
+import Base from '../layouts/Base.astro';
+import Briciole from '../components/Briciole.astro';
+import Galleria from '../components/Galleria.astro';
+import { comuni, menu } from '../i18n/comuni';
+import { pagine, percorso } from '../i18n/rotte';
+import type { Lingua } from '../i18n/lingue';
+import { leggi, traduci, urlProdotto } from '../lib/contenuti';
+import type { Prodotto } from '../lib/modello';
+import { seoVoce } from '../lib/seo';
+import '../styles/pagine/prodotto.css';
+
+interface Props {
+  lingua: Lingua;
+  voce: Prodotto;
+}
+
+const { lingua, voce } = Astro.props;
+const p = traduci(voce, lingua)!;
+const t = comuni[lingua];
+const categoria = (await leggi('categorie')).find((c) => c.id === voce.categoria)?.[lingua];
+const briciole = [
+  { nome: t.home, href: pagine.home[lingua] },
+  { nome: menu.find((m) => m.pagina === 'prodotti')!.etichetta[lingua], href: pagine.prodotti[lingua] },
+  ...(categoria ? [{ nome: categoria.nome, href: percorso('categoria', lingua, categoria.slug) }] : []),
+  { nome: p.nome },
+];
+---
+
+<Base lingua={lingua} seo={seoVoce(p, voce.immagine)} percorsi={{ it: urlProdotto(voce, 'it'), en: urlProdotto(voce, 'en') }}>
+  <section class="sezione prodotto">
+    <div class="contenitore">
+      <div class="prodotto-testo">
+        <Briciole voci={briciole} />
+        <h1>{p.nome}</h1>
+        <div class="testo" set:html={p.descrizione} />
+      </div>
+      <div class="prodotto-galleria">
+        <Galleria immagine={voce.immagine} alt={p.nome} etichette={{ apri: t.apriGalleria, chiudi: t.chiudi }} />
+      </div>
+    </div>
+  </section>
+</Base>

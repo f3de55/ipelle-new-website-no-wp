@@ -1,0 +1,127 @@
+.galleria {
+  position: relative;
+  margin-bottom: 2em;
+}
+
+.galleria-immagine {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: var(--raggio-card);
+}
+
+.galleria-immagine > img {
+  display: block;
+  width: 100%;
+}
+
+.galleria-zoom {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: none;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s;
+}
+
+.zoom-attivo .galleria-zoom {
+  opacity: 1;
+}
+
+.galleria-lente {
+  position: absolute;
+  top: 0.5em;
+  right: 0.5em;
+  z-index: 99;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 100%;
+  background: var(--bianco);
+  font-size: 2em;
+  cursor: pointer;
+}
+
+.galleria-lente::before {
+  content: '';
+  position: absolute;
+  top: 9px;
+  left: 9px;
+  width: 10px;
+  height: 10px;
+  border: 2px solid #000;
+  border-radius: 100%;
+  box-sizing: content-box;
+}
+
+.galleria-lente::after {
+  content: '';
+  position: absolute;
+  top: 19px;
+  left: 22px;
+  width: 2px;
+  height: 8px;
+  border-radius: 6px;
+  background: #000;
+  transform: rotate(-45deg);
+  box-sizing: content-box;
+}
+
+.galleria-dialogo {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 44px 0;
+  border: 0;
+  background: #000;
+  color: var(--bianco);
+}
+
+.galleria-dialogo::backdrop {
+  background: #000;
+}
+
+.galleria-dialogo figure {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+}
+
+.galleria-dialogo img {
+  max-height: calc(100% - 40px);
+  object-fit: contain;
+}
+
+.galleria-dialogo figcaption {
+  padding: 10px;
+  color: #ccc;
+  font-size: 13px;
+  text-align: center;
+}
+
+.galleria-chiudi {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 44px;
+  height: 44px;
+  padding: 12px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.galleria-chiudi:hover,
+.galleria-chiudi:focus-visible {
+  background: rgb(255 255 255 / 0.1);
+}
+
+.galleria-chiudi svg {
+  fill: var(--bianco);
+}

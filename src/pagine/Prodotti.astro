@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import CardProdotto from '../components/CardProdotto.astro';
+import testi from '../i18n/pagine/prodotti';
+import { comuni } from '../i18n/comuni';
+import { seo } from '../i18n/seo';
+import { pagine } from '../i18n/rotte';
+import type { Lingua } from '../i18n/lingue';
+import { immaginiPagine } from '../data/immagini-pagine';
+import { pubblicati } from '../lib/contenuti';
+import '../styles/pagine/prodotti.css';
+
+interface Props {
+  lingua: Lingua;
+}
+
+const { lingua } = Astro.props;
+const t = testi[lingua];
+const categorie = await pubblicati('categorie', lingua);
+---
+
+<Base lingua={lingua} seo={seo.prodotti[lingua]} percorsi={pagine.prodotti}>
+  <Hero sfondo={immaginiPagine['prodotti-hero']} briciole={[{ nome: comuni[lingua].home, href: pagine.home[lingua] }, { nome: t.titolo }]} titolo={t.titolo} velo={0.5}>
+    <div class="hero-sottotitolo testo testo--compatto" set:html={t.sottotitolo} />
+  </Hero>
+  <section class="sezione prodotti-categorie">
+    <div class="contenitore">
+      <ul class="griglia-prodotti griglia-prodotti--categorie">
+        {categorie.map((c) => <CardProdotto lingua={lingua} voce={c} tipo="categoria" />)}
+      </ul>
+    </div>
+  </section>
+</Base>

@@ -27,10 +27,6 @@
   font-size: var(--h1);
 }
 
-.hero .testo p {
-  margin-bottom: 0.9rem;
-}
-
 .briciole {
   color: var(--chiaro);
 }

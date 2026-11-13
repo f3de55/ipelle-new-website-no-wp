@@ -1,0 +1,47 @@
+.prodotto {
+  padding-block: var(--sezione-media);
+  color: var(--nero);
+}
+
+.prodotto .contenitore {
+  flex-direction: row;
+}
+
+.prodotto-testo,
+.prodotto-galleria {
+  display: flex;
+  flex: 0 1 100%;
+  flex-direction: column;
+  gap: var(--spazio);
+}
+
+.prodotto .briciole,
+.prodotto .briciole a {
+  color: var(--nero);
+}
+
+.prodotto h1 {
+  color: var(--nero);
+  font-size: var(--h1);
+}
+
+@media (max-width: 1024px) {
+  .prodotto-testo {
+    padding-right: 5%;
+  }
+}
+
+@media (max-width: 550px) {
+  .prodotto .contenitore {
+    flex-wrap: wrap;
+  }
+
+  .prodotto-testo,
+  .prodotto-galleria {
+    flex-basis: 100%;
+  }
+
+  .prodotto-galleria {
+    margin-top: 10%;
+  }
+}
