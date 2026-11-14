@@ -1,0 +1,159 @@
+.info-evento p {
+  display: flex;
+  align-items: center;
+  margin: 0;
+}
+
+.info-evento svg {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  margin-right: 3.5px;
+  fill: currentColor;
+}
+
+.info-evento-date span:first-of-type,
+.info-evento-luogo span {
+  padding-left: 5px;
+}
+
+.info-evento-date {
+  flex-wrap: wrap;
+}
+
+.info-evento-luogo a {
+  display: flex;
+  align-items: center;
+  color: inherit;
+}
+
+.info-evento-luogo a svg {
+  margin-right: 0;
+}
+
+.griglia-eventi {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 1fr;
+  gap: var(--spazio);
+}
+
+.card-evento {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  border: 2px solid var(--giallo);
+  border-radius: var(--raggio-card);
+  color: var(--nero);
+}
+
+.card-evento[hidden] {
+  display: none;
+}
+
+.card-evento-immagine img {
+  display: block;
+  width: 100%;
+  height: 265px;
+  object-fit: cover;
+  border-radius: var(--raggio-card);
+}
+
+.card-evento-corpo {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.card-evento h3 {
+  margin-top: 20px;
+  font-size: var(--h4);
+}
+
+.card-evento h3 a {
+  color: var(--nero);
+}
+
+.card-evento .info-evento {
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.card-evento-estratto,
+.card-evento-azione {
+  margin: 0;
+}
+
+.elenco-eventi--categoria .card-evento-estratto {
+  padding-bottom: 0.9rem;
+}
+
+.elenco-eventi {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spazio);
+}
+
+.elenco-eventi-filtri {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
+}
+
+.elenco-eventi-filtri button {
+  padding: 10px 20px;
+  border: 2px solid var(--giallo);
+  border-radius: 20px;
+  background: transparent;
+  color: var(--nero);
+  font-family: var(--font-titoli);
+  font-size: 16px;
+  line-height: normal;
+  letter-spacing: normal;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.elenco-eventi-filtri button:hover,
+.elenco-eventi-filtri button:focus {
+  background: transparent;
+}
+
+.elenco-eventi-filtri button[aria-pressed='true'] {
+  border-style: none;
+  background: var(--viola);
+  color: var(--chiaro);
+}
+
+.elenco-eventi-altro {
+  margin: 0;
+  text-align: center;
+}
+
+.elenco-eventi-fine {
+  margin: 0;
+  color: var(--nero);
+  text-align: center;
+}
+
+.evento-corpo {
+  padding-block: var(--sezione-media);
+}
+
+@media (max-width: 1024px) {
+  .griglia-eventi {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .elenco-eventi-filtri button {
+    letter-spacing: 0.6px;
+  }
+}
+
+@media (max-width: 550px) {
+  .griglia-eventi {
+    grid-template-columns: 1fr;
+  }
+}

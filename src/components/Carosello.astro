@@ -13,20 +13,30 @@ const { voci, etichette } = Astro.props;
 <div class="carosello" data-carosello>
   <div class="carosello-finestra">
     <ul class="carosello-binario">
-      {
-        voci.map(({ immagine, didascalia }) => (
-          <li>
-            <figure>
-              <img src={url(immagine, 960)} srcset={srcset(immagine)} sizes="(max-width: 550px) 290px, (max-width: 1024px) 452px, 347px" alt={didascalia} width={immagine.larghezza} height={immagine.altezza} loading="lazy" />
-              <figcaption>{didascalia}</figcaption>
-            </figure>
-          </li>
-        ))
-      }
+      {voci.map(({ immagine, didascalia }) => (
+        <li>
+          <figure>
+            <img
+              src={url(immagine, 960)}
+              srcset={srcset(immagine)}
+              sizes="(max-width: 550px) 290px, (max-width: 1024px) 452px, 347px"
+              alt={didascalia}
+              width={immagine.larghezza}
+              height={immagine.altezza}
+              loading="lazy"
+            />
+            <figcaption>{didascalia}</figcaption>
+          </figure>
+        </li>
+      ))}
     </ul>
   </div>
-  <button class="carosello-freccia carosello-freccia--prec" type="button" aria-label={etichette.precedente} data-prec><Icona nome="chevron-left" /></button>
-  <button class="carosello-freccia carosello-freccia--succ" type="button" aria-label={etichette.successiva} data-succ><Icona nome="chevron-right" /></button>
+  <button class="carosello-freccia carosello-freccia--prec" type="button" aria-label={etichette.precedente} data-prec>
+    <Icona nome="chevron-left" />
+  </button>
+  <button class="carosello-freccia carosello-freccia--succ" type="button" aria-label={etichette.successiva} data-succ>
+    <Icona nome="chevron-right" />
+  </button>
 </div>
 
 <script>

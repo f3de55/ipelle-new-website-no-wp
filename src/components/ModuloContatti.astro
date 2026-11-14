@@ -18,21 +18,32 @@ const t = testi[lingua];
   <input type="hidden" name="lingua" value={lingua} />
   <input type="hidden" name="inizio" value="" />
   <p class="modulo-campo">
-    <label class="sr-only" for="modulo-nome">{t.nome}</label>
+    <label class="sr-only" for="modulo-nome">
+      {t.nome}
+    </label>
     <input id="modulo-nome" type="text" name="nome" placeholder={t.nome} maxlength="400" autocomplete="name" required />
   </p>
   <p class="modulo-campo">
-    <label class="sr-only" for="modulo-email">{t.email}</label>
+    <label class="sr-only" for="modulo-email">
+      {t.email}
+    </label>
     <input id="modulo-email" type="email" name="email" placeholder={t.email} maxlength="400" autocomplete="email" required />
   </p>
   <p class="modulo-campo">
-    <label class="sr-only" for="modulo-messaggio">{t.messaggio}</label>
+    <label class="sr-only" for="modulo-messaggio">
+      {t.messaggio}
+    </label>
     <textarea id="modulo-messaggio" name="messaggio" placeholder={t.messaggio} rows="10" maxlength="2000" required></textarea>
   </p>
   <p class="modulo-campo modulo-consenso">
+    <!-- prettier-ignore -->
     <span><label><input type="checkbox" name="consenso" value="1" required /><span>{t.consenso} <a href={pagine.privacy[lingua]} target="_blank">{t.privacy}<span class="sr-only">{lingua === 'it' ? ' (si apre in una nuova scheda)' : ' (opens in a new tab)'}</span></a></span></label></span>
   </p>
-  <p class="modulo-invio"><button type="submit" disabled>{t.invia}</button></p>
+  <p class="modulo-invio">
+    <button type="submit" disabled>
+      {t.invia}
+    </button>
+  </p>
   <p class="modulo-esito" role="status" aria-live="polite" hidden></p>
 </form>
 

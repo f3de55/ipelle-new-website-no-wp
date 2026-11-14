@@ -22,7 +22,11 @@ const { lingua } = Astro.props;
 const t = testi[lingua];
 const c = comuni[lingua];
 const servizi = await pubblicati('servizi', lingua);
-const immaginiTecnologie = [immaginiPagine['tecnologia-sistemi-elettrici'], immaginiPagine['tecnologia-stampi-a-passo'], immaginiPagine['tecnologia-prototipazione-rapida']];
+const immaginiTecnologie = [
+  immaginiPagine['tecnologia-sistemi-elettrici'],
+  immaginiPagine['tecnologia-stampi-a-passo'],
+  immaginiPagine['tecnologia-prototipazione-rapida'],
+];
 ---
 
 <Base lingua={lingua} seo={seo.servizi[lingua]} percorsi={pagine.servizi}>
@@ -33,7 +37,9 @@ const immaginiTecnologie = [immaginiPagine['tecnologia-sistemi-elettrici'], imma
   <section class="sezione sezione--chiara servizi-elenco">
     <div class="contenitore">
       <div class="griglia-servizi">
-        {servizi.map((s) => <CardServizio lingua={lingua} servizio={s} />)}
+        {servizi.map((s) => (
+          <CardServizio lingua={lingua} servizio={s} />
+        ))}
       </div>
     </div>
   </section>

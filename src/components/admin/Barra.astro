@@ -1,0 +1,39 @@
+---
+import { actions } from 'astro:actions';
+import Icona from '../Icona.astro';
+import { collezioni, nomiCollezioni } from '../../lib/admin/schema';
+import type { NomeCollezione } from '../../lib/modello';
+
+interface Props {
+  attiva: NomeCollezione;
+}
+
+const { attiva } = Astro.props;
+---
+
+<header class="barra">
+  <div class="barra-interno">
+    <a class="barra-logo" href="/admin/" aria-label="Dashboard I.Pelle²">
+      <img src="/media/logo-ipelle.svg" alt="" width="110" height="31" />
+    </a>
+    <nav class="barra-nav" aria-label="Sezioni">
+      {nomiCollezioni.map((n) => (
+        <a href={`/admin/${n}/`} aria-current={n === attiva ? 'page' : undefined}>
+          {collezioni[n].titolo}
+        </a>
+      ))}
+    </nav>
+    <div class="barra-azioni">
+      <a href="/" target="_blank" rel="noopener">
+        <Icona nome="esterno" />
+        <span>Vedi il sito</span>
+      </a>
+      <form method="POST" action={`/admin/accedi/${actions.admin.esci}`}>
+        <button type="submit">
+          <Icona nome="esci" />
+          <span>Esci</span>
+        </button>
+      </form>
+    </div>
+  </div>
+</header>

@@ -32,7 +32,9 @@ const etichettaProdotti = menu.find((m) => m.pagina === 'prodotti')!.etichetta[l
   <section class="sezione sezione--chiara categoria-prodotti">
     <div class="contenitore">
       <ul class="griglia-prodotti griglia-prodotti--categoria">
-        {prodotti.map((p) => <CardProdotto lingua={lingua} voce={p} tipo="prodotto" />)}
+        {prodotti.map((p) => (
+          <CardProdotto lingua={lingua} voce={p} tipo="prodotto" />
+        ))}
       </ul>
     </div>
   </section>

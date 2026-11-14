@@ -1,6 +1,9 @@
-import { ActionError, defineAction } from 'astro:actions';
+import { ActionError, defineAction, type ActionAPIContext } from 'astro:actions';
 import { z } from 'astro/zod';
 import { inviaPosta, postaConfigurata } from '../lib/posta';
+import { autenticato, entra, esci, verificaPassword } from '../lib/admin/accesso';
+import { nomiCollezioni } from '../lib/admin/schema';
+import { eliminaVoce, salvaVoce, spostaVoce } from '../lib/admin/salva';
 
 const invii = new Map<string, number[]>();
 const ORA = 60 * 60 * 1000;
@@ -12,6 +15,12 @@ function troppiInvii(ip: string) {
   invii.set(ip, recenti);
   if (invii.size > 5000) invii.delete(invii.keys().next().value!);
   return recenti.length > 5;
+}
+
+const collezione = z.enum(nomiCollezioni as [(typeof nomiCollezioni)[number], ...typeof nomiCollezioni]);
+
+async function richiediAccesso(contesto: ActionAPIContext) {
+  if (!(await autenticato(contesto.session))) throw new ActionError({ code: 'UNAUTHORIZED', message: 'Sessione scaduta: accedi di nuovo.' });
 }
 
 export const server = {
@@ -40,6 +49,46 @@ export const server = {
           testo: `Nome: ${dati.nome}\nEmail: ${dati.email}\nLingua: ${dati.lingua}\n\n${dati.messaggio}\n\n--\nInviato dal modulo contatti di ipelle.eu`,
         });
         return { inviato: true };
+      },
+    }),
+  },
+
+  admin: {
+    accedi: defineAction({
+      accept: 'form',
+      input: z.object({ password: z.string().max(200) }),
+      handler: async ({ password }, contesto) => {
+        const esito = verificaPassword(password, contesto.clientAddress);
+        if (esito === 'bloccato') throw new ActionError({ code: 'TOO_MANY_REQUESTS', message: 'Troppi tentativi: riprova tra 15 minuti.' });
+        if (esito === 'errata') throw new ActionError({ code: 'UNAUTHORIZED', message: 'Password errata.' });
+        await entra(contesto.session);
+      },
+    }),
+    esci: defineAction({
+      accept: 'form',
+      handler: (_, contesto) => esci(contesto.session),
+    }),
+    salva: defineAction({
+      accept: 'form',
+      handler: async (dati: FormData, contesto) => {
+        await richiediAccesso(contesto);
+        return { id: await salvaVoce(collezione.parse(dati.get('collezione')), dati) };
+      },
+    }),
+    elimina: defineAction({
+      accept: 'form',
+      input: z.object({ collezione, id: z.string() }),
+      handler: async ({ collezione, id }, contesto) => {
+        await richiediAccesso(contesto);
+        await eliminaVoce(collezione, id);
+      },
+    }),
+    sposta: defineAction({
+      accept: 'form',
+      input: z.object({ collezione, id: z.string(), verso: z.enum(['su', 'giu']) }),
+      handler: async ({ collezione, id, verso }, contesto) => {
+        await richiediAccesso(contesto);
+        await spostaVoce(collezione, id, verso);
       },
     }),
   },

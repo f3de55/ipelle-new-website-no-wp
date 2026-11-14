@@ -1,0 +1,61 @@
+---
+import Icona from '../Icona.astro';
+import type { CampoTesto } from '../../lib/admin/schema';
+import type { Lingua } from '../../i18n/lingue';
+
+interface Props {
+  campo: CampoTesto;
+  lingua: Lingua;
+  valore: string;
+  /** Per lo slug: la parte fissa dell'indirizzo. */
+  prefisso?: string;
+  /** Il campo che dà il nome alla voce (da lì si propone lo slug). */
+  principale?: boolean;
+}
+
+const { campo, lingua, valore, prefisso, principale } = Astro.props;
+const nome = `${lingua}.${campo.nome}`;
+const id = nome.replaceAll('.', '-');
+const obbligatorio = campo.obbligatorio && lingua === 'it';
+const strumenti = [
+  { comando: 'formatBlock', valore: 'p', icona: 'paragrafo', titolo: 'Paragrafo' },
+  { comando: 'formatBlock', valore: 'h2', icona: 'titolo', titolo: 'Titolo' },
+  { comando: 'bold', icona: 'grassetto', titolo: 'Grassetto (Ctrl+B)' },
+  { comando: 'italic', icona: 'corsivo', titolo: 'Corsivo (Ctrl+I)' },
+  { comando: 'insertUnorderedList', icona: 'elenco', titolo: 'Elenco puntato' },
+  { comando: 'insertOrderedList', icona: 'elenco-numerato', titolo: 'Elenco numerato' },
+  { comando: 'createLink', icona: 'link', titolo: 'Link' },
+] as const;
+---
+
+<div class="campo">
+  {campo.tipo === 'ricco' ? (
+    <span class="campo-etichetta" id={`${id}-etichetta`}>
+      {campo.etichetta}
+    </span>
+  ) : (
+    <label for={id}>{campo.etichetta}</label>
+  )}
+  {campo.tipo === 'riga' && <input type="text" id={id} name={nome} value={valore} maxlength={campo.max} required={obbligatorio} data-principale={principale} />}
+  {campo.tipo === 'area' && <textarea id={id} name={nome} maxlength={campo.max} rows="3">{valore}</textarea>}
+  {campo.tipo === 'slug' && (
+    <div class="campo-indirizzo">
+      <span>{prefisso}</span>
+      <input type="text" id={id} name={nome} value={valore} maxlength="80" pattern="[a-z0-9\-]*" data-slug />
+    </div>
+  )}
+  {campo.tipo === 'ricco' && (
+    <div class="editor" data-editor>
+      <div class="editor-strumenti" role="toolbar" aria-label="Formattazione">
+        {strumenti.map((s) => (
+          <button type="button" data-comando={s.comando} data-valore={'valore' in s ? s.valore : undefined} title={s.titolo} aria-label={s.titolo}>
+            <Icona nome={s.icona} />
+          </button>
+        ))}
+      </div>
+      <div class="editor-testo" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby={`${id}-etichetta`} set:html={valore} />
+      <textarea name={nome} hidden>{valore}</textarea>
+    </div>
+  )}
+  {campo.aiuto && <p class="campo-aiuto">{campo.aiuto}</p>}
+</div>

@@ -1,5 +1,5 @@
 // @ts-check
-import { defineConfig, envField } from 'astro/config';
+import { defineConfig, envField, sessionDrivers } from 'astro/config';
 import node from '@astrojs/node';
 
 export default defineConfig({
@@ -18,7 +18,14 @@ export default defineConfig({
     defaultStrategy: 'hover',
   },
 
+  session: {
+    driver: sessionDrivers.fsLite({ base: `${process.env.DATA_DIR ?? './data'}/sessioni` }),
+    cookie: { name: 'ipelle-sessione', sameSite: 'lax' },
+    ttl: 60 * 60 * 12,
+  },
+
   security: {
+    actionBodySizeLimit: 40 * 1024 * 1024,
     allowedDomains: [
       { hostname: '**.up.railway.app', protocol: 'https' },
       { hostname: 'ipelle.eu', protocol: 'https' },
@@ -30,6 +37,7 @@ export default defineConfig({
 
   env: {
     schema: {
+      DASHBOARD_PASSWORD: envField.string({ context: 'server', access: 'secret', optional: true }),
       DATA_DIR: envField.string({ context: 'server', access: 'secret', default: './data' }),
       SMTP_HOST: envField.string({ context: 'server', access: 'secret', optional: true }),
       SMTP_PORT: envField.number({ context: 'server', access: 'secret', default: 587 }),

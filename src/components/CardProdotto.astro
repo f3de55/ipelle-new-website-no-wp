@@ -21,5 +21,9 @@ const href = percorso(tipo, lingua, voce.slug);
     <img src={urlQuadrata(voce.immagine)} alt={voce.nome} width={LATO_QUADRATA} height={LATO_QUADRATA} loading="lazy" />
     <h3>{voce.nome}</h3>
   </a>
-  {tipo === 'prodotto' && <a class="card-prodotto-bottone" href={href} aria-label={t.leggiDiPiuSu(voce.nome)}>{t.leggiTutto}</a>}
+  {tipo === 'prodotto' && (
+    <a class="card-prodotto-bottone" href={href} aria-label={t.leggiDiPiuSu(voce.nome)}>
+      {t.leggiTutto}
+    </a>
+  )}
 </li>

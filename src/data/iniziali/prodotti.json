@@ -7,13 +7,7 @@
       "src": "/media/prodotti/interruttori",
       "larghezza": 2560,
       "altezza": 2560,
-      "larghezze": [
-        480,
-        960,
-        1440,
-        1920,
-        2560
-      ],
+      "larghezze": [480, 960, 1440, 1920, 2560],
       "didascalia": "12x12mm tactile switch isolated on white background. Plastic button electronic component."
     },
     "it": {
@@ -43,13 +37,7 @@
       "src": "/media/prodotti/sanificazione-ambientale",
       "larghezza": 2560,
       "altezza": 1707,
-      "larghezze": [
-        480,
-        960,
-        1440,
-        1920,
-        2560
-      ],
+      "larghezze": [480, 960, 1440, 1920, 2560],
       "didascalia": "Close up model of corona virus on desk and keyboard in office"
     },
     "it": {
@@ -79,13 +67,7 @@
       "src": "/media/prodotti/meccanica-specializzata",
       "larghezza": 2560,
       "altezza": 1706,
-      "larghezze": [
-        480,
-        960,
-        1440,
-        1920,
-        2560
-      ],
+      "larghezze": [480, 960, 1440, 1920, 2560],
       "didascalia": "Technician control 3d rendering automation robot in factory"
     },
     "it": {
@@ -115,13 +97,7 @@
       "src": "/media/prodotti/ventilatori",
       "larghezza": 2560,
       "altezza": 1707,
-      "larghezze": [
-        480,
-        960,
-        1440,
-        1920,
-        2560
-      ],
+      "larghezze": [480, 960, 1440, 1920, 2560],
       "didascalia": "Electric metal fan retro style"
     },
     "it": {
@@ -151,13 +127,7 @@
       "src": "/media/prodotti/elettronica",
       "larghezza": 2560,
       "altezza": 1709,
-      "larghezze": [
-        480,
-        960,
-        1440,
-        1920,
-        2560
-      ],
+      "larghezze": [480, 960, 1440, 1920, 2560],
       "didascalia": "Close up portrait of computer engineer's hand is holding CPU's computer."
     },
     "it": {

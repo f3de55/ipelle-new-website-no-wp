@@ -9,7 +9,10 @@ interface Props {
 const { posizione, capovolta = false, ridotta = false, gialla = false } = Astro.props;
 ---
 
-<div class:list={['sagoma', `sagoma--${posizione}`, { 'sagoma--capovolta': capovolta, 'sagoma--ridotta': ridotta, 'sagoma--gialla': gialla }]} aria-hidden="true">
+<div
+  class:list={['sagoma', `sagoma--${posizione}`, { 'sagoma--capovolta': capovolta, 'sagoma--ridotta': ridotta, 'sagoma--gialla': gialla }]}
+  aria-hidden="true"
+>
   <svg viewBox="0 0 2600 131.1" preserveAspectRatio="none">
     <path d="M0 0L2600 0 2600 69.1 0 0z"></path>
     <path style="opacity:0.5" d="M0 0L2600 0 2600 69.1 0 69.1z"></path>

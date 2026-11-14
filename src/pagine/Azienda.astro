@@ -38,22 +38,23 @@ const valori: { icona: NomeIcona; titolo: string }[] = [
       <Etichetta icona="history" testo={t.storiaEtichetta} />
       <h2 class="titolo-sezione">{t.storiaTitolo}</h2>
       <div class="testo" set:html={t.storiaTesto} />
-      <Citazione testo="La riqueza d’un país no se mide en sus riquezas materiales, sino en su capacidad para construir puentes entre sus gentes." autore="Gustavo Adolfo Bécquer" />
+      <Citazione
+        testo="La riqueza d’un país no se mide en sus riquezas materiales, sino en su capacidad para construir puentes entre sus gentes."
+        autore="Gustavo Adolfo Bécquer"
+      />
     </div>
     <Sagoma posizione="basso" />
   </section>
 
   <section class="sezione sezione--scura azienda-valori">
     <ul class="contenitore">
-      {
-        valori.map((v, i) => (
-          <li>
-            <Icona nome={v.icona} />
-            <h2>{v.titolo}</h2>
-            <p>{t.valori[i]}</p>
-          </li>
-        ))
-      }
+      {valori.map((v, i) => (
+        <li>
+          <Icona nome={v.icona} />
+          <h2>{v.titolo}</h2>
+          <p>{t.valori[i]}</p>
+        </li>
+      ))}
     </ul>
   </section>
 
@@ -65,7 +66,15 @@ const valori: { icona: NomeIcona; titolo: string }[] = [
         <h2 class="titolo-sezione">{t.networkTitolo}</h2>
         <div class="testo" set:html={t.networkTesto} />
       </div>
-      <img src={url(mappa, 960)} srcset={srcset(mappa)} sizes="(max-width: 1024px) 100vw, 458px" alt="" width="800" height={Math.round((800 * mappa.altezza) / mappa.larghezza)} loading="lazy" />
+      <img
+        src={url(mappa, 960)}
+        srcset={srcset(mappa)}
+        sizes="(max-width: 1024px) 100vw, 458px"
+        alt=""
+        width="800"
+        height={Math.round((800 * mappa.altezza) / mappa.larghezza)}
+        loading="lazy"
+      />
     </div>
     <Sagoma posizione="basso" />
   </section>

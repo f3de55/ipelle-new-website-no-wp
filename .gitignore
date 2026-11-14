@@ -9,5 +9,3 @@ migrazione/
 .DS_Store
 Thumbs.db
 .claude/
-public/css/
-src/styles/fogli.json

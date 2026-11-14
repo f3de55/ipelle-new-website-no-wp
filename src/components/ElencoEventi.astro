@@ -1,0 +1,49 @@
+---
+import CardEvento from './CardEvento.astro';
+import testi from '../i18n/pagine/eventi';
+import type { Lingua } from '../i18n/lingue';
+import { nomiCategoria, PER_PAGINA, type Categoria } from '../lib/eventi';
+import type { Evento } from '../lib/modello';
+
+interface Props {
+  lingua: Lingua;
+  eventi: Evento[];
+  filtri?: boolean;
+  messaggioFine?: boolean;
+}
+
+const { lingua, eventi, filtri = false, messaggioFine = false } = Astro.props;
+const t = testi[lingua];
+const categorie: Categoria[] = ['next', 'archivio'];
+---
+
+<div class:list={['elenco-eventi', { 'elenco-eventi--categoria': !filtri }]} data-elenco-eventi data-per-pagina={PER_PAGINA}>
+  {filtri && (
+    <div class="elenco-eventi-filtri" role="group" aria-label={t.filtri}>
+      {categorie.map((c) => (
+        <button type="button" aria-pressed="false" data-filtro={c}>
+          {nomiCategoria[lingua][c]}
+        </button>
+      ))}
+    </div>
+  )}
+  <div class="griglia-eventi">
+    {eventi.map((e, i) => (
+      <CardEvento lingua={lingua} evento={e} nascosto={i >= PER_PAGINA} />
+    ))}
+  </div>
+  <p class="elenco-eventi-altro" hidden={eventi.length <= PER_PAGINA}>
+    <button class="bottone" type="button" data-carica>
+      {t.caricaAltro}
+    </button>
+  </p>
+  {messaggioFine && (
+    <p class="elenco-eventi-fine" hidden>
+      {t.fine}
+    </p>
+  )}
+</div>
+
+<script>
+  import '../scripts/eventi';
+</script>

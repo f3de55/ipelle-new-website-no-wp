@@ -4,6 +4,7 @@
   justify-content: center;
   gap: 5px;
   padding: 12px 24px;
+  border: 0;
   border-radius: var(--raggio-bottone);
   background: var(--viola);
   color: var(--chiaro);

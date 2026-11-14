@@ -22,14 +22,13 @@
   text-align: center;
 }
 
+/* Immagine inline come nell'originale: lo spazio sotto, prima della didascalia, segue il font del testo. */
 .carosello img {
-  display: block;
   width: 100%;
   border-radius: var(--raggio-card);
 }
 
 .carosello figcaption {
-  margin-top: 8px;
   color: var(--nero);
   font-size: 16px;
   font-style: italic;

@@ -8,19 +8,25 @@ import Contatti from '../pagine/Contatti.astro';
 import Prodotti from '../pagine/Prodotti.astro';
 import Categoria from '../pagine/Categoria.astro';
 import Prodotto from '../pagine/Prodotto.astro';
+import Eventi from '../pagine/Eventi.astro';
+import Evento from '../pagine/Evento.astro';
+import NonTrovata from '../pagine/NonTrovata.astro';
 import { risolvi } from '../lib/router';
 
 const vista = await risolvi(Astro.url.pathname);
-if (!vista) return new Response('Pagina in costruzione', { status: 404 });
-if (vista.tipo === 'sposta') return Astro.redirect(vista.verso, 301);
+if (!vista) Astro.response.status = 404;
+else if (vista.tipo === 'sposta') return Astro.redirect(vista.verso, 301);
 ---
 
-{vista.tipo === 'pagina' && vista.pagina === 'home' && <Home lingua={vista.lingua} />}
-{vista.tipo === 'pagina' && (vista.pagina === 'privacy' || vista.pagina === 'termini') && <Legale lingua={vista.lingua} pagina={vista.pagina} />}
-{vista.tipo === 'servizio' && <Servizio lingua={vista.lingua} voce={vista.voce} />}
-{vista.tipo === 'pagina' && vista.pagina === 'servizi' && <Servizi lingua={vista.lingua} />}
-{vista.tipo === 'pagina' && vista.pagina === 'azienda' && <Azienda lingua={vista.lingua} />}
-{vista.tipo === 'pagina' && vista.pagina === 'contatti' && <Contatti lingua={vista.lingua} />}
-{vista.tipo === 'pagina' && vista.pagina === 'prodotti' && <Prodotti lingua={vista.lingua} />}
-{vista.tipo === 'categoria' && <Categoria lingua={vista.lingua} voce={vista.voce} />}
-{vista.tipo === 'prodotto' && <Prodotto lingua={vista.lingua} voce={vista.voce} />}
+{!vista && <NonTrovata lingua={Astro.url.pathname.startsWith('/en/') ? 'en' : 'it'} />}
+{vista?.tipo === 'pagina' && vista.pagina === 'home' && <Home lingua={vista.lingua} />}
+{vista?.tipo === 'pagina' && (vista.pagina === 'privacy' || vista.pagina === 'termini') && <Legale lingua={vista.lingua} pagina={vista.pagina} />}
+{vista?.tipo === 'servizio' && <Servizio lingua={vista.lingua} voce={vista.voce} />}
+{vista?.tipo === 'pagina' && vista.pagina === 'servizi' && <Servizi lingua={vista.lingua} />}
+{vista?.tipo === 'pagina' && vista.pagina === 'azienda' && <Azienda lingua={vista.lingua} />}
+{vista?.tipo === 'pagina' && vista.pagina === 'contatti' && <Contatti lingua={vista.lingua} />}
+{vista?.tipo === 'pagina' && vista.pagina === 'prodotti' && <Prodotti lingua={vista.lingua} />}
+{vista?.tipo === 'categoria' && <Categoria lingua={vista.lingua} voce={vista.voce} />}
+{vista?.tipo === 'prodotto' && <Prodotto lingua={vista.lingua} voce={vista.voce} />}
+{vista?.tipo === 'eventi' && <Eventi lingua={vista.lingua} filtro={vista.filtro} />}
+{vista?.tipo === 'evento' && <Evento lingua={vista.lingua} voce={vista.voce} />}

@@ -1,0 +1,118 @@
+---
+import { actions } from 'astro:actions';
+import Admin from '../../../layouts/Admin.astro';
+import Barra from '../../../components/admin/Barra.astro';
+import CampoComune from '../../../components/admin/CampoComune.astro';
+import CampoTesto from '../../../components/admin/CampoTesto.astro';
+import Icona from '../../../components/Icona.astro';
+import { datiLingua, lingue } from '../../../i18n/lingue';
+import { prefissi } from '../../../i18n/rotte';
+import { collezioni, eCollezione, nomeVoce, nomiLingua, valore } from '../../../lib/admin/schema';
+import { leggi } from '../../../lib/contenuti';
+
+const nome = Astro.params.collezione;
+if (!eCollezione(nome)) return Astro.rewrite('/404/');
+const c = collezioni[nome];
+const elenco = `/admin/${nome}/`;
+const voce = Astro.params.id === 'nuovo' ? undefined : (await leggi(nome)).find((v) => v.id === Astro.params.id);
+if (Astro.params.id !== 'nuovo' && !voce) return Astro.rewrite('/404/');
+
+const esito = Astro.getActionResult(actions.admin.salva);
+if (esito && !esito.error) return Astro.redirect(`${elenco}?esito=salvato#${esito.data.id}`);
+
+const titolo = voce ? nomeVoce(c, voce) : c.nuovo;
+const opzioni = Object.fromEntries(await Promise.all(c.comuni.flatMap((k) => (k.tipo === 'scelta' ? [k.opzioni().then((o) => [k.nome, o] as const)] : []))));
+const link = Object.fromEntries(lingue.map((l) => [l, voce?.pubblicato ? c.url(voce as never, l) : undefined]));
+const prefisso = (l: (typeof lingue)[number]) => (link[l] ?? prefissi[c.prefisso][l]).replace(/[^/]*\/$/, '');
+---
+
+<Admin titolo={titolo}>
+  <Barra attiva={nome} />
+  <main class="principale">
+    <div class="testa">
+      <div>
+        <a class="indietro" href={elenco}>
+          <Icona nome="indietro" />
+          {c.titolo}
+        </a>
+        <h1>{titolo}</h1>
+      </div>
+    </div>
+
+    <p class="esito esito--errore" role="alert" hidden={!esito?.error} data-errore>
+      <Icona nome="avviso" />
+      <span>{esito?.error?.message}</span>
+    </p>
+
+    <form class="modulo" method="POST" action={actions.admin.salva} enctype="multipart/form-data" data-modulo data-elenco={elenco}>
+      <input type="hidden" name="collezione" value={nome} />
+      <input type="hidden" name="id" value={voce?.id ?? ''} />
+
+      <div>
+        <section class="scheda">
+          <div class="schede-lingua" role="tablist" aria-label="Lingua">
+            {lingue.map((l, i) => (
+              <button type="button" role="tab" id={`scheda-${l}`} aria-controls={`pannello-${l}`} aria-selected={i === 0}>
+                <img src={datiLingua[l].bandiera} alt="" width="20" height="14" />
+                <span class="maiuscola">{nomiLingua[l]}</span>
+              </button>
+            ))}
+          </div>
+          {lingue.map((l, i) => (
+            <div role="tabpanel" id={`pannello-${l}`} aria-labelledby={`scheda-${l}`} hidden={i > 0}>
+              {l !== 'it' && (
+                <p class="nota">
+                  Lascia vuoto «{c.testi.find((t) => t.nome === c.nome)!.etichetta}» se questa voce non deve comparire nel sito in {nomiLingua[l]}.
+                </p>
+              )}
+              {c.testi.map((campo) => (
+                <CampoTesto
+                  campo={campo}
+                  lingua={l}
+                  valore={String(valore(voce?.[l], campo.nome) ?? '')}
+                  prefisso={campo.tipo === 'slug' ? prefisso(l) : undefined}
+                  principale={campo.nome === c.nome}
+                />
+              ))}
+            </div>
+          ))}
+        </section>
+      </div>
+
+      <aside class="laterale">
+        <section class="scheda">
+          <h2>Pubblicazione</h2>
+          <label class="spunta">
+            <input type="checkbox" name="pubblicato" value="1" checked={voce?.pubblicato ?? true} />
+            Visibile sul sito
+          </label>
+          <button type="submit" class="btn btn--pieno">
+            Salva
+          </button>
+          {lingue.some((l) => link[l]) && (
+            <p class="laterale-link">
+              {lingue.map(
+                (l) =>
+                  link[l] && (
+                    <a href={link[l]} target="_blank" rel="noopener">
+                      <Icona nome="esterno" />
+                      Vedi la pagina in {nomiLingua[l]}
+                    </a>
+                  ),
+              )}
+            </p>
+          )}
+        </section>
+        <section class="scheda">
+          {c.comuni.map((campo) => (
+            <CampoComune campo={campo} valore={valore(voce, campo.nome)} opzioni={opzioni[campo.nome]} />
+          ))}
+        </section>
+      </aside>
+    </form>
+  </main>
+</Admin>
+
+<script>
+  import '../../../scripts/admin/modulo';
+</script>

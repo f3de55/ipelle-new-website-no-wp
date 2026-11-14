@@ -67,7 +67,7 @@
 
 .piede-colonna a:hover,
 .piede-colonna a:focus,
-.piede-griglia a[aria-current="page"] {
+.piede-griglia a[aria-current='page'] {
   color: var(--giallo);
 }
 

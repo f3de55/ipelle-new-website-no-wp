@@ -10,4 +10,6 @@ const { nome, class: classe } = Astro.props;
 const { viewBox, d } = icone[nome];
 ---
 
-<svg class={classe} viewBox={viewBox} aria-hidden="true" focusable="false"><path d={d}></path></svg>
+<svg class={classe} viewBox={viewBox} aria-hidden="true" focusable="false">
+  <path d={d}></path>
+</svg>

@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import InfoEvento from '../components/InfoEvento.astro';
+import testi from '../i18n/pagine/eventi';
+import { comuni } from '../i18n/comuni';
+import { pagine } from '../i18n/rotte';
+import type { Lingua } from '../i18n/lingue';
+import { traduci } from '../lib/contenuti';
+import { categoria, nomiCategoria, percorsiEvento } from '../lib/eventi';
+import type { Evento } from '../lib/modello';
+import { seoVoce } from '../lib/seo';
+
+interface Props {
+  lingua: Lingua;
+  voce: Evento;
+}
+
+const { lingua, voce } = Astro.props;
+const e = traduci(voce, lingua)!;
+const cat = categoria(voce);
+---
+
+<Base lingua={lingua} seo={seoVoce(e, voce.sfondo)} percorsi={percorsiEvento(voce)}>
+  <Hero
+    sfondo={voce.sfondo}
+    briciole={[
+      { nome: comuni[lingua].home, href: pagine.home[lingua] },
+      { nome: testi[lingua].breadcrumb, href: pagine.eventi[lingua] },
+      { nome: nomiCategoria[lingua][cat], href: pagine[cat === 'next' ? 'eventiNext' : 'eventiArchivio'][lingua] },
+      { nome: e.titolo },
+    ]}
+    titolo={e.titolo}
+  >
+    <InfoEvento inizio={voce.inizio} fine={voce.fine} luogo={e.luogo} />
+  </Hero>
+  <section class="sezione sezione--chiara evento-corpo">
+    <div class="contenitore">
+      <div class="contenuto" set:html={e.contenuto} />
+    </div>
+  </section>
+</Base>

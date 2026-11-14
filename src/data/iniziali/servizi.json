@@ -6,13 +6,7 @@
       "src": "/media/servizi/engineering",
       "larghezza": 2560,
       "altezza": 961,
-      "larghezze": [
-        480,
-        960,
-        1440,
-        1920,
-        2560
-      ]
+      "larghezze": [480, 960, 1440, 1920, 2560]
     },
     "it": {
       "slug": "engineering",
@@ -46,13 +40,7 @@
       "src": "/media/servizi/marketing",
       "larghezza": 2560,
       "altezza": 1440,
-      "larghezze": [
-        480,
-        960,
-        1440,
-        1920,
-        2560
-      ]
+      "larghezze": [480, 960, 1440, 1920, 2560]
     },
     "it": {
       "slug": "marketing",
@@ -86,13 +74,7 @@
       "src": "/media/servizi/sales",
       "larghezza": 2560,
       "altezza": 1707,
-      "larghezze": [
-        480,
-        960,
-        1440,
-        1920,
-        2560
-      ]
+      "larghezze": [480, 960, 1440, 1920, 2560]
     },
     "it": {
       "slug": "sales",
@@ -126,13 +108,7 @@
       "src": "/media/servizi/prototyping",
       "larghezza": 2560,
       "altezza": 1707,
-      "larghezze": [
-        480,
-        960,
-        1440,
-        1920,
-        2560
-      ]
+      "larghezze": [480, 960, 1440, 1920, 2560]
     },
     "it": {
       "slug": "prototyping",
@@ -166,12 +142,7 @@
       "src": "/media/servizi/procurement",
       "larghezza": 1920,
       "altezza": 1080,
-      "larghezze": [
-        480,
-        960,
-        1440,
-        1920
-      ]
+      "larghezze": [480, 960, 1440, 1920]
     },
     "it": {
       "slug": "procurement",
@@ -205,13 +176,7 @@
       "src": "/media/servizi/business-development",
       "larghezza": 2560,
       "altezza": 1449,
-      "larghezze": [
-        480,
-        960,
-        1440,
-        1920,
-        2560
-      ]
+      "larghezze": [480, 960, 1440, 1920, 2560]
     },
     "it": {
       "slug": "business-development",

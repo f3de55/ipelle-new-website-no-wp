@@ -14,7 +14,11 @@ const href = percorso('servizio', lingua, servizio.slug);
 ---
 
 <article class="card-servizio">
-  <h3><a href={href}>{servizio.nome}</a></h3>
+  <h3>
+    <a href={href}>{servizio.nome}</a>
+  </h3>
   <p>{servizio.estratto}</p>
-  <a class="bottone" href={href}>{comuni[lingua].leggiTutto}</a>
+  <a class="bottone" href={href}>
+    {comuni[lingua].leggiTutto}
+  </a>
 </article>

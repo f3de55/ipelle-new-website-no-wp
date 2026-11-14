@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import testi from '../i18n/pagine/non-trovata';
+import { comuni } from '../i18n/comuni';
+import { pagine } from '../i18n/rotte';
+import type { Lingua } from '../i18n/lingue';
+import { immaginiPagine } from '../data/immagini-pagine';
+import '../styles/pagine/legale.css';
+
+interface Props {
+  lingua: Lingua;
+}
+
+const { lingua } = Astro.props;
+const t = testi[lingua];
+const home = pagine.home[lingua];
+---
+
+<Base lingua={lingua} seo={{ titolo: t.titoloPagina, robots: 'noindex, follow' }} percorsi={{}}>
+  <Hero sfondo={immaginiPagine['legale-hero']} briciole={[{ nome: comuni[lingua].home, href: home }, { nome: '404' }]} titolo={t.titolo}>
+    <p class="hero-sottotitolo">{t.testo}</p>
+  </Hero>
+  <section class="sezione legale">
+    <div class="contenitore">
+      <p>
+        <a class="bottone" href={home}>{t.bottone}</a>
+      </p>
+    </div>
+  </section>
+</Base>

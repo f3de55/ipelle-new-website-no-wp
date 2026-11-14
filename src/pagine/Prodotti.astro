@@ -21,13 +21,20 @@ const categorie = await pubblicati('categorie', lingua);
 ---
 
 <Base lingua={lingua} seo={seo.prodotti[lingua]} percorsi={pagine.prodotti}>
-  <Hero sfondo={immaginiPagine['prodotti-hero']} briciole={[{ nome: comuni[lingua].home, href: pagine.home[lingua] }, { nome: t.titolo }]} titolo={t.titolo} velo={0.5}>
+  <Hero
+    sfondo={immaginiPagine['prodotti-hero']}
+    briciole={[{ nome: comuni[lingua].home, href: pagine.home[lingua] }, { nome: t.titolo }]}
+    titolo={t.titolo}
+    velo={0.5}
+  >
     <div class="hero-sottotitolo testo testo--compatto" set:html={t.sottotitolo} />
   </Hero>
   <section class="sezione prodotti-categorie">
     <div class="contenitore">
       <ul class="griglia-prodotti griglia-prodotti--categorie">
-        {categorie.map((c) => <CardProdotto lingua={lingua} voce={c} tipo="categoria" />)}
+        {categorie.map((c) => (
+          <CardProdotto lingua={lingua} voce={c} tipo="categoria" />
+        ))}
       </ul>
     </div>
   </section>

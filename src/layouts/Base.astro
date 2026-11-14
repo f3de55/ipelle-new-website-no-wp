@@ -61,7 +61,9 @@ const alternativi = lingue.filter((l) => percorsi[l]);
     <slot name="head" />
   </head>
   <body>
-    <a class="salta" href="#contenuto">{comuni[lingua].saltaAlContenuto}</a>
+    <a class="salta" href="#contenuto">
+      {comuni[lingua].saltaAlContenuto}
+    </a>
     <Testata lingua={lingua} percorsi={percorsi} />
     <main id="contenuto">
       <slot />

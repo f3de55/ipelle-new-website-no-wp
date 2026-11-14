@@ -16,7 +16,9 @@ const corrente = (href: string) => (href === qui ? 'page' : undefined);
 <footer class="piede">
   <div class="piede-interno">
     <div class="piede-marchio">
-      <div class="piede-logo"><img src="/media/logo-ipelle.svg" alt="I.Pelle²" width="350" height="100" loading="lazy" /></div>
+      <div class="piede-logo">
+        <img src="/media/logo-ipelle.svg" alt="I.Pelle²" width="350" height="100" loading="lazy" />
+      </div>
       <h2>{t.ragioneSociale}</h2>
       <p>{t.sede}</p>
     </div>
@@ -24,23 +26,31 @@ const corrente = (href: string) => (href === qui ? 'page' : undefined);
       <nav class="piede-colonna" aria-labelledby="piede-link">
         <h2 id="piede-link">{t.linkUtili}</h2>
         <ul class="piede-griglia">
-          {
-            menu.map(({ pagina, etichetta }) => (
-              <li>
-                <a href={pagine[pagina][lingua]} aria-current={corrente(pagine[pagina][lingua])}>
-                  {etichetta[lingua]}
-                </a>
-              </li>
-            ))
-          }
+          {menu.map(({ pagina, etichetta }) => (
+            <li>
+              <a href={pagine[pagina][lingua]} aria-current={corrente(pagine[pagina][lingua])}>
+                {etichetta[lingua]}
+              </a>
+            </li>
+          ))}
         </ul>
       </nav>
       <nav class="piede-colonna" aria-labelledby="piede-informativa">
         <h2 id="piede-informativa">{t.informativa}</h2>
         <ul class="piede-elenco">
-          <li><a href={pagine.privacy[lingua]} aria-current={corrente(pagine.privacy[lingua])}>{t.privacy}</a></li>
-          <li><a href={pagine.termini[lingua]} aria-current={corrente(pagine.termini[lingua])}>{t.termini}</a></li>
-          <li><a href={contatti.credits}>{t.credits}</a></li>
+          <li>
+            <a href={pagine.privacy[lingua]} aria-current={corrente(pagine.privacy[lingua])}>
+              {t.privacy}
+            </a>
+          </li>
+          <li>
+            <a href={pagine.termini[lingua]} aria-current={corrente(pagine.termini[lingua])}>
+              {t.termini}
+            </a>
+          </li>
+          <li>
+            <a href={contatti.credits}>{t.credits}</a>
+          </li>
         </ul>
       </nav>
     </div>

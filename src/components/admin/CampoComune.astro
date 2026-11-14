@@ -1,0 +1,46 @@
+---
+import Icona from '../Icona.astro';
+import type { CampoComune } from '../../lib/admin/schema';
+import { url, urlQuadrata, type Immagine } from '../../lib/immagini';
+
+interface Props {
+  campo: CampoComune;
+  valore: unknown;
+  opzioni?: { valore: string; etichetta: string }[];
+}
+
+const { campo, valore, opzioni = [] } = Astro.props;
+const immagine = campo.tipo === 'immagine' ? (valore as Immagine | undefined) : undefined;
+const quadrata = campo.tipo === 'immagine' && campo.forma === 'quadrata';
+---
+
+<div class="campo">
+  {campo.tipo === 'immagine' ? <span class="campo-etichetta">{campo.etichetta}</span> : <label for={campo.nome}>{campo.etichetta}</label>}
+  {campo.tipo === 'data' && <input type="date" id={campo.nome} name={campo.nome} value={(valore as string | null) ?? ''} required={campo.obbligatorio} />}
+  {campo.tipo === 'scelta' && (
+    <select id={campo.nome} name={campo.nome} required>
+      <option value="">Scegli…</option>
+      {opzioni.map((o) => (
+        <option value={o.valore} selected={o.valore === valore}>
+          {o.etichetta}
+        </option>
+      ))}
+    </select>
+  )}
+  {campo.tipo === 'immagine' && (
+    <div data-immagine>
+      <img
+        class:list={['immagine-anteprima', { 'immagine-anteprima--quadrata': quadrata }]}
+        src={immagine ? (quadrata ? urlQuadrata(immagine) : url(immagine, 960)) : 'data:,'}
+        alt=""
+        hidden={!immagine}
+      />
+      <label class="carica">
+        <Icona nome="carica" />
+        <span>{immagine ? 'Sostituisci l’immagine' : 'Carica un’immagine'}</span>
+        <input type="file" name={campo.nome} accept="image/jpeg,image/png,image/webp,image/avif,image/gif" required={!immagine} />
+      </label>
+    </div>
+  )}
+  {campo.aiuto && <p class="campo-aiuto">{campo.aiuto}</p>}
+</div>

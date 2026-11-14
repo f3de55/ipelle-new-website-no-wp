@@ -11,4 +11,7 @@ interface Props {
 const { icona, testo, centrataMobile = false } = Astro.props;
 ---
 
-<p class:list={['etichetta', { 'etichetta--centrata-mobile': centrataMobile }]}><Icona nome={icona} /><span>{testo}</span></p>
+<p class:list={['etichetta', { 'etichetta--centrata-mobile': centrataMobile }]}>
+  <Icona nome={icona} />
+  <span>{testo}</span>
+</p>

@@ -34,22 +34,25 @@ const iconePunti: NomeIcona[] = ['business-time', 'comment-dollar', 'network-wir
     <img class="home-hero-sfondo" src={url(hero)} srcset={srcset(hero)} sizes="100vw" alt="" fetchpriority="high" />
     <div class="contenitore">
       <h1>{t.heroTitolo}</h1>
-      <p><a class="bottone bottone--chiaro" href={pagine.servizi[lingua]}>{t.heroBottone}<Icona nome="angle-right" /></a></p>
+      <p>
+        <a class="bottone bottone--chiaro" href={pagine.servizi[lingua]}>
+          {t.heroBottone}
+          <Icona nome="angle-right" />
+        </a>
+      </p>
     </div>
     <Sagoma posizione="basso" ridotta />
   </section>
 
   <section class="sezione sezione--scura home-punti">
     <ul class="contenitore">
-      {
-        t.punti.map((p, i) => (
-          <li>
-            <Icona nome={iconePunti[i]} />
-            <h2>{p.titolo}</h2>
-            <p>{p.testo}</p>
-          </li>
-        ))
-      }
+      {t.punti.map((p, i) => (
+        <li>
+          <Icona nome={iconePunti[i]} />
+          <h2>{p.titolo}</h2>
+          <p>{p.testo}</p>
+        </li>
+      ))}
     </ul>
   </section>
 
@@ -66,7 +69,9 @@ const iconePunti: NomeIcona[] = ['business-time', 'comment-dollar', 'network-wir
       <h2 class="titolo-sezione">{t.serviziTitolo}</h2>
       <div class="testo testo--compatto" set:html={t.serviziTesto} />
       <div class="griglia-servizi">
-        {servizi.map((s) => <CardServizio lingua={lingua} servizio={s} />)}
+        {servizi.map((s) => (
+          <CardServizio lingua={lingua} servizio={s} />
+        ))}
       </div>
     </div>
     <Sagoma posizione="basso" capovolta />
@@ -79,7 +84,15 @@ const iconePunti: NomeIcona[] = ['business-time', 'comment-dollar', 'network-wir
         <h2 class="titolo-sezione">This is us</h2>
         <div class="testo testo--compatto" set:html={t.chiSiamoTesto} />
       </div>
-      <img src={url(foto, 960)} srcset={srcset(foto)} sizes="(max-width: 550px) 100vw, 372px" alt="" width={foto.larghezza} height={foto.altezza} loading="lazy" />
+      <img
+        src={url(foto, 960)}
+        srcset={srcset(foto)}
+        sizes="(max-width: 550px) 100vw, 372px"
+        alt=""
+        width={foto.larghezza}
+        height={foto.altezza}
+        loading="lazy"
+      />
     </div>
   </section>
 
@@ -90,7 +103,9 @@ const iconePunti: NomeIcona[] = ['business-time', 'comment-dollar', 'network-wir
       <h2 class="titolo-sezione">{t.prodottiTitolo}</h2>
       <div class="testo testo--compatto" set:html={t.prodottiTesto} />
       <ul class="griglia-prodotti">
-        {prodotti.map((p) => <CardProdotto lingua={lingua} voce={p} tipo="prodotto" />)}
+        {prodotti.map((p) => (
+          <CardProdotto lingua={lingua} voce={p} tipo="prodotto" />
+        ))}
       </ul>
     </div>
     <Sagoma posizione="basso" />

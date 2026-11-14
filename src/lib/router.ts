@@ -15,19 +15,11 @@ export type Vista =
 
 const filtri: Partial<Record<Pagina, CategoriaEvento | null>> = { eventi: null, eventiNext: 'next', eventiArchivio: 'archivio' };
 
-const vecchi: [RegExp, string][] = [
-  [/^\/en\/home\/$/, '/en/'],
-  [/^\/en\/events\/category\/senza-categoria\/$/, '/en/events/'],
-  [/^\/(eventi|en\/events)\/page\/\d+\/$/, '/$1/'],
-  [/^\/(eventi\/categoria|en\/events\/category)\/([^/]+)\/page\/\d+\/$/, '/$1/$2/'],
-];
-
 const trovaSlug = <T extends { pubblicato: boolean } & Partial<Record<Lingua, { slug: string }>>>(voci: T[], lingua: Lingua, slug: string) =>
   voci.find((v) => v.pubblicato && v[lingua]?.slug === slug);
 
 export async function risolvi(richiesto: string): Promise<Vista | undefined> {
   if (!richiesto.endsWith('/')) return { tipo: 'sposta', verso: `${richiesto}/` };
-  for (const [modello, verso] of vecchi) if (modello.test(richiesto)) return { tipo: 'sposta', verso: richiesto.replace(modello, verso) };
 
   for (const [pagina, percorsi] of Object.entries(pagine) as [Pagina, Record<Lingua, string>][]) {
     for (const lingua of lingue) {
