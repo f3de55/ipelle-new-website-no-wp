@@ -11,22 +11,24 @@ interface Props {
 
 const { inizio, fine, luogo, link } = Astro.props;
 const Luogo = link ? 'a' : Fragment;
-// Nell'hero la riga del luogo c'è sempre, nelle card (con link) solo se compilata, come nel vecchio sito.
-const mostraLuogo = !!luogo || !link;
 ---
 
-<div class="info-evento">
-  <p class="info-evento-date">
-    <Icona nome="clock" />
-    <span>{inizio && <Fragment set:html={`${dataBreve(inizio)} &nbsp;&nbsp;-&nbsp;&nbsp;`} />}</span>
-    <span>{dataBreve(fine)}</span>
-  </p>
-  {mostraLuogo && (
-    <p class="info-evento-luogo">
-      <Luogo {...(link ? { href: link } : {})}>
-        <Icona nome="map-pin" />
-        <span>{luogo}</span>
-      </Luogo>
-    </p>
-  )}
-</div>
+{(inizio || fine || luogo) && (
+  <div class="info-evento">
+    {(inizio || fine) && (
+      <p class="info-evento-date">
+        <Icona nome="clock" />
+        <span>{inizio && <Fragment set:html={`${dataBreve(inizio)} &nbsp;&nbsp;-&nbsp;&nbsp;`} />}</span>
+        <span>{dataBreve(fine)}</span>
+      </p>
+    )}
+    {luogo && (
+      <p class="info-evento-luogo">
+        <Luogo {...(link ? { href: link } : {})}>
+          <Icona nome="map-pin" />
+          <span>{luogo}</span>
+        </Luogo>
+      </p>
+    )}
+  </div>
+)}
