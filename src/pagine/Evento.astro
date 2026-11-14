@@ -27,7 +27,7 @@ const cat = categoria(voce);
     briciole={[
       { nome: comuni[lingua].home, href: pagine.home[lingua] },
       { nome: testi[lingua].breadcrumb, href: pagine.eventi[lingua] },
-      { nome: nomiCategoria[lingua][cat], href: pagine[cat === 'next' ? 'eventiNext' : 'eventiArchivio'][lingua] },
+      ...(cat ? [{ nome: nomiCategoria[lingua][cat], href: pagine[cat === 'next' ? 'eventiNext' : 'eventiArchivio'][lingua] }] : []),
       { nome: e.titolo },
     ]}
     titolo={e.titolo}

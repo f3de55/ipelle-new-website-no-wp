@@ -784,3 +784,51 @@ svg {
 .maiuscola::first-letter {
   text-transform: uppercase;
 }
+
+/* Sezione Prodotti: categorie con i loro prodotti */
+
+.testa-azioni {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.gruppo + .gruppo {
+  margin-top: 1.5rem;
+}
+
+.riga--categoria {
+  background: #f7f6fc;
+}
+
+.riga--categoria:hover {
+  background: #f1effa;
+}
+
+.riga--categoria .riga-nome {
+  font-size: 18px;
+}
+
+.riga--figlia {
+  padding-left: 2.75rem;
+}
+
+.riga--aggiungi a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0;
+  color: var(--a-primario);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.riga--aggiungi a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 700px) {
+  .riga--figlia {
+    padding-left: 1.25rem;
+  }
+}

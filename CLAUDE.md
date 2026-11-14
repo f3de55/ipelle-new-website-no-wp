@@ -41,7 +41,7 @@ Astro 7, `output: 'server'` con adapter Node, `trailingSlash: 'always'`. Dipende
 
 - `src/lib/modello.ts`: tipi di Servizio, Categoria, Prodotto, Evento (campi comuni + testi `it`/`en`).
 - `src/lib/contenuti.ts`: `leggi(nome)` legge `DATA_DIR/<nome>.json` (cache per mtime); finché il file non esiste usa i dati migrati in `src/data/iniziali/`. `modifica` scrive in modo atomico e in serie (`src/lib/storage.ts`).
-- `src/lib/eventi.ts`: categoria calcolata (Next finché `fine` non è passata, ora di Roma; senza `fine` resta in Next), URL, estratto di 13 parole, ordinamento per data di fine.
+- `src/lib/eventi.ts`: categoria calcolata (Next finché `fine` non è passata, ora di Roma; con la sola `inizio` resta in Next; **senza nessuna data** non è né Next né Archivio: compare solo nell'elenco completo, per primo, con URL `/eventi/<slug>/`), URL, estratto di 13 parole, ordinamento per data di fine.
 - Immagini (`src/lib/immagini.ts`, `elaborazione-immagini.ts`): WebP con sharp nelle larghezze 480/960/1440/1920/2560 (`<src>-<w>.webp`) più un quadrato 600×600 (`<src>-q.webp`). Quelle del sito stanno in `public/media/`, quelle caricate in `DATA_DIR/media`.
 - `src/data/immagini-pagine.ts`: immagini fisse delle pagine statiche.
 
@@ -63,7 +63,8 @@ Astro 7, `output: 'server'` con adapter Node, `trailingSlash: 'always'`. Dipende
 - Accesso con `DASHBOARD_PASSWORD` (`src/lib/admin/accesso.ts`), sessione Astro su file in `<DATA_DIR>/sessioni` (il percorso è fissato alla build: con `DATA_DIR` non impostato è `./data/sessioni`, relativo alla cartella di avvio), blocco dopo 10 tentativi in 15 minuti.
 - `src/lib/admin/schema.ts`: unica descrizione delle collezioni (servizi, categorie, prodotti, eventi): campi comuni (immagini, date, categoria) e campi tradotti (riga, area, testo ricco, slug, SEO). Elenco, modulo e salvataggio sono generati da qui: per un nuovo campo basta aggiungerlo al modello e allo schema.
 - `src/lib/admin/salva.ts`: validazione, slug unici, elaborazione immagini, ordine, eliminazione (una categoria con prodotti non si elimina), pulizia dei file non più usati. `html.ts` ripulisce l'HTML dell'editor.
-- Pagine: `admin/accedi`, `admin/[collezione]/` (elenco con ordine, bozze, lingue presenti), `admin/[collezione]/[id]/` (`nuovo` per creare). Script in `src/scripts/admin/`, stile in `src/styles/admin.css`.
+- Menu: Servizi, Prodotti, Eventi (`sezioni` nello schema). Categorie e prodotti stanno in un'unica pagina `admin/prodotti/` (ogni categoria con i suoi prodotti, ordine dentro la categoria, «Aggiungi un prodotto» precompila la categoria; una categoria con prodotti non si elimina); `admin/categorie/` rimanda lì.
+- Altre pagine: `admin/accedi`, `admin/[collezione]/` (elenco con ordine, bozze, lingue presenti), `admin/[collezione]/[id]/` (`nuovo` per creare, ci si torna all'elenco della sezione). Riga condivisa in `components/admin/RigaElenco.astro`. Script in `src/scripts/admin/`, stile in `src/styles/admin.css`.
 
 ## Variabili d'ambiente (`.env`, senza virgolette)
 

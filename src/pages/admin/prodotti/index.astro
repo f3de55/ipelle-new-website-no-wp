@@ -1,0 +1,81 @@
+---
+import Admin from '../../../layouts/Admin.astro';
+import Barra from '../../../components/admin/Barra.astro';
+import Messaggi from '../../../components/admin/Messaggi.astro';
+import RigaElenco from '../../../components/admin/RigaElenco.astro';
+import Icona from '../../../components/Icona.astro';
+import { esitoElenco } from '../../../lib/admin/esito-elenco';
+import { elencoDi, collezioni } from '../../../lib/admin/schema';
+import { leggi } from '../../../lib/contenuti';
+
+const qui = elencoDi(collezioni.prodotti);
+const { vai, messaggio, errore } = esitoElenco(Astro, qui);
+if (vai) return Astro.redirect(vai);
+
+const [categorie, prodotti] = await Promise.all([leggi('categorie'), leggi('prodotti')]);
+const gruppi = categorie.map((categoria) => ({ categoria, prodotti: prodotti.filter((p) => p.categoria === categoria.id) }));
+const quanti = (n: number) => (n === 1 ? '1 prodotto' : `${n} prodotti`);
+---
+
+<Admin titolo="Prodotti">
+  <Barra attiva="prodotti" />
+  <main class="principale">
+    <div class="testa">
+      <div>
+        <h1>Prodotti</h1>
+        <p>
+          {categorie.length} categorie · {quanti(prodotti.length)} · l’ordine è quello del sito
+        </p>
+      </div>
+      <div class="testa-azioni">
+        <a class="btn btn--secondario" href="/admin/categorie/nuovo/">
+          <Icona nome="plus" />
+          Nuova categoria
+        </a>
+        {categorie.length > 0 && (
+          <a class="btn" href="/admin/prodotti/nuovo/">
+            <Icona nome="plus" />
+            Nuovo prodotto
+          </a>
+        )}
+      </div>
+    </div>
+
+    <Messaggi messaggio={messaggio} errore={errore} />
+
+    {gruppi.length ? (
+      gruppi.map(({ categoria, prodotti }, i) => (
+        <section class="gruppo" aria-label={categoria.it?.nome}>
+          <ul class="elenco">
+            <RigaElenco
+              collezione="categorie"
+              voce={categoria}
+              qui={qui}
+              primo={i === 0}
+              ultimo={i === gruppi.length - 1}
+              dettagli={`Categoria · ${quanti(prodotti.length)}`}
+              eliminabile={prodotti.length === 0}
+              perche="Contiene dei prodotti: spostali in un’altra categoria o eliminali prima"
+              classe="riga--categoria"
+            />
+            {prodotti.map((p, j) => (
+              <RigaElenco collezione="prodotti" voce={p} qui={qui} primo={j === 0} ultimo={j === prodotti.length - 1} classe="riga--figlia" />
+            ))}
+            <li class="riga riga--figlia riga--aggiungi">
+              <a href={`/admin/prodotti/nuovo/?categoria=${categoria.id}`}>
+                <Icona nome="plus" />
+                Aggiungi un prodotto a «{categoria.it?.nome}»
+              </a>
+            </li>
+          </ul>
+        </section>
+      ))
+    ) : (
+      <p class="vuoto">Inizia creando la prima categoria: poi potrai aggiungerci i prodotti.</p>
+    )}
+  </main>
+</Admin>
+
+<script>
+  import '../../../scripts/admin/elenco';
+</script>

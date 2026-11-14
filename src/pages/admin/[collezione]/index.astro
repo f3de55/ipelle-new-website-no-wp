@@ -1,36 +1,29 @@
 ---
-import { actions } from 'astro:actions';
 import Admin from '../../../layouts/Admin.astro';
 import Barra from '../../../components/admin/Barra.astro';
+import Messaggi from '../../../components/admin/Messaggi.astro';
+import RigaElenco from '../../../components/admin/RigaElenco.astro';
 import Icona from '../../../components/Icona.astro';
-import { collezioni, eCollezione, immagineVoce, nomeVoce } from '../../../lib/admin/schema';
-import { lingueVoce } from '../../../lib/admin/salva';
+import { collezioni, eCollezione, elencoDi } from '../../../lib/admin/schema';
+import { esitoElenco } from '../../../lib/admin/esito-elenco';
 import { leggi } from '../../../lib/contenuti';
 import { perFine } from '../../../lib/eventi';
-import { url } from '../../../lib/immagini';
 import type { Contenuti } from '../../../lib/modello';
 
 const nome = Astro.params.collezione;
 if (!eCollezione(nome)) return Astro.rewrite('/404/');
 const c = collezioni[nome];
-const qui = `/admin/${nome}/`;
+const qui = elencoDi(c);
 
-const eliminata = Astro.getActionResult(actions.admin.elimina);
-const spostata = Astro.getActionResult(actions.admin.sposta);
-if (eliminata && !eliminata.error) return Astro.redirect(`${qui}?esito=eliminato`);
-if (spostata && !spostata.error) return Astro.redirect(`${qui}#${Astro.url.searchParams.get('voce') ?? ''}`);
-const errore = (eliminata ?? spostata)?.error?.message;
+const { vai, messaggio, errore } = esitoElenco(Astro, qui);
+if (vai) return Astro.redirect(vai);
 
 const tutte = await leggi(nome);
 const voci = nome === 'eventi' ? [...(tutte as Contenuti['eventi'])].sort(perFine) : tutte;
-const categorie = nome === 'prodotti' ? new Map((await leggi('categorie')).map((k) => [k.id, k.it?.nome])) : undefined;
-const messaggi: Record<string, string> = { salvato: 'Modifiche salvate.', eliminato: 'Eliminazione completata.' };
-const messaggio = messaggi[Astro.url.searchParams.get('esito') ?? ''];
-const azione = (a: { toString(): string }, id: string) => `${qui}?voce=${id}&${a.toString().slice(1)}`;
 ---
 
 <Admin titolo={c.titolo}>
-  <Barra attiva={nome} />
+  <Barra attiva={c.sezione} />
   <main class="principale">
     <div class="testa">
       <div>
@@ -45,18 +38,7 @@ const azione = (a: { toString(): string }, id: string) => `${qui}?voce=${id}&${a
       </a>
     </div>
 
-    {messaggio && (
-      <p class="esito" role="status">
-        <Icona nome="spunta" />
-        {messaggio}
-      </p>
-    )}
-    {errore && (
-      <p class="esito esito--errore" role="alert">
-        <Icona nome="avviso" />
-        {errore}
-      </p>
-    )}
+    <Messaggi messaggio={messaggio} errore={errore} />
 
     {voci.length > 8 && (
       <label class="cerca">
@@ -67,57 +49,9 @@ const azione = (a: { toString(): string }, id: string) => `${qui}?voce=${id}&${a
 
     {voci.length ? (
       <ul class="elenco">
-        {voci.map((v, i) => {
-          const titolo = nomeVoce(c, v);
-          const immagine = immagineVoce(c, v);
-          const modifica = `${qui}${v.id}/`;
-          const link = v.pubblicato ? c.url(v as never, 'it') : undefined;
-          const dettagli = c.dettagli?.(v as never) ?? categorie?.get((v as Contenuti['prodotti'][number]).categoria);
-          return (
-            <li class="riga" id={v.id} data-testo={titolo.toLowerCase()}>
-              {immagine ? <img class="riga-immagine" src={url(immagine, 480)} alt="" loading="lazy" /> : <span class="riga-immagine" />}
-              <a class="riga-testo" href={modifica}>
-                <span class="riga-nome">{titolo}</span>
-                <span class="riga-dettagli">
-                  {dettagli && <span>{dettagli}</span>}
-                  {!v.pubblicato && <span class="etichetta etichetta--bozza">Bozza</span>}
-                  {lingueVoce(v).map((l) => (
-                    <span class="etichetta">{l.toUpperCase()}</span>
-                  ))}
-                </span>
-              </a>
-              <div class="riga-azioni">
-                {c.ordinabile && (
-                  <form method="POST" action={azione(actions.admin.sposta, v.id)}>
-                    <input type="hidden" name="collezione" value={nome} />
-                    <input type="hidden" name="id" value={v.id} />
-                    <button type="submit" name="verso" value="su" disabled={i === 0} title="Sposta su" aria-label={`Sposta su ${titolo}`}>
-                      <Icona nome="su" />
-                    </button>
-                    <button type="submit" name="verso" value="giu" disabled={i === voci.length - 1} title="Sposta giù" aria-label={`Sposta giù ${titolo}`}>
-                      <Icona nome="giu" />
-                    </button>
-                  </form>
-                )}
-                {link && (
-                  <a href={link} target="_blank" rel="noopener" title="Vedi sul sito" aria-label={`Vedi ${titolo} sul sito`}>
-                    <Icona nome="esterno" />
-                  </a>
-                )}
-                <a href={modifica} title="Modifica" aria-label={`Modifica ${titolo}`}>
-                  <Icona nome="pen" />
-                </a>
-                <form method="POST" action={azione(actions.admin.elimina, v.id)} data-conferma={`Eliminare «${titolo}»? Non si può annullare.`}>
-                  <input type="hidden" name="collezione" value={nome} />
-                  <input type="hidden" name="id" value={v.id} />
-                  <button class="elimina" type="submit" title="Elimina" aria-label={`Elimina ${titolo}`}>
-                    <Icona nome="cestino" />
-                  </button>
-                </form>
-              </div>
-            </li>
-          );
-        })}
+        {voci.map((v, i) => (
+          <RigaElenco collezione={nome} voce={v} qui={qui} primo={i === 0} ultimo={i === voci.length - 1} dettagli={c.dettagli?.(v as never)} />
+        ))}
       </ul>
     ) : (
       <p class="vuoto">Ancora niente qui: inizia con «{c.nuovo}».</p>

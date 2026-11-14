@@ -1,11 +1,10 @@
 ---
 import { actions } from 'astro:actions';
 import Icona from '../Icona.astro';
-import { collezioni, nomiCollezioni } from '../../lib/admin/schema';
-import type { NomeCollezione } from '../../lib/modello';
+import { sezioni, type Sezione } from '../../lib/admin/schema';
 
 interface Props {
-  attiva: NomeCollezione;
+  attiva: Sezione;
 }
 
 const { attiva } = Astro.props;
@@ -17,9 +16,9 @@ const { attiva } = Astro.props;
       <img src="/media/logo-ipelle.svg" alt="" width="110" height="31" />
     </a>
     <nav class="barra-nav" aria-label="Sezioni">
-      {nomiCollezioni.map((n) => (
-        <a href={`/admin/${n}/`} aria-current={n === attiva ? 'page' : undefined}>
-          {collezioni[n].titolo}
+      {sezioni.map((s) => (
+        <a href={`/admin/${s.id}/`} aria-current={s.id === attiva ? 'page' : undefined}>
+          {s.titolo}
         </a>
       ))}
     </nav>

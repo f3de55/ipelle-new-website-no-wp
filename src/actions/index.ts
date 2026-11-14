@@ -2,7 +2,7 @@ import { ActionError, defineAction, type ActionAPIContext } from 'astro:actions'
 import { z } from 'astro/zod';
 import { inviaPosta, postaConfigurata } from '../lib/posta';
 import { autenticato, entra, esci, verificaPassword } from '../lib/admin/accesso';
-import { nomiCollezioni } from '../lib/admin/schema';
+import { collezioni } from '../lib/admin/schema';
 import { eliminaVoce, salvaVoce, spostaVoce } from '../lib/admin/salva';
 
 const invii = new Map<string, number[]>();
@@ -17,7 +17,8 @@ function troppiInvii(ip: string) {
   return recenti.length > 5;
 }
 
-const collezione = z.enum(nomiCollezioni as [(typeof nomiCollezioni)[number], ...typeof nomiCollezioni]);
+const nomi = Object.keys(collezioni) as [keyof typeof collezioni, ...(keyof typeof collezioni)[]];
+const collezione = z.enum(nomi);
 
 async function richiediAccesso(contesto: ActionAPIContext) {
   if (!(await autenticato(contesto.session))) throw new ActionError({ code: 'UNAUTHORIZED', message: 'Sessione scaduta: accedi di nuovo.' });

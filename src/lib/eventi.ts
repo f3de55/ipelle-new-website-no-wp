@@ -14,9 +14,12 @@ export const nomiCategoria: Record<Lingua, Record<Categoria, string>> = {
 
 const oggi = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Rome' }).format(new Date());
 
-export const categoria = (e: Evento): Categoria => (e.fine && e.fine < oggi() ? 'archivio' : 'next');
+/** Senza nessuna data l'evento non è né Next né Archivio: compare solo nell'elenco completo. */
+export const senzaData = (e: Evento) => !e.inizio && !e.fine;
 
-export const urlEvento = (e: Evento, lingua: Lingua) => e[lingua] && percorso(categoria(e), lingua, e[lingua]!.slug);
+export const categoria = (e: Evento): Categoria | null => (senzaData(e) ? null : e.fine && e.fine < oggi() ? 'archivio' : 'next');
+
+export const urlEvento = (e: Evento, lingua: Lingua) => e[lingua] && percorso(categoria(e) ?? 'evento', lingua, e[lingua]!.slug);
 
 export const percorsiEvento = (e: Evento) => ({ it: urlEvento(e, 'it'), en: urlEvento(e, 'en') });
 
@@ -31,7 +34,8 @@ export function estratto(html: string, parole = 13) {
   return testo.split(' ').slice(0, parole).join(' ') + '...';
 }
 
-export const perFine = (a: Evento, b: Evento) => (b.fine ?? '').localeCompare(a.fine ?? '');
+/** Prima gli eventi senza data, poi per data di fine decrescente. */
+export const perFine = (a: Evento, b: Evento) => Number(senzaData(b)) - Number(senzaData(a)) || (b.fine ?? '').localeCompare(a.fine ?? '');
 
 export async function eventiPubblicati(lingua: Lingua, filtro?: Categoria) {
   return (await leggi('eventi')).filter((e) => e.pubblicato && e[lingua] && (!filtro || categoria(e) === filtro)).sort(perFine);

@@ -7,13 +7,14 @@ import CampoTesto from '../../../components/admin/CampoTesto.astro';
 import Icona from '../../../components/Icona.astro';
 import { datiLingua, lingue } from '../../../i18n/lingue';
 import { prefissi } from '../../../i18n/rotte';
-import { collezioni, eCollezione, nomeVoce, nomiLingua, valore } from '../../../lib/admin/schema';
+import { collezioni, eCollezione, elencoDi, nomeVoce, nomiLingua, sezioni, valore } from '../../../lib/admin/schema';
 import { leggi } from '../../../lib/contenuti';
 
 const nome = Astro.params.collezione;
 if (!eCollezione(nome)) return Astro.rewrite('/404/');
 const c = collezioni[nome];
-const elenco = `/admin/${nome}/`;
+const elenco = elencoDi(c);
+const sezione = sezioni.find((s) => s.id === c.sezione)!;
 const voce = Astro.params.id === 'nuovo' ? undefined : (await leggi(nome)).find((v) => v.id === Astro.params.id);
 if (Astro.params.id !== 'nuovo' && !voce) return Astro.rewrite('/404/');
 
@@ -27,13 +28,13 @@ const prefisso = (l: (typeof lingue)[number]) => (link[l] ?? prefissi[c.prefisso
 ---
 
 <Admin titolo={titolo}>
-  <Barra attiva={nome} />
+  <Barra attiva={c.sezione} />
   <main class="principale">
     <div class="testa">
       <div>
         <a class="indietro" href={elenco}>
           <Icona nome="indietro" />
-          {c.titolo}
+          {sezione.titolo}
         </a>
         <h1>{titolo}</h1>
       </div>
@@ -105,7 +106,7 @@ const prefisso = (l: (typeof lingue)[number]) => (link[l] ?? prefissi[c.prefisso
         </section>
         <section class="scheda">
           {c.comuni.map((campo) => (
-            <CampoComune campo={campo} valore={valore(voce, campo.nome)} opzioni={opzioni[campo.nome]} />
+            <CampoComune campo={campo} valore={valore(voce, campo.nome) ?? Astro.url.searchParams.get(campo.nome)} opzioni={opzioni[campo.nome]} />
           ))}
         </section>
       </aside>

@@ -1,0 +1,23 @@
+---
+import Icona from '../Icona.astro';
+
+interface Props {
+  messaggio?: string;
+  errore?: string;
+}
+
+const { messaggio, errore } = Astro.props;
+---
+
+{messaggio && (
+  <p class="esito" role="status">
+    <Icona nome="spunta" />
+    {messaggio}
+  </p>
+)}
+{errore && (
+  <p class="esito esito--errore" role="alert">
+    <Icona nome="avviso" />
+    {errore}
+  </p>
+)}

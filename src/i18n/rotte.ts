@@ -19,6 +19,7 @@ export const prefissi = {
   servizio: { it: '/servizio/', en: '/en/service/' },
   prodotto: { it: '/prodotti/', en: '/en/products/' },
   categoria: { it: '/categoria-prodotto/', en: '/en/product-category/' },
+  evento: { it: '/eventi/', en: '/en/events/' },
   next: { it: '/next/', en: '/en/next/' },
   archivio: { it: '/archivio/', en: '/en/archive/' },
 } as const satisfies Record<string, Record<Lingua, string>>;

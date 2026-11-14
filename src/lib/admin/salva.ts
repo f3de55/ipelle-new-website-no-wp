@@ -5,7 +5,7 @@ import { lingue, type Lingua } from '../../i18n/lingue';
 import { leggi, modifica } from '../contenuti';
 import { elaboraImmagine } from '../elaborazione-immagini';
 import type { Immagine } from '../immagini';
-import type { Contenuti, NomeCollezione } from '../modello';
+import type { Contenuti, NomeCollezione, Prodotto } from '../modello';
 import { percorsi } from '../storage';
 import { slugDa } from '../slug';
 import { pulisciHtml } from './html';
@@ -135,11 +135,16 @@ export async function eliminaVoce(nome: NomeCollezione, id: string) {
   if (eliminata) await Promise.all(immaginiDi(nome, eliminata).map(eliminaImmagine));
 }
 
+/** Sposta una voce di un posto; i prodotti si scambiano solo con quelli della stessa categoria. */
 export function spostaVoce(nome: NomeCollezione, id: string, verso: 'su' | 'giu') {
+  const gruppo = (v: Voce) => (nome === 'prodotti' ? (v as Prodotto).categoria : '');
   return modifica(nome, (tutte: Voce[]) => {
     const i = tutte.findIndex((v) => v.id === id);
-    const j = verso === 'su' ? i - 1 : i + 1;
-    if (i < 0 || j < 0 || j >= tutte.length) return;
+    if (i < 0) return;
+    const passo = verso === 'su' ? -1 : 1;
+    let j = i + passo;
+    while (tutte[j] && gruppo(tutte[j]) !== gruppo(tutte[i])) j += passo;
+    if (!tutte[j]) return;
     [tutte[i], tutte[j]] = [tutte[j], tutte[i]];
   });
 }

@@ -24,7 +24,17 @@ export interface CampoTesto {
 
 type Voce = Contenuti[NomeCollezione][number];
 
+/** Voci del menu della dashboard: le categorie prodotto stanno nella sezione Prodotti. */
+export const sezioni = [
+  { id: 'servizi', titolo: 'Servizi' },
+  { id: 'prodotti', titolo: 'Prodotti' },
+  { id: 'eventi', titolo: 'Eventi' },
+] as const;
+export type Sezione = (typeof sezioni)[number]['id'];
+
 export interface Collezione {
+  /** Sezione del menu in cui si gestisce questa collezione. */
+  sezione: Sezione;
   titolo: string;
   singolare: string;
   nuovo: string;
@@ -57,6 +67,7 @@ const IMMAGINE_LARGA = 'Immagine orizzontale, almeno 1920 px di larghezza.';
 
 export const collezioni: Record<NomeCollezione, Collezione> = {
   servizi: {
+    sezione: 'servizi',
     titolo: 'Servizi',
     singolare: 'servizio',
     prefisso: 'servizio',
@@ -84,6 +95,7 @@ export const collezioni: Record<NomeCollezione, Collezione> = {
     url: urlServizio,
   },
   categorie: {
+    sezione: 'prodotti',
     titolo: 'Categorie prodotto',
     singolare: 'categoria',
     prefisso: 'categoria',
@@ -103,6 +115,7 @@ export const collezioni: Record<NomeCollezione, Collezione> = {
     url: urlCategoria,
   },
   prodotti: {
+    sezione: 'prodotti',
     titolo: 'Prodotti',
     singolare: 'prodotto',
     prefisso: 'prodotto',
@@ -133,16 +146,27 @@ export const collezioni: Record<NomeCollezione, Collezione> = {
     url: urlProdotto,
   },
   eventi: {
+    sezione: 'eventi',
     titolo: 'Eventi',
     singolare: 'evento',
-    prefisso: 'next',
+    prefisso: 'evento',
     nuovo: 'Nuovo evento',
     nome: 'titolo',
     ordinabile: false,
     anteprima: 'copertina',
     comuni: [
-      { nome: 'inizio', etichetta: 'Data di inizio', tipo: 'data', aiuto: 'Facoltativa.' },
-      { nome: 'fine', etichetta: 'Data di fine', tipo: 'data', aiuto: 'Il giorno dopo l’evento passa da Next ad Archivio. Senza data resta in Next.' },
+      {
+        nome: 'inizio',
+        etichetta: 'Data di inizio',
+        tipo: 'data',
+        aiuto: 'Facoltativa. Se non scegli nessuna data l’evento resta solo nell’elenco «Tutti» degli eventi, senza essere né Next né Archivio.',
+      },
+      {
+        nome: 'fine',
+        etichetta: 'Data di fine',
+        tipo: 'data',
+        aiuto: 'Il giorno dopo questa data l’evento passa da Next ad Archivio. Con la sola data di inizio resta in Next.',
+      },
       { nome: 'copertina', etichetta: 'Immagine della card', tipo: 'immagine', forma: 'larga' },
       { nome: 'sfondo', etichetta: 'Immagine di sfondo', tipo: 'immagine', forma: 'larga', aiuto: `In alto nella pagina dell’evento. ${IMMAGINE_LARGA}` },
     ],
@@ -154,13 +178,15 @@ export const collezioni: Record<NomeCollezione, Collezione> = {
     ],
     url: urlEvento,
     dettagli: (e: Contenuti['eventi'][number]) =>
-      [e.inizio || e.fine ? [dataBreve(e.inizio), dataBreve(e.fine)].filter(Boolean).join(' – ') : '', nomiCategoria.it[categoriaEvento(e)]]
+      [
+        [dataBreve(e.inizio), dataBreve(e.fine)].filter(Boolean).join(' – ') || 'Senza data',
+        categoriaEvento(e) ? nomiCategoria.it[categoriaEvento(e)!] : 'solo in «Tutti»',
+      ]
         .filter(Boolean)
         .join(' · '),
   },
 };
 
-export const nomiCollezioni = Object.keys(collezioni) as NomeCollezione[];
 export const eCollezione = (nome: string | undefined): nome is NomeCollezione => !!nome && nome in collezioni;
 
 /** Legge `a.b` da un oggetto. */
@@ -169,5 +195,8 @@ export const valore = (oggetto: unknown, percorso: string): unknown =>
 
 export const nomeVoce = (c: Collezione, v: Voce) => String(valore(v.it ?? v.en, c.nome) ?? v.id);
 export const immagineVoce = (c: Collezione, v: Voce) => valore(v, c.anteprima) as Immagine | undefined;
+
+/** Pagina dell'elenco da cui si arriva alla modifica e a cui si torna dopo il salvataggio. */
+export const elencoDi = (c: Collezione) => `/admin/${c.sezione}/`;
 
 export const nomiLingua: Record<Lingua, string> = { it: 'italiano', en: 'inglese' };

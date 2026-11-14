@@ -47,7 +47,12 @@ export async function risolvi(richiesto: string): Promise<Vista | undefined> {
       const voce = trovaSlug(await leggi('categorie'), lingua, cat);
       if (voce) return { tipo: 'categoria', voce, lingua };
     }
-    for (const prefisso of [prefissi.next[lingua], prefissi.archivio[lingua], lingua === 'it' ? '/senza-categoria/' : '/en/senza-categoria/']) {
+    for (const prefisso of [
+      prefissi.next[lingua],
+      prefissi.archivio[lingua],
+      prefissi.evento[lingua],
+      lingua === 'it' ? '/senza-categoria/' : '/en/senza-categoria/',
+    ]) {
       const slug = slugDopo(prefisso);
       if (!slug) continue;
       const voce = trovaSlug(await leggi('eventi'), lingua, slug);

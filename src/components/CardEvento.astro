@@ -18,7 +18,7 @@ const testi = evento[lingua]!;
 const link = urlEvento(evento, lingua);
 ---
 
-<article class="card-evento" data-categoria={categoria(evento)} hidden={nascosto}>
+<article class="card-evento" data-categoria={categoria(evento) ?? ''} hidden={nascosto}>
   <a class="card-evento-immagine" href={link} tabindex="-1" aria-hidden="true">
     <img
       src={url(evento.copertina, 960)}
