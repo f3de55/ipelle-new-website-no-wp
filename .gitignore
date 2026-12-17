@@ -4,7 +4,7 @@ node_modules/
 .env
 .env.*
 !.env.example
-data/
+/data/
 migrazione/
 .DS_Store
 Thumbs.db
