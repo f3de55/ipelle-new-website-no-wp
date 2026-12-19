@@ -8,11 +8,21 @@ if (menu && pulsante && testata) {
   const mobile = matchMedia('(max-width: 1024px)');
   let resto: HTMLElement[] = [];
 
-  // Il pannello parte dal fondo della testata, che si sposta con la barra dei recapiti sopra.
+  // Il pannello parte dal fondo della testata.
   const misura = () => menu.style.setProperty('--menu-alto', `${testata.getBoundingClientRect().bottom}px`);
 
-  const imposta = (aperto: boolean) => {
+  // Il pannello si anima solo quando lo apre o chiude l'utente: passando la soglia dei 1024px
+  // cambia senza transizione, altrimenti comparirebbe e sparirebbe da solo.
+  let animazione = 0;
+  const anima = () => {
+    menu.setAttribute('data-animato', '');
+    clearTimeout(animazione);
+    animazione = window.setTimeout(() => menu.removeAttribute('data-animato'), 300);
+  };
+
+  const imposta = (aperto: boolean, animato = true) => {
     if (aperto === menu.hasAttribute('data-aperto')) return;
+    if (animato) anima();
     if (aperto) misura();
     menu.toggleAttribute('data-aperto', aperto);
     document.documentElement.classList.toggle('menu-aperto', aperto);
@@ -32,8 +42,8 @@ if (menu && pulsante && testata) {
   menu.querySelector('.menu-voci')!.addEventListener('click', (e) => {
     if ((e.target as Element).closest('a')) imposta(false);
   });
-  mobile.addEventListener('change', () => imposta(false));
+  mobile.addEventListener('change', () => imposta(false, false));
   window.addEventListener('resize', () => menu.hasAttribute('data-aperto') && misura());
   // Tornando indietro con la cache del browser la pagina riappare com'era: col menu chiuso.
-  window.addEventListener('pageshow', () => imposta(false));
+  window.addEventListener('pageshow', () => imposta(false, false));
 }

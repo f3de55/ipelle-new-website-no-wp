@@ -225,6 +225,10 @@
     visibility: hidden;
     opacity: 0;
     transform: translateY(-8px);
+  }
+
+  /* Transizione solo quando l'utente apre o chiude (data-animato da menu.ts). */
+  .menu[data-animato] .menu-voci {
     transition:
       opacity 0.25s,
       transform 0.25s,
@@ -352,7 +356,7 @@
 }
 
 @media (max-width: 1024px) and (prefers-reduced-motion: reduce) {
-  .menu-voci {
+  .menu[data-animato] .menu-voci {
     transition: none;
   }
 }
