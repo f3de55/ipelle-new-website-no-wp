@@ -5,10 +5,11 @@ import CardProdotto from '../components/CardProdotto.astro';
 import testi from '../i18n/pagine/prodotti';
 import { briciola, etichetta } from '../i18n/comuni';
 import { seo } from '../i18n/seo';
-import { pagine } from '../i18n/rotte';
+import { pagine, percorso } from '../i18n/rotte';
 import type { Lingua } from '../i18n/lingue';
 import { immaginiPagine } from '../data/immagini-pagine';
 import { pubblicati } from '../lib/contenuti';
+import { nodoElenco } from '../lib/dati-strutturati';
 
 interface Props {
   lingua: Lingua;
@@ -18,15 +19,20 @@ const { lingua } = Astro.props;
 const t = testi[lingua];
 const categorie = await pubblicati('categorie', lingua);
 const briciole = [briciola('home', lingua), { nome: etichetta('prodotti', lingua) }];
+const elenco = nodoElenco(
+  new URL(pagine.prodotti[lingua], Astro.site).href,
+  Astro.site!,
+  categorie.map((c) => ({ nome: c.nome, url: percorso('categoria', lingua, c.slug) })),
+);
 ---
 
-<Base lingua={lingua} seo={seo.prodotti[lingua]} percorsi={pagine.prodotti} tipo="CollectionPage" briciole={briciole}>
+<Base lingua={lingua} seo={seo.prodotti[lingua]} percorsi={pagine.prodotti} tipo="CollectionPage" briciole={briciole} principale={elenco}>
   <Hero sfondo={immaginiPagine['prodotti-hero']} briciole={briciole} titolo={t.titolo} sottotitolo={t.sottotitolo} />
   <section class="sezione prodotti-categorie">
     <div class="contenitore">
       <ul class="griglia-prodotti griglia-prodotti--categorie">
         {categorie.map((c) => (
-          <CardProdotto lingua={lingua} voce={c} tipo="categoria" />
+          <CardProdotto lingua={lingua} voce={c} tipo="categoria" livello={2} />
         ))}
       </ul>
     </div>

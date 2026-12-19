@@ -29,9 +29,9 @@ const link = urlEvento(evento, lingua);
     alt=""
     loading="lazy"
   />
-  <h3>
+  <h2 class="card-evento-nome">
     <a href={link}>{testi.titolo}</a>
-  </h3>
+  </h2>
   <div class="card-evento-info">
     <InfoEvento inizio={evento.inizio} fine={evento.fine} luogo={testi.luogo} />
   </div>

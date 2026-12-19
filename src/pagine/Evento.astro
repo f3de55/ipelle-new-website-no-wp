@@ -31,10 +31,19 @@ const briciole = [
   { nome: e.titolo },
 ];
 const evento =
-  voce.inizio || voce.fine ? [nodoEvento(url, { titolo: e.titolo, luogo: e.luogo, inizio: voce.inizio, fine: voce.fine, descrizione: meta.descrizione })] : [];
+  voce.inizio || voce.fine
+    ? nodoEvento(url, Astro.site!, {
+        titolo: e.titolo,
+        luogo: e.luogo,
+        inizio: voce.inizio,
+        fine: voce.fine,
+        descrizione: meta.descrizione,
+        immagine: meta.ogImmagine,
+      })
+    : undefined;
 ---
 
-<Base lingua={lingua} seo={meta} percorsi={percorsi} briciole={briciole} schema={evento}>
+<Base lingua={lingua} seo={meta} percorsi={percorsi} briciole={briciole} principale={evento}>
   <Hero {sfondo} briciole={briciole} titolo={e.titolo}>
     <InfoEvento inizio={voce.inizio} fine={voce.fine} luogo={e.luogo} />
   </Hero>

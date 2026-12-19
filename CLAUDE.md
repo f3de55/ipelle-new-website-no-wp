@@ -69,7 +69,7 @@ Astro 7, `output: 'server'` con adapter Node, `trailingSlash: 'always'`. Dipende
 - Banner di Servizi (`ritagli-immagini.json`, file `servizi-banner-v8-*`): il bordo destro della foto si prolunga invece di sfumare su uno sfondo più chiaro (prima c'era una giuntura netta).
 - Velo degli hero delle pagine interne: nero da sinistra, pieno dietro al testo (`--velo`) e sfumato fino a trasparente a destra; sotto i 768px uniforme. La home ha il suo.
 - Pulsanti tondi a freccia (card prodotto, lente della foto, «Mostra altri eventi») gialli con icona nera, hover `--giallo-scuro`: l'utente non li vuole neri.
-- CTA (`Cta.astro`): direttamente sulla fascia nera, niente pannello né telefono (l'utente li trovava «da AI»): due colonne uguali, la domanda (`--h2`) a sinistra, a destra testo e pulsante giallo subito sotto, centrati in altezza sul titolo; impilata sotto i 1024px.
+- CTA (`Cta.astro`): direttamente sulla fascia nera, niente pannello né telefono (l'utente li trovava «da AI»): due colonne uguali, la domanda (`--h2`) a sinistra, a destra testo e pulsante giallo subito sotto, centrati in altezza sul titolo; impilata sotto i 1024px. Su mobile il pulsante resta largo quanto il testo (l'utente non lo vuole a tutta larghezza).
 - Briciole su una riga, mai oltre lo schermo: Home e la sezione restano intere (`data-fissa`), il resto si accorcia con i tre puntini (prima le voci intermedie, poi la pagina corrente; fattori di `flex-shrink` ≥ 1, minimi in `cqi`). Su mobile la categoria di un prodotto (voce intermedia lunga, `data-intermedia`) diventa «…».
 - Footer: tre blocchi fratelli (marchio, Link utili, Informativa) equidistanti con `space-between`; sotto i 900px marchio sopra e i due elenchi sotto, con 56px in orizzontale e in verticale; sotto i 550px in colonna (48px). Marchio compatto: logo 220px, ragione sociale, indirizzo su una riga con link a Maps, REA e codice fiscale piccoli. Spazio sopra e sotto più raccolto delle sezioni (`--spazio-piede`: 64/56/48px); 16px tra indirizzo e dati societari.
 - Contatti, card «Dove siamo»: tutta la card è un unico link a Google Maps (come le card dei recapiti); il segnaposto di `MappaSede.astro` è decorativo.
@@ -78,9 +78,11 @@ Astro 7, `output: 'server'` con adapter Node, `trailingSlash: 'always'`. Dipende
 
 ### SEO e GEO
 
+- Hero: titolo con la parola chiave e sottotitolo di una frase breve (entro ~90 caratteri, due righe su mobile), sullo slogan del sito ufficiale («Le radici della precisione», «Soluzioni intelligenti per ogni sfida»…). Il dettaglio va nella descrizione SEO e nel testo della pagina, non nell'hero: l'utente li vuole corti.
 - Meta delle pagine statiche in `src/i18n/seo.ts`: titoli «… | I.Pelle²» entro 60 caratteri, descrizioni di frasi intere entro 160.
 - Voci della dashboard (`src/lib/seo.ts`, `seoVoce`): il marchio si aggiunge da solo al titolo SEO; senza descrizione SEO si usano le prime frasi del testo (`riassunto`).
-- Dati strutturati JSON-LD in `src/lib/dati-strutturati.ts`, montati da `Base.astro` in un unico `@graph`: azienda (`ProfessionalService`), sito, pagina (prop `tipo`), `BreadcrumbList` (prop `briciole`, le stesse dell'Hero) e nodi propri via prop `schema` (FAQ in home, `Service`, `Product`, `Event`; i prodotti senza prezzo né disponibilità, perché non si vendono online). Non nelle pagine `noindex`.
+- Dati strutturati JSON-LD in `src/lib/dati-strutturati.ts`, montati da `Base.astro` in un unico `@graph`: azienda (`ProfessionalService`), sito, pagina (prop `tipo`), `BreadcrumbList` (prop `briciole`, le stesse dell'Hero), il contenuto principale via prop `principale` (diventa `mainEntity` della pagina: `Service`, `Product`, `Event` con I.Pelle² come `attendee`, `ItemList` delle voci in Servizi, Prodotti e Categoria) e altri nodi via prop `schema` (`FAQPage` in home, parte della pagina). I prodotti sono senza prezzo né disponibilità, perché non si vendono online. Non nelle pagine `noindex`.
+- Titoli in ordine (h1 → h2 → h3): le card hanno h2 quando stanno subito sotto l'h1 (Servizi, Prodotti, Categoria, Eventi; prop `livello`) e h3 sotto il titolo di una sezione (home). Le domande delle FAQ sono h3 dentro il `summary`.
 - Chi è l'azienda, in poche frasi fattuali: `azienda` in `src/i18n/comuni.ts`, usata da JSON-LD e da `src/pages/llms.txt.ts` (`/llms.txt` per gli assistenti AI).
 
 ### Contatti

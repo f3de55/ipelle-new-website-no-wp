@@ -12,7 +12,7 @@ const { voci } = Astro.props;
   {voci.map(({ domanda, risposta }) => (
     <details class="faq-voce">
       <summary>
-        <span>{domanda}</span>
+        <h3 class="faq-domanda">{domanda}</h3>
         <Icona nome="triangolo" />
       </summary>
       <div class="faq-risposta testo testo--compatto" set:html={risposta} />

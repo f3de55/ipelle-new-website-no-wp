@@ -5,6 +5,8 @@ import CardProdotto from '../components/CardProdotto.astro';
 import { briciola } from '../i18n/comuni';
 import type { Lingua } from '../i18n/lingue';
 import { percorsiDi, pubblicati, traduci, urlCategoria } from '../lib/contenuti';
+import { nodoElenco } from '../lib/dati-strutturati';
+import { percorso } from '../i18n/rotte';
 import type { Categoria } from '../lib/modello';
 import { seoVoce } from '../lib/seo';
 import { sfondoDi } from '../lib/sfondo';
@@ -19,15 +21,20 @@ const sfondo = sfondoDi(voce);
 const c = traduci(voce, lingua)!;
 const prodotti = (await pubblicati('prodotti', lingua)).filter((p) => p.categoria === voce.id);
 const briciole = [briciola('home', lingua), briciola('prodotti', lingua), { nome: c.nome }];
+const elenco = nodoElenco(
+  new URL(urlCategoria(voce, lingua)!, Astro.site).href,
+  Astro.site!,
+  prodotti.map((p) => ({ nome: p.nome, url: percorso('prodotto', lingua, p.slug) })),
+);
 ---
 
-<Base lingua={lingua} seo={seoVoce(c, sfondo)} percorsi={percorsiDi(voce, urlCategoria)} tipo="CollectionPage" briciole={briciole}>
+<Base lingua={lingua} seo={seoVoce(c, sfondo)} percorsi={percorsiDi(voce, urlCategoria)} tipo="CollectionPage" briciole={briciole} principale={elenco}>
   <Hero {sfondo} briciole={briciole} titolo={c.titolo || c.seo?.titolo || c.nome} sottotitolo={c.sottotitolo} />
   <section class="sezione sezione--chiara categoria-prodotti">
     <div class="contenitore">
       <ul class="griglia-prodotti griglia-prodotti--categoria">
         {prodotti.map((p) => (
-          <CardProdotto lingua={lingua} voce={p} tipo="prodotto" />
+          <CardProdotto lingua={lingua} voce={p} tipo="prodotto" livello={2} />
         ))}
       </ul>
     </div>

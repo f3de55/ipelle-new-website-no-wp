@@ -1,7 +1,7 @@
 export default {
   it: {
     titolo: 'Chi siamo',
-    sottotitolo: 'Fondata da Christian e Giada Pellegrino, I.Pelle² è una realtà familiare di Rho, alle porte di Milano, con un’ambizione internazionale.',
+    sottotitolo: 'Fondata da Christian e Giada Pellegrino: realtà familiare con ambizione internazionale.',
     storiaEtichetta: 'La nostra storia',
     storiaTitolo: 'La nostra storia: da realtà familiare a partner internazionale',
     storiaTesto:
@@ -22,7 +22,7 @@ export default {
   },
   en: {
     titolo: 'About us',
-    sottotitolo: 'Founded by Christian and Giada Pellegrino, I.Pelle² is a family business from Rho, just outside Milan, with an international ambition.',
+    sottotitolo: 'Founded by Christian and Giada Pellegrino: a family business with international ambition.',
     storiaEtichetta: 'Our story',
     storiaTitolo: 'Our story: from a family business to an international partner',
     storiaTesto:

@@ -1,12 +1,10 @@
 export default {
   it: {
     titolo: 'Prodotti per l’industria',
-    sottotitolo:
-      'Sistemi di sanificazione, meccanica specializzata, interruttori, elettronica e apparati ventilanti: soluzioni per l’industria all’insegna di qualità e precisione.',
+    sottotitolo: 'Qualità, funzionalità, precisione: componenti e sistemi per l’industria.',
   },
   en: {
     titolo: 'Products for industry',
-    sottotitolo:
-      'Sanitization systems, specialized mechanics, switches, electronics and ventilation systems: industrial solutions built on quality and precision.',
+    sottotitolo: 'Quality, functionality, precision: components and systems for industry.',
   },
 };

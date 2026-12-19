@@ -10,9 +10,12 @@ interface Props {
   lingua: Lingua;
   voce: Tradotto<Prodotto> | Tradotto<Categoria>;
   tipo: 'prodotto' | 'categoria';
+  /** h2 quando la card sta subito sotto l'h1 della pagina, h3 sotto il titolo di una sezione. */
+  livello?: 2 | 3;
 }
 
-const { lingua, voce, tipo } = Astro.props;
+const { lingua, voce, tipo, livello = 3 } = Astro.props;
+const Titolo = livello === 2 ? 'h2' : 'h3';
 const t = comuni[lingua];
 const href = percorso(tipo, lingua, voce.slug);
 ---
@@ -28,11 +31,11 @@ const href = percorso(tipo, lingua, voce.slug);
     intera="(max-width: 550px)"
   />
   <div class="card-prodotto-testo">
-    <h3>
+    <Titolo class="card-prodotto-nome">
       <a href={href} aria-label={tipo === 'categoria' ? t.visitaCategoria(voce.nome) : t.leggiDiPiuSu(voce.nome)}>
         {voce.nome}
       </a>
-    </h3>
+    </Titolo>
     <span class="card-prodotto-freccia" aria-hidden="true">
       <Icona nome="angle-right" />
     </span>

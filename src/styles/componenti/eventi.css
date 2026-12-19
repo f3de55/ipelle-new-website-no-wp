@@ -58,18 +58,18 @@
 }
 
 /* Spazi come padding, non come gap: senza date né luogo la riga vuota non lascia buchi. */
-.card-evento h3,
+.card-evento-nome,
 .card-evento .info-evento,
 .card-evento-estratto,
 .card-evento-azione {
   padding-top: 20px;
 }
 
-.card-evento h3 {
+.card-evento-nome {
   font-size: var(--h4);
 }
 
-.card-evento h3 a {
+.card-evento-nome a {
   color: var(--nero);
 }
 

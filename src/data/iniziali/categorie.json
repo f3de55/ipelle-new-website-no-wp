@@ -17,7 +17,7 @@
     "it": {
       "slug": "01-sistemi-sanificazione",
       "nome": "Sistemi di sanificazione",
-      "sottotitolo": "Dispositivi che sanificano aria e superfici senza sostanze chimiche, per l’industria alimentare e gli ambienti di vita e di lavoro.",
+      "sottotitolo": "Aria e superfici sanificate senza sostanze chimiche.",
       "seo": {
         "titolo": "Sistemi di sanificazione per aria e superfici",
         "descrizione": "Dispositivi che sanificano aria e superfici senza sostanze chimiche, per l’industria alimentare e per gli ambienti di vita e di lavoro."
@@ -26,7 +26,7 @@
     "en": {
       "slug": "01-sanitization-systems",
       "nome": "Sanitization systems",
-      "sottotitolo": "Devices that sanitize air and surfaces without chemicals, for the food industry and for living and working spaces.",
+      "sottotitolo": "Air and surfaces sanitized without chemicals.",
       "seo": {
         "titolo": "Air and surface sanitization systems",
         "descrizione": "Devices that sanitize air and surfaces without chemicals, for the food industry and for living and working spaces."
@@ -51,7 +51,7 @@
     "it": {
       "slug": "02-meccanica-specializzata",
       "nome": "Meccanica specializzata",
-      "sottotitolo": "Ingranaggi, componenti e sistemi meccanici ad alte prestazioni, progettati per le applicazioni industriali di precisione.",
+      "sottotitolo": "Ingranaggi e componenti meccanici per applicazioni di precisione.",
       "seo": {
         "titolo": "Meccanica specializzata per l’industria",
         "descrizione": "Ingranaggi, componenti e sistemi meccanici ad alte prestazioni, progettati per le applicazioni industriali di precisione."
@@ -60,7 +60,7 @@
     "en": {
       "slug": "02-specialized-mechanics",
       "nome": "Specialized mechanics",
-      "sottotitolo": "High-performance gears, components and mechanical systems designed for precision industrial applications.",
+      "sottotitolo": "Gears and mechanical components for precision applications.",
       "seo": {
         "titolo": "Specialized mechanics for industry",
         "descrizione": "High-performance gears, components and mechanical systems designed for precision industrial applications."
@@ -85,7 +85,7 @@
     "it": {
       "slug": "03-interruttori",
       "nome": "Interruttori",
-      "sottotitolo": "Interruttori e micro switch affidabili, progettati per garantire sicurezza, precisione e lunga durata nelle applicazioni industriali.",
+      "sottotitolo": "Affidabili, sicuri e precisi: interruttori e micro switch industriali.",
       "seo": {
         "titolo": "Interruttori industriali",
         "descrizione": "Interruttori e micro switch affidabili, progettati per garantire sicurezza, precisione e lunga durata nelle applicazioni industriali."
@@ -94,7 +94,7 @@
     "en": {
       "slug": "03-switches",
       "nome": "Switches",
-      "sottotitolo": "Reliable switches and microswitches, designed to ensure safety, precision and long service life in industrial applications.",
+      "sottotitolo": "Reliable, safe and precise: industrial switches and microswitches.",
       "seo": {
         "titolo": "Industrial switches",
         "descrizione": "Reliable switches and microswitches, designed to ensure safety, precision and long service life in industrial applications."
@@ -119,7 +119,7 @@
     "it": {
       "slug": "04-elettronica",
       "nome": "Elettronica",
-      "sottotitolo": "Soluzioni elettroniche per apparati industriali, pensate per controllo, precisione e integrazione con il resto del prodotto.",
+      "sottotitolo": "Controllo, precisione, integrazione: elettronica per apparati industriali.",
       "seo": {
         "titolo": "Elettronica per apparati industriali",
         "descrizione": "Soluzioni elettroniche per apparati industriali, pensate per controllo, precisione e integrazione con il resto del prodotto."
@@ -128,7 +128,7 @@
     "en": {
       "slug": "04-electronics",
       "nome": "Electronics",
-      "sottotitolo": "Electronic solutions for industrial equipment, built for control, precision and integration with the rest of the product.",
+      "sottotitolo": "Control, precision, integration: electronics for industrial equipment.",
       "seo": {
         "titolo": "Electronics for industrial equipment",
         "descrizione": "Electronic solutions for industrial equipment, built for control, precision and integration with the rest of the product."
@@ -153,7 +153,7 @@
     "it": {
       "slug": "05-apparati-ventilanti",
       "nome": "Apparati ventilanti",
-      "sottotitolo": "Ventilatori tangenziali, assiali e centrifughi ad alta efficienza e bassa rumorosità, per ventilare impianti e raffreddare macchinari.",
+      "sottotitolo": "Ventilatori tangenziali, assiali e centrifughi, efficienti e silenziosi.",
       "seo": {
         "titolo": "Apparati ventilanti per l’industria",
         "descrizione": "Ventilatori tangenziali, assiali e centrifughi ad alta efficienza e bassa rumorosità, per la ventilazione di impianti e il raffreddamento di macchinari."
@@ -162,7 +162,7 @@
     "en": {
       "slug": "05-ventilation-systems",
       "nome": "Ventilation systems",
-      "sottotitolo": "High-efficiency, low-noise tangential, axial and centrifugal fans to ventilate plants and cool machinery.",
+      "sottotitolo": "Efficient, quiet tangential, axial and centrifugal fans.",
       "seo": {
         "titolo": "Ventilation systems for industry",
         "descrizione": "High-efficiency, low-noise tangential, axial and centrifugal fans for plant ventilation and machinery cooling."

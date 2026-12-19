@@ -18,11 +18,13 @@ interface Props {
   tipo?: TipoPagina;
   /** Le stesse briciole mostrate nella pagina: diventano BreadcrumbList. */
   briciole?: Briciola[];
-  /** Nodi JSON-LD propri della pagina (servizio, FAQ, evento). */
+  /** Contenuto principale della pagina (servizio, prodotto, evento, elenco): diventa il suo `mainEntity`. */
+  principale?: Nodo;
+  /** Altri nodi JSON-LD della pagina (FAQ). */
   schema?: Nodo[];
 }
 
-const { lingua, seo, percorsi, tipo = 'WebPage', briciole, schema = [] } = Astro.props;
+const { lingua, seo, percorsi, tipo = 'WebPage', briciole, principale, schema = [] } = Astro.props;
 const sito = Astro.site!;
 const assoluto = (p: string) => new URL(p, sito).href;
 const canonico = assoluto(percorsi[lingua] ?? Astro.url.pathname);
@@ -33,8 +35,9 @@ const servizi = (await pubblicati('servizi', lingua)).map((s) => ({ nome: s.nome
 const grafo: Nodo[] = [
   nodoAzienda(sito, lingua, servizi),
   nodoSito(sito, lingua),
-  nodoPagina(sito, lingua, { url: canonico, titolo: seo.titolo, descrizione: seo.descrizione, tipo, immagine, briciole: !!briciole }),
+  nodoPagina(sito, lingua, { url: canonico, titolo: seo.titolo, descrizione: seo.descrizione, tipo, immagine, briciole: !!briciole, principale }),
   ...(briciole ? [nodoBriciole(canonico, briciole, sito)] : []),
+  ...(principale ? [principale] : []),
   ...schema,
 ];
 ---

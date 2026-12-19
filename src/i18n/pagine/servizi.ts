@@ -1,8 +1,7 @@
 export default {
   it: {
     titolo: 'Servizi B2B per l’industria',
-    sottotitolo:
-      'Engineering, prototipazione, procurement, marketing, vendite e business development: competenze tecniche e soluzioni su misura per far crescere la tua azienda.',
+    sottotitolo: 'Soluzioni intelligenti per ogni sfida: un solo partner dall’idea al mercato.',
     tecnologieTitolo: 'Tecnologie di riferimento',
     tecnologieTesto:
       '<p>Anni di progetti in settori diversi ci hanno dato una <strong>conoscenza</strong> concreta dei <strong>processi produttivi</strong> e delle loro applicazioni.</p>',
@@ -14,8 +13,7 @@ export default {
   },
   en: {
     titolo: 'B2B services for industry',
-    sottotitolo:
-      'Engineering, prototyping, procurement, marketing, sales and business development: technical expertise and tailor-made solutions to grow your company.',
+    sottotitolo: 'Smart solutions for every challenge: one partner from idea to market.',
     tecnologieTitolo: 'Reference technologies',
     tecnologieTesto:
       '<p>Years of projects across different industries have given us hands-on <strong>knowledge</strong> of <strong>production processes</strong> and their applications.</p>',

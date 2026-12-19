@@ -31,7 +31,7 @@ const url = new URL(urlProdotto(voce, lingua)!, Astro.site).href;
 const prodotto = nodoProdotto(url, Astro.site!, { nome: p.nome, descrizione: seo.descrizione, categoria: categoria?.nome, immagine: voce.immagine });
 ---
 
-<Base lingua={lingua} seo={seo} percorsi={percorsiDi(voce, urlProdotto)} tipo="ItemPage" briciole={briciole} schema={[prodotto]}>
+<Base lingua={lingua} seo={seo} percorsi={percorsiDi(voce, urlProdotto)} tipo="ItemPage" briciole={briciole} principale={prodotto}>
   <section class="sezione prodotto">
     <div class="contenitore prodotto-briciole">
       <Briciole voci={briciole} />

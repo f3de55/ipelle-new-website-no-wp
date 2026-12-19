@@ -17,11 +17,11 @@
   color: var(--nero);
 }
 
-.card-servizio h3 {
+.card-servizio-nome {
   font-size: var(--h3);
 }
 
-.card-servizio h3 a {
+.card-servizio-nome a {
   color: var(--nero);
 }
 
@@ -34,21 +34,21 @@
 }
 
 /* Card cliccabili per intero: il link del titolo copre tutta la card. */
-.card-servizio h3 a::after,
-.card-evento h3 a::after {
+.card-servizio-nome a::after,
+.card-evento-nome a::after {
   content: '';
   position: absolute;
   inset: 0;
   border-radius: var(--raggio-card);
 }
 
-.card-servizio h3 a:focus-visible,
-.card-evento h3 a:focus-visible {
+.card-servizio-nome a:focus-visible,
+.card-evento-nome a:focus-visible {
   outline: none;
 }
 
-.card-servizio:has(h3 a:focus-visible),
-.card-evento:has(h3 a:focus-visible) {
+.card-servizio:has(.card-servizio-nome a:focus-visible),
+.card-evento:has(.card-evento-nome a:focus-visible) {
   outline: 2px solid var(--viola);
   outline-offset: 3px;
 }
@@ -97,7 +97,7 @@
   padding: 20px 22px;
 }
 
-.card-prodotto h3 {
+.card-prodotto-nome {
   color: var(--nero);
   font-size: 26px;
   line-height: 1.25;
@@ -105,21 +105,21 @@
   text-wrap: balance;
 }
 
-.card-prodotto h3 a {
+.card-prodotto-nome a {
   color: inherit;
 }
 
-.card-prodotto h3 a::after {
+.card-prodotto-nome a::after {
   content: '';
   position: absolute;
   inset: 0;
 }
 
-.card-prodotto h3 a:focus-visible {
+.card-prodotto-nome a:focus-visible {
   outline: none;
 }
 
-.card-prodotto:has(h3 a:focus-visible) {
+.card-prodotto:has(.card-prodotto-nome a:focus-visible) {
   outline: 2px solid var(--viola);
   outline-offset: 3px;
 }
@@ -161,7 +161,7 @@
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .card-prodotto h3 {
+  .card-prodotto-nome {
     font-size: 23px;
   }
 }

@@ -8,10 +8,11 @@ import Cta from '../components/Cta.astro';
 import testi from '../i18n/pagine/servizi';
 import { briciola, etichetta } from '../i18n/comuni';
 import { seo } from '../i18n/seo';
-import { pagine } from '../i18n/rotte';
+import { pagine, percorso } from '../i18n/rotte';
 import type { Lingua } from '../i18n/lingue';
 import { immaginiPagine } from '../data/immagini-pagine';
 import { pubblicati } from '../lib/contenuti';
+import { nodoElenco } from '../lib/dati-strutturati';
 
 interface Props {
   lingua: Lingua;
@@ -21,6 +22,11 @@ const { lingua } = Astro.props;
 const t = testi[lingua];
 const servizi = await pubblicati('servizi', lingua);
 const briciole = [briciola('home', lingua), { nome: etichetta('servizi', lingua) }];
+const elenco = nodoElenco(
+  new URL(pagine.servizi[lingua], Astro.site).href,
+  Astro.site!,
+  servizi.map((s) => ({ nome: s.nome, url: percorso('servizio', lingua, s.slug) })),
+);
 const immaginiTecnologie = [
   immaginiPagine['tecnologia-sistemi-elettrici'],
   immaginiPagine['tecnologia-stampi-a-passo'],
@@ -28,14 +34,14 @@ const immaginiTecnologie = [
 ];
 ---
 
-<Base lingua={lingua} seo={seo.servizi[lingua]} percorsi={pagine.servizi} tipo="CollectionPage" briciole={briciole}>
+<Base lingua={lingua} seo={seo.servizi[lingua]} percorsi={pagine.servizi} tipo="CollectionPage" briciole={briciole} principale={elenco}>
   <Hero sfondo={immaginiPagine['servizi-hero']} briciole={briciole} titolo={t.titolo} sottotitolo={t.sottotitolo} />
 
   <section class="sezione sezione--chiara servizi-elenco">
     <div class="contenitore">
       <div class="griglia-servizi">
         {servizi.map((s) => (
-          <CardServizio lingua={lingua} servizio={s} />
+          <CardServizio lingua={lingua} servizio={s} livello={2} />
         ))}
       </div>
     </div>

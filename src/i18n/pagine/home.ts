@@ -1,8 +1,7 @@
 export default {
   it: {
     heroTitolo: 'Il tuo partner affidabile per servizi tecnici, marketing e commerciali',
-    heroSottotitolo:
-      'Uniamo 30 anni di esperienza industriale a strategie progettuali e commerciali innovative, per far crescere le aziende sui mercati nazionali e internazionali.',
+    heroSottotitolo: '30 anni di esperienza industriale per far crescere la tua azienda.',
     heroBottone: 'Scopri i nostri servizi',
     punti: [
       {
@@ -72,8 +71,7 @@ export default {
   },
   en: {
     heroTitolo: 'Your reliable partner for technical, marketing and sales services',
-    heroSottotitolo:
-      'We combine 30 years of industrial experience with innovative design and sales strategies, helping companies grow in national and international markets.',
+    heroSottotitolo: '30 years of industrial experience to grow your business.',
     heroBottone: 'DISCOVER OUR SERVICES',
     punti: [
       {

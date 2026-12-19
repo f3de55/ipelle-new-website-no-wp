@@ -30,7 +30,7 @@ const { 'home-hero': hero, 'home-chi-siamo': foto } = immaginiPagine;
 const ritagliHero = variantiRitaglio(hero, 'home');
 ---
 
-<Base lingua={lingua} seo={seo.home[lingua]} percorsi={pagine.home} schema={[nodoFaq(new URL(pagine.home[lingua], Astro.site).href, t.faq)]}>
+<Base lingua={lingua} seo={seo.home[lingua]} percorsi={pagine.home} schema={[nodoFaq(new URL(pagine.home[lingua], Astro.site).href, lingua, t.faq)]}>
   <Fragment slot="head">
     {ritagliHero.map((variante) => (
       <link rel="preload" as="image" type="image/webp" media={variante.media} imagesrcset={srcsetRitaglio(variante)} imagesizes="100vw" fetchpriority="high" />

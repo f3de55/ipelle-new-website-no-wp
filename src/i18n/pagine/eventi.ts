@@ -3,15 +3,15 @@ export default {
     hero: {
       tutti: {
         titolo: 'Fiere ed eventi di settore',
-        sottotitolo: 'Le fiere internazionali in cui incontrarci: HVAC e refrigerazione, automazione, elettrotecnica, food equipment ed energia.',
+        sottotitolo: 'Presenti sempre e ovunque: le fiere internazionali dove incontrarci.',
       },
       next: {
         titolo: 'Prossime fiere ed eventi',
-        sottotitolo: 'Le fiere di settore a cui parteciperemo, con date e luoghi: scrivici per fissare un incontro con il nostro team.',
+        sottotitolo: 'Le prossime fiere a cui parteciperemo: fissa un incontro con noi.',
       },
       archivio: {
         titolo: 'Archivio fiere ed eventi',
-        sottotitolo: 'Le fiere e gli eventi di settore a cui abbiamo partecipato in Italia e in Europa, incontrando aziende e partner.',
+        sottotitolo: 'Le fiere di settore a cui abbiamo partecipato in Italia e in Europa.',
       },
     },
     filtri: 'Filtra gli eventi',
@@ -23,16 +23,15 @@ export default {
     hero: {
       tutti: {
         titolo: 'Trade fairs and industry events',
-        sottotitolo:
-          'The international trade fairs where you can meet us: HVAC and refrigeration, automation, electrical engineering, food equipment and energy.',
+        sottotitolo: 'Always there: the international trade fairs where you can meet us.',
       },
       next: {
         titolo: 'Upcoming trade fairs and events',
-        sottotitolo: 'The industry trade fairs we will attend, with dates and venues: write to us to arrange a meeting with our team.',
+        sottotitolo: 'The upcoming trade fairs we will attend: book a meeting with us.',
       },
       archivio: {
         titolo: 'Past trade fairs and events',
-        sottotitolo: 'The industry trade fairs and events we have attended in Italy and across Europe, meeting companies and partners.',
+        sottotitolo: 'The industry trade fairs we have attended in Italy and across Europe.',
       },
     },
     filtri: 'Filter events',

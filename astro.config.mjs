@@ -28,7 +28,6 @@ export default defineConfig({
     // Due immagini da 20 MB più i testi.
     actionBodySizeLimit: 45 * 1024 * 1024,
     allowedDomains: [
-      { hostname: '**.up.railway.app', protocol: 'https' },
       { hostname: 'ipelle.eu', protocol: 'https' },
       { hostname: 'www.ipelle.eu', protocol: 'https' },
       // Anteprima pubblica tramite Cloudflare Quick Tunnel.

@@ -19,6 +19,12 @@
   cursor: pointer;
 }
 
+/* La domanda è un titolo vero (h3 sotto l'h2 della sezione) per Google e gli assistenti AI,
+   ma ha l'aspetto del summary. */
+.faq-domanda {
+  font: inherit;
+}
+
 .faq-voce summary::-webkit-details-marker {
   display: none;
 }

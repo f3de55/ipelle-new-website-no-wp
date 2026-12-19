@@ -61,9 +61,14 @@
 }
 
 @media (max-width: 550px) {
+  /* Il pulsante resta largo quanto il suo testo, come gli altri del sito. */
   .cta-azione {
-    align-items: stretch;
     gap: 24px;
+  }
+
+  .cta-bottone {
+    padding: 16px 28px;
+    font-size: 16px;
   }
 }
 
