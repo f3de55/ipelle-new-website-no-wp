@@ -1,4 +1,6 @@
-export default {
+import { traduzioni } from '../lingue';
+
+export default traduzioni({
   it: {
     hero: {
       tutti: {
@@ -39,4 +41,4 @@ export default {
     conto: { di: 'of', eventi: 'events' },
     vuoto: { next: 'There are no events in Next.', archivio: 'There are no events in Archive.' },
   },
-};
+});

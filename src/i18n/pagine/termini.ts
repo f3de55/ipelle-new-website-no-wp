@@ -1,4 +1,6 @@
-export default {
+import { traduzioni } from '../lingue';
+
+export default traduzioni({
   it: {
     titolo: 'I nostri termini e condizioni',
     sottotitolo: 'Le condizioni d’uso del nostro sito e i tuoi diritti come utente.',
@@ -13,4 +15,4 @@ export default {
       '<ol><li><strong>Introduction</strong><br>The iPelle.eu website is an informational website that also showcases products. Access to and use of the website are governed by these Terms and Conditions.</li><li><strong>Nature of the Service</strong><br>The website serves a purely informational purpose and displays available products but does not conduct online sales. Product information is provided for informational purposes only and does not constitute an offer for sale.<br>Users who are interested may contact the company for further details.</li><li><strong>Intellectual Property</strong><br>All website content (texts, images, logos) is the property of Ipelle S.r.l.s and may not be reproduced without authorization.</li><li><strong>Limitation of Liability</strong><br>Ipelle S.r.l.s does not guarantee that product information is always up to date, accurate, or free of errors. The company reserves the right to modify such information without prior notice and is not responsible for any damages resulting from reliance on the information available on the website.</li><li><strong>Third-Party Links</strong><br>The website may contain links to other websites. Ipelle S.r.l.s is not responsible for the content of such external sites.</li><li><strong>Changes to the Terms</strong><br>The company reserves the right to modify these Terms and Conditions at any time. Users are encouraged to review them periodically.</li></ol>',
     chiusura: '<p>For further information, contact us at <a href="mailto:pellegrino@ipelle.eu">pellegrino@ipelle.eu</a>.</p>',
   },
-};
+});

@@ -47,6 +47,33 @@ const grafo: Nodo[] = [
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!--
+      iubenda prima di ogni altro script, come chiede la sua guida: imposta il Google Consent Mode v2
+      («negato» finché il visitatore non sceglie) prima che parta il tag Google, e il blocco automatico
+      vede gli script che seguono.
+    -->
+    <script is:inline>
+      window._iub = window._iub || [];
+      // Banner nella lingua della pagina, se la lingua è attiva nel pannello iubenda (altrimenti resta in italiano).
+      _iub.csConfiguration = { lang: document.documentElement.lang.slice(0, 2) };
+      // Fuori da ipelle.eu (tunnel, anteprime) iubenda scriverebbe il consenso su un dominio
+      // padre che il browser rifiuta (es. trycloudflare.com): lo salviamo sull'host esatto.
+      if (!/(^|\.)ipelle\.eu$/.test(location.hostname)) {
+        _iub.csConfiguration.localConsentDomain = location.hostname;
+        _iub.csConfiguration.localConsentDomainExact = true;
+      }
+    </script>
+    <script is:inline src="https://embeds.iubenda.com/widgets/1aed0c7c-6a02-4c02-bc5a-06114d4860a4.js"></script>
+    <script is:inline src="https://www.googletagmanager.com/gtag/js?id=GT-MBH9XQ72" async></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag('set', 'linker', { domains: ['www.ipelle.eu'] });
+      gtag('js', new Date());
+      gtag('config', 'GT-MBH9XQ72');
+    </script>
     <title>{seo.titolo}</title>
     {seo.descrizione && <meta name="description" content={seo.descrizione} />}
     <meta name="robots" content={seo.robots ?? 'follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large'} />
@@ -73,25 +100,6 @@ const grafo: Nodo[] = [
     <link rel="apple-touch-icon" href="/media/favicon-192.png" />
     <link rel="preload" href="/fonts/lato-400-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/tilt-warp-400-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <script is:inline src="https://www.googletagmanager.com/gtag/js?id=GT-MBH9XQ72" async></script>
-    <script is:inline>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag('set', 'linker', { domains: ['www.ipelle.eu'] });
-      gtag('js', new Date());
-      gtag('config', 'GT-MBH9XQ72');
-    </script>
-    <script is:inline>
-      // Fuori da ipelle.eu (tunnel, anteprime) iubenda scriverebbe il consenso su un dominio
-      // padre che il browser rifiuta (es. trycloudflare.com): lo salviamo sull'host esatto.
-      if (!/(^|\.)ipelle\.eu$/.test(location.hostname)) {
-        window._iub = window._iub || [];
-        _iub.csConfiguration = { localConsentDomain: location.hostname, localConsentDomainExact: true };
-      }
-    </script>
-    <script is:inline src="https://embeds.iubenda.com/widgets/1aed0c7c-6a02-4c02-bc5a-06114d4860a4.js"></script>
     {indicizzabile && <script is:inline type="application/ld+json" set:html={jsonLd(grafo)} />}
     <slot name="head" />
   </head>

@@ -1,4 +1,4 @@
-import type { Lingua } from './lingue';
+import { traduzioni, type Lingua } from './lingue';
 import { pagine, type Pagina } from './rotte';
 
 export const menu: { pagina: Pagina; etichetta: Record<Lingua, string> }[] = [
@@ -79,9 +79,10 @@ export const azienda = {
   },
 } as const;
 
-export const comuni = {
+export const comuni = traduzioni({
   it: {
     saltaAlContenuto: 'Vai al contenuto',
+    recapiti: 'Recapiti',
     ufficio: 'Ufficio:',
     mobile: 'Mobile',
     apriMenu: 'Apri il menu',
@@ -104,9 +105,16 @@ export const comuni = {
     successiva: 'Successiva',
     apriGalleria: 'Visualizza la galleria di immagini a schermo intero',
     chiudi: 'Chiudi (Esc)',
+    cta: {
+      titolo: 'Pronto a far crescere il tuo business?',
+      testo:
+        '<p>Vuoi raggiungere <strong>nuovi traguardi</strong>? Scopri come possiamo aiutarti a <strong>crescere e ad affrontare</strong> le sfide del mercato.</p>',
+      bottone: 'CONTATTACI',
+    },
   },
   en: {
     saltaAlContenuto: 'Skip to content',
+    recapiti: 'Contacts',
     ufficio: 'Office:',
     mobile: 'Mobile',
     apriMenu: 'Open menu',
@@ -129,5 +137,10 @@ export const comuni = {
     successiva: 'Next',
     apriGalleria: 'View full-screen image gallery',
     chiudi: 'Close (Esc)',
+    cta: {
+      titolo: 'Ready to grow your business?',
+      testo: '<p>Looking to reach <strong>new milestones</strong>? Discover how we can help you <strong>grow and tackle</strong> market challenges.</p>',
+      bottone: 'CONTACT US',
+    },
   },
-} satisfies Record<Lingua, Record<string, unknown>>;
+});

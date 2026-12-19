@@ -1,14 +1,15 @@
 ---
 import Icona from './Icona.astro';
+import { comuni } from '../i18n/comuni';
+import type { Lingua } from '../i18n/lingue';
+import { pagine } from '../i18n/rotte';
 
 interface Props {
-  titolo: string;
-  testo: string;
-  bottone: string;
-  href: string;
+  lingua: Lingua;
 }
 
-const { titolo, testo, bottone, href } = Astro.props;
+const { lingua } = Astro.props;
+const { titolo, testo, bottone } = comuni[lingua].cta;
 ---
 
 <!-- Invito finale sulla fascia nera: la domanda a sinistra, a destra la risposta (testo) e l'azione subito sotto. -->
@@ -17,7 +18,7 @@ const { titolo, testo, bottone, href } = Astro.props;
     <h2>{titolo}</h2>
     <div class="cta-azione">
       <div class="testo" set:html={testo} />
-      <a class="bottone cta-bottone" href={href}>
+      <a class="bottone cta-bottone" href={pagine.contatti[lingua]}>
         {bottone}
         <Icona nome="arrow-right" />
       </a>

@@ -1,4 +1,6 @@
-export default {
+import { traduzioni } from '../lingue';
+
+export default traduzioni({
   it: {
     titolo: 'Chi siamo',
     sottotitolo: 'Fondata da Christian e Giada Pellegrino: realtà familiare con ambizione internazionale.',
@@ -15,10 +17,6 @@ export default {
     networkTitolo: 'Un network strategico per i mercati internazionali',
     networkTesto:
       '<p>I.Pelle² conosce a fondo il <strong>mercato europeo</strong> e individua le migliori opportunità di crescita. In <strong>Francia e Spagna</strong> lavora con agenti a provvigione presenti sul territorio: così le aziende raggiungono i <strong>mercati internazionali</strong> in modo diretto e con relazioni durature.</p>',
-    ctaTitolo: 'Pronto a far crescere il tuo business?',
-    ctaTesto:
-      '<p>Vuoi raggiungere <strong>nuovi traguardi</strong>? Scopri come possiamo aiutarti a <strong>crescere e ad affrontare</strong> le sfide del mercato.</p>',
-    ctaBottone: 'CONTATTACI',
   },
   en: {
     titolo: 'About us',
@@ -36,8 +34,5 @@ export default {
     networkTitolo: 'A strategic network for international markets',
     networkTesto:
       '<p>I.Pelle² knows the <strong>European market</strong> inside out and identifies the best growth opportunities. In <strong>France and Spain</strong> it works with commission-based local agents, so companies reach <strong>international markets</strong> directly and build long-lasting relationships.</p>',
-    ctaTitolo: 'Ready to grow your business?',
-    ctaTesto: '<p>Looking to reach <strong>new milestones</strong>? Discover how we can help you <strong>grow and tackle</strong> market challenges.</p>',
-    ctaBottone: 'CONTACT US',
   },
-};
+});

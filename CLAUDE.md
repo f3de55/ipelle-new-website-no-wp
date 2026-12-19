@@ -42,6 +42,7 @@ Astro 7, `output: 'server'` con adapter Node, `trailingSlash: 'always'`. Dipende
 - `src/i18n/lingue.ts`: `it` predefinita senza prefisso, `en` sotto `/en/`.
 - `src/i18n/rotte.ts`: `pagine` (chiave → percorso per lingua, slug identici a WPML) e `prefissi` per servizi, prodotti, categorie, eventi Next/Archivio.
 - `src/i18n/comuni.ts` (menu, recapiti, testi di header/footer; `etichetta(pagina, lingua)` per i nomi di menu e `briciola(pagina, lingua)` per le briciole), `src/i18n/pagine/<pagina>.ts` (testi statici per lingua), `src/i18n/seo.ts` (title, description, Open Graph presi da Rank Math).
+- Testi statici (`comuni`, `i18n/pagine/*`) passano da `traduzioni({ it, en })` di `lingue.ts`: l'italiano fissa la forma e TypeScript dà errore se all'inglese manca o avanza una chiave. Testi uguali in più pagine stanno una volta sola in `comuni` (es. `cta`).
 - Una voce senza traduzione `en` non compare nel sito inglese e il selettore lingua non la propone; una pagina in una sola lingua non mostra il selettore (né la bandiera).
 
 ### Contenuti
@@ -55,7 +56,7 @@ Astro 7, `output: 'server'` con adapter Node, `trailingSlash: 'always'`. Dipende
 
 ### Front-end
 
-- `src/layouts/Base.astro`: head (SEO, `hreflang`, `canonical`, OG, Google tag `GT-MBH9XQ72`, banner iubenda), `Testata`, `Piede`.
+- `src/layouts/Base.astro`: head (SEO, `hreflang`, `canonical`, OG, Google tag `GT-MBH9XQ72`, banner iubenda), `Testata`, `Piede`. iubenda è il primo script dell'head, prima del tag Google: imposta il Consent Mode v2 «negato» prima del `config` (verificato nel `dataLayer`). Il banner riceve la lingua della pagina, ma nel pannello iubenda oggi c'è solo l'italiano.
 - `src/components/`: componenti del sito (Hero, Sagoma, Briciole, card, Carosello, Galleria, ElencoEventi…). `Diagonale.astro` è l'unico SVG della diagonale, usato da `Sagoma` e dalla dashboard.
 - `src/styles/globale.css` importa base (font, variabili, reset, layout, tipografia) e componenti; le viste che hanno stili propri importano `styles/pagine/<pagina>.css` (azienda, contatti, home, legale, prodotto). Variabili (colori, misure, `--velo` degli hero) solo in `base/variabili.css`.
 - Spaziatura delle sezioni: unica regola in `base/layout.css` (`--sezione-media`: 96/72/56px). Una diagonale (`Sagoma`) aggiunge solo la sua altezza dal suo lato (`:has`), così lo spazio visibile è uguale con o senza diagonale. Le pagine non mettono `padding-block` alle sezioni; gli hero hanno le loro misure.
@@ -69,7 +70,7 @@ Astro 7, `output: 'server'` con adapter Node, `trailingSlash: 'always'`. Dipende
 - Banner di Servizi (`ritagli-immagini.json`, file `servizi-banner-v8-*`): il bordo destro della foto si prolunga invece di sfumare su uno sfondo più chiaro (prima c'era una giuntura netta).
 - Velo degli hero delle pagine interne: nero da sinistra, pieno dietro al testo (`--velo`) e sfumato fino a trasparente a destra; sotto i 768px uniforme. La home ha il suo.
 - Pulsanti tondi a freccia (card prodotto, lente della foto, «Mostra altri eventi») gialli con icona nera, hover `--giallo-scuro`: l'utente non li vuole neri.
-- CTA (`Cta.astro`): direttamente sulla fascia nera, niente pannello né telefono (l'utente li trovava «da AI»): due colonne uguali, la domanda (`--h2`) a sinistra, a destra testo e pulsante giallo subito sotto, centrati in altezza sul titolo; impilata sotto i 1024px. Su mobile il pulsante resta largo quanto il testo (l'utente non lo vuole a tutta larghezza).
+- CTA (`Cta.astro`, prende solo `lingua`; testi in `comuni.cta`): direttamente sulla fascia nera, niente pannello né telefono (l'utente li trovava «da AI»): due colonne uguali, la domanda (`--h2`) a sinistra, a destra testo e pulsante giallo subito sotto, centrati in altezza sul titolo; impilata sotto i 1024px. Su mobile il pulsante resta largo quanto il testo (l'utente non lo vuole a tutta larghezza).
 - Briciole su una riga, mai oltre lo schermo: Home e la sezione restano intere (`data-fissa`), il resto si accorcia con i tre puntini (prima le voci intermedie, poi la pagina corrente; fattori di `flex-shrink` ≥ 1, minimi in `cqi`). Su mobile la categoria di un prodotto (voce intermedia lunga, `data-intermedia`) diventa «…».
 - Footer: tre blocchi fratelli (marchio, Link utili, Informativa) equidistanti con `space-between`; sotto i 900px marchio sopra e i due elenchi sotto, con 56px in orizzontale e in verticale; sotto i 550px in colonna (48px). Marchio compatto: logo 220px, ragione sociale, indirizzo su una riga con link a Maps, REA e codice fiscale piccoli. Spazio sopra e sotto più raccolto delle sezioni (`--spazio-piede`: 64/56/48px); 16px tra indirizzo e dati societari.
 - Contatti, card «Dove siamo»: tutta la card è un unico link a Google Maps (come le card dei recapiti); il segnaposto di `MappaSede.astro` è decorativo.

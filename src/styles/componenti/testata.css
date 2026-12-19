@@ -212,14 +212,19 @@
     background: var(--grafite);
     transform: scaleY(0);
     transform-origin: top;
+    /* Chiuso è anche invisibile: il Tab non entra nei link nascosti. Sparisce a fine animazione. */
+    visibility: hidden;
     transition:
       max-height 0.3s,
-      transform 0.3s;
+      transform 0.3s,
+      visibility 0s 0.3s;
   }
 
   .menu[data-aperto] .menu-voci {
     max-height: var(--altezza-menu, 100vh);
     transform: scaleY(1);
+    visibility: visible;
+    transition-delay: 0s;
   }
 
   .menu-voci > li {

@@ -20,7 +20,7 @@ const rapidi = [
 ] as const;
 ---
 
-<div class="contatti-rapidi">
+<aside class="contatti-rapidi" aria-label={t.recapiti}>
   <ul>
     {rapidi.map(({ href, icona, testo }) => (
       <li>
@@ -31,7 +31,7 @@ const rapidi = [
       </li>
     ))}
   </ul>
-</div>
+</aside>
 <header class="testata">
   <div class="testata-barra">
     <a class="testata-logo" href={pagine.home[lingua]}>

@@ -19,7 +19,8 @@ interface Props {
 const { lingua, voce } = Astro.props;
 const p = traduci(voce, lingua)!;
 const t = comuni[lingua];
-const categoria = (await leggi('categorie')).find((c) => c.id === voce.categoria)?.[lingua];
+// Una categoria nascosta non ha pagina: niente briciola che porti a un 404.
+const categoria = (await leggi('categorie')).find((c) => c.id === voce.categoria && c.pubblicato)?.[lingua];
 const briciole = [
   briciola('home', lingua),
   briciola('prodotti', lingua),

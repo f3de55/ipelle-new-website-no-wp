@@ -9,8 +9,9 @@ export async function elaboraImmagine(sorgente: Buffer | string, cartella: strin
   await mkdir(cartella, { recursive: true });
   const base = sharp(sorgente, { failOn: 'none' }).rotate();
   const { width = 0, height = 0 } = await base.metadata();
-  const larghezze = LARGHEZZE.filter((l) => l < width);
-  larghezze.push(Math.min(width, LARGHEZZE.at(-1)!));
+  // Le misure standard più piccole della foto, più la sua larghezza vera (al massimo l'ultima misura).
+  const massima = Math.min(width, LARGHEZZE.at(-1)!);
+  const larghezze = [...LARGHEZZE.filter((l) => l < massima), massima];
   await Promise.all([
     ...larghezze.map((l) =>
       base
@@ -25,6 +26,6 @@ export async function elaboraImmagine(sorgente: Buffer | string, cartella: strin
       .webp({ quality: QUALITA })
       .toFile(path.join(cartella, `${nome}-q.webp`)),
   ]);
-  const altezza = Math.round((height / width) * Math.min(width, LARGHEZZE.at(-1)!));
-  return { src: `${pubblico}/${nome}`, larghezza: Math.min(width, LARGHEZZE.at(-1)!), altezza, larghezze };
+  const altezza = Math.round((height / width) * massima);
+  return { src: `${pubblico}/${nome}`, larghezza: massima, altezza, larghezze };
 }

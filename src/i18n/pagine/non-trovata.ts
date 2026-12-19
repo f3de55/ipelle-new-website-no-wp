@@ -1,4 +1,6 @@
-export default {
+import { traduzioni } from '../lingue';
+
+export default traduzioni({
   it: {
     titoloPagina: 'Pagina non trovata | I.Pelle²',
     titolo: 'Pagina non trovata',
@@ -11,4 +13,4 @@ export default {
     testo: 'The page you are looking for does not exist or has been moved.',
     bottone: 'Back to home',
   },
-};
+});

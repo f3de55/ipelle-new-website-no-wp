@@ -1,4 +1,6 @@
-export default {
+import { traduzioni } from '../lingue';
+
+export default traduzioni({
   it: {
     titolo: 'Richiedi una consulenza',
     sottotitolo: 'Chiamaci, scrivici o vieni a trovarci a Rho, alle porte di Milano.',
@@ -11,8 +13,6 @@ export default {
     scrivi: 'Scrivici',
     doveSiamo: 'Dove siamo',
     sede: 'Sede legale e operativa',
-    rea: 'REA MI',
-    codiceFiscale: 'Codice fiscale',
     indicazioni: 'Indicazioni stradali',
     nuovaFinestra: '(si apre in una nuova finestra)',
   },
@@ -28,9 +28,7 @@ export default {
     scrivi: 'Write to us',
     doveSiamo: 'Where we are',
     sede: 'Registered office and headquarters',
-    rea: 'REA MI',
-    codiceFiscale: 'Tax code',
     indicazioni: 'Get directions',
     nuovaFinestra: '(opens in a new window)',
   },
-};
+});

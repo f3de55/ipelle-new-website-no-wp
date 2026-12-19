@@ -1,4 +1,6 @@
-export default {
+import { traduzioni } from '../lingue';
+
+export default traduzioni({
   it: {
     heroTitolo: 'Il tuo partner affidabile per servizi tecnici, marketing e commerciali',
     heroSottotitolo: '30 anni di esperienza industriale per far crescere la tua azienda.',
@@ -139,4 +141,4 @@ export default {
       },
     ],
   },
-};
+});
