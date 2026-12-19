@@ -2,6 +2,11 @@
   isolation: isolate;
   padding-block: 60px 120px;
   overflow: hidden;
+  background: var(--nero);
+}
+
+.hero > picture {
+  display: contents;
 }
 
 .hero-sfondo,
@@ -23,26 +28,49 @@
   background: rgb(13 14 14 / var(--velo));
 }
 
-/* La home tiene il suo velo, come prima. */
+/* La Home usa una foto già composta con spazio scuro per il testo. */
 .home-hero::before {
-  background: linear-gradient(
-    90deg,
-    transparent 0,
-    rgb(13 14 14 / var(--velo)) max(var(--margine), calc((100vw - var(--contenuto)) / 2)),
-    rgb(13 14 14 / 0.85) 100%
-  );
+  background: linear-gradient(90deg, rgb(13 14 14 / 0.6) 0%, rgb(13 14 14 / 0.35) 55%, rgb(13 14 14 / 0.08) 100%);
 }
 
-/* Pagine interne: il nero parte da sinistra, resta pieno dietro al testo e sfuma fino a sparire a destra.
-   Sotto i 768px il testo occupa tutta la larghezza: il velo resta uniforme. */
+/* Le foto contengono già l'inquadratura completa: niente zoom o maschere sul soggetto. */
 @media (min-width: 768px) {
+  .hero-sfondo {
+    object-position: center;
+  }
+
   .hero::before {
+    --inizio-foto: max(var(--margine), calc((100% - var(--contenuto)) / 2));
+    --larghezza-foto: min(var(--contenuto), calc(100% - var(--margine) * 2));
     background: linear-gradient(
       90deg,
-      rgb(13 14 14 / 0.82) 0,
-      rgb(13 14 14 / var(--velo)) calc(max(var(--margine), (100% - var(--contenuto)) / 2) + min(62ch, 60%)),
-      rgb(13 14 14 / 0) 100%
+      var(--nero) 0%,
+      rgb(13 14 14 / var(--velo-interno)) calc(var(--inizio-foto) + var(--larghezza-foto) * 0.42),
+      rgb(13 14 14 / 0.8) calc(var(--inizio-foto) + var(--larghezza-foto) * 0.58),
+      rgb(13 14 14 / 0.12) calc(var(--inizio-foto) + var(--larghezza-foto) * 0.68),
+      transparent calc(var(--inizio-foto) + var(--larghezza-foto) * 0.77)
     );
+  }
+
+  .hero h1 {
+    max-width: min(22ch, 64%);
+  }
+
+  .hero .hero-sottotitolo {
+    max-width: min(52ch, 64%);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  .hero-sfondo {
+    object-position: 83% center;
+  }
+}
+
+/* La grafica SVG è la stessa per ogni hero interno e sostituisce la foto anche nel download. */
+@media (max-width: 767px) {
+  .hero::before {
+    background: none;
   }
 }
 

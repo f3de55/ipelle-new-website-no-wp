@@ -27,6 +27,8 @@ const link = urlEvento(evento, lingua);
     srcset={srcset(evento.copertina)}
     sizes="(max-width: 550px) 100vw, (max-width: 1024px) 50vw, 316px"
     alt=""
+    width={evento.copertina.larghezza}
+    height={evento.copertina.altezza}
     loading="lazy"
   />
   <h2 class="card-evento-nome">

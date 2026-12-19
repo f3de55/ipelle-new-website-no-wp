@@ -1,0 +1,132 @@
+[
+  {
+    "key": "servizi-tablet",
+    "file": "assets/banner-v3/servizi-tablet.webp",
+    "reference": "assets/banner-v3/servizi.webp",
+    "workspace": {
+      "left": 0,
+      "top": 250,
+      "width": 2172,
+      "height": 350
+    },
+    "prompt": "Same anonymous suited torso using the holographic tablet. Keep BOTH whole hands and full tablet and normal sleeve proportions. Keep the person's head OUTSIDE the upper photo edge as originally photographed: do not add a head or face. The torso can naturally continue down to the lower edge but the hands and device must be well above the bottom 20 percent. Make the visible torso and arms narrower to fit the rightmost 28 percent, never distort them. Recompose this SAME scene into a FULL BLEED horizontal THREE-TO-ONE photographic banner (2172x724), with NO white workspace or border. This is a separate TABLET crop, so the complete important subject group should be modest in scale, occupying ONLY the rightmost 28 percent of image width, centered at x=80 percent. Leave the left 65 percent quiet and subdued for a title. Show the complete hands, devices, product, equipment, and any original heads fully inside the picture with generous room around their sides, at least 8 percent margin from the right edge. Use a single naturally continuous photographic environment all the way to every edge. Correct perspective, normal anatomy and finite object dimensions. Never stretch or copy pixels, no repeated backdrop, no rectangular pasted patches, no haze rectangles, no new text or watermark. This tablet composition must keep all important original details easily visible when displayed in a 768x358 hero. Max subject group width approximately 480px of the 2172px wide photo; reduce the subject and pull camera back as needed, extend actual surrounding scenery.",
+    "tool": "image_gen built-in"
+  },
+  {
+    "key": "prodotti-tablet",
+    "file": "assets/banner-v3/prodotti-tablet.webp",
+    "reference": "assets/banner-v3/prodotti.webp",
+    "workspace": {
+      "left": 0,
+      "top": 270,
+      "width": 2172,
+      "height": 300
+    },
+    "prompt": "Same anonymous black polo operator with BOTH whole arms/hands manipulating the digital interface. Keep the head outside the upper photo edge: do not add any head or face. Normal slim human proportions; he is a normal man, no giant black torso. Full hands with hologram in rightmost 28 percent, arms whole, set against same coherent warehouse/conveyor. Do not copy or stretch the existing arms. Recompose this SAME scene into a FULL BLEED horizontal THREE-TO-ONE photographic banner (2172x724), with NO white workspace or border. This is a separate TABLET crop, so the complete important subject group should be modest in scale, occupying ONLY the rightmost 28 percent of image width, centered at x=80 percent. Leave the left 65 percent quiet and subdued for a title. Show the complete hands, devices, product, equipment, and any original heads fully inside the picture with generous room around their sides, at least 8 percent margin from the right edge. Use a single naturally continuous photographic environment all the way to every edge. Correct perspective, normal anatomy and finite object dimensions. Never stretch or copy pixels, no repeated backdrop, no rectangular pasted patches, no haze rectangles, no new text or watermark. This tablet composition must keep all important original details easily visible when displayed in a 768x358 hero. Max subject group width approximately 480px of the 2172px wide photo; reduce the subject and pull camera back as needed, extend actual surrounding scenery.",
+    "tool": "image_gen built-in"
+  },
+  {
+    "key": "contatti-tablet",
+    "file": "assets/banner-v3/contatti-tablet.webp",
+    "reference": "assets/banner-v3/contatti.webp",
+    "workspace": {
+      "left": 0,
+      "top": 0,
+      "width": 2172,
+      "height": 724
+    },
+    "prompt": "Same laptop and smartphone, BOTH complete and modestly sized, fully visible side by side with normal proportions and clear negative space right of the phone. Same naturally continuous graphite desk and warm lit office wall. Devices in lower right but clear of bottom 20 percent. Recompose this SAME scene into a FULL BLEED horizontal THREE-TO-ONE photographic banner (2172x724), with NO white workspace or border. This is a separate TABLET crop, so the complete important subject group should be modest in scale, occupying ONLY the rightmost 28 percent of image width, centered at x=80 percent. Leave the left 65 percent quiet and subdued for a title. Show the complete hands, devices, product, equipment, and any original heads fully inside the picture with generous room around their sides, at least 8 percent margin from the right edge. Use a single naturally continuous photographic environment all the way to every edge. Correct perspective, normal anatomy and finite object dimensions. Never stretch or copy pixels, no repeated backdrop, no rectangular pasted patches, no haze rectangles, no new text or watermark. This tablet composition must keep all important original details easily visible when displayed in a 768x358 hero. Max subject group width approximately 480px of the 2172px wide photo; reduce the subject and pull camera back as needed, extend actual surrounding scenery.",
+    "tool": "image_gen built-in"
+  },
+  {
+    "key": "elettronica-tablet",
+    "file": "assets/banner-v3/elettronica-tablet.webp",
+    "reference": "assets/banner-v3/elettronica.webp",
+    "workspace": {
+      "left": 0,
+      "top": 240,
+      "width": 2172,
+      "height": 330
+    },
+    "prompt": "Same whole green motherboard, whole square CPU and whole natural blue-gloved hand, normal lab coat. Board must be completely visible on all sides and thumb not cut. Do not add a head or face to lab coat. Keep hand and motherboard in rightmost 28 percent, with all component edges well above bottom 20 percent. Recompose this SAME scene into a FULL BLEED horizontal THREE-TO-ONE photographic banner (2172x724), with NO white workspace or border. This is a separate TABLET crop, so the complete important subject group should be modest in scale, occupying ONLY the rightmost 28 percent of image width, centered at x=80 percent. Leave the left 65 percent quiet and subdued for a title. Show the complete hands, devices, product, equipment, and any original heads fully inside the picture with generous room around their sides, at least 8 percent margin from the right edge. Use a single naturally continuous photographic environment all the way to every edge. Correct perspective, normal anatomy and finite object dimensions. Never stretch or copy pixels, no repeated backdrop, no rectangular pasted patches, no haze rectangles, no new text or watermark. This tablet composition must keep all important original details easily visible when displayed in a 768x358 hero. Max subject group width approximately 480px of the 2172px wide photo; reduce the subject and pull camera back as needed, extend actual surrounding scenery.",
+    "tool": "image_gen built-in"
+  },
+  {
+    "key": "prototyping-tablet",
+    "file": "assets/banner-v3/prototyping-tablet.webp",
+    "reference": "assets/banner-v3/prototyping.webp",
+    "workspace": {
+      "left": 0,
+      "top": 0,
+      "width": 2172,
+      "height": 724
+    },
+    "prompt": "Keep the exact entire finite 3D printer, full housing with top and feet inside photo, complete print bed, head and prototype object. Same naturally continuous dark workshop; keep the printer modestly sized on the workbench on the far right and clear of bottom 20 percent. Recompose this SAME scene into a FULL BLEED horizontal THREE-TO-ONE photographic banner (2172x724), with NO white workspace or border. This is a separate TABLET crop, so the complete important subject group should be modest in scale, occupying ONLY the rightmost 28 percent of image width, centered at x=80 percent. Leave the left 65 percent quiet and subdued for a title. Show the complete hands, devices, product, equipment, and any original heads fully inside the picture with generous room around their sides, at least 8 percent margin from the right edge. Use a single naturally continuous photographic environment all the way to every edge. Correct perspective, normal anatomy and finite object dimensions. Never stretch or copy pixels, no repeated backdrop, no rectangular pasted patches, no haze rectangles, no new text or watermark. This tablet composition must keep all important original details easily visible when displayed in a 768x358 hero. Max subject group width approximately 480px of the 2172px wide photo; reduce the subject and pull camera back as needed, extend actual surrounding scenery.",
+    "tool": "image_gen built-in"
+  },
+  {
+    "key": "business-development-tablet",
+    "file": "assets/banner-v3/business-development-tablet.webp",
+    "reference": "assets/banner-v3/business-development.webp",
+    "workspace": {
+      "left": 0,
+      "top": 0,
+      "width": 2172,
+      "height": 724
+    },
+    "prompt": "Keep exact entire round metal compass with top loop, all needles and OPPORTUNITY lettering, same object. Show it on the far right on a naturally continuous dark stone worktop, whole circle visible, complete top loop, object centered vertically and clear of lower 20 percent. No other compasses. Recompose this SAME scene into a FULL BLEED horizontal THREE-TO-ONE photographic banner (2172x724), with NO white workspace or border. This is a separate TABLET crop, so the complete important subject group should be modest in scale, occupying ONLY the rightmost 28 percent of image width, centered at x=80 percent. Leave the left 65 percent quiet and subdued for a title. Show the complete hands, devices, product, equipment, and any original heads fully inside the picture with generous room around their sides, at least 8 percent margin from the right edge. Use a single naturally continuous photographic environment all the way to every edge. Correct perspective, normal anatomy and finite object dimensions. Never stretch or copy pixels, no repeated backdrop, no rectangular pasted patches, no haze rectangles, no new text or watermark. This tablet composition must keep all important original details easily visible when displayed in a 768x358 hero. Max subject group width approximately 480px of the 2172px wide photo; reduce the subject and pull camera back as needed, extend actual surrounding scenery.",
+    "tool": "image_gen built-in"
+  },
+  {
+    "key": "legale-tablet",
+    "file": "assets/banner-v3/legale-tablet.webp",
+    "reference": "assets/banner-v3/legale.webp",
+    "workspace": {
+      "left": 0,
+      "top": 0,
+      "width": 2172,
+      "height": 724
+    },
+    "prompt": "Preserve the complete gold combination lock with full shackle and whole gold chip card on a real finite white keyboard; arrange the intact objects together on far right, naturally continuous dark desk and office surroundings. Do not cut any keyboard edge, lock or card. Keep these objects centered vertically, clear of bottom 20 percent. Recompose this SAME scene into a FULL BLEED horizontal THREE-TO-ONE photographic banner (2172x724), with NO white workspace or border. This is a separate TABLET crop, so the complete important subject group should be modest in scale, occupying ONLY the rightmost 28 percent of image width, centered at x=80 percent. Leave the left 65 percent quiet and subdued for a title. Show the complete hands, devices, product, equipment, and any original heads fully inside the picture with generous room around their sides, at least 8 percent margin from the right edge. Use a single naturally continuous photographic environment all the way to every edge. Correct perspective, normal anatomy and finite object dimensions. Never stretch or copy pixels, no repeated backdrop, no rectangular pasted patches, no haze rectangles, no new text or watermark. This tablet composition must keep all important original details easily visible when displayed in a 768x358 hero. Max subject group width approximately 480px of the 2172px wide photo; reduce the subject and pull camera back as needed, extend actual surrounding scenery.",
+    "tool": "image_gen built-in"
+  },
+  {
+    "key": "engineering-tablet",
+    "file": "assets/banner-v3/engineering-tablet.webp",
+    "reference": "assets/banner-v3/engineering.webp",
+    "workspace": {
+      "left": 0,
+      "top": 0,
+      "width": 2172,
+      "height": 724
+    },
+    "prompt": "Preserve the same THREE original anonymous dark professional silhouettes with digital technical networks and subtle blue hologram, complete heads and hands. Keep all three at modest size fully on far right, their full heads inside the photo, same coherent technical digital atmosphere. No additional people or individual portraits. Heads/arms clear of edges and bottom 20 percent. Recompose this SAME scene into a FULL BLEED horizontal THREE-TO-ONE photographic banner (2172x724), with NO white workspace or border. This is a separate TABLET crop, so the complete important subject group should be modest in scale, occupying ONLY the rightmost 28 percent of image width, centered at x=80 percent. Leave the left 65 percent quiet and subdued for a title. Show the complete hands, devices, product, equipment, and any original heads fully inside the picture with generous room around their sides, at least 8 percent margin from the right edge. Use a single naturally continuous photographic environment all the way to every edge. Correct perspective, normal anatomy and finite object dimensions. Never stretch or copy pixels, no repeated backdrop, no rectangular pasted patches, no haze rectangles, no new text or watermark. This tablet composition must keep all important original details easily visible when displayed in a 768x358 hero. Max subject group width approximately 480px of the 2172px wide photo; reduce the subject and pull camera back as needed, extend actual surrounding scenery.",
+    "tool": "image_gen built-in"
+  },
+  {
+    "key": "meccanica-tablet",
+    "file": "assets/banner-v3/meccanica-tablet.webp",
+    "reference": "assets/banner-v3/meccanica.webp",
+    "workspace": {
+      "left": 0,
+      "top": 0,
+      "width": 2172,
+      "height": 550
+    },
+    "prompt": "Same complete tablet held by a whole normal hand/forearm, same complete white robot arm including every joint, whole foreground conveyor boxes. Keep these important objects together at far right with small scale and breathing room. Same naturally continuous factory/warehouse and conveyor, finite shelves and perspective. No new people or heads. Recompose this SAME scene into a FULL BLEED horizontal THREE-TO-ONE photographic banner (2172x724), with NO white workspace or border. This is a separate TABLET crop, so the complete important subject group should be modest in scale, occupying ONLY the rightmost 28 percent of image width, centered at x=80 percent. Leave the left 65 percent quiet and subdued for a title. Show the complete hands, devices, product, equipment, and any original heads fully inside the picture with generous room around their sides, at least 8 percent margin from the right edge. Use a single naturally continuous photographic environment all the way to every edge. Correct perspective, normal anatomy and finite object dimensions. Never stretch or copy pixels, no repeated backdrop, no rectangular pasted patches, no haze rectangles, no new text or watermark. This tablet composition must keep all important original details easily visible when displayed in a 768x358 hero. Max subject group width approximately 480px of the 2172px wide photo; reduce the subject and pull camera back as needed, extend actual surrounding scenery.",
+    "tool": "image_gen built-in"
+  },
+  {
+    "key": "interruttori-tablet",
+    "file": "assets/banner-v3/interruttori-tablet.webp",
+    "reference": "assets/banner-v3/interruttori.webp",
+    "workspace": {
+      "left": 0,
+      "top": 0,
+      "width": 2172,
+      "height": 724
+    },
+    "prompt": "Keep the exact four normal yellow and black tactile pushbutton switches with complete square housings, screws and metal pins. No additional switches. Group entirely inside rightmost 28 percent on real naturally continuous textured charcoal workbench, all four objects with space around them, centered vertically and above bottom 20 percent. Recompose this SAME scene into a FULL BLEED horizontal THREE-TO-ONE photographic banner (2172x724), with NO white workspace or border. This is a separate TABLET crop, so the complete important subject group should be modest in scale, occupying ONLY the rightmost 28 percent of image width, centered at x=80 percent. Leave the left 65 percent quiet and subdued for a title. Show the complete hands, devices, product, equipment, and any original heads fully inside the picture with generous room around their sides, at least 8 percent margin from the right edge. Use a single naturally continuous photographic environment all the way to every edge. Correct perspective, normal anatomy and finite object dimensions. Never stretch or copy pixels, no repeated backdrop, no rectangular pasted patches, no haze rectangles, no new text or watermark. This tablet composition must keep all important original details easily visible when displayed in a 768x358 hero. Max subject group width approximately 480px of the 2172px wide photo; reduce the subject and pull camera back as needed, extend actual surrounding scenery.",
+    "tool": "image_gen built-in"
+  }
+]

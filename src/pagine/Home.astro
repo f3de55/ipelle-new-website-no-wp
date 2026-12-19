@@ -27,7 +27,7 @@ const t = testi[lingua];
 const servizi = await pubblicati('servizi', lingua);
 const prodotti = await pubblicati('prodotti', lingua);
 const { 'home-hero': hero, 'home-chi-siamo': foto } = immaginiPagine;
-const ritagliHero = variantiRitaglio(hero, 'home');
+const ritagliHero = variantiRitaglio(hero, 'home', Astro.url.pathname);
 ---
 
 <Base lingua={lingua} seo={seo.home[lingua]} percorsi={pagine.home} schema={[nodoFaq(new URL(pagine.home[lingua], Astro.site).href, lingua, t.faq)]}>

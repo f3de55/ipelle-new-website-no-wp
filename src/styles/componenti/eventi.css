@@ -24,10 +24,11 @@
 /* Niente gap verticale: con il subgrid entrerebbe anche tra le righe interne delle card.
    La distanza tra le righe di card è il margine inferiore delle card. */
 .griglia-eventi {
+  --spazio-eventi: 20px;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  column-gap: var(--spazio);
-  margin-bottom: calc(-1 * var(--spazio));
+  column-gap: var(--spazio-eventi);
+  margin-bottom: calc(-1 * var(--spazio-eventi));
 }
 
 /* Ogni card occupa 5 righe della griglia (subgrid): immagine, titolo, date e luogo,
@@ -38,8 +39,8 @@
   grid-row: span 5;
   grid-template-rows: subgrid;
   row-gap: 0;
-  margin-bottom: var(--spazio);
-  padding: 20px;
+  margin-bottom: var(--spazio-eventi);
+  padding: 16px;
   border: 2px solid var(--giallo);
   border-radius: var(--raggio-card);
   color: var(--nero);
@@ -52,8 +53,10 @@
 .card-evento-immagine {
   display: block;
   width: 100%;
-  height: 265px;
-  object-fit: cover;
+  height: auto;
+  max-height: 180px;
+  aspect-ratio: 2 / 1;
+  object-fit: contain;
   border-radius: var(--raggio-card);
 }
 
@@ -62,7 +65,7 @@
 .card-evento .info-evento,
 .card-evento-estratto,
 .card-evento-azione {
-  padding-top: 20px;
+  padding-top: 14px;
 }
 
 .card-evento-nome {
@@ -85,10 +88,6 @@
 
 .card-evento-azione {
   align-self: end;
-}
-
-.elenco-eventi--categoria .card-evento-estratto {
-  padding-bottom: 0.9rem;
 }
 
 .elenco-eventi {
@@ -235,26 +234,26 @@
   }
 }
 
-/* Telefono: card più basse, così se ne vedono di più senza scorrere. Stessa foto, taglio 2:1
-   (come le card prodotto) e spazi interni più raccolti. */
+/* Telefono: riquadro più panoramico, con la foto intera e spazi più raccolti. */
 @media (max-width: 550px) {
   .griglia-eventi {
+    --spazio-eventi: 16px;
     grid-template-columns: 1fr;
   }
 
   .card-evento {
-    padding: 16px;
+    padding: 14px;
   }
 
   .card-evento-immagine {
-    height: auto;
-    aspect-ratio: 2 / 1;
+    max-height: 150px;
+    aspect-ratio: 12 / 5;
   }
 
   .card-evento-nome,
   .card-evento .info-evento,
   .card-evento-estratto,
   .card-evento-azione {
-    padding-top: 14px;
+    padding-top: 12px;
   }
 }

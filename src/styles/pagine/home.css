@@ -8,22 +8,27 @@
   background: var(--nero);
 }
 
+.home-hero-sfondo {
+  object-position: center bottom;
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  .home-hero-sfondo {
+    object-position: 83% bottom;
+  }
+}
+
+@media (max-width: 550px) {
+  .home-hero.sezione::before {
+    background: linear-gradient(180deg, rgb(13 14 14 / 0.18), rgb(13 14 14 / 0.6) 62%, rgb(13 14 14 / 0.08) 86%);
+  }
+}
+
 @media (max-width: 1024px) {
   .home-hero {
     min-height: 55vh;
     padding-block: 60px 80px;
   }
-}
-
-/* Il testo della Home attraversa la foto: un secondo velo uniforme mantiene
-   il contrasto su tutta la sua estensione, oltre alla sfumatura laterale. */
-.home-hero::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: rgb(13 14 14 / 0.38);
-  pointer-events: none;
 }
 
 .home-hero .contenitore {
@@ -33,6 +38,7 @@
 .home-hero h1 {
   color: var(--giallo);
   font-size: var(--h1);
+  text-shadow: 0 2px 18px rgb(13 14 14 / 0.5);
 }
 
 .home-hero p {

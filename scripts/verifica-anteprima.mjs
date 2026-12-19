@@ -52,7 +52,7 @@ for (const pathname of pages) {
     while (index < expected.length && index < normalized.length && expected[index] === normalized[index]) index++;
     throw Error(`HTML pubblico diverso dalla build locale: ${pathname}, posizione ${index}`);
   }
-  for (const match of actual.matchAll(/\/(?:media\/(?:ritagli|elaborate)|_astro)\/[^\s"'<>]+?\.(?:webp|svg|css|js)/g)) {
+  for (const match of actual.matchAll(/\/(?:media|_astro)\/[^\s"'<>]+?\.(?:webp|svg|css|js)/g)) {
     const asset = match[0];
     const group = asset.replace(/-[a-f0-9]{12}-\d+x\d+\.webp$/, '');
     if (!assetGroups.has(group)) assetGroups.set(group, asset);

@@ -1,8 +1,8 @@
 ---
 import Briciole, { type Briciola } from './Briciole.astro';
 import Sagoma from './Sagoma.astro';
-import ImmagineRitagliata from './ImmagineRitagliata.astro';
-import type { Immagine } from '../lib/immagini';
+import { srcset, url, type Immagine } from '../lib/immagini';
+import { srcsetRitaglio, variantiRitaglio } from '../lib/ritagli-immagini';
 
 interface Props {
   sfondo: Immagine;
@@ -14,10 +14,27 @@ interface Props {
 }
 
 const { sfondo, briciole, titolo, sottotitolo } = Astro.props;
+const varianti = variantiRitaglio(sfondo, 'hero', Astro.url.pathname).filter((variante) => variante.dispositivo !== 'mobile');
 ---
 
 <section class="hero sezione">
-  <ImmagineRitagliata immagine={sfondo} uso="hero" class="hero-sfondo" sizes="100vw" alt="" fetchpriority="high" />
+  <!-- Le composizioni fotografiche sono esportate per dispositivo; su mobile resta la grafica comune. -->
+  <picture>
+    <source media="(max-width: 767px)" type="image/svg+xml" srcset="/media/hero-mobile.svg" />
+    {varianti.map((variante) => (
+      <source media={variante.media} type="image/webp" srcset={srcsetRitaglio(variante)} sizes="100vw" />
+    ))}
+    <img
+      class="hero-sfondo"
+      src={url(sfondo)}
+      srcset={srcset(sfondo)}
+      sizes="100vw"
+      width={sfondo.larghezza}
+      height={sfondo.altezza}
+      alt=""
+      fetchpriority="high"
+    />
+  </picture>
   <div class="contenitore">
     <Briciole voci={briciole} />
     <h1>{titolo}</h1>

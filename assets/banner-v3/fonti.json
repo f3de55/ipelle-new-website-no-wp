@@ -1,0 +1,830 @@
+[
+  {
+    "key": "servizi",
+    "source": "public/media/banner-v2/servizi-c501da277b10-3840x397.webp",
+    "master": "assets/banner-v2/servizi.webp",
+    "src": "/media/pagine/servizi-hero",
+    "pathname": "/servizi/",
+    "width": 3840,
+    "height": 397,
+    "index": 0,
+    "file": "assets/banner-v3/servizi.webp",
+    "prompt": "Preserve the same blue suited anonymous torso with BOTH complete hands and tablet and original subtle digital symbols. Keep the upper neck/head OUTSIDE the TOP photo edge as in source: never add a face or a floating headless collar. Reconstruct cloth and blue background naturally, no transparent square patch. PHOTO RESTORATION / TRUE GENERATIVE OUTPAINTING. This input ultra-wide banner has a correctly composed central subject but TERRIBLE copied-edge horizontal/vertical smears filling its sides. Replace EVERY stretched, smeared, streaked, repeated-edge or flat copied rectangular area with a real natural continuation of the scene, all the way to BOTH far edges. Keep the existing central subject in its EXACT original position and small scale, keep the full hands/objects/heads, keep the same framing; don't enlarge or move it. Correct all unnatural anatomy outside the original intact hands/arms, with normal human proportions. Maintain the shallow panorama's aspect ratio, approximately TEN times wider than tall, for a 3840-pixel-wide hero. Generate at the highest resolution, ideally 3840px photo width. IMPORTANT: If your output canvas must be taller, place the ENTIRE shallow panoramic photograph across its full width in one central strip and use PURE WHITE workspace above/below only; the white workspace will be trimmed away. Inside the panoramic photograph there must be NO bars, seams, blank panels, rectangular pasted patches, mirror effect, duplicated large backdrop or blurred-copy fill. One continuous coherent real photograph, subdued dark left space for text, natural well-exposed subject on center-right, no added text or watermark. The result must look photographically plausible at every edge.",
+    "workspace": {
+      "left": 0,
+      "top": 251,
+      "width": 2172,
+      "height": 219
+    },
+    "photoSize": [
+      2172,
+      219
+    ],
+    "tool": "image_gen built-in"
+  },
+  {
+    "key": "prodotti",
+    "source": "public/media/banner-v2/prodotti-8c6fabbb6ced-3840x397.webp",
+    "master": "assets/banner-v2/prodotti.webp",
+    "src": "/media/pagine/prodotti-hero",
+    "pathname": "/prodotti/",
+    "width": 3840,
+    "height": 397,
+    "index": 1,
+    "file": "assets/banner-v3/prodotti.webp",
+    "prompt": "Preserve the correct hands/tablet/hologram and warehouse conveyor. Replace the hugely stretched black shirt with an anatomically normal black-shirt torso naturally connected to those arms. The person's head is ABOVE/OUTSIDE the TOP photo edge; no floating hollow neck or collar inside photo. Continue warehouse windows and shelves naturally on the far right. PHOTO RESTORATION / TRUE GENERATIVE OUTPAINTING. This input ultra-wide banner has a correctly composed central subject but TERRIBLE copied-edge horizontal/vertical smears filling its sides. Replace EVERY stretched, smeared, streaked, repeated-edge or flat copied rectangular area with a real natural continuation of the scene, all the way to BOTH far edges. Keep the existing central subject in its EXACT original position and small scale, keep the full hands/objects/heads, keep the same framing; don't enlarge or move it. Correct all unnatural anatomy outside the original intact hands/arms, with normal human proportions. Maintain the shallow panorama's aspect ratio, approximately TEN times wider than tall, for a 3840-pixel-wide hero. Generate at the highest resolution, ideally 3840px photo width. IMPORTANT: If your output canvas must be taller, place the ENTIRE shallow panoramic photograph across its full width in one central strip and use PURE WHITE workspace above/below only; the white workspace will be trimmed away. Inside the panoramic photograph there must be NO bars, seams, blank panels, rectangular pasted patches, mirror effect, duplicated large backdrop or blurred-copy fill. One continuous coherent real photograph, subdued dark left space for text, natural well-exposed subject on center-right, no added text or watermark. The result must look photographically plausible at every edge.",
+    "workspace": {
+      "left": 0,
+      "top": 251,
+      "width": 2172,
+      "height": 221
+    },
+    "photoSize": [
+      2172,
+      221
+    ],
+    "tool": "image_gen built-in"
+  },
+  {
+    "key": "azienda",
+    "source": "public/media/banner-v2/azienda-01d1447b9739-3840x399.webp",
+    "master": "assets/banner-v2/azienda.webp",
+    "src": "/media/eventi/host-2025-sfondo",
+    "pathname": "/archivio/host-2025/",
+    "width": 3840,
+    "height": 399,
+    "index": 2,
+    "file": "assets/banner-v3/azienda.webp",
+    "prompt": "Keep exactly these TWO real people's identities, faces, hair, expressions, outfits, relative sizes, positions and poses. Both heads whole and unchanged. Preserve this composition that the user likes. Rebuild only the smeared Host exhibition glass entrance, floor and background around them; no new identifiable people. PHOTO RESTORATION / TRUE GENERATIVE OUTPAINTING. This input ultra-wide banner has a correctly composed central subject but TERRIBLE copied-edge horizontal/vertical smears filling its sides. Replace EVERY stretched, smeared, streaked, repeated-edge or flat copied rectangular area with a real natural continuation of the scene, all the way to BOTH far edges. Keep the existing central subject in its EXACT original position and small scale, keep the full hands/objects/heads, keep the same framing; don't enlarge or move it. Correct all unnatural anatomy outside the original intact hands/arms, with normal human proportions. Maintain the shallow panorama's aspect ratio, approximately TEN times wider than tall, for a 3840-pixel-wide hero. Generate at the highest resolution, ideally 3840px photo width. IMPORTANT: If your output canvas must be taller, place the ENTIRE shallow panoramic photograph across its full width in one central strip and use PURE WHITE workspace above/below only; the white workspace will be trimmed away. Inside the panoramic photograph there must be NO bars, seams, blank panels, rectangular pasted patches, mirror effect, duplicated large backdrop or blurred-copy fill. One continuous coherent real photograph, subdued dark left space for text, natural well-exposed subject on center-right, no added text or watermark. The result must look photographically plausible at every edge.",
+    "workspace": {
+      "left": 0,
+      "top": 254,
+      "width": 2172,
+      "height": 217
+    },
+    "photoSize": [
+      2172,
+      217
+    ],
+    "tool": "image_gen built-in"
+  },
+  {
+    "key": "eventi",
+    "source": "public/media/banner-v2/eventi-de1b3c082266-3840x399.webp",
+    "master": "assets/banner-v2/eventi.webp",
+    "src": "/media/eventi/parma-sfondo",
+    "pathname": "/archivio/parma/",
+    "width": 3840,
+    "height": 399,
+    "index": 3,
+    "file": "assets/banner-v3/eventi.webp",
+    "prompt": "Preserve the same entire white-blue industrial demonstration robot, including head, both hands and both feet, at the same scale and position. Reconstruct exhibition architecture and concrete floor in correct perspective everywhere the old pixels were smeared. PHOTO RESTORATION / TRUE GENERATIVE OUTPAINTING. This input ultra-wide banner has a correctly composed central subject but TERRIBLE copied-edge horizontal/vertical smears filling its sides. Replace EVERY stretched, smeared, streaked, repeated-edge or flat copied rectangular area with a real natural continuation of the scene, all the way to BOTH far edges. Keep the existing central subject in its EXACT original position and small scale, keep the full hands/objects/heads, keep the same framing; don't enlarge or move it. Correct all unnatural anatomy outside the original intact hands/arms, with normal human proportions. Maintain the shallow panorama's aspect ratio, approximately TEN times wider than tall, for a 3840-pixel-wide hero. Generate at the highest resolution, ideally 3840px photo width. IMPORTANT: If your output canvas must be taller, place the ENTIRE shallow panoramic photograph across its full width in one central strip and use PURE WHITE workspace above/below only; the white workspace will be trimmed away. Inside the panoramic photograph there must be NO bars, seams, blank panels, rectangular pasted patches, mirror effect, duplicated large backdrop or blurred-copy fill. One continuous coherent real photograph, subdued dark left space for text, natural well-exposed subject on center-right, no added text or watermark. The result must look photographically plausible at every edge.",
+    "workspace": {
+      "left": 0,
+      "top": 253,
+      "width": 2172,
+      "height": 218
+    },
+    "photoSize": [
+      2172,
+      218
+    ],
+    "tool": "image_gen built-in"
+  },
+  {
+    "key": "contatti",
+    "source": "public/media/banner-v2/contatti-9d7aa4fd4947-3840x365.webp",
+    "master": "assets/banner-v2/contatti.webp",
+    "src": "/media/pagine/mappa",
+    "pathname": "/contatti/",
+    "width": 3840,
+    "height": 365,
+    "index": 4,
+    "file": "assets/banner-v3/contatti.webp",
+    "prompt": "Keep the same complete laptop and smartphone, normal device proportions and screen details. Reconstruct the graphite desk, plaster wall, warm light and room to the far right/left with real perspective, not smeared wood or endless edge pixels. PHOTO RESTORATION / TRUE GENERATIVE OUTPAINTING. This input ultra-wide banner has a correctly composed central subject but TERRIBLE copied-edge horizontal/vertical smears filling its sides. Replace EVERY stretched, smeared, streaked, repeated-edge or flat copied rectangular area with a real natural continuation of the scene, all the way to BOTH far edges. Keep the existing central subject in its EXACT original position and small scale, keep the full hands/objects/heads, keep the same framing; don't enlarge or move it. Correct all unnatural anatomy outside the original intact hands/arms, with normal human proportions. Maintain the shallow panorama's aspect ratio, approximately TEN times wider than tall, for a 3840-pixel-wide hero. Generate at the highest resolution, ideally 3840px photo width. IMPORTANT: If your output canvas must be taller, place the ENTIRE shallow panoramic photograph across its full width in one central strip and use PURE WHITE workspace above/below only; the white workspace will be trimmed away. Inside the panoramic photograph there must be NO bars, seams, blank panels, rectangular pasted patches, mirror effect, duplicated large backdrop or blurred-copy fill. One continuous coherent real photograph, subdued dark left space for text, natural well-exposed subject on center-right, no added text or watermark. The result must look photographically plausible at every edge.",
+    "workspace": {
+      "left": 0,
+      "top": 262,
+      "width": 2172,
+      "height": 263
+    },
+    "photoSize": [
+      2172,
+      263
+    ],
+    "tool": "image_gen built-in"
+  },
+  {
+    "key": "legale",
+    "source": "public/media/banner-v2/legale-24b0e9cbc8aa-3840x425.webp",
+    "master": "assets/banner-v2/legale.webp",
+    "src": "/media/pagine/legale-hero",
+    "pathname": "/termini-e-condizioni/",
+    "width": 3840,
+    "height": 425,
+    "index": 5,
+    "file": "assets/banner-v3/legale.webp",
+    "prompt": "Preserve the same whole golden combination lock including full shackle and whole gold chip card. Reconstruct normal individual keyboard keys and a real desk surface across the rest of the panorama, not endlessly elongated keys. PHOTO RESTORATION / TRUE GENERATIVE OUTPAINTING. This input ultra-wide banner has a correctly composed central subject but TERRIBLE copied-edge horizontal/vertical smears filling its sides. Replace EVERY stretched, smeared, streaked, repeated-edge or flat copied rectangular area with a real natural continuation of the scene, all the way to BOTH far edges. Keep the existing central subject in its EXACT original position and small scale, keep the full hands/objects/heads, keep the same framing; don't enlarge or move it. Correct all unnatural anatomy outside the original intact hands/arms, with normal human proportions. Maintain the shallow panorama's aspect ratio, approximately TEN times wider than tall, for a 3840-pixel-wide hero. Generate at the highest resolution, ideally 3840px photo width. IMPORTANT: If your output canvas must be taller, place the ENTIRE shallow panoramic photograph across its full width in one central strip and use PURE WHITE workspace above/below only; the white workspace will be trimmed away. Inside the panoramic photograph there must be NO bars, seams, blank panels, rectangular pasted patches, mirror effect, duplicated large backdrop or blurred-copy fill. One continuous coherent real photograph, subdued dark left space for text, natural well-exposed subject on center-right, no added text or watermark. The result must look photographically plausible at every edge.",
+    "workspace": {
+      "left": 0,
+      "top": 243,
+      "width": 2172,
+      "height": 237
+    },
+    "photoSize": [
+      2172,
+      237
+    ],
+    "tool": "image_gen built-in"
+  },
+  {
+    "key": "engineering",
+    "source": "public/media/banner-v2/engineering-f778baa738cc-3840x457.webp",
+    "master": "assets/banner-v2/engineering.webp",
+    "src": "/media/servizi/engineering",
+    "pathname": "/servizio/engineering/",
+    "width": 3840,
+    "height": 457,
+    "index": 6,
+    "file": "assets/banner-v3/engineering.webp",
+    "prompt": "Preserve the same three complete anonymous professional silhouettes with digital technical networks and subtle blue hologram, complete heads and hands. Reconstruct coherent atmospheric technical background instead of the copied bright blue horizontal lines. PHOTO RESTORATION / TRUE GENERATIVE OUTPAINTING. This input ultra-wide banner has a correctly composed central subject but TERRIBLE copied-edge horizontal/vertical smears filling its sides. Replace EVERY stretched, smeared, streaked, repeated-edge or flat copied rectangular area with a real natural continuation of the scene, all the way to BOTH far edges. Keep the existing central subject in its EXACT original position and small scale, keep the full hands/objects/heads, keep the same framing; don't enlarge or move it. Correct all unnatural anatomy outside the original intact hands/arms, with normal human proportions. Maintain the shallow panorama's aspect ratio, approximately TEN times wider than tall, for a 3840-pixel-wide hero. Generate at the highest resolution, ideally 3840px photo width. IMPORTANT: If your output canvas must be taller, place the ENTIRE shallow panoramic photograph across its full width in one central strip and use PURE WHITE workspace above/below only; the white workspace will be trimmed away. Inside the panoramic photograph there must be NO bars, seams, blank panels, rectangular pasted patches, mirror effect, duplicated large backdrop or blurred-copy fill. One continuous coherent real photograph, subdued dark left space for text, natural well-exposed subject on center-right, no added text or watermark. The result must look photographically plausible at every edge.",
+    "workspace": {
+      "left": 0,
+      "top": 235,
+      "width": 2172,
+      "height": 254
+    },
+    "photoSize": [
+      2172,
+      254
+    ],
+    "tool": "image_gen built-in"
+  },
+  {
+    "key": "marketing",
+    "source": "public/media/banner-v2/marketing-653b3070b6f8-3840x425.webp",
+    "master": "assets/banner-v2/marketing.webp",
+    "src": "/media/servizi/marketing",
+    "pathname": "/servizio/marketing/",
+    "width": 3840,
+    "height": 425,
+    "index": 7,
+    "file": "assets/banner-v3/marketing.webp",
+    "prompt": "Preserve the same whole natural hand, fingertips, palm and illuminated connected globe. Replace the absurdly elongated arm extending to the right with a normal proportioned forearm continuing OUTSIDE the right PHOTO edge naturally; no long stretched anatomy. Rebuild city/network background with coherent detail. PHOTO RESTORATION / TRUE GENERATIVE OUTPAINTING. This input ultra-wide banner has a correctly composed central subject but TERRIBLE copied-edge horizontal/vertical smears filling its sides. Replace EVERY stretched, smeared, streaked, repeated-edge or flat copied rectangular area with a real natural continuation of the scene, all the way to BOTH far edges. Keep the existing central subject in its EXACT original position and small scale, keep the full hands/objects/heads, keep the same framing; don't enlarge or move it. Correct all unnatural anatomy outside the original intact hands/arms, with normal human proportions. Maintain the shallow panorama's aspect ratio, approximately TEN times wider than tall, for a 3840-pixel-wide hero. Generate at the highest resolution, ideally 3840px photo width. IMPORTANT: If your output canvas must be taller, place the ENTIRE shallow panoramic photograph across its full width in one central strip and use PURE WHITE workspace above/below only; the white workspace will be trimmed away. Inside the panoramic photograph there must be NO bars, seams, blank panels, rectangular pasted patches, mirror effect, duplicated large backdrop or blurred-copy fill. One continuous coherent real photograph, subdued dark left space for text, natural well-exposed subject on center-right, no added text or watermark. The result must look photographically plausible at every edge.",
+    "workspace": {
+      "left": 0,
+      "top": 243,
+      "width": 2172,
+      "height": 237
+    },
+    "photoSize": [
+      2172,
+      237
+    ],
+    "tool": "image_gen built-in"
+  },
+  {
+    "key": "sales",
+    "source": "public/media/banner-v2/sales-f04073263d4e-3840x457.webp",
+    "master": "assets/banner-v2/sales.webp",
+    "src": "/media/servizi/sales",
+    "pathname": "/servizio/sales/",
+    "width": 3840,
+    "height": 457,
+    "index": 8,
+    "file": "assets/banner-v3/sales.webp",
+    "prompt": "Preserve the intact hand holding the glowing pen drawing the curved arrow, normal sleeve and anonymous business torso; don't invent a head. Replace endless smeared jacket on the right with a naturally proportioned torso and coherent dark office background beyond. PHOTO RESTORATION / TRUE GENERATIVE OUTPAINTING. This input ultra-wide banner has a correctly composed central subject but TERRIBLE copied-edge horizontal/vertical smears filling its sides. Replace EVERY stretched, smeared, streaked, repeated-edge or flat copied rectangular area with a real natural continuation of the scene, all the way to BOTH far edges. Keep the existing central subject in its EXACT original position and small scale, keep the full hands/objects/heads, keep the same framing; don't enlarge or move it. Correct all unnatural anatomy outside the original intact hands/arms, with normal human proportions. Maintain the shallow panorama's aspect ratio, approximately TEN times wider than tall, for a 3840-pixel-wide hero. Generate at the highest resolution, ideally 3840px photo width. IMPORTANT: If your output canvas must be taller, place the ENTIRE shallow panoramic photograph across its full width in one central strip and use PURE WHITE workspace above/below only; the white workspace will be trimmed away. Inside the panoramic photograph there must be NO bars, seams, blank panels, rectangular pasted patches, mirror effect, duplicated large backdrop or blurred-copy fill. One continuous coherent real photograph, subdued dark left space for text, natural well-exposed subject on center-right, no added text or watermark. The result must look photographically plausible at every edge.",
+    "workspace": {
+      "left": 0,
+      "top": 235,
+      "width": 2172,
+      "height": 254
+    },
+    "photoSize": [
+      2172,
+      254
+    ],
+    "tool": "image_gen built-in"
+  },
+  {
+    "key": "prototyping",
+    "source": "public/media/banner-v2/prototyping-a8f91a5d96b7-3840x425.webp",
+    "master": "assets/banner-v2/prototyping.webp",
+    "src": "/media/servizi/prototyping",
+    "pathname": "/servizio/prototyping/",
+    "width": 3840,
+    "height": 425,
+    "index": 9,
+    "file": "assets/banner-v3/prototyping.webp",
+    "prompt": "Preserve the complete 3D printer head and model on the print bed, engineering geometry and straight rails. Reconstruct actual printer housing with finite dimensions and a real dark workshop beyond, no endless rails or streaks. PHOTO RESTORATION / TRUE GENERATIVE OUTPAINTING. This input ultra-wide banner has a correctly composed central subject but TERRIBLE copied-edge horizontal/vertical smears filling its sides. Replace EVERY stretched, smeared, streaked, repeated-edge or flat copied rectangular area with a real natural continuation of the scene, all the way to BOTH far edges. Keep the existing central subject in its EXACT original position and small scale, keep the full hands/objects/heads, keep the same framing; don't enlarge or move it. Correct all unnatural anatomy outside the original intact hands/arms, with normal human proportions. Maintain the shallow panorama's aspect ratio, approximately TEN times wider than tall, for a 3840-pixel-wide hero. Generate at the highest resolution, ideally 3840px photo width. IMPORTANT: If your output canvas must be taller, place the ENTIRE shallow panoramic photograph across its full width in one central strip and use PURE WHITE workspace above/below only; the white workspace will be trimmed away. Inside the panoramic photograph there must be NO bars, seams, blank panels, rectangular pasted patches, mirror effect, duplicated large backdrop or blurred-copy fill. One continuous coherent real photograph, subdued dark left space for text, natural well-exposed subject on center-right, no added text or watermark. The result must look photographically plausible at every edge.",
+    "workspace": {
+      "left": 0,
+      "top": 241,
+      "width": 2172,
+      "height": 316
+    },
+    "photoSize": [
+      2172,
+      316
+    ],
+    "tool": "image_gen built-in"
+  },
+  {
+    "key": "procurement",
+    "source": "public/media/banner-v2/procurement-46f3a39067f7-3840x457.webp",
+    "master": "assets/banner-v2/procurement.webp",
+    "src": "/media/servizi/procurement",
+    "pathname": "/servizio/procurement/",
+    "width": 3840,
+    "height": 457,
+    "index": 10,
+    "file": "assets/banner-v3/procurement.webp",
+    "prompt": "Preserve the complete natural handshake and two anonymous business torsos. Keep faces outside the photo frame exactly as in the original (do not add faces). Remove sharp rectangular patch around woman and regenerate coherent office wall, table and chairs; natural body proportions, no giant torso smear. PHOTO RESTORATION / TRUE GENERATIVE OUTPAINTING. This input ultra-wide banner has a correctly composed central subject but TERRIBLE copied-edge horizontal/vertical smears filling its sides. Replace EVERY stretched, smeared, streaked, repeated-edge or flat copied rectangular area with a real natural continuation of the scene, all the way to BOTH far edges. Keep the existing central subject in its EXACT original position and small scale, keep the full hands/objects/heads, keep the same framing; don't enlarge or move it. Correct all unnatural anatomy outside the original intact hands/arms, with normal human proportions. Maintain the shallow panorama's aspect ratio, approximately TEN times wider than tall, for a 3840-pixel-wide hero. Generate at the highest resolution, ideally 3840px photo width. IMPORTANT: If your output canvas must be taller, place the ENTIRE shallow panoramic photograph across its full width in one central strip and use PURE WHITE workspace above/below only; the white workspace will be trimmed away. Inside the panoramic photograph there must be NO bars, seams, blank panels, rectangular pasted patches, mirror effect, duplicated large backdrop or blurred-copy fill. One continuous coherent real photograph, subdued dark left space for text, natural well-exposed subject on center-right, no added text or watermark. The result must look photographically plausible at every edge.",
+    "workspace": {
+      "left": 0,
+      "top": 237,
+      "width": 2172,
+      "height": 250
+    },
+    "photoSize": [
+      2172,
+      250
+    ],
+    "tool": "image_gen built-in"
+  },
+  {
+    "key": "business-development",
+    "source": "public/media/banner-v2/business-development-01876ea5d329-3840x457.webp",
+    "master": "assets/banner-v2/business-development.webp",
+    "src": "/media/servizi/business-development",
+    "pathname": "/servizio/business-development/",
+    "width": 3840,
+    "height": 457,
+    "index": 11,
+    "file": "assets/banner-v3/business-development.webp",
+    "prompt": "Keep the full metal compass including top loop and exact word OPPORTUNITY, complete circular dial, all needles. Replace the copied surface with a real natural continuous charcoal tabletop, subtle light and realistic perspective. PHOTO RESTORATION / TRUE GENERATIVE OUTPAINTING. This input ultra-wide banner has a correctly composed central subject but TERRIBLE copied-edge horizontal/vertical smears filling its sides. Replace EVERY stretched, smeared, streaked, repeated-edge or flat copied rectangular area with a real natural continuation of the scene, all the way to BOTH far edges. Keep the existing central subject in its EXACT original position and small scale, keep the full hands/objects/heads, keep the same framing; don't enlarge or move it. Correct all unnatural anatomy outside the original intact hands/arms, with normal human proportions. Maintain the shallow panorama's aspect ratio, approximately TEN times wider than tall, for a 3840-pixel-wide hero. Generate at the highest resolution, ideally 3840px photo width. IMPORTANT: If your output canvas must be taller, place the ENTIRE shallow panoramic photograph across its full width in one central strip and use PURE WHITE workspace above/below only; the white workspace will be trimmed away. Inside the panoramic photograph there must be NO bars, seams, blank panels, rectangular pasted patches, mirror effect, duplicated large backdrop or blurred-copy fill. One continuous coherent real photograph, subdued dark left space for text, natural well-exposed subject on center-right, no added text or watermark. The result must look photographically plausible at every edge.",
+    "workspace": {
+      "left": 0,
+      "top": 234,
+      "width": 2172,
+      "height": 255
+    },
+    "photoSize": [
+      2172,
+      255
+    ],
+    "tool": "image_gen built-in"
+  },
+  {
+    "key": "sanificazione",
+    "source": "public/media/banner-v2/sanificazione-8d069d570a10-3840x425.webp",
+    "master": "assets/banner-v2/sanificazione.webp",
+    "src": "/media/categorie/sistemi-sanificazione-sfondo",
+    "pathname": "/categoria-prodotto/01-sistemi-sanificazione/",
+    "width": 3840,
+    "height": 425,
+    "index": 12,
+    "file": "assets/banner-v3/sanificazione.webp",
+    "prompt": "Preserve precisely the entire lavender circular logo badge with I.PELLE and HDUEODUE lettering intact, keep original microbes around it. Extend the coherent dark scientific microscopic background with natural subtle particles and depth, no repeating stretched microbe spikes or logo distortions. PHOTO RESTORATION / TRUE GENERATIVE OUTPAINTING. This input ultra-wide banner has a correctly composed central subject but TERRIBLE copied-edge horizontal/vertical smears filling its sides. Replace EVERY stretched, smeared, streaked, repeated-edge or flat copied rectangular area with a real natural continuation of the scene, all the way to BOTH far edges. Keep the existing central subject in its EXACT original position and small scale, keep the full hands/objects/heads, keep the same framing; don't enlarge or move it. Correct all unnatural anatomy outside the original intact hands/arms, with normal human proportions. Maintain the shallow panorama's aspect ratio, approximately TEN times wider than tall, for a 3840-pixel-wide hero. Generate at the highest resolution, ideally 3840px photo width. IMPORTANT: If your output canvas must be taller, place the ENTIRE shallow panoramic photograph across its full width in one central strip and use PURE WHITE workspace above/below only; the white workspace will be trimmed away. Inside the panoramic photograph there must be NO bars, seams, blank panels, rectangular pasted patches, mirror effect, duplicated large backdrop or blurred-copy fill. One continuous coherent real photograph, subdued dark left space for text, natural well-exposed subject on center-right, no added text or watermark. The result must look photographically plausible at every edge.",
+    "workspace": {
+      "left": 0,
+      "top": 244,
+      "width": 2172,
+      "height": 234
+    },
+    "photoSize": [
+      2172,
+      234
+    ],
+    "tool": "image_gen built-in"
+  },
+  {
+    "key": "meccanica",
+    "source": "public/media/banner-v2/meccanica-57f1dea92d53-3840x425.webp",
+    "master": "assets/banner-v2/meccanica.webp",
+    "src": "/media/categorie/meccanica-specializzata-sfondo",
+    "pathname": "/categoria-prodotto/02-meccanica-specializzata/",
+    "width": 3840,
+    "height": 425,
+    "index": 13,
+    "file": "assets/banner-v3/meccanica.webp",
+    "prompt": "Preserve the complete tablet with full natural hand, robot arm with every joint and conveyor. Rebuild the warehouse walls, floor, shelves and roof in real perspective instead of endless bands, with normal rectangular boxes. PHOTO RESTORATION / TRUE GENERATIVE OUTPAINTING. This input ultra-wide banner has a correctly composed central subject but TERRIBLE copied-edge horizontal/vertical smears filling its sides. Replace EVERY stretched, smeared, streaked, repeated-edge or flat copied rectangular area with a real natural continuation of the scene, all the way to BOTH far edges. Keep the existing central subject in its EXACT original position and small scale, keep the full hands/objects/heads, keep the same framing; don't enlarge or move it. Correct all unnatural anatomy outside the original intact hands/arms, with normal human proportions. Maintain the shallow panorama's aspect ratio, approximately TEN times wider than tall, for a 3840-pixel-wide hero. Generate at the highest resolution, ideally 3840px photo width. IMPORTANT: If your output canvas must be taller, place the ENTIRE shallow panoramic photograph across its full width in one central strip and use PURE WHITE workspace above/below only; the white workspace will be trimmed away. Inside the panoramic photograph there must be NO bars, seams, blank panels, rectangular pasted patches, mirror effect, duplicated large backdrop or blurred-copy fill. One continuous coherent real photograph, subdued dark left space for text, natural well-exposed subject on center-right, no added text or watermark. The result must look photographically plausible at every edge.",
+    "workspace": {
+      "left": 0,
+      "top": 246,
+      "width": 2172,
+      "height": 232
+    },
+    "photoSize": [
+      2172,
+      232
+    ],
+    "tool": "image_gen built-in"
+  },
+  {
+    "key": "interruttori",
+    "source": "public/media/banner-v2/interruttori-5478748ce358-3840x365.webp",
+    "master": "assets/banner-v2/interruttori.webp",
+    "src": "/media/categorie/interruttori-sfondo",
+    "pathname": "/categoria-prodotto/03-interruttori/",
+    "width": 3840,
+    "height": 365,
+    "index": 14,
+    "file": "assets/banner-v3/interruttori.webp",
+    "prompt": "Keep the exact four normal yellow and black tactile pushbutton switches, square housings, screws and metal pins intact; no extra switches. Continue a naturally textured charcoal workbench surface with realistic light to both edges. PHOTO RESTORATION / TRUE GENERATIVE OUTPAINTING. This input ultra-wide banner has a correctly composed central subject but TERRIBLE copied-edge horizontal/vertical smears filling its sides. Replace EVERY stretched, smeared, streaked, repeated-edge or flat copied rectangular area with a real natural continuation of the scene, all the way to BOTH far edges. Keep the existing central subject in its EXACT original position and small scale, keep the full hands/objects/heads, keep the same framing; don't enlarge or move it. Correct all unnatural anatomy outside the original intact hands/arms, with normal human proportions. Maintain the shallow panorama's aspect ratio, approximately TEN times wider than tall, for a 3840-pixel-wide hero. Generate at the highest resolution, ideally 3840px photo width. IMPORTANT: If your output canvas must be taller, place the ENTIRE shallow panoramic photograph across its full width in one central strip and use PURE WHITE workspace above/below only; the white workspace will be trimmed away. Inside the panoramic photograph there must be NO bars, seams, blank panels, rectangular pasted patches, mirror effect, duplicated large backdrop or blurred-copy fill. One continuous coherent real photograph, subdued dark left space for text, natural well-exposed subject on center-right, no added text or watermark. The result must look photographically plausible at every edge.",
+    "workspace": {
+      "left": 0,
+      "top": 259,
+      "width": 2172,
+      "height": 203
+    },
+    "photoSize": [
+      2172,
+      203
+    ],
+    "tool": "image_gen built-in"
+  },
+  {
+    "key": "elettronica",
+    "source": "public/media/banner-v2/elettronica-a3095c5df85b-3840x457.webp",
+    "master": "assets/banner-v2/elettronica.webp",
+    "src": "/media/categorie/elettronica-sfondo",
+    "pathname": "/categoria-prodotto/04-elettronica/",
+    "width": 3840,
+    "height": 457,
+    "index": 15,
+    "file": "assets/banner-v3/elettronica.webp",
+    "prompt": "Preserve the whole gloved hand installing a whole square CPU in motherboard; no added face. Natural proportions of lab coat and forearm. Reconstruct the coherent electronics lab, workbench and finite shelves on the right, no copied pixel stripes. PHOTO RESTORATION / TRUE GENERATIVE OUTPAINTING. This input ultra-wide banner has a correctly composed central subject but TERRIBLE copied-edge horizontal/vertical smears filling its sides. Replace EVERY stretched, smeared, streaked, repeated-edge or flat copied rectangular area with a real natural continuation of the scene, all the way to BOTH far edges. Keep the existing central subject in its EXACT original position and small scale, keep the full hands/objects/heads, keep the same framing; don't enlarge or move it. Correct all unnatural anatomy outside the original intact hands/arms, with normal human proportions. Maintain the shallow panorama's aspect ratio, approximately TEN times wider than tall, for a 3840-pixel-wide hero. Generate at the highest resolution, ideally 3840px photo width. IMPORTANT: If your output canvas must be taller, place the ENTIRE shallow panoramic photograph across its full width in one central strip and use PURE WHITE workspace above/below only; the white workspace will be trimmed away. Inside the panoramic photograph there must be NO bars, seams, blank panels, rectangular pasted patches, mirror effect, duplicated large backdrop or blurred-copy fill. One continuous coherent real photograph, subdued dark left space for text, natural well-exposed subject on center-right, no added text or watermark. The result must look photographically plausible at every edge.",
+    "workspace": {
+      "left": 0,
+      "top": 236,
+      "width": 2172,
+      "height": 252
+    },
+    "photoSize": [
+      2172,
+      252
+    ],
+    "tool": "image_gen built-in"
+  },
+  {
+    "key": "ventilanti",
+    "source": "public/media/banner-v2/ventilanti-e6cf40be58c1-3840x425.webp",
+    "master": "assets/banner-v2/ventilanti.webp",
+    "src": "/media/categorie/apparati-ventilanti-sfondo",
+    "pathname": "/categoria-prodotto/05-apparati-ventilanti/",
+    "width": 3840,
+    "height": 425,
+    "index": 16,
+    "file": "assets/banner-v3/ventilanti.webp",
+    "prompt": "Preserve the entire real metal centrifugal blower, including circular wheel, lower feet and square outlet. Reconstruct a naturally textured dark industrial workshop table and wall; no endless tool cabinet bands. PHOTO RESTORATION / TRUE GENERATIVE OUTPAINTING. This input ultra-wide banner has a correctly composed central subject but TERRIBLE copied-edge horizontal/vertical smears filling its sides. Replace EVERY stretched, smeared, streaked, repeated-edge or flat copied rectangular area with a real natural continuation of the scene, all the way to BOTH far edges. Keep the existing central subject in its EXACT original position and small scale, keep the full hands/objects/heads, keep the same framing; don't enlarge or move it. Correct all unnatural anatomy outside the original intact hands/arms, with normal human proportions. Maintain the shallow panorama's aspect ratio, approximately TEN times wider than tall, for a 3840-pixel-wide hero. Generate at the highest resolution, ideally 3840px photo width. IMPORTANT: If your output canvas must be taller, place the ENTIRE shallow panoramic photograph across its full width in one central strip and use PURE WHITE workspace above/below only; the white workspace will be trimmed away. Inside the panoramic photograph there must be NO bars, seams, blank panels, rectangular pasted patches, mirror effect, duplicated large backdrop or blurred-copy fill. One continuous coherent real photograph, subdued dark left space for text, natural well-exposed subject on center-right, no added text or watermark. The result must look photographically plausible at every edge.",
+    "workspace": {
+      "left": 0,
+      "top": 245,
+      "width": 2172,
+      "height": 233
+    },
+    "photoSize": [
+      2172,
+      233
+    ],
+    "tool": "image_gen built-in"
+  },
+  {
+    "key": "ecomondo-2026-sfondo",
+    "source": "public/media/banner-v2/ecomondo-2026-sfondo-5e0e9767a0c1-3840x399.webp",
+    "master": "public\\media\\eventi\\ecomondo-2026-sfondo-1024.webp",
+    "src": "/media/eventi/ecomondo-2026-sfondo",
+    "pathname": "/archivio/ecomondo-2026/",
+    "width": 3840,
+    "height": 399,
+    "index": 17,
+    "file": "assets/banner-v3/ecomondo-2026-sfondo.webp",
+    "prompt": "This is a graphic event poster, not a human photo. Keep intact the entire ECOMONDO central illustration and all its existing logos/dates/lettering, at the same small size/position. Replace the green/blue copied pixel bands with a refined continuous eco-themed background that naturally extends the illustration, soft teal fading dark left, no invented text, no repeating poster or framed inset. PHOTO RESTORATION / TRUE GENERATIVE OUTPAINTING. This input ultra-wide banner has a correctly composed central subject but TERRIBLE copied-edge horizontal/vertical smears filling its sides. Replace EVERY stretched, smeared, streaked, repeated-edge or flat copied rectangular area with a real natural continuation of the scene, all the way to BOTH far edges. Keep the existing central subject in its EXACT original position and small scale, keep the full hands/objects/heads, keep the same framing; don't enlarge or move it. Correct all unnatural anatomy outside the original intact hands/arms, with normal human proportions. Maintain the shallow panorama's aspect ratio, approximately TEN times wider than tall, for a 3840-pixel-wide hero. Generate at the highest resolution, ideally 3840px photo width. IMPORTANT: If your output canvas must be taller, place the ENTIRE shallow panoramic photograph across its full width in one central strip and use PURE WHITE workspace above/below only; the white workspace will be trimmed away. Inside the panoramic photograph there must be NO bars, seams, blank panels, rectangular pasted patches, mirror effect, duplicated large backdrop or blurred-copy fill. One continuous coherent real photograph, subdued dark left space for text, natural well-exposed subject on center-right, no added text or watermark. The result must look photographically plausible at every edge.",
+    "workspace": {
+      "left": 0,
+      "top": 251,
+      "width": 2172,
+      "height": 220
+    },
+    "photoSize": [
+      2172,
+      220
+    ],
+    "tool": "image_gen built-in"
+  },
+  {
+    "key": "b2cheese-sfondo",
+    "source": "public/media/banner-v2/b2cheese-sfondo-f174f2f133ac-3840x399.webp",
+    "master": "public\\media\\eventi\\b2cheese-sfondo-1024.webp",
+    "src": "/media/eventi/b2cheese-sfondo",
+    "pathname": "/archivio/b2cheese/",
+    "width": 3840,
+    "height": 399,
+    "index": 18,
+    "file": "assets/banner-v3/b2cheese-sfondo.webp",
+    "prompt": "This is a CIBUSTEC graphic poster. Keep all original poster lettering, dates and complete vertical food arrangements intact at exactly same position/size. Replace copied bands with a single coherent photographic food technology background/tabletop using real perspective. No stretched food or endlessly extended bottles. Quiet dark left, softly lit neutral right, no additional text. PHOTO RESTORATION / TRUE GENERATIVE OUTPAINTING. This input ultra-wide banner has a correctly composed central subject but TERRIBLE copied-edge horizontal/vertical smears filling its sides. Replace EVERY stretched, smeared, streaked, repeated-edge or flat copied rectangular area with a real natural continuation of the scene, all the way to BOTH far edges. Keep the existing central subject in its EXACT original position and small scale, keep the full hands/objects/heads, keep the same framing; don't enlarge or move it. Correct all unnatural anatomy outside the original intact hands/arms, with normal human proportions. Maintain the shallow panorama's aspect ratio, approximately TEN times wider than tall, for a 3840-pixel-wide hero. Generate at the highest resolution, ideally 3840px photo width. IMPORTANT: If your output canvas must be taller, place the ENTIRE shallow panoramic photograph across its full width in one central strip and use PURE WHITE workspace above/below only; the white workspace will be trimmed away. Inside the panoramic photograph there must be NO bars, seams, blank panels, rectangular pasted patches, mirror effect, duplicated large backdrop or blurred-copy fill. One continuous coherent real photograph, subdued dark left space for text, natural well-exposed subject on center-right, no added text or watermark. The result must look photographically plausible at every edge.",
+    "workspace": {
+      "left": 0,
+      "top": 255,
+      "width": 2172,
+      "height": 216
+    },
+    "photoSize": [
+      2172,
+      216
+    ],
+    "tool": "image_gen built-in"
+  },
+  {
+    "key": "chillventa-sfondo",
+    "source": "public/media/banner-v2/chillventa-sfondo-fae10736853c-3840x399.webp",
+    "master": "public\\media\\eventi\\chillventa-sfondo-1844.webp",
+    "src": "/media/eventi/chillventa-sfondo",
+    "pathname": "/archivio/chillventa/",
+    "width": 3840,
+    "height": 399,
+    "index": 19,
+    "file": "assets/banner-v3/chillventa-sfondo.webp",
+    "prompt": "Preserve the exact illustrated male/female futuristic characters, complete heads and hands, CHILLVENTA label and original existing logos, same position and size. Replace stretched teal/white bands with a seamless cool technical industrial background in the same illustrated style. No repeated characters, no enlarged figures, no new text. PHOTO RESTORATION / TRUE GENERATIVE OUTPAINTING. This input ultra-wide banner has a correctly composed central subject but TERRIBLE copied-edge horizontal/vertical smears filling its sides. Replace EVERY stretched, smeared, streaked, repeated-edge or flat copied rectangular area with a real natural continuation of the scene, all the way to BOTH far edges. Keep the existing central subject in its EXACT original position and small scale, keep the full hands/objects/heads, keep the same framing; don't enlarge or move it. Correct all unnatural anatomy outside the original intact hands/arms, with normal human proportions. Maintain the shallow panorama's aspect ratio, approximately TEN times wider than tall, for a 3840-pixel-wide hero. Generate at the highest resolution, ideally 3840px photo width. IMPORTANT: If your output canvas must be taller, place the ENTIRE shallow panoramic photograph across its full width in one central strip and use PURE WHITE workspace above/below only; the white workspace will be trimmed away. Inside the panoramic photograph there must be NO bars, seams, blank panels, rectangular pasted patches, mirror effect, duplicated large backdrop or blurred-copy fill. One continuous coherent real photograph, subdued dark left space for text, natural well-exposed subject on center-right, no added text or watermark. The result must look photographically plausible at every edge.",
+    "workspace": {
+      "left": 0,
+      "top": 252,
+      "width": 2172,
+      "height": 220
+    },
+    "photoSize": [
+      2172,
+      220
+    ],
+    "tool": "image_gen built-in"
+  },
+  {
+    "key": "berlino-sfondo",
+    "source": "public/media/banner-v2/berlino-sfondo-2d65d049e0ba-3840x399.webp",
+    "master": "public\\media\\eventi\\berlino-sfondo-1086.webp",
+    "src": "/media/eventi/berlino-sfondo",
+    "pathname": "/archivio/berlino/",
+    "width": 3840,
+    "height": 399,
+    "index": 20,
+    "file": "assets/banner-v3/berlino-sfondo.webp",
+    "prompt": "Preserve the real original recognizable MESSE BERLIN round entrance and exact lettering, size/position. Reconstruct plausible neighboring conference grounds, full paving and naturally open sky/clouds with realistic architecture/perspective. Replace all stretched sky/paving bands, no repeated round building. Preserve real venue appearance. PHOTO RESTORATION / TRUE GENERATIVE OUTPAINTING. This input ultra-wide banner has a correctly composed central subject but TERRIBLE copied-edge horizontal/vertical smears filling its sides. Replace EVERY stretched, smeared, streaked, repeated-edge or flat copied rectangular area with a real natural continuation of the scene, all the way to BOTH far edges. Keep the existing central subject in its EXACT original position and small scale, keep the full hands/objects/heads, keep the same framing; don't enlarge or move it. Correct all unnatural anatomy outside the original intact hands/arms, with normal human proportions. Maintain the shallow panorama's aspect ratio, approximately TEN times wider than tall, for a 3840-pixel-wide hero. Generate at the highest resolution, ideally 3840px photo width. IMPORTANT: If your output canvas must be taller, place the ENTIRE shallow panoramic photograph across its full width in one central strip and use PURE WHITE workspace above/below only; the white workspace will be trimmed away. Inside the panoramic photograph there must be NO bars, seams, blank panels, rectangular pasted patches, mirror effect, duplicated large backdrop or blurred-copy fill. One continuous coherent real photograph, subdued dark left space for text, natural well-exposed subject on center-right, no added text or watermark. The result must look photographically plausible at every edge.",
+    "workspace": {
+      "left": 0,
+      "top": 245,
+      "width": 2172,
+      "height": 259
+    },
+    "photoSize": [
+      2172,
+      259
+    ],
+    "tool": "image_gen built-in"
+  },
+  {
+    "key": "ivs-industrial-valve-summit-sfondo",
+    "source": "public/media/banner-v2/ivs-industrial-valve-summit-sfondo-d2c7ba2442a1-3840x459.webp",
+    "master": "public\\media\\eventi\\ivs-industrial-valve-summit-sfondo-530.webp",
+    "src": "/media/eventi/ivs-industrial-valve-summit-sfondo",
+    "pathname": "/archivio/ivs-industrial-valve-summit/",
+    "width": 3840,
+    "height": 459,
+    "index": 21,
+    "file": "assets/banner-v3/ivs-industrial-valve-summit-sfondo.webp",
+    "prompt": "Preserve the intact blue valve wheels and real industrial steel piping at their original small center-right position. Reconstruct a real coherent industrial plant and manifold piping around them with finite pipe dimensions, natural steel textures and realistic perspective. No endless copied valve or pipe bands. PHOTO RESTORATION / TRUE GENERATIVE OUTPAINTING. This input ultra-wide banner has a correctly composed central subject but TERRIBLE copied-edge horizontal/vertical smears filling its sides. Replace EVERY stretched, smeared, streaked, repeated-edge or flat copied rectangular area with a real natural continuation of the scene, all the way to BOTH far edges. Keep the existing central subject in its EXACT original position and small scale, keep the full hands/objects/heads, keep the same framing; don't enlarge or move it. Correct all unnatural anatomy outside the original intact hands/arms, with normal human proportions. Maintain the shallow panorama's aspect ratio, approximately TEN times wider than tall, for a 3840-pixel-wide hero. Generate at the highest resolution, ideally 3840px photo width. IMPORTANT: If your output canvas must be taller, place the ENTIRE shallow panoramic photograph across its full width in one central strip and use PURE WHITE workspace above/below only; the white workspace will be trimmed away. Inside the panoramic photograph there must be NO bars, seams, blank panels, rectangular pasted patches, mirror effect, duplicated large backdrop or blurred-copy fill. One continuous coherent real photograph, subdued dark left space for text, natural well-exposed subject on center-right, no added text or watermark. The result must look photographically plausible at every edge.",
+    "workspace": {
+      "left": 0,
+      "top": 231,
+      "width": 2172,
+      "height": 297
+    },
+    "photoSize": [
+      2172,
+      297
+    ],
+    "tool": "image_gen built-in"
+  },
+  {
+    "key": "tuttofood-sfondo",
+    "source": "public/media/banner-v2/tuttofood-sfondo-9e87cae31d82-3840x399.webp",
+    "master": "public\\media\\eventi\\tuttofood-sfondo-1024.webp",
+    "src": "/media/eventi/tuttofood-sfondo",
+    "pathname": "/archivio/tuttofood/",
+    "width": 3840,
+    "height": 399,
+    "index": 22,
+    "file": "assets/banner-v3/tuttofood-sfondo.webp",
+    "prompt": "Keep the exact whole TUTTOFOOD MILANO tote bag with all printed original text and red balls, size/position. Reconstruct the natural dark tabletop and warm room around it with real wood grain and perspective. No stretched bag handles or repeated balls. PHOTO RESTORATION / TRUE GENERATIVE OUTPAINTING. This input ultra-wide banner has a correctly composed central subject but TERRIBLE copied-edge horizontal/vertical smears filling its sides. Replace EVERY stretched, smeared, streaked, repeated-edge or flat copied rectangular area with a real natural continuation of the scene, all the way to BOTH far edges. Keep the existing central subject in its EXACT original position and small scale, keep the full hands/objects/heads, keep the same framing; don't enlarge or move it. Correct all unnatural anatomy outside the original intact hands/arms, with normal human proportions. Maintain the shallow panorama's aspect ratio, approximately TEN times wider than tall, for a 3840-pixel-wide hero. Generate at the highest resolution, ideally 3840px photo width. IMPORTANT: If your output canvas must be taller, place the ENTIRE shallow panoramic photograph across its full width in one central strip and use PURE WHITE workspace above/below only; the white workspace will be trimmed away. Inside the panoramic photograph there must be NO bars, seams, blank panels, rectangular pasted patches, mirror effect, duplicated large backdrop or blurred-copy fill. One continuous coherent real photograph, subdued dark left space for text, natural well-exposed subject on center-right, no added text or watermark. The result must look photographically plausible at every edge.",
+    "workspace": {
+      "left": 0,
+      "top": 253,
+      "width": 2172,
+      "height": 219
+    },
+    "photoSize": [
+      2172,
+      219
+    ],
+    "tool": "image_gen built-in"
+  },
+  {
+    "key": "salone-del-mobile-2026-sfondo",
+    "source": "public/media/banner-v2/salone-del-mobile-2026-sfondo-5aa48183337c-3840x399.webp",
+    "master": "public\\media\\eventi\\salone-del-mobile-2026-sfondo-1200.webp",
+    "src": "/media/eventi/salone-del-mobile-2026-sfondo",
+    "pathname": "/archivio/salone-del-mobile-2026/",
+    "width": 3840,
+    "height": 399,
+    "index": 23,
+    "file": "assets/banner-v3/salone-del-mobile-2026-sfondo.webp",
+    "prompt": "Keep the exact recognizable Fiera Milano glass roof arcade, visitors and red Salone del Mobile Milano signs, size/position. Continue realistic steel/glass roof structures, paving and venue architecture to the edges, natural perspective and nonduplicated visitors. Existing readable signs unchanged, no invented text. PHOTO RESTORATION / TRUE GENERATIVE OUTPAINTING. This input ultra-wide banner has a correctly composed central subject but TERRIBLE copied-edge horizontal/vertical smears filling its sides. Replace EVERY stretched, smeared, streaked, repeated-edge or flat copied rectangular area with a real natural continuation of the scene, all the way to BOTH far edges. Keep the existing central subject in its EXACT original position and small scale, keep the full hands/objects/heads, keep the same framing; don't enlarge or move it. Correct all unnatural anatomy outside the original intact hands/arms, with normal human proportions. Maintain the shallow panorama's aspect ratio, approximately TEN times wider than tall, for a 3840-pixel-wide hero. Generate at the highest resolution, ideally 3840px photo width. IMPORTANT: If your output canvas must be taller, place the ENTIRE shallow panoramic photograph across its full width in one central strip and use PURE WHITE workspace above/below only; the white workspace will be trimmed away. Inside the panoramic photograph there must be NO bars, seams, blank panels, rectangular pasted patches, mirror effect, duplicated large backdrop or blurred-copy fill. One continuous coherent real photograph, subdued dark left space for text, natural well-exposed subject on center-right, no added text or watermark. The result must look photographically plausible at every edge.",
+    "workspace": {
+      "left": 0,
+      "top": 255,
+      "width": 2172,
+      "height": 218
+    },
+    "photoSize": [
+      2172,
+      218
+    ],
+    "tool": "image_gen built-in"
+  },
+  {
+    "key": "save-bergamo-2026-sfondo",
+    "source": "public/media/banner-v2/save-bergamo-2026-sfondo-dc4fdd3deac9-3840x399.webp",
+    "master": "public\\media\\eventi\\save-bergamo-2026-sfondo-800.webp",
+    "src": "/media/eventi/save-bergamo-2026-sfondo",
+    "pathname": "/archivio/save-bergamo-2026/",
+    "width": 3840,
+    "height": 399,
+    "index": 24,
+    "file": "assets/banner-v3/save-bergamo-2026-sfondo.webp",
+    "prompt": "Keep intact original SAVE graphic with ENIA circle and original lettering/dates/logos, same size/position. Replace copied white lines with a seamless elegant technical trade show themed charcoal/neutral background, subdued light and coherent abstract technical shapes. No additional text or duplicate logos. PHOTO RESTORATION / TRUE GENERATIVE OUTPAINTING. This input ultra-wide banner has a correctly composed central subject but TERRIBLE copied-edge horizontal/vertical smears filling its sides. Replace EVERY stretched, smeared, streaked, repeated-edge or flat copied rectangular area with a real natural continuation of the scene, all the way to BOTH far edges. Keep the existing central subject in its EXACT original position and small scale, keep the full hands/objects/heads, keep the same framing; don't enlarge or move it. Correct all unnatural anatomy outside the original intact hands/arms, with normal human proportions. Maintain the shallow panorama's aspect ratio, approximately TEN times wider than tall, for a 3840-pixel-wide hero. Generate at the highest resolution, ideally 3840px photo width. IMPORTANT: If your output canvas must be taller, place the ENTIRE shallow panoramic photograph across its full width in one central strip and use PURE WHITE workspace above/below only; the white workspace will be trimmed away. Inside the panoramic photograph there must be NO bars, seams, blank panels, rectangular pasted patches, mirror effect, duplicated large backdrop or blurred-copy fill. One continuous coherent real photograph, subdued dark left space for text, natural well-exposed subject on center-right, no added text or watermark. The result must look photographically plausible at every edge.",
+    "workspace": {
+      "left": 0,
+      "top": 251,
+      "width": 2172,
+      "height": 285
+    },
+    "photoSize": [
+      2172,
+      285
+    ],
+    "tool": "image_gen built-in"
+  },
+  {
+    "key": "mce-2026-sfondo",
+    "source": "public/media/banner-v2/mce-2026-sfondo-fecb8fc51d1c-3840x399.webp",
+    "master": "public\\media\\eventi\\mce-2026-sfondo-1600.webp",
+    "src": "/media/eventi/mce-2026-sfondo",
+    "pathname": "/archivio/mce-2026/",
+    "width": 3840,
+    "height": 399,
+    "index": 25,
+    "file": "assets/banner-v3/mce-2026-sfondo.webp",
+    "prompt": "Keep the exact real recognizable Fiera Milano entrance and its existing signage at the same small size/position. Reconstruct real coherent landscaping, pavement and open sky naturally, no endless copied horizon lines or stretched poles. PHOTO RESTORATION / TRUE GENERATIVE OUTPAINTING. This input ultra-wide banner has a correctly composed central subject but TERRIBLE copied-edge horizontal/vertical smears filling its sides. Replace EVERY stretched, smeared, streaked, repeated-edge or flat copied rectangular area with a real natural continuation of the scene, all the way to BOTH far edges. Keep the existing central subject in its EXACT original position and small scale, keep the full hands/objects/heads, keep the same framing; don't enlarge or move it. Correct all unnatural anatomy outside the original intact hands/arms, with normal human proportions. Maintain the shallow panorama's aspect ratio, approximately TEN times wider than tall, for a 3840-pixel-wide hero. Generate at the highest resolution, ideally 3840px photo width. IMPORTANT: If your output canvas must be taller, place the ENTIRE shallow panoramic photograph across its full width in one central strip and use PURE WHITE workspace above/below only; the white workspace will be trimmed away. Inside the panoramic photograph there must be NO bars, seams, blank panels, rectangular pasted patches, mirror effect, duplicated large backdrop or blurred-copy fill. One continuous coherent real photograph, subdued dark left space for text, natural well-exposed subject on center-right, no added text or watermark. The result must look photographically plausible at every edge.",
+    "workspace": {
+      "left": 0,
+      "top": 252,
+      "width": 2172,
+      "height": 220
+    },
+    "photoSize": [
+      2172,
+      220
+    ],
+    "tool": "image_gen built-in"
+  },
+  {
+    "key": "progetto-fuoco-2026-sfondo",
+    "source": "public/media/banner-v2/progetto-fuoco-2026-sfondo-11c37ee7bf88-3840x399.webp",
+    "master": "public\\media\\eventi\\progetto-fuoco-2026-sfondo-1533.webp",
+    "src": "/media/eventi/progetto-fuoco-2026-sfondo",
+    "pathname": "/archivio/progetto-fuoco-2026/",
+    "width": 3840,
+    "height": 399,
+    "index": 26,
+    "file": "assets/banner-v3/progetto-fuoco-2026-sfondo.webp",
+    "prompt": "Keep intact the complete floor standing black stove, its whole feet, heating exhibit above/behind it, round wall display and wooden stools at the same position/scale. Replace endless copied walls and floor bands with a plausible coherent real industrial fireplace exhibition stand and hall. PHOTO RESTORATION / TRUE GENERATIVE OUTPAINTING. This input ultra-wide banner has a correctly composed central subject but TERRIBLE copied-edge horizontal/vertical smears filling its sides. Replace EVERY stretched, smeared, streaked, repeated-edge or flat copied rectangular area with a real natural continuation of the scene, all the way to BOTH far edges. Keep the existing central subject in its EXACT original position and small scale, keep the full hands/objects/heads, keep the same framing; don't enlarge or move it. Correct all unnatural anatomy outside the original intact hands/arms, with normal human proportions. Maintain the shallow panorama's aspect ratio, approximately TEN times wider than tall, for a 3840-pixel-wide hero. Generate at the highest resolution, ideally 3840px photo width. IMPORTANT: If your output canvas must be taller, place the ENTIRE shallow panoramic photograph across its full width in one central strip and use PURE WHITE workspace above/below only; the white workspace will be trimmed away. Inside the panoramic photograph there must be NO bars, seams, blank panels, rectangular pasted patches, mirror effect, duplicated large backdrop or blurred-copy fill. One continuous coherent real photograph, subdued dark left space for text, natural well-exposed subject on center-right, no added text or watermark. The result must look photographically plausible at every edge.",
+    "workspace": {
+      "left": 0,
+      "top": 251,
+      "width": 2172,
+      "height": 220
+    },
+    "photoSize": [
+      2172,
+      220
+    ],
+    "tool": "image_gen built-in"
+  },
+  {
+    "key": "euroshop-2026-sfondo",
+    "source": "public/media/banner-v2/euroshop-2026-sfondo-e0dcc07c4240-3840x399.webp",
+    "master": "public\\media\\eventi\\euroshop-2026-sfondo-1960.webp",
+    "src": "/media/eventi/euroshop-2026-sfondo",
+    "pathname": "/archivio/euroshop-2026/",
+    "width": 3840,
+    "height": 399,
+    "index": 27,
+    "file": "assets/banner-v3/euroshop-2026-sfondo.webp",
+    "prompt": "Keep intact recognizable EuroShop entrance sign and exact original EuroShop lettering, colorful star, WELCOME lettering at the same small size/position. Reconstruct plausible neighboring entrance architecture with realistic doors and pavement, natural overcast sky, no endlessly extended building/door bands. PHOTO RESTORATION / TRUE GENERATIVE OUTPAINTING. This input ultra-wide banner has a correctly composed central subject but TERRIBLE copied-edge horizontal/vertical smears filling its sides. Replace EVERY stretched, smeared, streaked, repeated-edge or flat copied rectangular area with a real natural continuation of the scene, all the way to BOTH far edges. Keep the existing central subject in its EXACT original position and small scale, keep the full hands/objects/heads, keep the same framing; don't enlarge or move it. Correct all unnatural anatomy outside the original intact hands/arms, with normal human proportions. Maintain the shallow panorama's aspect ratio, approximately TEN times wider than tall, for a 3840-pixel-wide hero. Generate at the highest resolution, ideally 3840px photo width. IMPORTANT: If your output canvas must be taller, place the ENTIRE shallow panoramic photograph across its full width in one central strip and use PURE WHITE workspace above/below only; the white workspace will be trimmed away. Inside the panoramic photograph there must be NO bars, seams, blank panels, rectangular pasted patches, mirror effect, duplicated large backdrop or blurred-copy fill. One continuous coherent real photograph, subdued dark left space for text, natural well-exposed subject on center-right, no added text or watermark. The result must look photographically plausible at every edge.",
+    "workspace": {
+      "left": 0,
+      "top": 255,
+      "width": 2172,
+      "height": 279
+    },
+    "photoSize": [
+      2172,
+      279
+    ],
+    "tool": "image_gen built-in"
+  },
+  {
+    "key": "sigep-2026-sfondo",
+    "source": "public/media/banner-v2/sigep-2026-sfondo-2fc68be60d4a-3840x399.webp",
+    "master": "public\\media\\eventi\\sigep-2026-sfondo-1540.webp",
+    "src": "/media/eventi/sigep-2026-sfondo",
+    "pathname": "/archivio/sigep-2026/",
+    "width": 3840,
+    "height": 399,
+    "index": 28,
+    "file": "assets/banner-v3/sigep-2026-sfondo.webp",
+    "prompt": "Keep the exact complete group of chocolate pastry flowers, delicate edible petals intact, normal proportions and same position/scale. Replace endless stretched chocolate/cream bands with one natural high-end confectionery counter and pastry kitchen background, no repeated enlarged flowers. PHOTO RESTORATION / TRUE GENERATIVE OUTPAINTING. This input ultra-wide banner has a correctly composed central subject but TERRIBLE copied-edge horizontal/vertical smears filling its sides. Replace EVERY stretched, smeared, streaked, repeated-edge or flat copied rectangular area with a real natural continuation of the scene, all the way to BOTH far edges. Keep the existing central subject in its EXACT original position and small scale, keep the full hands/objects/heads, keep the same framing; don't enlarge or move it. Correct all unnatural anatomy outside the original intact hands/arms, with normal human proportions. Maintain the shallow panorama's aspect ratio, approximately TEN times wider than tall, for a 3840-pixel-wide hero. Generate at the highest resolution, ideally 3840px photo width. IMPORTANT: If your output canvas must be taller, place the ENTIRE shallow panoramic photograph across its full width in one central strip and use PURE WHITE workspace above/below only; the white workspace will be trimmed away. Inside the panoramic photograph there must be NO bars, seams, blank panels, rectangular pasted patches, mirror effect, duplicated large backdrop or blurred-copy fill. One continuous coherent real photograph, subdued dark left space for text, natural well-exposed subject on center-right, no added text or watermark. The result must look photographically plausible at every edge.",
+    "workspace": {
+      "left": 0,
+      "top": 253,
+      "width": 2172,
+      "height": 218
+    },
+    "photoSize": [
+      2172,
+      218
+    ],
+    "tool": "image_gen built-in"
+  },
+  {
+    "key": "eventi-smart-building-sfondo-v5-desktop",
+    "source": "public/media/banner-v2/smart-building-sfondo-a48abd982092-3840x399.webp",
+    "master": "public/media/elaborate/eventi-smart-building-sfondo-v5-desktop-6cc2f5315930-2880x798.webp",
+    "src": "/media/eventi/smart-building-sfondo",
+    "pathname": "/archivio/smart-building/",
+    "width": 3840,
+    "height": 399,
+    "index": 29,
+    "file": "assets/banner-v3/eventi-smart-building-sfondo-v5-desktop.webp",
+    "prompt": "CRITICAL IDENTITY PRESERVATION: Keep all THREE original real people, their exact natural faces, hair, glasses, expressions and pose unchanged, heads fully intact, no new people, no beautification or face changes. Restore normal shoulders/arms and clothes below, no vertical body smears. Reconstruct quiet naturally textured gray green trade fair wall and exhibition architecture around them, coherent floor perspective, no stretched edges. PHOTO RESTORATION / TRUE GENERATIVE OUTPAINTING. This input ultra-wide banner has a correctly composed central subject but TERRIBLE copied-edge horizontal/vertical smears filling its sides. Replace EVERY stretched, smeared, streaked, repeated-edge or flat copied rectangular area with a real natural continuation of the scene, all the way to BOTH far edges. Keep the existing central subject in its EXACT original position and small scale, keep the full hands/objects/heads, keep the same framing; don't enlarge or move it. Correct all unnatural anatomy outside the original intact hands/arms, with normal human proportions. Maintain the shallow panorama's aspect ratio, approximately TEN times wider than tall, for a 3840-pixel-wide hero. Generate at the highest resolution, ideally 3840px photo width. IMPORTANT: If your output canvas must be taller, place the ENTIRE shallow panoramic photograph across its full width in one central strip and use PURE WHITE workspace above/below only; the white workspace will be trimmed away. Inside the panoramic photograph there must be NO bars, seams, blank panels, rectangular pasted patches, mirror effect, duplicated large backdrop or blurred-copy fill. One continuous coherent real photograph, subdued dark left space for text, natural well-exposed subject on center-right, no added text or watermark. The result must look photographically plausible at every edge.",
+    "workspace": {
+      "left": 0,
+      "top": 250,
+      "width": 2172,
+      "height": 311
+    },
+    "photoSize": [
+      2172,
+      311
+    ],
+    "tool": "image_gen built-in"
+  },
+  {
+    "key": "isk-sodex-2025-sfondo",
+    "source": "public/media/banner-v2/isk-sodex-2025-sfondo-ffd4427ba9cf-3840x399.webp",
+    "master": "public\\media\\eventi\\isk-sodex-2025-sfondo-2560.webp",
+    "src": "/media/eventi/isk-sodex-2025-sfondo",
+    "pathname": "/archivio/isk-sodex-2025/",
+    "width": 3840,
+    "height": 399,
+    "index": 30,
+    "file": "assets/banner-v3/isk-sodex-2025-sfondo.webp",
+    "prompt": "Keep the same recognizable real Istanbul Expo Center entrance, exact existing signage and original small scale/position. Reconstruct natural expo venue forecourt, paving and entrance architecture with finite doors/windows and open blue sky; no copied horizon or window bands. PHOTO RESTORATION / TRUE GENERATIVE OUTPAINTING. This input ultra-wide banner has a correctly composed central subject but TERRIBLE copied-edge horizontal/vertical smears filling its sides. Replace EVERY stretched, smeared, streaked, repeated-edge or flat copied rectangular area with a real natural continuation of the scene, all the way to BOTH far edges. Keep the existing central subject in its EXACT original position and small scale, keep the full hands/objects/heads, keep the same framing; don't enlarge or move it. Correct all unnatural anatomy outside the original intact hands/arms, with normal human proportions. Maintain the shallow panorama's aspect ratio, approximately TEN times wider than tall, for a 3840-pixel-wide hero. Generate at the highest resolution, ideally 3840px photo width. IMPORTANT: If your output canvas must be taller, place the ENTIRE shallow panoramic photograph across its full width in one central strip and use PURE WHITE workspace above/below only; the white workspace will be trimmed away. Inside the panoramic photograph there must be NO bars, seams, blank panels, rectangular pasted patches, mirror effect, duplicated large backdrop or blurred-copy fill. One continuous coherent real photograph, subdued dark left space for text, natural well-exposed subject on center-right, no added text or watermark. The result must look photographically plausible at every edge.",
+    "workspace": {
+      "left": 0,
+      "top": 252,
+      "width": 2172,
+      "height": 253
+    },
+    "photoSize": [
+      2172,
+      253
+    ],
+    "tool": "image_gen built-in"
+  },
+  {
+    "key": "eventi-expobiomasa-2025-sfondo-v5-desktop",
+    "source": "public/media/banner-v2/expobiomasa-2025-sfondo-cce7c1c4b69e-3840x399.webp",
+    "master": "public/media/elaborate/eventi-expobiomasa-2025-sfondo-v5-desktop-7556f08027c1-2880x798.webp",
+    "src": "/media/eventi/expobiomasa-2025-sfondo",
+    "pathname": "/archivio/expobiomasa-2025/",
+    "width": 3840,
+    "height": 399,
+    "index": 31,
+    "file": "assets/banner-v3/eventi-expobiomasa-2025-sfondo-v5-desktop.webp",
+    "prompt": "CRITICAL IDENTITY PRESERVATION: Keep BOTH exact original real people's faces, expressions, dark hair, natural original pose, and coats unchanged. Keep both heads whole. Restore normally proportioned shoulders and jackets instead of vertical pixel smears. Reconstruct the genuine-looking coherent glass exhibition entrance and open pavement around them, normal architecture, no new people, no repeated faces. PHOTO RESTORATION / TRUE GENERATIVE OUTPAINTING. This input ultra-wide banner has a correctly composed central subject but TERRIBLE copied-edge horizontal/vertical smears filling its sides. Replace EVERY stretched, smeared, streaked, repeated-edge or flat copied rectangular area with a real natural continuation of the scene, all the way to BOTH far edges. Keep the existing central subject in its EXACT original position and small scale, keep the full hands/objects/heads, keep the same framing; don't enlarge or move it. Correct all unnatural anatomy outside the original intact hands/arms, with normal human proportions. Maintain the shallow panorama's aspect ratio, approximately TEN times wider than tall, for a 3840-pixel-wide hero. Generate at the highest resolution, ideally 3840px photo width. IMPORTANT: If your output canvas must be taller, place the ENTIRE shallow panoramic photograph across its full width in one central strip and use PURE WHITE workspace above/below only; the white workspace will be trimmed away. Inside the panoramic photograph there must be NO bars, seams, blank panels, rectangular pasted patches, mirror effect, duplicated large backdrop or blurred-copy fill. One continuous coherent real photograph, subdued dark left space for text, natural well-exposed subject on center-right, no added text or watermark. The result must look photographically plausible at every edge.",
+    "workspace": {
+      "left": 0,
+      "top": 252,
+      "width": 2172,
+      "height": 220
+    },
+    "photoSize": [
+      2172,
+      220
+    ],
+    "tool": "image_gen built-in"
+  },
+  {
+    "key": "ish-2025-sfondo",
+    "source": "public/media/banner-v2/ish-2025-sfondo-a2205da7ac82-3840x399.webp",
+    "master": "public\\media\\eventi\\ish-2025-sfondo-1200.webp",
+    "src": "/media/eventi/ish-2025-sfondo",
+    "pathname": "/archivio/ish-2025/",
+    "width": 3840,
+    "height": 399,
+    "index": 32,
+    "file": "assets/banner-v3/ish-2025-sfondo.webp",
+    "prompt": "Keep exact real distinctive Messe Frankfurt tower and original roof/glass entrance, full tower top and same small scale/position. Reconstruct plausible neighboring expo architecture, real sky and forecourt with correct perspective. Replace endless stretched building/horizon bands, no repeated tower. PHOTO RESTORATION / TRUE GENERATIVE OUTPAINTING. This input ultra-wide banner has a correctly composed central subject but TERRIBLE copied-edge horizontal/vertical smears filling its sides. Replace EVERY stretched, smeared, streaked, repeated-edge or flat copied rectangular area with a real natural continuation of the scene, all the way to BOTH far edges. Keep the existing central subject in its EXACT original position and small scale, keep the full hands/objects/heads, keep the same framing; don't enlarge or move it. Correct all unnatural anatomy outside the original intact hands/arms, with normal human proportions. Maintain the shallow panorama's aspect ratio, approximately TEN times wider than tall, for a 3840-pixel-wide hero. Generate at the highest resolution, ideally 3840px photo width. IMPORTANT: If your output canvas must be taller, place the ENTIRE shallow panoramic photograph across its full width in one central strip and use PURE WHITE workspace above/below only; the white workspace will be trimmed away. Inside the panoramic photograph there must be NO bars, seams, blank panels, rectangular pasted patches, mirror effect, duplicated large backdrop or blurred-copy fill. One continuous coherent real photograph, subdued dark left space for text, natural well-exposed subject on center-right, no added text or watermark. The result must look photographically plausible at every edge.",
+    "workspace": {
+      "left": 0,
+      "top": 250,
+      "width": 2172,
+      "height": 271
+    },
+    "photoSize": [
+      2172,
+      271
+    ],
+    "tool": "image_gen built-in"
+  },
+  {
+    "key": "eventi-klimahouse-2025-sfondo-v5-desktop",
+    "source": "public/media/banner-v2/klimahouse-2025-sfondo-6fd14c6b6081-3840x399.webp",
+    "master": "public/media/elaborate/eventi-klimahouse-2025-sfondo-v5-desktop-fbaade802507-2880x798.webp",
+    "src": "/media/eventi/klimahouse-2025-sfondo",
+    "pathname": "/archivio/klimahouse-2025/",
+    "width": 3840,
+    "height": 399,
+    "index": 33,
+    "file": "assets/banner-v3/eventi-klimahouse-2025-sfondo-v5-desktop.webp",
+    "prompt": "CRITICAL IDENTITY PRESERVATION: Keep the exact original real seated man's face, short hair, beard, natural expression and tan blazer unchanged, head complete, whole hands on white table intact, same position and small scale. Restore finite normal table pedestal, chair and legs instead of vertical pixel smears. Reconstruct a real quiet trade fair seating/lounge area and wall, no new people, no face changes. PHOTO RESTORATION / TRUE GENERATIVE OUTPAINTING. This input ultra-wide banner has a correctly composed central subject but TERRIBLE copied-edge horizontal/vertical smears filling its sides. Replace EVERY stretched, smeared, streaked, repeated-edge or flat copied rectangular area with a real natural continuation of the scene, all the way to BOTH far edges. Keep the existing central subject in its EXACT original position and small scale, keep the full hands/objects/heads, keep the same framing; don't enlarge or move it. Correct all unnatural anatomy outside the original intact hands/arms, with normal human proportions. Maintain the shallow panorama's aspect ratio, approximately TEN times wider than tall, for a 3840-pixel-wide hero. Generate at the highest resolution, ideally 3840px photo width. IMPORTANT: If your output canvas must be taller, place the ENTIRE shallow panoramic photograph across its full width in one central strip and use PURE WHITE workspace above/below only; the white workspace will be trimmed away. Inside the panoramic photograph there must be NO bars, seams, blank panels, rectangular pasted patches, mirror effect, duplicated large backdrop or blurred-copy fill. One continuous coherent real photograph, subdued dark left space for text, natural well-exposed subject on center-right, no added text or watermark. The result must look photographically plausible at every edge.",
+    "workspace": {
+      "left": 0,
+      "top": 249,
+      "width": 2172,
+      "height": 232
+    },
+    "photoSize": [
+      2172,
+      232
+    ],
+    "tool": "image_gen built-in"
+  },
+  {
+    "key": "sigep-2025-sfondo",
+    "source": "public/media/banner-v2/sigep-2025-sfondo-fc5a80efd150-3840x399.webp",
+    "master": "public\\media\\eventi\\sigep-2025-sfondo-1024.webp",
+    "src": "/media/eventi/sigep-2025-sfondo",
+    "pathname": "/archivio/sigep-2025/",
+    "width": 3840,
+    "height": 399,
+    "index": 34,
+    "file": "assets/banner-v3/sigep-2025-sfondo.webp",
+    "prompt": "Preserve intact the original complete round gelato tubs with their natural round shapes, original ice cream varieties, same small scale/position. Replace every horizontal stripe with a real continuous gelateria worktop and softly lit trade show gelato counter, realistic perspective, no absurd elongated tubs. PHOTO RESTORATION / TRUE GENERATIVE OUTPAINTING. This input ultra-wide banner has a correctly composed central subject but TERRIBLE copied-edge horizontal/vertical smears filling its sides. Replace EVERY stretched, smeared, streaked, repeated-edge or flat copied rectangular area with a real natural continuation of the scene, all the way to BOTH far edges. Keep the existing central subject in its EXACT original position and small scale, keep the full hands/objects/heads, keep the same framing; don't enlarge or move it. Correct all unnatural anatomy outside the original intact hands/arms, with normal human proportions. Maintain the shallow panorama's aspect ratio, approximately TEN times wider than tall, for a 3840-pixel-wide hero. Generate at the highest resolution, ideally 3840px photo width. IMPORTANT: If your output canvas must be taller, place the ENTIRE shallow panoramic photograph across its full width in one central strip and use PURE WHITE workspace above/below only; the white workspace will be trimmed away. Inside the panoramic photograph there must be NO bars, seams, blank panels, rectangular pasted patches, mirror effect, duplicated large backdrop or blurred-copy fill. One continuous coherent real photograph, subdued dark left space for text, natural well-exposed subject on center-right, no added text or watermark. The result must look photographically plausible at every edge.",
+    "workspace": {
+      "left": 0,
+      "top": 251,
+      "width": 2172,
+      "height": 217
+    },
+    "photoSize": [
+      2172,
+      217
+    ],
+    "tool": "image_gen built-in"
+  },
+  {
+    "key": "prossimamente-sfondo",
+    "source": "public/media/banner-v2/prossimamente-sfondo-2a0224569fae-3840x303.webp",
+    "master": "public\\media\\eventi\\prossimamente-sfondo-1670.webp",
+    "src": "/media/eventi/prossimamente-sfondo",
+    "pathname": "/eventi/prossimamente/",
+    "width": 3840,
+    "height": 303,
+    "index": 35,
+    "file": "assets/banner-v3/prossimamente-sfondo.webp",
+    "prompt": "Keep the exact central teal energy cloud and existing small PATENTED and COMING SOON lettering and yellow mark, same position/scale. Replace endless horizontal copied streaks with an elegant coherent dark petrol colored technical atmosphere, naturally dissipating glowing particles and light, no additional text or duplicate central motifs. PHOTO RESTORATION / TRUE GENERATIVE OUTPAINTING. This input ultra-wide banner has a correctly composed central subject but TERRIBLE copied-edge horizontal/vertical smears filling its sides. Replace EVERY stretched, smeared, streaked, repeated-edge or flat copied rectangular area with a real natural continuation of the scene, all the way to BOTH far edges. Keep the existing central subject in its EXACT original position and small scale, keep the full hands/objects/heads, keep the same framing; don't enlarge or move it. Correct all unnatural anatomy outside the original intact hands/arms, with normal human proportions. Maintain the shallow panorama's aspect ratio, approximately TEN times wider than tall, for a 3840-pixel-wide hero. Generate at the highest resolution, ideally 3840px photo width. IMPORTANT: If your output canvas must be taller, place the ENTIRE shallow panoramic photograph across its full width in one central strip and use PURE WHITE workspace above/below only; the white workspace will be trimmed away. Inside the panoramic photograph there must be NO bars, seams, blank panels, rectangular pasted patches, mirror effect, duplicated large backdrop or blurred-copy fill. One continuous coherent real photograph, subdued dark left space for text, natural well-exposed subject on center-right, no added text or watermark. The result must look photographically plausible at every edge.",
+    "workspace": {
+      "left": 0,
+      "top": 276,
+      "width": 2172,
+      "height": 170
+    },
+    "photoSize": [
+      2172,
+      170
+    ],
+    "tool": "image_gen built-in"
+  }
+]

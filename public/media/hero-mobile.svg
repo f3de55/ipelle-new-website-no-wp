@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="640" viewBox="0 0 768 640" preserveAspectRatio="xMaxYMid slice">
+  <path fill="#0d0e0e" d="M0 0h768v640H0z"/>
+  <path fill="#131515" d="M620 0h148v640H240z"/>
+  <path fill="#191b1a" d="M768 168v472H454z"/>
+  <path fill="#22241d" d="m768 287-234 353h-2l236-356z"/>
+</svg>
