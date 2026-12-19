@@ -5,16 +5,17 @@ import Etichetta from '../components/Etichetta.astro';
 import Sagoma from '../components/Sagoma.astro';
 import CardServizio from '../components/CardServizio.astro';
 import CardProdotto from '../components/CardProdotto.astro';
+import Punti from '../components/Punti.astro';
 import Faq from '../components/Faq.astro';
-import Citazione from '../components/Citazione.astro';
+import ImmagineRitagliata from '../components/ImmagineRitagliata.astro';
 import testi from '../i18n/pagine/home';
 import { seo } from '../i18n/seo';
 import { pagine } from '../i18n/rotte';
 import type { Lingua } from '../i18n/lingue';
 import { immaginiPagine } from '../data/immagini-pagine';
-import { srcset, url } from '../lib/immagini';
+import { srcsetRitaglio, variantiRitaglio } from '../lib/ritagli-immagini';
 import { pubblicati } from '../lib/contenuti';
-import type { NomeIcona } from '../lib/icone';
+import { nodoFaq } from '../lib/dati-strutturati';
 import '../styles/pagine/home.css';
 
 interface Props {
@@ -26,14 +27,20 @@ const t = testi[lingua];
 const servizi = await pubblicati('servizi', lingua);
 const prodotti = await pubblicati('prodotti', lingua);
 const { 'home-hero': hero, 'home-chi-siamo': foto } = immaginiPagine;
-const iconePunti: NomeIcona[] = ['business-time', 'comment-dollar', 'network-wired'];
+const ritagliHero = variantiRitaglio(hero, 'home');
 ---
 
-<Base lingua={lingua} seo={seo.home[lingua]} percorsi={pagine.home} precarica={{ srcset: srcset(hero), sizes: '100vw' }}>
+<Base lingua={lingua} seo={seo.home[lingua]} percorsi={pagine.home} schema={[nodoFaq(new URL(pagine.home[lingua], Astro.site).href, t.faq)]}>
+  <Fragment slot="head">
+    {ritagliHero.map((variante) => (
+      <link rel="preload" as="image" type="image/webp" media={variante.media} imagesrcset={srcsetRitaglio(variante)} imagesizes="100vw" fetchpriority="high" />
+    ))}
+  </Fragment>
   <section class="home-hero sezione">
-    <img class="home-hero-sfondo" src={url(hero)} srcset={srcset(hero)} sizes="100vw" alt="" fetchpriority="high" />
+    <ImmagineRitagliata immagine={hero} uso="home" class="home-hero-sfondo" sizes="100vw" alt="" fetchpriority="high" />
     <div class="contenitore">
       <h1>{t.heroTitolo}</h1>
+      <p class="hero-sottotitolo">{t.heroSottotitolo}</p>
       <p>
         <a class="bottone bottone--chiaro" href={pagine.servizi[lingua]}>
           {t.heroBottone}
@@ -44,26 +51,10 @@ const iconePunti: NomeIcona[] = ['business-time', 'comment-dollar', 'network-wir
     <Sagoma posizione="basso" ridotta />
   </section>
 
-  <section class="sezione sezione--scura home-punti">
-    <ul class="contenitore">
-      {t.punti.map((p, i) => (
-        <li>
-          <Icona nome={iconePunti[i]} />
-          <h2>{p.titolo}</h2>
-          <p>{p.testo}</p>
-        </li>
-      ))}
-    </ul>
-  </section>
-
-  <section class="sezione sezione--chiara home-citazione">
-    <Sagoma posizione="alto" ridotta />
-    <div class="contenitore">
-      <Citazione testo={t.citazione} />
-    </div>
-  </section>
+  <Punti voci={t.punti} />
 
   <section class="sezione sezione--chiara home-servizi">
+    <Sagoma posizione="alto" ridotta />
     <div class="contenitore">
       <Etichetta icona="hand-holding-usd" testo={t.serviziEtichetta} />
       <h2 class="titolo-sezione">{t.serviziTitolo}</h2>
@@ -78,19 +69,23 @@ const iconePunti: NomeIcona[] = ['business-time', 'comment-dollar', 'network-wir
   </section>
 
   <section class="sezione sezione--scura home-chi-siamo">
-    <div class="contenitore">
+    <div class="contenitore contenitore--diviso">
       <div class="home-chi-siamo-testo">
         <Etichetta icona="user-alt" testo={t.chiSiamoEtichetta} />
-        <h2 class="titolo-sezione">This is us</h2>
+        <h2 class="titolo-sezione">{t.chiSiamoTitolo}</h2>
         <div class="testo testo--compatto" set:html={t.chiSiamoTesto} />
+        <p>
+          <a class="bottone bottone--chiaro" href={pagine.azienda[lingua]}>
+            {t.chiSiamoBottone}
+            <Icona nome="angle-right" />
+          </a>
+        </p>
       </div>
-      <img
-        src={url(foto, 960)}
-        srcset={srcset(foto)}
-        sizes="(max-width: 550px) 100vw, 372px"
-        alt=""
-        width={foto.larghezza}
-        height={foto.altezza}
+      <ImmagineRitagliata
+        immagine={foto}
+        uso="ritratto"
+        sizes="(max-width: 550px) calc(100vw - 40px), 480px"
+        alt={lingua === 'it' ? 'Il team di I.Pelle²' : 'The I.Pelle² team'}
         loading="lazy"
       />
     </div>
@@ -108,7 +103,18 @@ const iconePunti: NomeIcona[] = ['business-time', 'comment-dollar', 'network-wir
         ))}
       </ul>
     </div>
-    <Sagoma posizione="basso" />
+  </section>
+
+  <section class="sezione sezione--scura home-citazione">
+    <Sagoma posizione="alto" ridotta />
+    <figure class="contenitore">
+      <blockquote>
+        <p>
+          <strong>{t.citazione.verbi}</strong> {t.citazione.seguito}
+        </p>
+      </blockquote>
+    </figure>
+    <Sagoma posizione="basso" ridotta capovolta />
   </section>
 
   <section class="sezione sezione--chiara home-faq">

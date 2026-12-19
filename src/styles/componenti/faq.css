@@ -23,20 +23,17 @@
   display: none;
 }
 
+/* Un solo triangolo che ruota: resta sempre nello stesso punto. */
 .faq-voce summary svg {
   flex-shrink: 0;
-  width: 9px;
-  height: 15px;
+  width: 10px;
+  height: 6px;
   fill: currentColor;
+  transition: transform var(--durata);
 }
 
-.faq-aperta,
-.faq-voce[open] .faq-chiusa {
-  display: none;
-}
-
-.faq-voce[open] .faq-aperta {
-  display: block;
+.faq-voce[open] summary svg {
+  transform: rotate(180deg);
 }
 
 .faq-risposta {

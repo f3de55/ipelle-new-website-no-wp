@@ -1,0 +1,21 @@
+---
+/* Ricerca dell'elenco: funziona anche senza JavaScript (modulo GET), con JavaScript si aggiorna mentre si scrive. */
+interface Props {
+  qui: string;
+  cerca?: string;
+  filtro?: string;
+  totale: number;
+  suggerimento: string;
+}
+
+const { qui, cerca, filtro, totale, suggerimento } = Astro.props;
+const esito = !cerca ? '' : totale === 0 ? 'Nessun risultato' : totale === 1 ? '1 risultato' : `${totale.toLocaleString('it')} risultati`;
+---
+
+<form class="cerca" role="search" method="GET" action={qui} data-cerca>
+  <input type="search" name="q" value={cerca} placeholder={suggerimento} aria-label={suggerimento} autocomplete="off" />
+  {filtro && <input type="hidden" name="stato" value={filtro} />}
+  <p role="status" data-conteggio>
+    {esito}
+  </p>
+</form>

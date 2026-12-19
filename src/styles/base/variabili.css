@@ -1,5 +1,6 @@
 :root {
   --giallo: #d9ca27;
+  --giallo-scuro: #c2b31c; /* hover dei pulsanti gialli: il nero sopra resta a 9:1 */
   --nero: #0d0e0e;
   --chiaro: #f8f8f8;
   --bianco: #fff;
@@ -24,8 +25,11 @@
   --contenuto: 1140px;
   --margine: 20px;
   --spazio: 30px;
-  --sezione: 120px;
-  --sezione-media: 60px;
+  /* Spazio libero sopra e sotto i contenuti di ogni sezione (regole in layout.css).
+     Le fasce diagonali aggiungono la propria altezza, senza consumare questo margine. */
+  --sezione-media: 96px;
+  --altezza-sagoma: 60px;
+  --altezza-sagoma-ridotta: var(--altezza-sagoma);
 
   --raggio-bottone: 15px;
   --raggio-card: 20px;
@@ -40,8 +44,8 @@
     --h3: 31px;
     --h4: 25px;
     --h6: 20px;
-    --sezione: 80px;
-    --sezione-media: 40px;
+    --sezione-media: 72px;
+    --altezza-sagoma-ridotta: 40px;
   }
 }
 
@@ -53,5 +57,6 @@
     --h3: 26px;
     --h4: 22px;
     --h6: 18px;
+    --sezione-media: 56px;
   }
 }

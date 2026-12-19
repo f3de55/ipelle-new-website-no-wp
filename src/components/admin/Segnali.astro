@@ -1,0 +1,13 @@
+---
+/* Solo ciò che merita attenzione: una voce a posto non ha nessun segnale. */
+import type { Contenuti, NomeCollezione } from '../../lib/modello';
+
+interface Props {
+  voce: Contenuti[NomeCollezione][number];
+}
+
+const { voce } = Astro.props;
+---
+
+{!voce.en && <span class="segnale">Manca l’inglese</span>}
+{voce.en && voce.daRivedere && <span class="segnale">Inglese da rivedere</span>}

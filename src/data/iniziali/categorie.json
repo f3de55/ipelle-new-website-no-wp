@@ -17,17 +17,19 @@
     "it": {
       "slug": "01-sistemi-sanificazione",
       "nome": "Sistemi di sanificazione",
-      "sottotitolo": "Aria, superfici, sicurezza",
+      "sottotitolo": "Dispositivi che sanificano aria e superfici senza sostanze chimiche, per l’industria alimentare e gli ambienti di vita e di lavoro.",
       "seo": {
-        "titolo": "Sistemi di sanificazione - I.Pelle 2 s.r.l.s – Precisione e Innovazione nell’Industria Metalmeccanica"
+        "titolo": "Sistemi di sanificazione per aria e superfici",
+        "descrizione": "Dispositivi che sanificano aria e superfici senza sostanze chimiche, per l’industria alimentare e per gli ambienti di vita e di lavoro."
       }
     },
     "en": {
       "slug": "01-sanitization-systems",
       "nome": "Sanitization systems",
-      "sottotitolo": "Air, surfaces, safety",
+      "sottotitolo": "Devices that sanitize air and surfaces without chemicals, for the food industry and for living and working spaces.",
       "seo": {
-        "titolo": "Sanitization systems - I.Pelle 2 s.r.l.s – Precision and Innovation in the Metalworking Industry"
+        "titolo": "Air and surface sanitization systems",
+        "descrizione": "Devices that sanitize air and surfaces without chemicals, for the food industry and for living and working spaces."
       }
     }
   },
@@ -49,17 +51,19 @@
     "it": {
       "slug": "02-meccanica-specializzata",
       "nome": "Meccanica specializzata",
-      "sottotitolo": "Meccanica, innovazione, performance",
+      "sottotitolo": "Ingranaggi, componenti e sistemi meccanici ad alte prestazioni, progettati per le applicazioni industriali di precisione.",
       "seo": {
-        "titolo": "Meccanica specializzata - I.Pelle 2 s.r.l.s – Precisione e Innovazione nell’Industria Metalmeccanica"
+        "titolo": "Meccanica specializzata per l’industria",
+        "descrizione": "Ingranaggi, componenti e sistemi meccanici ad alte prestazioni, progettati per le applicazioni industriali di precisione."
       }
     },
     "en": {
       "slug": "02-specialized-mechanics",
       "nome": "Specialized mechanics",
-      "sottotitolo": "Mechanics, innovation, performance",
+      "sottotitolo": "High-performance gears, components and mechanical systems designed for precision industrial applications.",
       "seo": {
-        "titolo": "Specialized mechanics - I.Pelle 2 s.r.l.s – Precision and Innovation in the Metalworking Industry"
+        "titolo": "Specialized mechanics for industry",
+        "descrizione": "High-performance gears, components and mechanical systems designed for precision industrial applications."
       }
     }
   },
@@ -81,17 +85,19 @@
     "it": {
       "slug": "03-interruttori",
       "nome": "Interruttori",
-      "sottotitolo": "Affidabili, sicuri e precisi",
+      "sottotitolo": "Interruttori e micro switch affidabili, progettati per garantire sicurezza, precisione e lunga durata nelle applicazioni industriali.",
       "seo": {
-        "titolo": "Interruttori - I.Pelle 2 s.r.l.s – Precisione e Innovazione nell’Industria Metalmeccanica"
+        "titolo": "Interruttori industriali",
+        "descrizione": "Interruttori e micro switch affidabili, progettati per garantire sicurezza, precisione e lunga durata nelle applicazioni industriali."
       }
     },
     "en": {
       "slug": "03-switches",
       "nome": "Switches",
-      "sottotitolo": "Reliable, safe and precise",
+      "sottotitolo": "Reliable switches and microswitches, designed to ensure safety, precision and long service life in industrial applications.",
       "seo": {
-        "titolo": "Switches - I.Pelle 2 s.r.l.s – Precision and Innovation in the Metalworking Industry"
+        "titolo": "Industrial switches",
+        "descrizione": "Reliable switches and microswitches, designed to ensure safety, precision and long service life in industrial applications."
       }
     }
   },
@@ -113,17 +119,19 @@
     "it": {
       "slug": "04-elettronica",
       "nome": "Elettronica",
-      "sottotitolo": "Controllo, precisione, integrazione",
+      "sottotitolo": "Soluzioni elettroniche per apparati industriali, pensate per controllo, precisione e integrazione con il resto del prodotto.",
       "seo": {
-        "titolo": "Elettronica - I.Pelle 2 s.r.l.s – Precisione e Innovazione nell’Industria Metalmeccanica"
+        "titolo": "Elettronica per apparati industriali",
+        "descrizione": "Soluzioni elettroniche per apparati industriali, pensate per controllo, precisione e integrazione con il resto del prodotto."
       }
     },
     "en": {
       "slug": "04-electronics",
       "nome": "Electronics",
-      "sottotitolo": "Control, precision, integration",
+      "sottotitolo": "Electronic solutions for industrial equipment, built for control, precision and integration with the rest of the product.",
       "seo": {
-        "titolo": "Electronics - I.Pelle 2 s.r.l.s – Precision and Innovation in the Metalworking Industry"
+        "titolo": "Electronics for industrial equipment",
+        "descrizione": "Electronic solutions for industrial equipment, built for control, precision and integration with the rest of the product."
       }
     }
   },
@@ -145,17 +153,19 @@
     "it": {
       "slug": "05-apparati-ventilanti",
       "nome": "Apparati ventilanti",
-      "sottotitolo": "Energia, efficienza, sostenibilità",
+      "sottotitolo": "Ventilatori tangenziali, assiali e centrifughi ad alta efficienza e bassa rumorosità, per ventilare impianti e raffreddare macchinari.",
       "seo": {
-        "titolo": "Apparati ventilanti - I.Pelle 2 s.r.l.s – Precisione e Innovazione nell’Industria Metalmeccanica"
+        "titolo": "Apparati ventilanti per l’industria",
+        "descrizione": "Ventilatori tangenziali, assiali e centrifughi ad alta efficienza e bassa rumorosità, per la ventilazione di impianti e il raffreddamento di macchinari."
       }
     },
     "en": {
       "slug": "05-ventilation-systems",
       "nome": "Ventilation systems",
-      "sottotitolo": "Energy, efficiency, sustainability",
+      "sottotitolo": "High-efficiency, low-noise tangential, axial and centrifugal fans to ventilate plants and cool machinery.",
       "seo": {
-        "titolo": "Ventilation systems - I.Pelle 2 s.r.l.s – Precision and Innovation in the Metalworking Industry"
+        "titolo": "Ventilation systems for industry",
+        "descrizione": "High-efficiency, low-noise tangential, axial and centrifugal fans for plant ventilation and machinery cooling."
       }
     }
   }

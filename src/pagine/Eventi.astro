@@ -20,23 +20,19 @@ const t = testi[lingua];
 const eventi = await eventiPubblicati(lingua, filtro);
 const pagina = filtro === 'next' ? 'eventiNext' : filtro === 'archivio' ? 'eventiArchivio' : 'eventi';
 const home = { nome: comuni[lingua].home, href: pagine.home[lingua] };
+const briciole = filtro ? [home, { nome: t.breadcrumb, href: pagine.eventi[lingua] }, { nome: nomiCategoria[lingua][filtro] }] : [home, { nome: t.breadcrumb }];
 ---
 
-<Base lingua={lingua} seo={seo[pagina][lingua]} percorsi={pagine[pagina]}>
-  {filtro ? (
-    <Hero
-      sfondo={immaginiPagine['eventi-hero']}
-      briciole={[home, { nome: t.breadcrumb, href: pagine.eventi[lingua] }, { nome: nomiCategoria[lingua][filtro] }]}
-      titolo={filtro === 'next' ? t.titoloNext : t.titoloArchivio}
-    />
-  ) : (
-    <Hero sfondo={immaginiPagine['eventi-hero']} briciole={[home, { nome: t.breadcrumb }]} titolo={t.titolo} velo={0.5}>
-      <div class="testo" set:html={t.sottotitolo} />
-    </Hero>
-  )}
+<Base lingua={lingua} seo={seo[pagina][lingua]} percorsi={pagine[pagina]} tipo="CollectionPage" briciole={briciole}>
+  <Hero
+    sfondo={immaginiPagine['eventi-hero']}
+    briciole={briciole}
+    titolo={t.hero[filtro ?? 'tutti'].titolo}
+    sottotitolo={t.hero[filtro ?? 'tutti'].sottotitolo}
+  />
   <section class="sezione sezione--chiara evento-corpo">
     <div class="contenitore">
-      <ElencoEventi lingua={lingua} eventi={eventi} filtri={!filtro} messaggioFine={!filtro} />
+      <ElencoEventi lingua={lingua} eventi={eventi} filtri={!filtro} categoria={filtro} />
     </div>
   </section>
 </Base>

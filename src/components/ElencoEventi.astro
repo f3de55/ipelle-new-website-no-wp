@@ -1,5 +1,6 @@
 ---
 import CardEvento from './CardEvento.astro';
+import Icona from './Icona.astro';
 import testi from '../i18n/pagine/eventi';
 import type { Lingua } from '../i18n/lingue';
 import { nomiCategoria, PER_PAGINA, type Categoria } from '../lib/eventi';
@@ -9,15 +10,22 @@ interface Props {
   lingua: Lingua;
   eventi: Evento[];
   filtri?: boolean;
-  messaggioFine?: boolean;
+  /** Pagina di una sola categoria (Next o Archivio). */
+  categoria?: Categoria;
 }
 
-const { lingua, eventi, filtri = false, messaggioFine = false } = Astro.props;
+const { lingua, eventi, filtri = false, categoria } = Astro.props;
 const t = testi[lingua];
 const categorie: Categoria[] = ['next', 'archivio'];
 ---
 
-<div class:list={['elenco-eventi', { 'elenco-eventi--categoria': !filtri }]} data-elenco-eventi data-per-pagina={PER_PAGINA}>
+<div
+  class:list={['elenco-eventi', { 'elenco-eventi--categoria': !filtri }]}
+  data-elenco-eventi
+  data-per-pagina={PER_PAGINA}
+  data-vuoto-next={t.vuoto.next}
+  data-vuoto-archivio={t.vuoto.archivio}
+>
   {filtri && (
     <div class="elenco-eventi-filtri" role="group" aria-label={t.filtri}>
       {categorie.map((c) => (
@@ -27,21 +35,29 @@ const categorie: Categoria[] = ['next', 'archivio'];
       ))}
     </div>
   )}
+  <p class="elenco-eventi-vuoto" role="status" hidden={!(categoria && eventi.length === 0)}>
+    {categoria && t.vuoto[categoria]}
+  </p>
   <div class="griglia-eventi">
     {eventi.map((e, i) => (
       <CardEvento lingua={lingua} evento={e} nascosto={i >= PER_PAGINA} />
     ))}
   </div>
-  <p class="elenco-eventi-altro" hidden={eventi.length <= PER_PAGINA}>
-    <button class="bottone" type="button" data-carica>
-      {t.caricaAltro}
-    </button>
-  </p>
-  {messaggioFine && (
-    <p class="elenco-eventi-fine" hidden>
-      {t.fine}
+  <!-- Non un pulsante come quelli delle card: quanti eventi si vedono, una barra e un link. -->
+  <div class="elenco-eventi-altro" hidden={eventi.length <= PER_PAGINA}>
+    <p class="elenco-eventi-conto">
+      <span data-visti>{Math.min(PER_PAGINA, eventi.length)}</span> {t.conto.di} <span data-totale>{eventi.length}</span> {t.conto.eventi}
     </p>
-  )}
+    <span class="elenco-eventi-barra" aria-hidden="true">
+      <span data-barra style={`--quota:${Math.min(1, PER_PAGINA / Math.max(1, eventi.length))}`}></span>
+    </span>
+    <button class="elenco-eventi-carica" type="button" data-carica>
+      {t.caricaAltro}
+      <span class="elenco-eventi-freccia">
+        <Icona nome="giu" />
+      </span>
+    </button>
+  </div>
 </div>
 
 <script>

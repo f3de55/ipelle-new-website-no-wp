@@ -1,11 +1,26 @@
 .carosello {
   --per-vista: 3;
-  position: relative;
-  padding-inline: 30px;
 }
 
+/* Si trascina in orizzontale; lo scorrimento verticale della pagina resta al browser. */
 .carosello-finestra {
   overflow: hidden;
+  user-select: none;
+}
+
+/* Trascinamento solo se qualche voce resta fuori vista. */
+.carosello--scorrevole .carosello-finestra {
+  touch-action: pan-y;
+  cursor: grab;
+}
+
+.carosello-finestra:focus-visible {
+  outline: 2px solid var(--viola);
+  outline-offset: 4px;
+}
+
+.carosello--trascinato .carosello-finestra {
+  cursor: grabbing;
 }
 
 .carosello-binario {
@@ -14,18 +29,32 @@
   transition: transform 0.5s;
 }
 
+.carosello--trascinato .carosello-binario {
+  transition: none;
+}
+
 .carosello-binario li {
   flex: 0 0 calc((100% - 20px * (var(--per-vista) - 1)) / var(--per-vista));
+  min-width: 0;
 }
 
 .carosello figure {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
   text-align: center;
 }
 
-/* Immagine inline come nell'originale: lo spazio sotto, prima della didascalia, segue il font del testo. */
+/* Tutte le immagini con lo stesso formato, qualunque sia il ritaglio di partenza. */
 .carosello img {
+  display: block;
   width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
   border-radius: var(--raggio-card);
+  pointer-events: none;
+  -webkit-user-drag: none;
 }
 
 .carosello figcaption {
@@ -35,37 +64,53 @@
   line-height: 1.4;
 }
 
-.carosello-freccia {
-  position: absolute;
-  top: 50%;
-  z-index: 1;
-  display: flex;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--nero);
-  font-size: 25px;
-  transform: translateY(-50%);
-  cursor: pointer;
+/* Frecce sotto il carosello, solo quando scorre. */
+.carosello-frecce {
+  display: none;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
 }
 
-.carosello-freccia:hover,
-.carosello-freccia:focus {
-  background: none;
+.carosello--scorrevole .carosello-frecce {
+  display: flex;
+}
+
+.carosello-freccia {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 2px solid var(--giallo);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--nero);
+  cursor: pointer;
+  transition:
+    background-color var(--durata),
+    opacity var(--durata);
+}
+
+.carosello-freccia:hover:not(:disabled),
+.carosello-freccia:focus-visible {
+  background: var(--giallo);
+}
+
+.carosello-freccia:focus-visible {
+  outline: 2px solid var(--viola);
+  outline-offset: 3px;
+}
+
+.carosello-freccia:disabled {
+  opacity: 0.35;
+  cursor: default;
 }
 
 .carosello-freccia svg {
-  width: 25px;
-  height: 25px;
+  width: 16px;
+  height: 16px;
   fill: currentColor;
-}
-
-.carosello-freccia--prec {
-  left: 0;
-}
-
-.carosello-freccia--succ {
-  right: 0;
 }
 
 @media (max-width: 1024px) {

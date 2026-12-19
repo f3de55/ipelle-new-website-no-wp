@@ -1,0 +1,28 @@
+---
+import { indirizzo, type Stato } from '../../lib/admin/sfoglia';
+
+interface Props {
+  qui: string;
+  stato: Stato & { pagina: number; pagine: number };
+}
+
+const { qui, stato } = Astro.props;
+const { pagina, pagine } = stato;
+const voci = [
+  { testo: 'Prima', verso: 1, attiva: pagina > 2 },
+  { testo: 'Precedente', verso: pagina - 1, attiva: pagina > 1 },
+  { testo: 'Successiva', verso: pagina + 1, attiva: pagina < pagine },
+  { testo: 'Ultima', verso: pagine, attiva: pagina < pagine - 1 },
+];
+const link = (v: (typeof voci)[number]) => indirizzo(qui, { ...stato, pagina: v.verso });
+---
+
+{pagine > 1 && (
+  <nav class="pagine" aria-label="Pagine dell’elenco">
+    {voci.slice(0, 2).map((v) => v.attiva && <a href={link(v)}>{v.testo}</a>)}
+    <span>
+      Pagina {pagina.toLocaleString('it')} di {pagine.toLocaleString('it')}
+    </span>
+    {voci.slice(2).map((v) => v.attiva && <a href={link(v)}>{v.testo}</a>)}
+  </nav>
+)}

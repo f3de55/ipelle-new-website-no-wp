@@ -1,59 +1,19 @@
 import { ActionError, defineAction, type ActionAPIContext } from 'astro:actions';
 import { z } from 'astro/zod';
-import { inviaPosta, postaConfigurata } from '../lib/posta';
 import { autenticato, entra, esci, verificaPassword } from '../lib/admin/accesso';
+import { duplicaVoce, eliminaVoce, mostraVoce, ordinaPerData, ordinaVoce, ripristinaVoce, spostaVoce } from '../lib/admin/azioni';
 import { collezioni } from '../lib/admin/schema';
-import { eliminaVoce, salvaVoce, spostaVoce } from '../lib/admin/salva';
-
-const invii = new Map<string, number[]>();
-const ORA = 60 * 60 * 1000;
-
-function troppiInvii(ip: string) {
-  const adesso = Date.now();
-  const recenti = (invii.get(ip) ?? []).filter((t) => adesso - t < ORA);
-  recenti.push(adesso);
-  invii.set(ip, recenti);
-  if (invii.size > 5000) invii.delete(invii.keys().next().value!);
-  return recenti.length > 5;
-}
+import { salvaVoce } from '../lib/admin/salva';
 
 const nomi = Object.keys(collezioni) as [keyof typeof collezioni, ...(keyof typeof collezioni)[]];
 const collezione = z.enum(nomi);
+const voce = z.object({ collezione, id: z.string() });
 
 async function richiediAccesso(contesto: ActionAPIContext) {
   if (!(await autenticato(contesto.session))) throw new ActionError({ code: 'UNAUTHORIZED', message: 'Sessione scaduta: accedi di nuovo.' });
 }
 
 export const server = {
-  contatti: {
-    invia: defineAction({
-      accept: 'form',
-      input: z.object({
-        nome: z.string().trim().min(1).max(400),
-        email: z.email().trim().max(400),
-        messaggio: z.string().trim().min(1).max(2000),
-        consenso: z.literal('1'),
-        lingua: z.enum(['it', 'en']).default('it'),
-        sito: z.string().max(0).optional(),
-        inizio: z.coerce.number().optional(),
-      }),
-      handler: async (dati, contesto) => {
-        if (dati.inizio && Date.now() - dati.inizio < 2500) throw new ActionError({ code: 'BAD_REQUEST', message: 'spam' });
-        if (troppiInvii(contesto.clientAddress)) throw new ActionError({ code: 'TOO_MANY_REQUESTS', message: 'troppi invii' });
-        if (!postaConfigurata()) {
-          console.error('Modulo contatti: SMTP non configurato, messaggio non inviato');
-          throw new ActionError({ code: 'INTERNAL_SERVER_ERROR', message: 'posta non configurata' });
-        }
-        await inviaPosta({
-          oggetto: `Nuovo messaggio dal sito (${dati.lingua.toUpperCase()}): ${dati.nome}`,
-          rispondiA: dati.email,
-          testo: `Nome: ${dati.nome}\nEmail: ${dati.email}\nLingua: ${dati.lingua}\n\n${dati.messaggio}\n\n--\nInviato dal modulo contatti di ipelle.eu`,
-        });
-        return { inviato: true };
-      },
-    }),
-  },
-
   admin: {
     accedi: defineAction({
       accept: 'form',
@@ -78,18 +38,61 @@ export const server = {
     }),
     elimina: defineAction({
       accept: 'form',
-      input: z.object({ collezione, id: z.string() }),
+      input: voce,
       handler: async ({ collezione, id }, contesto) => {
         await richiediAccesso(contesto);
-        await eliminaVoce(collezione, id);
+        return { codice: await eliminaVoce(collezione, id) };
       },
     }),
+    ripristina: defineAction({
+      accept: 'form',
+      input: z.object({ codice: z.string() }),
+      handler: async ({ codice }, contesto) => {
+        await richiediAccesso(contesto);
+        return ripristinaVoce(codice);
+      },
+    }),
+    duplica: defineAction({
+      accept: 'form',
+      input: voce,
+      handler: async ({ collezione, id }, contesto) => {
+        await richiediAccesso(contesto);
+        return { collezione, id: await duplicaVoce(collezione, id) };
+      },
+    }),
+    mostra: defineAction({
+      accept: 'form',
+      input: voce.extend({ pubblicato: z.enum(['0', '1']) }),
+      handler: async ({ collezione, id, pubblicato }, contesto) => {
+        await richiediAccesso(contesto);
+        await mostraVoce(collezione, id, pubblicato === '1');
+        return { collezione, id, visibile: pubblicato === '1' };
+      },
+    }),
+    /** Frecce senza JavaScript, o quando la voce cambia pagina dell'elenco. */
     sposta: defineAction({
       accept: 'form',
-      input: z.object({ collezione, id: z.string(), verso: z.enum(['su', 'giu']) }),
+      input: voce.extend({ verso: z.enum(['su', 'giu']) }),
       handler: async ({ collezione, id, verso }, contesto) => {
         await richiediAccesso(contesto);
-        await spostaVoce(collezione, id, verso);
+        await spostaVoce(collezione, id, verso, contesto.url.searchParams.get('stato') ?? '');
+        return { collezione, id, verso };
+      },
+    }),
+    perData: defineAction({
+      accept: 'form',
+      handler: async (_, contesto) => {
+        await richiediAccesso(contesto);
+        await ordinaPerData();
+        return { fatto: true };
+      },
+    }),
+    /** Trascinamento e frecce: la voce va tra le due vicine che ha adesso nella pagina. */
+    ordina: defineAction({
+      input: voce.extend({ dopo: z.string().optional(), prima: z.string().optional(), categoria: z.string().optional() }),
+      handler: async ({ collezione, id, dopo, prima, categoria }, contesto) => {
+        await richiediAccesso(contesto);
+        await ordinaVoce(collezione, id, { dopo, prima }, categoria);
       },
     }),
   },

@@ -44,3 +44,18 @@
     justify-content: center;
   }
 }
+
+/* Link nei testi: stesso colore del testo, sottolineati in giallo (niente testo giallo su fondo chiaro). */
+.testo a:not(.bottone),
+.contenuto a:not(.bottone) {
+  text-decoration: underline;
+  text-decoration-color: var(--giallo);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  transition: text-decoration-color var(--durata);
+}
+
+.testo a:not(.bottone):hover,
+.contenuto a:not(.bottone):hover {
+  text-decoration-color: currentColor;
+}

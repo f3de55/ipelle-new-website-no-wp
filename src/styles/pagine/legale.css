@@ -1,9 +1,28 @@
 .legale {
-  padding-block: var(--sezione-media);
   color: var(--nero);
 }
 
 .legale ol {
   margin: 0;
   padding-left: 40px;
+}
+
+/* Ogni punto è un blocco a sé: titolo in grassetto su una riga, testo sotto, spazio pieno tra un punto e l'altro. */
+.legale li {
+  padding-left: 8px;
+  line-height: 1.6;
+}
+
+.legale li + li {
+  margin-top: 32px;
+}
+
+.legale li::marker {
+  font-weight: 700;
+}
+
+.legale li > strong:first-child {
+  display: inline-block;
+  margin-bottom: 6px;
+  font-size: 1.1em;
 }

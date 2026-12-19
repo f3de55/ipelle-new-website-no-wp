@@ -22,6 +22,7 @@ const { lingua } = Astro.props;
 const t = testi[lingua];
 const c = comuni[lingua];
 const servizi = await pubblicati('servizi', lingua);
+const briciole = [{ nome: c.home, href: pagine.home[lingua] }, { nome: t.breadcrumb }];
 const immaginiTecnologie = [
   immaginiPagine['tecnologia-sistemi-elettrici'],
   immaginiPagine['tecnologia-stampi-a-passo'],
@@ -29,10 +30,8 @@ const immaginiTecnologie = [
 ];
 ---
 
-<Base lingua={lingua} seo={seo.servizi[lingua]} percorsi={pagine.servizi}>
-  <Hero sfondo={immaginiPagine['servizi-hero']} briciole={[{ nome: c.home, href: pagine.home[lingua] }, { nome: t.titolo }]} titolo={t.titolo}>
-    <p class="hero-sottotitolo">{t.sottotitolo}</p>
-  </Hero>
+<Base lingua={lingua} seo={seo.servizi[lingua]} percorsi={pagine.servizi} tipo="CollectionPage" briciole={briciole}>
+  <Hero sfondo={immaginiPagine['servizi-hero']} briciole={briciole} titolo={t.titolo} sottotitolo={t.sottotitolo} />
 
   <section class="sezione sezione--chiara servizi-elenco">
     <div class="contenitore">
@@ -48,7 +47,7 @@ const immaginiTecnologie = [
     <div class="contenitore">
       <h2 class="titolo-sezione">{t.tecnologieTitolo}</h2>
       <div class="testo testo--compatto" set:html={t.tecnologieTesto} />
-      <Carosello voci={t.tecnologie.map((didascalia, i) => ({ immagine: immaginiTecnologie[i], didascalia }))} etichette={c} />
+      <Carosello voci={t.tecnologie.map((didascalia, i) => ({ immagine: immaginiTecnologie[i], didascalia }))} etichetta={t.tecnologieTitolo} lingua={lingua} />
     </div>
     <Sagoma posizione="basso" ridotta />
   </section>

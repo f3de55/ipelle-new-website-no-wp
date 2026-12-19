@@ -11,6 +11,10 @@ interface Voce<T> {
   pubblicato: boolean;
   it?: T;
   en?: T;
+  /** Vecchi indirizzi della voce: chi li apre viene portato su quello nuovo. */
+  precedenti?: Partial<Record<Lingua, string[]>>;
+  /** L'italiano è cambiato dopo la traduzione inglese. */
+  daRivedere?: boolean;
 }
 
 export interface TestiServizio {
@@ -24,18 +28,19 @@ export interface TestiServizio {
 }
 
 export interface Servizio extends Voce<TestiServizio> {
-  sfondo: Immagine;
+  sfondo?: Immagine;
 }
 
 export interface TestiCategoria {
   slug: string;
   nome: string;
+  titolo?: string;
   sottotitolo: string;
   seo: Seo;
 }
 
 export interface Categoria extends Voce<TestiCategoria> {
-  sfondo: Immagine;
+  sfondo?: Immagine;
   immagine: Immagine;
 }
 
@@ -63,8 +68,10 @@ export interface Evento extends Voce<TestiEvento> {
   creato: string;
   inizio: string | null;
   fine: string | null;
-  sfondo: Immagine;
+  sfondo?: Immagine;
   copertina: Immagine;
+  /** L'ordine degli eventi è stato scelto a mano dalla dashboard: non segue più le date. */
+  aMano?: boolean;
 }
 
 export interface Contenuti {

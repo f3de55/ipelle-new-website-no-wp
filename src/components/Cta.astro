@@ -11,15 +11,16 @@ interface Props {
 const { titolo, testo, bottone, href } = Astro.props;
 ---
 
+<!-- Invito finale sulla fascia nera: la domanda a sinistra, a destra la risposta (testo) e l'azione subito sotto. -->
 <section class="sezione sezione--scura cta">
-  <div class="contenitore">
+  <div class="contenitore cta-corpo">
     <h2>{titolo}</h2>
-    <div class="testo" set:html={testo} />
-    <p>
-      <a class="bottone bottone--chiaro" href={href}>
+    <div class="cta-azione">
+      <div class="testo" set:html={testo} />
+      <a class="bottone cta-bottone" href={href}>
         {bottone}
         <Icona nome="arrow-right" />
       </a>
-    </p>
+    </div>
   </div>
 </section>

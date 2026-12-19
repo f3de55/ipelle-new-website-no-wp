@@ -1,6 +1,7 @@
 ---
 import { actions } from 'astro:actions';
 import Admin from '../../layouts/Admin.astro';
+import SagomaGialla from '../../components/admin/SagomaGialla.astro';
 import Icona from '../../components/Icona.astro';
 import { autenticato } from '../../lib/admin/accesso';
 
@@ -14,30 +15,24 @@ const errore = esito?.error ? (esito.error.code === 'BAD_REQUEST' ? 'Scrivi la p
 
 <Admin titolo="Accedi">
   <main class="accesso">
-    <div>
-      <div class="accesso-scatola">
-        <div class="accesso-testa">
-          <img src="/media/logo-ipelle.svg" alt="I.Pelle²" width="150" height="43" />
-        </div>
-        <form method="POST" action={`?da=${encodeURIComponent(destinazione)}&${actions.admin.accedi.toString().slice(1)}`}>
-          <h1>Area riservata</h1>
-          <p class="nota">Accedi per gestire servizi, prodotti ed eventi del sito.</p>
-          {errore && (
-            <p class="esito esito--errore" role="alert">
-              <Icona nome="avviso" />
-              {errore}
-            </p>
-          )}
-          <label for="password">Password</label>
-          <input type="password" id="password" name="password" required autofocus autocomplete="current-password" />
-          <button type="submit" class="btn">
-            Accedi
-          </button>
-        </form>
-      </div>
+    <form method="POST" action={`?da=${encodeURIComponent(destinazione)}&${actions.admin.accedi.toString().slice(1)}`}>
+      <img src="/media/logo-ipelle.svg" alt="I.Pelle²" width="150" height="43" />
+      <h1>Gestisci il sito</h1>
+      {errore && (
+        <p class="accesso-errore" role="alert">
+          <Icona nome="avviso" />
+          {errore}
+        </p>
+      )}
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" required autofocus autocomplete="current-password" />
+      <button type="submit" class="btn">
+        Accedi
+      </button>
       <a class="accesso-sito" href="/">
-        ← Torna al sito
+        Torna al sito
       </a>
-    </div>
+    </form>
+    <SagomaGialla />
   </main>
 </Admin>

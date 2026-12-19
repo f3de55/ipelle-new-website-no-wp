@@ -1,0 +1,25 @@
+{
+  "version": 6,
+  "mode": "image_gen built-in",
+  "initialPrompts": "scripts/foto-sito-v6.json",
+  "selectedMasters": [
+    "public/media/elaborate/home-master-v6.png",
+    "public/media/elaborate/servizi-master-v6.png",
+    "public/media/elaborate/prodotti-master-v6.png",
+    "public/media/elaborate/contatti-master-v6.png"
+  ],
+  "productRefinement": {
+    "selected": "C:/Users/feder/.codex/generated_images/01a26bff-ed00-76d1-b968-fe9537323029/exec-4574ef2f-0a87-4d40-9b15-595165d128b2.png",
+    "destination": "public/media/elaborate/prodotti-master-v6.png",
+    "prompt": "Conservative edit of the ORIGINAL backup logistics photo supplied. Keep its actual warehouse, conveyor, parcels, tablet and blue supply-chain graphics. Produce one seamless opaque 3:1 photographic panorama. Remove the visible black-shirted torso at the far right; instead show only TWO NATURAL CONNECTED FOREARMS ENTERING FROM THE BOTTOM FRAME at center-right, holding and operating the same tablet. No person, head, face, full body, shoulder, safety vest, or floating cutout. The wrists/forearms naturally continue OUT THROUGH THE BOTTOM EDGE, as in an editorial close-up photograph; never terminate as detached limbs inside the picture. Whole tablet, all fingers and the modest supply-chain diagram must be comfortably within x56–80% and y25–85%. Rightmost 15% and leftmost 45% are continuous real warehouse background with no limbs at those side edges. Preserve the photographic style, tablet design and hand anatomy of the reference as closely as possible, avoid creative redesign. No blurred padding, opaque panels, alpha cutout, words, watermark or webpage."
+  },
+  "export": "node scripts/esporta-banner-v6.mjs",
+  "map": {
+    "center": { "lat": 45.5156061, "lon": 9.0263257 },
+    "verifiedGoogleMapsLink": "https://maps.app.goo.gl/3EuwJXdeFYSnHN7aA",
+    "cartographicData": "scripts/dati/mappa-sede.json",
+    "attribution": "© OpenStreetMap contributors",
+    "generator": "scripts/genera-mappa-sede.mjs",
+    "files": ["public/media/elaborate/mappa-sede-v6-desktop.svg", "public/media/elaborate/mappa-sede-v6-mobile.svg"]
+  }
+}

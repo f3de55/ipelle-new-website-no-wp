@@ -1,65 +1,338 @@
-.contatti {
-  padding-block: var(--sezione-media);
+.contatti-intestazione {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  max-width: 760px;
 }
 
-.contatti-griglia {
-  flex-direction: row;
-  gap: 0 60px;
+.contatti-intestazione p:last-child {
+  margin: 0;
+  color: var(--testo-citazione);
 }
 
-.contatti-modulo {
-  flex: 0 1 60%;
-}
+/* Recapiti: tre card cliccabili nello stile delle card servizio. */
 
 .contatti-recapiti {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--spazio);
+}
+
+.recapito {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  height: 100%;
+  padding: 30px;
+  border: 2px solid var(--giallo);
+  border-radius: var(--raggio-card);
+  color: var(--nero);
+  transition: background-color var(--durata);
+}
+
+.recapito-icona {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 22px;
+  border-radius: 50%;
+  background: var(--giallo);
+  transition: background-color var(--durata);
+}
+
+.recapito-icona svg {
+  width: 24px;
+  height: 24px;
+  fill: var(--nero);
+  transition: fill var(--durata);
+}
+
+.recapito-etichetta {
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.recapito-valore {
+  margin-top: 4px;
+  font-family: var(--font-titoli);
+  font-size: 24px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.recapito-azione {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 22px;
+  color: var(--viola);
+  font-family: var(--font-titoli);
+  font-size: var(--bottone);
+  line-height: 1;
+  text-transform: uppercase;
+  transition:
+    color var(--durata),
+    gap var(--durata);
+}
+
+.recapito-azione svg {
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+}
+
+.recapito:hover,
+.recapito:focus-visible {
+  background: var(--giallo);
+}
+
+.recapito:hover .recapito-icona,
+.recapito:focus-visible .recapito-icona {
+  background: var(--nero);
+}
+
+.recapito:hover .recapito-icona svg,
+.recapito:focus-visible .recapito-icona svg {
+  fill: var(--giallo);
+}
+
+.recapito:hover .recapito-azione,
+.recapito:focus-visible .recapito-azione {
+  gap: 10px;
+  color: var(--nero);
+}
+
+/* Sede: cartografia fotografata come sfondo, dati su un piano leggibile. */
+
+.contatti-sede {
   position: relative;
   isolation: isolate;
   display: flex;
-  flex: 0 1 40%;
-  flex-direction: column;
+  align-items: center;
   gap: var(--spazio);
-  padding: 30px;
+  min-height: 340px;
+  padding: 30px 36px;
   overflow: hidden;
   border-radius: var(--raggio-card);
+  background: #f3f3ef;
+  color: var(--nero);
   font-style: normal;
+  border: 2px solid var(--giallo);
 }
 
-.contatti-recapiti img {
+.contatti-sede-livelli {
   position: absolute;
   inset: 0;
-  z-index: -2;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  z-index: 1;
+  pointer-events: none;
 }
-
-.contatti-recapiti::before {
+.contatti-sede-livelli span {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+}
+.contatti-sede-livelli span:nth-child(1) {
+  opacity: 0.4;
+  clip-path: polygon(0 0, 64% 0, 51% 100%, 0 100%);
+}
+.contatti-sede-livelli span:nth-child(2) {
+  opacity: 0.65;
+  clip-path: polygon(0 0, 58% 0, 45% 100%, 0 100%);
+}
+.contatti-sede-livelli span:nth-child(3) {
+  opacity: 0.97;
+  clip-path: polygon(0 0, 52% 0, 39% 100%, 0 100%);
+}
+.contatti-sede-livelli::after {
   content: '';
   position: absolute;
   inset: 0;
-  z-index: -1;
-  background: var(--nero);
-  opacity: 0.42;
+  background: var(--giallo);
+  opacity: 0.6;
+  clip-path: polygon(58% 0, 58.12% 0, 45.12% 100%, 45% 100%);
 }
 
-.contatti-recapiti h2 {
-  color: var(--giallo);
-  font-size: var(--h4);
+.contatti-sede-testo {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: min(45%, 440px);
+  font-size: 20px;
+  line-height: 1.4;
+}
+
+.contatti-sede h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 4px;
+  color: var(--nero);
+  font-family: var(--font-testo);
+  font-size: inherit;
+  font-weight: inherit;
+}
+
+.contatti-sede h2 .recapito-icona {
+  flex-shrink: 0;
+  align-self: center;
+  margin: 0;
+}
+
+.contatti-sede p {
+  margin: 0;
+}
+
+.contatti-sede-nome {
+  font-weight: 400;
+}
+
+.contatti-sede-etichetta {
+  display: block;
+  margin-bottom: 4px;
+  color: #51555a;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.contatti-sede-indicazioni {
+  align-self: flex-start;
+  margin-top: 0;
+}
+.contatti-sede-indirizzo {
+  font-style: normal;
+}
+
+/* Tutta la card è il link: al passaggio cambiano il bordo e la scritta, come nelle card dei recapiti. */
+.contatti-sede {
+  transition:
+    border-color var(--durata),
+    box-shadow var(--durata);
+}
+
+.contatti-sede:hover,
+.contatti-sede:focus-visible {
+  box-shadow: 0 14px 36px rgb(0 0 0 / 0.1);
+}
+
+.contatti-sede:focus-visible {
+  outline: 2px solid var(--viola);
+  outline-offset: 3px;
+}
+
+.contatti-sede:hover .contatti-sede-indicazioni,
+.contatti-sede:focus-visible .contatti-sede-indicazioni {
+  color: var(--nero);
+  gap: 10px;
 }
 
 @media (max-width: 1024px) {
-  .contatti-griglia {
-    gap: 30px;
+  .contatti-recapiti {
+    gap: 20px;
   }
 
-  .contatti-modulo,
-  .contatti-recapiti {
-    flex-basis: 100%;
+  .recapito {
+    padding: 24px;
+  }
+
+  .recapito-valore {
+    font-size: 20px;
+  }
+
+  .contatti-sede {
+    padding: 26px;
+  }
+
+  .contatti-sede-testo {
+    width: 49%;
   }
 }
 
-@media (max-width: 550px) {
-  .contatti-griglia {
-    flex-wrap: wrap;
+@media (max-width: 767px) {
+  .contatti-recapiti {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  /* Su mobile ogni recapito è una riga compatta: icona a sinistra, testo a destra. */
+  .recapito {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    align-items: center;
+    column-gap: 16px;
+    padding: 18px 20px;
+  }
+
+  .recapito-icona {
+    grid-row: 1 / 4;
+    align-self: start;
+    width: 48px;
+    height: 48px;
+    margin: 0;
+  }
+
+  .recapito-icona svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .recapito-etichetta {
+    font-size: 13px;
+  }
+
+  .recapito-valore {
+    margin-top: 2px;
+    font-size: 19px;
+  }
+
+  .recapito-azione {
+    padding-top: 10px;
+    font-size: 13px;
+  }
+
+  .contatti-sede {
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: 420px;
+    padding: 22px;
+  }
+
+  .contatti-sede-testo {
+    width: 100%;
+    max-width: 440px;
+    gap: 10px;
+    font-size: 16px;
+    line-height: 1.4;
+  }
+  .contatti-sede h2 {
+    gap: 10px;
+  }
+  .contatti-sede-livelli span:nth-child(1) {
+    clip-path: polygon(0 0, 100% 0, 100% 61%, 0 71%);
+  }
+  .contatti-sede-livelli span:nth-child(2) {
+    clip-path: polygon(0 0, 100% 0, 100% 53%, 0 63%);
+  }
+  .contatti-sede-livelli span:nth-child(3) {
+    clip-path: polygon(0 0, 100% 0, 100% 45%, 0 55%);
+  }
+  .contatti-sede-livelli::after {
+    clip-path: polygon(0 63%, 100% 53%, 100% 53.2%, 0 63.2%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .recapito,
+  .recapito-icona,
+  .recapito-icona svg,
+  .recapito-azione {
+    transition: none;
   }
 }

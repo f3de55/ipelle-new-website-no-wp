@@ -18,17 +18,11 @@ interface Props {
 const { lingua } = Astro.props;
 const t = testi[lingua];
 const categorie = await pubblicati('categorie', lingua);
+const briciole = [{ nome: comuni[lingua].home, href: pagine.home[lingua] }, { nome: t.breadcrumb }];
 ---
 
-<Base lingua={lingua} seo={seo.prodotti[lingua]} percorsi={pagine.prodotti}>
-  <Hero
-    sfondo={immaginiPagine['prodotti-hero']}
-    briciole={[{ nome: comuni[lingua].home, href: pagine.home[lingua] }, { nome: t.titolo }]}
-    titolo={t.titolo}
-    velo={0.5}
-  >
-    <div class="hero-sottotitolo testo testo--compatto" set:html={t.sottotitolo} />
-  </Hero>
+<Base lingua={lingua} seo={seo.prodotti[lingua]} percorsi={pagine.prodotti} tipo="CollectionPage" briciole={briciole}>
+  <Hero sfondo={immaginiPagine['prodotti-hero']} briciole={briciole} titolo={t.titolo} sottotitolo={t.sottotitolo} />
   <section class="sezione prodotti-categorie">
     <div class="contenitore">
       <ul class="griglia-prodotti griglia-prodotti--categorie">

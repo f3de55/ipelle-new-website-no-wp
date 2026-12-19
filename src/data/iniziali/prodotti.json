@@ -15,7 +15,7 @@
       "nome": "Interruttori",
       "descrizione": "<p>Ti guidiamo nella scelta e ti offriamo i migliori interruttori e micro switch, progettati per garantire sicurezza, precisione e lunga durata.</p>",
       "seo": {
-        "titolo": "Interruttori - I.Pelle 2 s.r.l.s – Precisione e Innovazione nell’Industria Metalmeccanica",
+        "titolo": "Interruttori e micro switch",
         "descrizione": "Ti guidiamo nella scelta e ti offriamo i migliori interruttori e micro switch, progettati per garantire sicurezza, precisione e lunga durata."
       }
     },
@@ -24,8 +24,8 @@
       "nome": "Switches",
       "descrizione": "<p>We guide you in the selection process and offer the best switches and microswitches, designed to ensure safety, precision, and long-lasting performance.</p>",
       "seo": {
-        "titolo": "Switches - I.Pelle 2 s.r.l.s – Precision and Innovation in the Metalworking Industry",
-        "descrizione": "We guide you in the selection process and offer the best switches and microswitches, designed to ensure safety, precision, and long-lasting performance."
+        "titolo": "Switches and microswitches",
+        "descrizione": "We guide you through the selection and offer the best switches and microswitches, designed for safety, precision and long-lasting performance."
       }
     }
   },
@@ -45,8 +45,8 @@
       "nome": "Sanificazione ambientale",
       "descrizione": "<p style=\"text-align: left;\">Respira e vivi sicuro. I dispositivi che ti proponiamo sanificano aria e superfici senza utilizzo di sostanze chimiche, proteggendo persone, animali e piante, eliminando agenti patogeni. Utilizzati nell’ambiente alimentare possono aumentare la shelf-life dei prodotti senza alterarne i sapori e le caratteristiche. Nei luoghi di vita comune, invece, diminuiscono il rischio di infezioni virali e garantiscono una migliore qualità di vita.</p>",
       "seo": {
-        "titolo": "Sanificazione ambientale - I.Pelle 2 s.r.l.s – Precisione e Innovazione nell’Industria Metalmeccanica",
-        "descrizione": "Respira e vivi sicuro. I dispositivi che ti proponiamo sanificano aria e superfici senza utilizzo di sostanze chimiche, proteggendo persone, animali e piante,"
+        "titolo": "Sanificazione ambientale senza chimica",
+        "descrizione": "Dispositivi che sanificano aria e superfici senza sostanze chimiche: eliminano i patogeni e nel settore alimentare allungano la shelf-life dei prodotti."
       }
     },
     "en": {
@@ -54,8 +54,8 @@
       "nome": "Environmental sanitation",
       "descrizione": "<p style=\"text-align: left;\">Breathe and live safely. The devices we offer sanitize air and surfaces without using chemicals, protecting people, animals, and plants by eliminating pathogens. When used in food environments, they can extend product shelf life without altering taste or characteristics. In communal living spaces, they reduce the risk of viral infections and ensure a better quality of life.</p>",
       "seo": {
-        "titolo": "Environmental sanitation - I.Pelle 2 s.r.l.s – Precision and Innovation in the Metalworking Industry",
-        "descrizione": "Breathe and live safely. The devices we offer sanitize air and surfaces without using chemicals, protecting people, animals, and plants by eliminating"
+        "titolo": "Chemical-free environmental sanitation",
+        "descrizione": "Devices that sanitize air and surfaces without chemicals: they eliminate pathogens and, in the food sector, extend product shelf life."
       }
     }
   },
@@ -73,19 +73,19 @@
     "it": {
       "slug": "meccanica-specializzata",
       "nome": "Meccanica specializzata",
-      "descrizione": "<p data-start=\"365\" data-end=\"643\">Ti affianchiamo nella definizione delle migliori soluzioni meccaniche su misura per applicazioni industriali ad alta precisione, accompagnandoti nella scelta di ingranaggi, componenti e sistemi meccanici ad alte prestazioni, guidandoti tra materiali, tolleranze e tecnologie produttive.</p> <p data-start=\"645\" data-end=\"813\"> </p>",
+      "descrizione": "<p>Ti affianchiamo nella definizione delle migliori soluzioni meccaniche su misura per applicazioni industriali ad alta precisione. Ti accompagniamo nella scelta di ingranaggi, componenti e sistemi meccanici ad alte prestazioni, guidandoti tra materiali, tolleranze e tecnologie produttive.</p>",
       "seo": {
-        "titolo": "Meccanica specializzata - I.Pelle 2 s.r.l.s – Precisione e Innovazione nell’Industria Metalmeccanica",
-        "descrizione": "Ti affianchiamo nella definizione delle migliori soluzioni meccaniche su misura per applicazioni industriali ad alta precisione, accompagnandoti nella scelta"
+        "titolo": "Componenti meccanici di precisione",
+        "descrizione": "Soluzioni meccaniche su misura per applicazioni industriali ad alta precisione: ingranaggi, componenti e sistemi scelti per materiali e tolleranze."
       }
     },
     "en": {
       "slug": "specialized-mechanics",
       "nome": "Specialized mechanics",
-      "descrizione": "<p data-start=\"365\" data-end=\"643\">We support you in defining the most effective tailor-made mechanical solutions for high-precision industrial applications, assisting you in the selection of high-performance gears, components, and mechanical systems, and guiding you through materials, tolerances, and manufacturing technologies.</p>",
+      "descrizione": "<p>We help you define the best tailor-made mechanical solutions for high-precision industrial applications. We guide you in selecting high-performance gears, components and mechanical systems, and through materials, tolerances and manufacturing technologies.</p>",
       "seo": {
-        "titolo": "Specialized mechanics - I.Pelle 2 s.r.l.s – Precision and Innovation in the Metalworking Industry",
-        "descrizione": "We support you in defining the most effective tailor-made mechanical solutions for high-precision industrial applications, assisting you in the selection of"
+        "titolo": "Precision mechanical components",
+        "descrizione": "Tailor-made mechanical solutions for high-precision industrial applications: gears, components and systems selected by material and tolerance."
       }
     }
   },
@@ -105,8 +105,8 @@
       "nome": "Ventilatori",
       "descrizione": "<p>Ti orientiamo alla scelta migliore per ogni tua esigenza, proponendoti ventilatori industriali ad alte prestazioni, progettati per garantire efficienza e silenziosità. Disponibili in configurazioni tangenziali, assiali e centrifughi, si adattano a molteplici applicazioni: dalla ventilazione di impianti al raffreddamento di macchinari, garantendo un flusso d’aria costante e ad alta efficienza.</p>",
       "seo": {
-        "titolo": "Ventilatori - I.Pelle 2 s.r.l.s – Precisione e Innovazione nell’Industria Metalmeccanica",
-        "descrizione": "Ti orientiamo alla scelta migliore per ogni tua esigenza, proponendoti ventilatori industriali ad alte prestazioni, progettati per garantire efficienza e"
+        "titolo": "Ventilatori industriali",
+        "descrizione": "Ventilatori industriali tangenziali, assiali e centrifughi ad alte prestazioni, efficienti e silenziosi, per ventilare impianti e raffreddare macchinari."
       }
     },
     "en": {
@@ -114,8 +114,8 @@
       "nome": "Fans",
       "descrizione": "<p>We guide you toward the best choice for every need, offering high-performance industrial fans designed to ensure efficiency and low noise levels. Available in tangential, axial, and centrifugal configurations, they adapt to a wide range of applications—from plant ventilation to machinery cooling—delivering a constant, high-efficiency airflow.</p>",
       "seo": {
-        "titolo": "Fans - I.Pelle 2 s.r.l.s – Precision and Innovation in the Metalworking Industry",
-        "descrizione": "We guide you toward the best choice for every need, offering high-performance industrial fans designed to ensure efficiency and low noise levels. Available in"
+        "titolo": "Industrial fans",
+        "descrizione": "High-performance tangential, axial and centrifugal industrial fans, efficient and quiet, for plant ventilation and machinery cooling."
       }
     }
   },
@@ -133,19 +133,19 @@
     "it": {
       "slug": "elettronica",
       "nome": "Elettronica",
-      "descrizione": "<p data-start=\"185\" data-end=\"479\">Ti supportiamo nella progettazione e scelta dell’elettronica per i tuoi apparati.</p>",
+      "descrizione": "<p>Ti supportiamo nella progettazione e nella scelta dell’elettronica per i tuoi apparati, con attenzione al controllo, alla precisione e all’integrazione nel prodotto finito.</p>",
       "seo": {
-        "titolo": "Elettronica - I.Pelle 2 s.r.l.s – Precisione e Innovazione nell’Industria Metalmeccanica",
-        "descrizione": "Ti supportiamo nella progettazione e scelta dell’elettronica per i tuoi apparati."
+        "titolo": "Elettronica su misura per apparati",
+        "descrizione": "Ti supportiamo nella progettazione e nella scelta dell’elettronica per i tuoi apparati: controllo, precisione e integrazione nel prodotto finito."
       }
     },
     "en": {
       "slug": "electronics",
       "nome": "Electronics",
-      "descrizione": "<p data-start=\"185\" data-end=\"479\">We support you in the design and selection of the electronics for your equipment.</p>",
+      "descrizione": "<p>We support you in designing and selecting the electronics for your equipment, with a focus on control, precision and integration into the finished product.</p>",
       "seo": {
-        "titolo": "Electronics - I.Pelle 2 s.r.l.s – Precision and Innovation in the Metalworking Industry",
-        "descrizione": "We support you in the design and selection of the electronics for your equipment."
+        "titolo": "Custom electronics for equipment",
+        "descrizione": "We support you in designing and selecting the electronics for your equipment: control, precision and integration into the finished product."
       }
     }
   }

@@ -1,28 +1,33 @@
 ---
+import type { Immagine } from '../lib/immagini';
+import type { Lingua } from '../i18n/lingue';
+import { comuni } from '../i18n/comuni';
+import ImmagineRitagliata from './ImmagineRitagliata.astro';
 import Icona from './Icona.astro';
-import { srcset, url, type Immagine } from '../lib/immagini';
 
+/* Scorre (trascinando, con le frecce o con la tastiera) solo se qualche voce resta fuori vista:
+   se si vedono tutte, niente frecce e niente trascinamento. */
 interface Props {
   voci: { immagine: Immagine; didascalia: string }[];
-  etichette: { precedente: string; successiva: string };
+  etichetta: string;
+  lingua: Lingua;
 }
 
-const { voci, etichette } = Astro.props;
+const { voci, etichetta, lingua } = Astro.props;
+const t = comuni[lingua];
 ---
 
-<div class="carosello" data-carosello>
-  <div class="carosello-finestra">
+<div class="carosello" data-carosello style={`--voci: ${voci.length}`}>
+  <div class="carosello-finestra" role="region" aria-roledescription="carousel" aria-label={etichetta}>
     <ul class="carosello-binario">
       {voci.map(({ immagine, didascalia }) => (
         <li>
           <figure>
-            <img
-              src={url(immagine, 960)}
-              srcset={srcset(immagine)}
-              sizes="(max-width: 550px) 290px, (max-width: 1024px) 452px, 347px"
+            <ImmagineRitagliata
+              immagine={immagine}
+              uso="tecnologia"
+              sizes="(max-width: 550px) calc(100vw - 40px), (max-width: 1024px) calc((100vw - 60px) / 2), (max-width: 1180px) calc((100vw - 80px) / 3), 367px"
               alt={didascalia}
-              width={immagine.larghezza}
-              height={immagine.altezza}
               loading="lazy"
             />
             <figcaption>{didascalia}</figcaption>
@@ -31,12 +36,14 @@ const { voci, etichette } = Astro.props;
       ))}
     </ul>
   </div>
-  <button class="carosello-freccia carosello-freccia--prec" type="button" aria-label={etichette.precedente} data-prec>
-    <Icona nome="chevron-left" />
-  </button>
-  <button class="carosello-freccia carosello-freccia--succ" type="button" aria-label={etichette.successiva} data-succ>
-    <Icona nome="chevron-right" />
-  </button>
+  <div class="carosello-frecce">
+    <button class="carosello-freccia" type="button" aria-label={t.precedente} data-prec>
+      <Icona nome="chevron-left" />
+    </button>
+    <button class="carosello-freccia" type="button" aria-label={t.successiva} data-succ>
+      <Icona nome="chevron-right" />
+    </button>
+  </div>
 </div>
 
 <script>

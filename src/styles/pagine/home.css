@@ -3,8 +3,16 @@
   display: flex;
   flex-direction: column;
   justify-content: center;
-  min-height: 100vh;
+  min-height: 60vh;
+  padding-block: 80px 110px;
   background: var(--nero);
+}
+
+@media (max-width: 1024px) {
+  .home-hero {
+    min-height: 55vh;
+    padding-block: 60px 80px;
+  }
 }
 
 .home-hero-sfondo {
@@ -16,13 +24,15 @@
   object-fit: cover;
 }
 
-.home-hero::before {
+/* Il testo della Home attraversa la foto: un secondo velo uniforme mantiene
+   il contrasto su tutta la sua estensione, oltre alla sfumatura laterale. */
+.home-hero::after {
   content: '';
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: var(--nero);
-  opacity: 0.7;
+  background: rgb(13 14 14 / 0.38);
+  pointer-events: none;
 }
 
 .home-hero .contenitore {
@@ -38,85 +48,57 @@
   margin: 0;
 }
 
-.home-punti {
-  padding-block: var(--sezione-media);
+.home-hero .hero-sottotitolo {
+  margin-inline: auto;
 }
 
-.home-punti .contenitore,
-.azienda-valori .contenitore {
-  flex-direction: row;
+/* Fascia nera tra prodotti e domande frequenti, con le diagonali del sito come passaggio. */
+.home-citazione {
+  background: var(--nero);
 }
 
-.home-punti li,
-.azienda-valori li {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
+/* Le diagonali sopra e sotto hanno il colore delle sezioni vicine. */
+.home-citazione > .sagoma {
+  --colore-sagoma: var(--chiaro);
+}
+
+.home-citazione figure {
+  align-items: center;
+  gap: 0;
   text-align: center;
 }
 
-.home-punti svg,
-.azienda-valori svg {
-  align-self: center;
-  width: 50px;
-  height: 50px;
-  fill: var(--giallo);
-}
-
-.home-punti h2,
-.azienda-valori h2 {
-  margin-top: 8px;
+.home-citazione figure::before {
+  content: '“' / '';
+  height: 68px;
   color: var(--giallo);
-  font-size: var(--h4);
-  line-height: 1.2;
+  font-family: var(--font-titoli);
+  font-size: 110px;
+  line-height: 1;
 }
 
-.home-punti p,
-.azienda-valori p {
+.home-citazione p {
+  max-width: 27em;
   margin: 0;
+  color: var(--chiaro);
+  font-size: var(--h6);
+  line-height: 1.55;
+  text-wrap: balance;
 }
 
-.home-citazione {
-  padding-block: var(--sezione);
-}
-
-.home-servizi {
-  padding-bottom: var(--sezione);
-}
-
-.home-chi-siamo {
-  padding-block: var(--sezione-media);
-}
-
-.home-chi-siamo .contenitore {
-  flex-direction: row;
+.home-citazione strong {
+  display: block;
+  color: var(--giallo);
 }
 
 .home-chi-siamo-testo {
   display: flex;
-  flex: 0 1 100%;
   flex-direction: column;
   gap: var(--spazio);
 }
 
-.home-chi-siamo img {
-  flex: 0 1 574px;
-  min-width: 0;
-  border-radius: var(--raggio-card);
-}
-
-.home-prodotti {
-  padding-block: var(--sezione);
-}
-
-.home-faq {
-  padding-block: var(--sezione-media);
-}
-
-@media (max-width: 1024px) {
-  .home-chi-siamo-testo {
-    justify-content: space-around;
-  }
+.home-chi-siamo-testo > p {
+  margin: 0;
 }
 
 @media (max-width: 550px) {
@@ -124,31 +106,12 @@
     text-align: start;
   }
 
-  .home-punti .contenitore,
-  .azienda-valori .contenitore {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 40px;
+  .home-hero .hero-sottotitolo {
+    margin-inline: 0;
   }
 
-  .home-punti li,
-  .azienda-valori li {
+  .home-citazione figure {
+    align-items: flex-start;
     text-align: start;
-  }
-
-  .home-punti svg,
-  .azienda-valori svg {
-    align-self: flex-start;
-  }
-
-  .home-chi-siamo .contenitore {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 40px;
-  }
-
-  .home-chi-siamo-testo,
-  .home-chi-siamo img {
-    flex: none;
   }
 }

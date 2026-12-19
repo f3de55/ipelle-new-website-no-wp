@@ -1,15 +1,20 @@
 ---
 interface Props {
   testo: string;
-  autore?: string;
+  autore: string;
+  /** Lingua della frase, se diversa da quella della pagina. */
+  lang?: string;
 }
 
-const { testo, autore } = Astro.props;
+const { testo, autore, lang } = Astro.props;
 ---
 
-<figure class:list={['citazione', { 'citazione--firmata': autore }]}>
-  <blockquote>
+<figure class="citazione">
+  <span class="citazione-virgolette" aria-hidden="true">
+    “
+  </span>
+  <blockquote {lang}>
     <p>{testo}</p>
   </blockquote>
-  {autore && <figcaption>{autore}</figcaption>}
+  <figcaption>{autore}</figcaption>
 </figure>

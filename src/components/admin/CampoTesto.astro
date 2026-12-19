@@ -1,22 +1,35 @@
 ---
 import Icona from '../Icona.astro';
-import type { CampoTesto } from '../../lib/admin/schema';
+import { nomiLingua, type CampoTesto } from '../../lib/admin/schema';
 import type { Lingua } from '../../i18n/lingue';
 
 interface Props {
   campo: CampoTesto;
   lingua: Lingua;
   valore: string;
+  /** Testo italiano da tradurre, mostrato finché il campo inglese è vuoto. */
+  originale?: string;
   /** Per lo slug: la parte fissa dell'indirizzo. */
   prefisso?: string;
-  /** Il campo che dà il nome alla voce (da lì si propone lo slug). */
+  /** Il campo senza il quale la voce non esiste in questa lingua. */
   principale?: boolean;
 }
 
-const { campo, lingua, valore, prefisso, principale } = Astro.props;
+const { campo, lingua, valore, originale, prefisso, principale } = Astro.props;
 const nome = `${lingua}.${campo.nome}`;
 const id = nome.replaceAll('.', '-');
-const obbligatorio = campo.obbligatorio && lingua === 'it';
+const obbligatorio = principale && lingua === 'it';
+// Limite di caratteri visibile dove il testo è lungo abbastanza da raggiungerlo.
+const conta = campo.max && (campo.tipo === 'area' || campo.nome.startsWith('seo.')) ? `${id}-conta` : undefined;
+const aiuto = campo.aiuto ? `${id}-aiuto` : undefined;
+const comuni = {
+  id,
+  name: nome,
+  maxlength: campo.max,
+  placeholder: lingua !== 'it' && campo.posto !== 'google' && originale ? `Da tradurre: ${originale}` : undefined,
+  'aria-describedby': [aiuto, conta].filter(Boolean).join(' ') || undefined,
+  'data-campo': campo.nome,
+};
 const strumenti = [
   { comando: 'formatBlock', valore: 'p', icona: 'paragrafo', titolo: 'Paragrafo' },
   { comando: 'formatBlock', valore: 'h2', icona: 'titolo', titolo: 'Titolo' },
@@ -28,7 +41,7 @@ const strumenti = [
 ] as const;
 ---
 
-<div class="campo">
+<div class:list={['campo', { 'campo--principale': principale }]} data-lingua={lingua}>
   {campo.tipo === 'ricco' ? (
     <span class="campo-etichetta" id={`${id}-etichetta`}>
       {campo.etichetta}
@@ -36,26 +49,61 @@ const strumenti = [
   ) : (
     <label for={id}>{campo.etichetta}</label>
   )}
-  {campo.tipo === 'riga' && <input type="text" id={id} name={nome} value={valore} maxlength={campo.max} required={obbligatorio} data-principale={principale} />}
-  {campo.tipo === 'area' && <textarea id={id} name={nome} maxlength={campo.max} rows="3">{valore}</textarea>}
+  {campo.tipo === 'riga' &&
+    (principale ? (
+      <textarea {...comuni} rows="1" required={obbligatorio} data-principale data-una-riga set:text={valore} />
+    ) : (
+      <input type="text" {...comuni} value={valore} />
+    ))}
+  {campo.tipo === 'area' && <textarea {...comuni} rows="2" set:text={valore} />}
   {campo.tipo === 'slug' && (
     <div class="campo-indirizzo">
-      <span>{prefisso}</span>
-      <input type="text" id={id} name={nome} value={valore} maxlength="80" pattern="[a-z0-9\-]*" data-slug />
+      <span data-prefisso>{prefisso}</span>
+      <input type="text" {...comuni} value={valore} maxlength="80" autocapitalize="none" spellcheck="false" data-slug />
     </div>
   )}
   {campo.tipo === 'ricco' && (
     <div class="editor" data-editor>
       <div class="editor-strumenti" role="toolbar" aria-label="Formattazione">
         {strumenti.map((s) => (
-          <button type="button" data-comando={s.comando} data-valore={'valore' in s ? s.valore : undefined} title={s.titolo} aria-label={s.titolo}>
+          <button
+            type="button"
+            data-comando={s.comando}
+            data-valore={'valore' in s ? s.valore : undefined}
+            title={s.titolo}
+            aria-label={s.titolo}
+            aria-pressed="false"
+          >
             <Icona nome={s.icona} />
           </button>
         ))}
       </div>
-      <div class="editor-testo" contenteditable="true" role="textbox" aria-multiline="true" aria-labelledby={`${id}-etichetta`} set:html={valore} />
-      <textarea name={nome} hidden>{valore}</textarea>
+      <div
+        class="editor-testo"
+        contenteditable="true"
+        role="textbox"
+        aria-multiline="true"
+        aria-labelledby={`${id}-etichetta`}
+        aria-describedby={aiuto}
+        set:html={valore}
+      />
+      <textarea name={nome} hidden data-campo={campo.nome} set:text={valore} />
     </div>
   )}
-  {campo.aiuto && <p class="campo-aiuto">{campo.aiuto}</p>}
+  {(aiuto || conta) && (
+    <div class="campo-sotto">
+      {campo.aiuto && <p id={aiuto}>{campo.aiuto}</p>}
+      {conta && (
+        <p class="campo-conta" id={conta} data-conta={id}>
+          {valore.length} / {campo.max}
+        </p>
+      )}
+    </div>
+  )}
+  {campo.tipo === 'ricco' && lingua !== 'it' && originale && (
+    <details class="originale">
+      <summary>Leggi il testo in {nomiLingua.it}</summary>
+      <div lang="it" set:html={originale} />
+    </details>
+  )}
 </div>

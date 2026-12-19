@@ -1,117 +1,278 @@
 ---
 import { actions } from 'astro:actions';
 import Admin from '../../../layouts/Admin.astro';
-import Barra from '../../../components/admin/Barra.astro';
 import CampoComune from '../../../components/admin/CampoComune.astro';
+import CampoImmagine from '../../../components/admin/CampoImmagine.astro';
 import CampoTesto from '../../../components/admin/CampoTesto.astro';
+import SagomaGialla from '../../../components/admin/SagomaGialla.astro';
 import Icona from '../../../components/Icona.astro';
-import { datiLingua, lingue } from '../../../i18n/lingue';
+import { datiLingua, lingue, type Lingua } from '../../../i18n/lingue';
 import { prefissi } from '../../../i18n/rotte';
-import { collezioni, eCollezione, elencoDi, nomeVoce, nomiLingua, sezioni, valore } from '../../../lib/admin/schema';
+import { dove } from '../../../lib/admin/dove';
+import { avvisoDa } from '../../../lib/admin/esito';
+import { impronta } from '../../../lib/admin/salva';
+import { ancora, collezioni, eCollezione, elencoDi, nomeVoce, nomiLingua, sezioni, valore, type CampoComune as Comune } from '../../../lib/admin/schema';
 import { leggi } from '../../../lib/contenuti';
+import { url, type Immagine } from '../../../lib/immagini';
+import { sfondoGenerico } from '../../../lib/sfondo';
 
 const nome = Astro.params.collezione;
 if (!eCollezione(nome)) return Astro.rewrite('/404/');
 const c = collezioni[nome];
 const elenco = elencoDi(c);
 const sezione = sezioni.find((s) => s.id === c.sezione)!;
-const voce = Astro.params.id === 'nuovo' ? undefined : (await leggi(nome)).find((v) => v.id === Astro.params.id);
-if (Astro.params.id !== 'nuovo' && !voce) return Astro.rewrite('/404/');
+const nuova = Astro.params.id === 'nuovo';
+const voce = nuova ? undefined : (await leggi(nome)).find((v) => v.id === Astro.params.id);
+if (!nuova && !voce) return Astro.rewrite('/404/');
 
 const esito = Astro.getActionResult(actions.admin.salva);
-if (esito && !esito.error) return Astro.redirect(`${elenco}?esito=salvato#${esito.data.id}`);
+if (esito?.data) return Astro.redirect(`/admin/${nome}/${esito.data.id}/?esito=salvato`);
+const avviso = esito?.error ? { testo: esito.error.message, errore: true } : avvisoDa(Astro.url);
 
 const titolo = voce ? nomeVoce(c, voce) : c.nuovo;
-const opzioni = Object.fromEntries(await Promise.all(c.comuni.flatMap((k) => (k.tipo === 'scelta' ? [k.opzioni().then((o) => [k.nome, o] as const)] : []))));
-const link = Object.fromEntries(lingue.map((l) => [l, voce?.pubblicato ? c.url(voce as never, l) : undefined]));
-const prefisso = (l: (typeof lingue)[number]) => (link[l] ?? prefissi[c.prefisso][l]).replace(/[^/]*\/$/, '');
+const link = (l: Lingua) => (voce?.pubblicato ? c.url(voce as never, l) : undefined);
+const prefisso = (l: Lingua) => (voce && c.url(voce as never, l)?.replace(/[^/]*\/$/, '')) || prefissi[c.prefisso][l];
+// Le categorie di prima che esistesse il loro titolo usavano quello per Google anche in cima alla pagina.
+const testo = (l: Lingua, campo: string) =>
+  String(valore(voce?.[l], campo) || (nome === 'categorie' && campo === 'titolo' && (valore(voce?.[l], 'seo.titolo') || valore(voce?.[l], 'nome'))) || '');
+const comune = (campo: string) => String(valore(voce, campo) ?? Astro.url.searchParams.get(campo) ?? '');
+const foto = (campo: string) => valore(voce, campo) as Immagine | undefined;
+
+const testi = (posto?: 'hero' | 'card' | 'google') => c.testi.filter((t) => t.posto === posto);
+const immagini = c.comuni.filter((k): k is Extract<Comune, { tipo: 'immagine' }> => k.tipo === 'immagine');
+const altri = c.comuni.filter((k): k is Exclude<Comune, { tipo: 'immagine' }> => k.tipo !== 'immagine');
+const opzioni = Object.fromEntries(await Promise.all(altri.flatMap((k) => (k.tipo === 'scelta' ? [k.opzioni().then((o) => [k.nome, o] as const)] : []))));
+const sfondo = immagini.find((i) => i.posto === 'hero');
+const fotoCard = immagini.find((i) => i.posto === 'card');
+const dateHero = altri.filter((k) => k.tipo === 'data');
+const statoInglese = voce?.daRivedere ? 'da rivedere' : voce && !voce.en ? 'manca' : '';
 ---
 
-<Admin titolo={titolo}>
-  <Barra attiva={c.sezione} />
-  <main class="principale">
-    <div class="testa">
-      <div>
-        <a class="indietro" href={elenco}>
-          <Icona nome="indietro" />
-          {sezione.titolo}
-        </a>
-        <h1>{titolo}</h1>
-      </div>
-    </div>
-
-    <p class="esito esito--errore" role="alert" hidden={!esito?.error} data-errore>
-      <Icona nome="avviso" />
-      <span>{esito?.error?.message}</span>
-    </p>
-
-    <form class="modulo" method="POST" action={actions.admin.salva} enctype="multipart/form-data" data-modulo data-elenco={elenco}>
+<Admin titolo={titolo} attiva={c.sezione} avviso={avviso}>
+  <main class="modifica">
+    <h1 class="sr-only">{titolo}</h1>
+    <form method="POST" action={actions.admin.salva} enctype="multipart/form-data" data-modulo data-collezione={nome}>
       <input type="hidden" name="collezione" value={nome} />
       <input type="hidden" name="id" value={voce?.id ?? ''} />
+      <input type="hidden" name="impronta" value={voce && impronta(voce)} />
 
-      <div>
-        <section class="scheda">
-          <div class="schede-lingua" role="tablist" aria-label="Lingua">
-            {lingue.map((l, i) => (
-              <button type="button" role="tab" id={`scheda-${l}`} aria-controls={`pannello-${l}`} aria-selected={i === 0}>
-                <img src={datiLingua[l].bandiera} alt="" width="20" height="14" />
-                <span class="maiuscola">{nomiLingua[l]}</span>
-              </button>
-            ))}
-          </div>
-          {lingue.map((l, i) => (
-            <div role="tabpanel" id={`pannello-${l}`} aria-labelledby={`scheda-${l}`} hidden={i > 0}>
+      <div class="comandi">
+        <a class="comandi-indietro" href={voce ? `${elenco}?voce=${ancora(nome, voce.id)}#${ancora(nome, voce.id)}` : elenco}>
+          <Icona nome="indietro" />
+          <span>{sezione.titolo}</span>
+        </a>
+        <button type="submit" class="btn" data-salva>
+          Salva
+        </button>
+        <fieldset class="lingue">
+          <legend class="sr-only">Lingua dei testi</legend>
+          {lingue.map((l) => (
+            <label>
+              <input type="radio" name="vista" value={l} checked={l === (Astro.url.searchParams.get('lingua') === 'en' ? 'en' : 'it')} data-vista />
+              <img src={datiLingua[l].bandiera} alt="" width="20" height="14" />
+              <span class="lingue-nome">{nomiLingua[l]}</span>
               {l !== 'it' && (
-                <p class="nota">
-                  Lascia vuoto «{c.testi.find((t) => t.nome === c.nome)!.etichetta}» se questa voce non deve comparire nel sito in {nomiLingua[l]}.
-                </p>
+                <span class="lingue-stato" data-stato-lingua>
+                  {statoInglese}
+                </span>
               )}
-              {c.testi.map((campo) => (
-                <CampoTesto
-                  campo={campo}
-                  lingua={l}
-                  valore={String(valore(voce?.[l], campo.nome) ?? '')}
-                  prefisso={campo.tipo === 'slug' ? prefisso(l) : undefined}
-                  principale={campo.nome === c.nome}
-                />
-              ))}
-            </div>
+            </label>
           ))}
-        </section>
+        </fieldset>
+        <div class="comandi-fine">
+          <p class="comandi-stato" role="status" data-stato-modulo></p>
+          {lingue.map(
+            (l) =>
+              link(l) && (
+                <a class="comandi-link" href={link(l)} target="_blank" rel="noopener" data-lingua={l} title={`Vedi la pagina in ${nomiLingua[l]}`}>
+                  <Icona nome="esterno" />
+                  <span>Vedi</span>
+                </a>
+              ),
+          )}
+          <label class="interruttore">
+            <input type="checkbox" role="switch" name="pubblicato" value="1" checked={voce?.pubblicato ?? true} />
+            <span>Visibile sul sito</span>
+          </label>
+        </div>
       </div>
 
-      <aside class="laterale">
-        <section class="scheda">
-          <h2>Pubblicazione</h2>
+      <div class="nota-lingua" data-lingua="en">
+        <p data-manca-titolo>
+          Scrivi {c.principale === 'titolo' ? 'il titolo' : 'il nome'} in inglese per creare la pagina inglese. Finché manca, sul sito in inglese questa voce
+          non c’è.
+        </p>
+        {voce?.daRivedere && (
           <label class="spunta">
-            <input type="checkbox" name="pubblicato" value="1" checked={voce?.pubblicato ?? true} />
-            Visibile sul sito
+            <input type="checkbox" name="rivista" value="1" />
+            L’italiano è cambiato dopo questa traduzione. Spunta se l’inglese va ancora bene così.
           </label>
-          <button type="submit" class="btn btn--pieno">
-            Salva
-          </button>
-          {lingue.some((l) => link[l]) && (
-            <p class="laterale-link">
-              {lingue.map(
-                (l) =>
-                  link[l] && (
-                    <a href={link[l]} target="_blank" rel="noopener">
-                      <Icona nome="esterno" />
-                      Vedi la pagina in {nomiLingua[l]}
-                    </a>
-                  ),
+        )}
+      </div>
+
+      {sfondo && (
+        <section
+          class="hero"
+          aria-label="Parte alta della pagina"
+          style={voce && `view-transition-name:${ancora(nome, voce.id)}`}
+          data-immagine={sfondo.nome}
+          data-ripiego={url(sfondoGenerico, 1440)}
+        >
+          <img class="hero-foto" src={foto(sfondo.nome) ? url(foto(sfondo.nome)!, 1440) : 'data:,'} alt="" data-foto data-propria={foto(sfondo.nome) && ''} />
+          <div class="hero-testi">
+            {testi('hero').map((campo, i) => (
+              <>
+                {lingue.map((l) => (
+                  <CampoTesto
+                    campo={campo}
+                    lingua={l}
+                    valore={testo(l, campo.nome)}
+                    originale={testo('it', campo.nome)}
+                    principale={campo.nome === c.principale}
+                  />
+                ))}
+                {i === 0 && dateHero.length > 0 && (
+                  <>
+                    <div class="hero-date">
+                      {dateHero.map((campo) => (
+                        <CampoComune campo={campo} valore={comune(campo.nome)} />
+                      ))}
+                    </div>
+                    <p class="hero-dove" data-dove>
+                      {dove(comune('inizio'), comune('fine'))}
+                    </p>
+                  </>
+                )}
+              </>
+            ))}
+          </div>
+          <div class="hero-sfondo">
+            <CampoImmagine campo={sfondo} presente={!!foto(sfondo.nome)} />
+          </div>
+          <SagomaGialla />
+        </section>
+      )}
+
+      <div class="modifica-corpo">
+        <div class="modifica-testi">
+          {testi().length > 0 && (
+            <section class="scheda" aria-label="Testo della pagina">
+              {testi().map((campo) =>
+                lingue.map((l) => (
+                  <CampoTesto
+                    campo={campo}
+                    lingua={l}
+                    valore={testo(l, campo.nome)}
+                    originale={testo('it', campo.nome)}
+                    principale={campo.nome === c.principale}
+                  />
+                )),
               )}
-            </p>
+            </section>
           )}
-        </section>
-        <section class="scheda">
-          {c.comuni.map((campo) => (
-            <CampoComune campo={campo} valore={valore(voce, campo.nome) ?? Astro.url.searchParams.get(campo.nome)} opzioni={opzioni[campo.nome]} />
-          ))}
-        </section>
-      </aside>
+
+          <section class="scheda" aria-labelledby="google">
+            <h2 id="google">Su Google</h2>
+            {lingue.map((l) => (
+              <div class="google" data-lingua={l} data-google={l}>
+                <p class="google-indirizzo">
+                  <span>www.ipelle.eu</span>
+                  <span data-google-indirizzo></span>
+                </p>
+                <p class="google-titolo" data-google-titolo></p>
+                <p class="google-descrizione" data-google-descrizione></p>
+              </div>
+            ))}
+            <details class="google-campi">
+              <summary>Personalizza</summary>
+              {testi('google').map((campo) =>
+                lingue.map((l) => (
+                  <CampoTesto campo={campo} lingua={l} valore={testo(l, campo.nome)} prefisso={campo.tipo === 'slug' ? prefisso(l) : undefined} />
+                )),
+              )}
+            </details>
+          </section>
+        </div>
+
+        <aside class="scheda" aria-labelledby="card">
+          <h2 id="card">{nome === 'prodotti' ? 'Foto e categoria' : 'La card nel sito'}</h2>
+          <div class:list={['card', { 'card--prodotto': nome === 'prodotti' }]}>
+            {fotoCard && (
+              <div class="card-foto" data-immagine={fotoCard.nome}>
+                <div class:list={['card-riquadro', { 'card-riquadro--quadrato': fotoCard.forma === 'quadrata' }]}>
+                  <img
+                    src={foto(fotoCard.nome) ? url(foto(fotoCard.nome)!, 960) : 'data:,'}
+                    alt=""
+                    hidden={!foto(fotoCard.nome)}
+                    data-foto
+                    data-propria={foto(fotoCard.nome) && ''}
+                  />
+                  <Icona nome="carica" />
+                </div>
+                <CampoImmagine campo={fotoCard} presente={!!foto(fotoCard.nome)} />
+                {fotoCard.aiuto && <p class="foto-nota">{fotoCard.aiuto}</p>}
+              </div>
+            )}
+            {nome === 'eventi' &&
+              lingue.map((l) => (
+                <div class="card-testi" data-lingua={l} data-card={l}>
+                  <p class="card-titolo" data-card-titolo></p>
+                  <p data-card-date></p>
+                  <p data-card-estratto></p>
+                </div>
+              ))}
+            {testi('card').map((campo) =>
+              lingue.map((l) => <CampoTesto campo={campo} lingua={l} valore={testo(l, campo.nome)} originale={testo('it', campo.nome)} />),
+            )}
+          </div>
+          {altri
+            .filter((k) => k.tipo === 'scelta')
+            .map((campo) => (
+              <CampoComune campo={campo} valore={comune(campo.nome)} opzioni={opzioni[campo.nome]} />
+            ))}
+        </aside>
+      </div>
     </form>
   </main>
+
+  <dialog class="finestra" data-finestra-link aria-labelledby="finestra-link">
+    <form method="dialog">
+      <h2 id="finestra-link">Link</h2>
+      <div class="campo">
+        <label for="link-indirizzo">Indirizzo del sito o email</label>
+        <input type="text" id="link-indirizzo" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="www.esempio.it" />
+      </div>
+      <div class="finestra-azioni">
+        <button type="submit" value="applica" class="btn">
+          Applica
+        </button>
+        <button type="submit" value="togli" class="btn btn--secondario" data-togli-link>
+          Togli il link
+        </button>
+        <button type="button" class="btn btn--secondario" data-chiudi-finestra>
+          Annulla
+        </button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="finestra" data-finestra-inglese aria-labelledby="finestra-inglese">
+    <form method="dialog">
+      <h2 id="finestra-inglese">La versione inglese è incompleta</h2>
+      <p>
+        Hai scritto dei testi in inglese ma manca {c.principale === 'titolo' ? 'il titolo' : 'il nome'}: senza, la pagina inglese non esiste e quei testi
+        andranno persi.
+      </p>
+      <div class="finestra-azioni">
+        <button type="submit" value="completa" class="btn">
+          Completa l’inglese
+        </button>
+        <button type="submit" value="salva" class="btn btn--secondario">
+          Salva solo l’italiano
+        </button>
+      </div>
+    </form>
+  </dialog>
 </Admin>
 
 <script>

@@ -25,11 +25,14 @@ export default defineConfig({
   },
 
   security: {
-    actionBodySizeLimit: 40 * 1024 * 1024,
+    // Due immagini da 20 MB più i testi.
+    actionBodySizeLimit: 45 * 1024 * 1024,
     allowedDomains: [
       { hostname: '**.up.railway.app', protocol: 'https' },
       { hostname: 'ipelle.eu', protocol: 'https' },
       { hostname: 'www.ipelle.eu', protocol: 'https' },
+      // Anteprima pubblica tramite Cloudflare Quick Tunnel.
+      { hostname: '**.trycloudflare.com', protocol: 'https' },
       { hostname: 'localhost' },
       { hostname: '127.0.0.1' },
     ],
@@ -39,13 +42,6 @@ export default defineConfig({
     schema: {
       DASHBOARD_PASSWORD: envField.string({ context: 'server', access: 'secret', optional: true }),
       DATA_DIR: envField.string({ context: 'server', access: 'secret', default: './data' }),
-      SMTP_HOST: envField.string({ context: 'server', access: 'secret', optional: true }),
-      SMTP_PORT: envField.number({ context: 'server', access: 'secret', default: 587 }),
-      SMTP_SICURO: envField.boolean({ context: 'server', access: 'secret', default: false }),
-      SMTP_USER: envField.string({ context: 'server', access: 'secret', optional: true }),
-      SMTP_PASSWORD: envField.string({ context: 'server', access: 'secret', optional: true }),
-      MAIL_MITTENTE: envField.string({ context: 'server', access: 'secret', optional: true }),
-      MAIL_DESTINATARIO: envField.string({ context: 'server', access: 'secret', default: 'contactme@ipelle.eu' }),
     },
   },
 });

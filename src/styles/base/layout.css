@@ -3,6 +3,39 @@
   padding-inline: var(--margine);
 }
 
+/* Spazio sopra e sotto uguale per tutte le sezioni. Una diagonale occupa la sua altezza
+   in più, così il respiro tra diagonale e contenuto resta lo stesso di una sezione senza.
+   :where() lascia specificità zero: gli hero tengono le loro misure. */
+:where(.sezione) {
+  padding-block: var(--sezione-media);
+}
+
+:where(.sezione:has(> .sagoma--alto)) {
+  padding-top: calc(var(--sezione-media) + var(--altezza-sagoma));
+}
+
+:where(.sezione:has(> .sagoma--alto.sagoma--ridotta)) {
+  padding-top: calc(var(--sezione-media) + var(--altezza-sagoma-ridotta));
+}
+
+:where(.sezione:has(> .sagoma--basso)) {
+  padding-bottom: calc(var(--sezione-media) + var(--altezza-sagoma));
+}
+
+:where(.sezione:has(> .sagoma--basso.sagoma--ridotta)) {
+  padding-bottom: calc(var(--sezione-media) + var(--altezza-sagoma-ridotta));
+}
+
+/* Sezione scura sotto una diagonale nera: la parte piena della diagonale (circa il 35% della sua
+   altezza, misurato) si somma al nero sopra il contenuto. Si toglie, così sopra e sotto il respiro è uguale. */
+:where(.sezione:has(> .sagoma--basso:not(.sagoma--gialla)) + .sezione--scura) {
+  padding-top: calc(var(--sezione-media) - 0.35 * var(--altezza-sagoma));
+}
+
+:where(.sezione:has(> .sagoma--basso.sagoma--ridotta:not(.sagoma--gialla)) + .sezione--scura) {
+  padding-top: calc(var(--sezione-media) - 0.35 * var(--altezza-sagoma-ridotta));
+}
+
 .sezione--chiara {
   background: var(--chiaro);
   color: var(--nero);
@@ -46,7 +79,7 @@
   left: 50%;
   display: block;
   width: calc(100% + 1.3px);
-  height: 60px;
+  height: var(--altezza-sagoma);
   transform: translateX(-50%);
 }
 
@@ -62,8 +95,49 @@
   --colore-sagoma: var(--giallo);
 }
 
+.sagoma--ridotta svg {
+  height: var(--altezza-sagoma-ridotta);
+}
+
+/* Sezione testo + immagine (Chi siamo in home, Network in Azienda): testo a sinistra,
+   immagine a destra con un respiro ampio tra le due; sotto i 1024px si impilano. */
+.contenitore--diviso {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  align-items: center;
+  gap: clamp(48px, 7vw, 100px);
+}
+
+.contenitore--diviso > :first-child {
+  max-width: 600px;
+}
+
+.contenitore--diviso img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--raggio-card);
+}
+
 @media (max-width: 1024px) {
-  .sagoma--ridotta svg {
-    height: 40px;
+  .contenitore--diviso {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: 48px;
+  }
+
+  .contenitore--diviso > :first-child {
+    max-width: 680px;
+  }
+
+  .contenitore--diviso > :last-child {
+    width: 100%;
+    max-width: 480px;
+  }
+}
+
+@media (max-width: 550px) {
+  .contenitore--diviso {
+    gap: 40px;
   }
 }

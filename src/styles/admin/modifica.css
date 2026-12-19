@@ -1,0 +1,627 @@
+/* Comandi sempre a portata di mano */
+
+.modifica {
+  min-width: 0;
+}
+
+.comandi {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 12px 28px;
+  padding: 12px 44px;
+  border-bottom: 1px solid var(--linea);
+  background: var(--bianco);
+}
+
+.comandi-indietro {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  color: var(--nero);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.comandi-indietro:hover,
+.comandi-link:hover {
+  color: var(--viola);
+}
+
+.lingue {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 15px;
+  background: #ececef;
+}
+
+.lingue label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 38px;
+  padding: 0 14px;
+  border-radius: 11px;
+  cursor: pointer;
+}
+
+.lingue label:has(:checked) {
+  background: var(--bianco);
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.16);
+  font-weight: 700;
+}
+
+.lingue label:has(:focus-visible) {
+  outline: 3px solid var(--viola);
+}
+
+.lingue input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.lingue-nome {
+  display: inline-block;
+}
+
+.lingue-nome::first-letter {
+  text-transform: uppercase;
+}
+
+.lingue-stato {
+  padding: 0 8px;
+  border-radius: 9px;
+  background: var(--nota);
+  color: #4a4300;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.lingue-stato:empty,
+.comandi-stato:empty {
+  display: none;
+}
+
+.comandi-fine {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.comandi-stato {
+  color: var(--tenue);
+  font-size: 15px;
+}
+
+.comandi-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--nero);
+  text-underline-offset: 4px;
+}
+
+.interruttore {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.interruttore input {
+  position: relative;
+  width: 46px;
+  height: 26px;
+  margin: 0;
+  border-radius: 13px;
+  background: #7b7b83;
+  appearance: none;
+  cursor: pointer;
+  transition: background-color 0.18s;
+}
+
+.interruttore input::before {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--bianco);
+  transition: transform 0.18s var(--curva);
+}
+
+.interruttore input:checked {
+  background: var(--viola);
+}
+
+.interruttore input:checked::before {
+  transform: translateX(20px);
+}
+
+/* Si vedono i testi di una lingua alla volta. */
+form:has([data-vista][value='it']:checked) [data-lingua='en'],
+form:has([data-vista][value='en']:checked) [data-lingua='it'] {
+  display: none;
+}
+
+.nota-lingua > * {
+  padding: 14px 44px;
+  background: var(--nota);
+  color: #3b3500;
+}
+
+.spunta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.spunta input {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: var(--viola);
+}
+
+/* Campi */
+
+.campo label,
+.campo-etichetta {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+.campo textarea {
+  field-sizing: content;
+  resize: vertical;
+}
+
+.campo--principale textarea {
+  overflow: hidden;
+  font: 400 30px/1.2 var(--titoli);
+  resize: none;
+}
+
+.campo-sotto {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 6px;
+  color: var(--tenue);
+  font-size: 14px;
+}
+
+.campo-conta {
+  flex-shrink: 0;
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
+}
+
+.campo-conta--piena {
+  color: var(--rosso);
+  font-weight: 700;
+}
+
+.campo-indirizzo {
+  display: flex;
+}
+
+.campo-indirizzo span {
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  border: 1px solid var(--bordo);
+  border-right: 0;
+  border-radius: 12px 0 0 12px;
+  background: #ececef;
+  color: var(--tenue);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.campo .campo-indirizzo input {
+  border-radius: 0 12px 12px 0;
+}
+
+/* La parte alta della pagina, com'è sul sito, da scrivere direttamente */
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  padding: 44px 44px 104px;
+  overflow: hidden;
+  background: var(--grafite);
+  color: var(--bianco);
+  color-scheme: dark;
+}
+
+.hero-foto {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(90deg, rgb(13 14 14 / 0.8), rgb(13 14 14 / 0.75) 65%, rgb(13 14 14 / 0.6));
+}
+
+.hero-testi {
+  display: grid;
+  gap: 18px;
+  max-width: 760px;
+}
+
+.hero .campo label {
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.hero :is(.campo label, .campo-sotto, .foto-nota),
+.hero-dove {
+  color: #e6e6e8;
+}
+
+.hero .campo :is(input, textarea) {
+  border-color: rgb(255 255 255 / 0.5);
+  background: rgb(13 14 14 / 0.45);
+  color: var(--bianco);
+}
+
+.hero .campo :is(input, textarea):focus {
+  border-color: var(--giallo);
+  box-shadow: 0 0 0 3px rgb(217 202 39 / 0.35);
+}
+
+.hero ::placeholder {
+  color: #c9c9ce;
+}
+
+.hero .campo--principale textarea {
+  color: var(--giallo);
+  font-size: clamp(30px, 3.4vw, 46px);
+  line-height: 1.15;
+}
+
+.hero .campo-conta--piena {
+  color: var(--giallo);
+}
+
+.hero-date {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 190px));
+  gap: 14px;
+}
+
+.hero-dove {
+  margin-top: -8px;
+  font-size: 15px;
+}
+
+.hero-sfondo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 760px;
+}
+
+/* Foto */
+
+.foto-comandi {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.foto-carica,
+.foto-togli {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--bordo);
+  border-radius: 14px;
+  background: var(--bianco);
+  color: var(--nero);
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.foto-carica:hover,
+.foto-togli:hover {
+  border-color: var(--viola);
+  color: var(--viola);
+}
+
+.foto-carica:focus-within {
+  outline: 3px solid var(--viola);
+  outline-offset: 2px;
+}
+
+.hero .foto-carica:focus-within,
+.hero .foto-togli:focus-visible {
+  outline-color: var(--giallo);
+}
+
+.foto-carica input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.foto-nota,
+.foto-errore {
+  font-size: 14px;
+}
+
+.foto-nota {
+  color: var(--tenue);
+}
+
+.foto-nota:not(:empty),
+.foto-errore:not(:empty) {
+  margin-top: 10px;
+}
+
+.foto-errore {
+  color: var(--rosso);
+  font-weight: 700;
+}
+
+.hero .foto-errore:not(:empty) {
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: var(--rosso);
+  color: var(--bianco);
+}
+
+.foto-sopra::after {
+  content: 'Lascia qui la foto';
+  position: absolute;
+  inset: 12px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  border: 3px dashed var(--giallo);
+  border-radius: 16px;
+  background: rgb(13 14 14 / 0.85);
+  color: var(--giallo);
+  font: 400 24px var(--titoli);
+  pointer-events: none;
+}
+
+/* Corpo della pagina */
+
+.modifica-corpo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  align-items: start;
+  gap: 32px;
+  max-width: 1300px;
+  padding: 36px 44px 96px;
+}
+
+.modifica-testi {
+  display: grid;
+  gap: 36px;
+  min-width: 0;
+}
+
+.scheda h2 {
+  margin-bottom: 16px;
+  font: 400 22px/1.2 var(--titoli);
+}
+
+.scheda .campo + .campo,
+.card + .campo,
+.card-foto + .campo,
+.card-foto + .campo + .campo {
+  margin-top: 20px;
+}
+
+/* Card del sito: bordo giallo come quelle vere */
+
+.card {
+  padding: 16px;
+  border: 2px solid var(--giallo);
+  border-radius: 20px;
+  background: var(--bianco);
+}
+
+.card-foto {
+  position: relative;
+}
+
+.card-riquadro {
+  display: grid;
+  margin-bottom: 12px;
+  overflow: hidden;
+  place-items: center;
+  border-radius: 14px;
+  background: #ececef;
+  color: var(--bordo);
+  font-size: 34px;
+  aspect-ratio: 16 / 11;
+}
+
+.card-riquadro--quadrato {
+  aspect-ratio: 1;
+}
+
+.card-riquadro > * {
+  grid-area: 1 / 1;
+}
+
+.card-riquadro img {
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-testi {
+  display: grid;
+  gap: 6px;
+  margin-top: 16px;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.card-titolo {
+  font: 400 21px/1.2 var(--titoli);
+}
+
+/* Anteprima di Google, con i suoi colori */
+
+.google {
+  padding: 20px 22px;
+  border: 1px solid var(--linea);
+  border-radius: 16px;
+  background: var(--bianco);
+  font-family: arial, sans-serif;
+  overflow-wrap: anywhere;
+}
+
+.google :is(.google-indirizzo, .google-descrizione) {
+  color: #4d5156;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.google-titolo {
+  margin: 4px 0;
+  color: #1a0dab;
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+.google--vuoto .google-titolo {
+  color: #6b6b73;
+}
+
+.google-campi {
+  margin-top: 10px;
+}
+
+.google-campi > summary,
+.originale > summary {
+  width: max-content;
+  padding: 10px 0;
+  color: var(--viola);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.originale {
+  margin-top: 8px;
+}
+
+.originale > div {
+  padding: 18px 20px;
+  border-radius: 14px;
+  background: #ececef;
+}
+
+/* Editor */
+
+.editor {
+  border: 1px solid var(--bordo);
+  border-radius: 16px;
+  background: var(--bianco);
+}
+
+.editor:focus-within {
+  border-color: var(--viola);
+  box-shadow: var(--anello);
+}
+
+.editor-strumenti {
+  position: sticky;
+  top: 71px;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 6px;
+  border-bottom: 1px solid var(--linea);
+  border-radius: 16px 16px 0 0;
+  background: var(--bianco);
+}
+
+.editor-strumenti button {
+  display: grid;
+  width: 42px;
+  height: 40px;
+  padding: 0;
+  place-items: center;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  font-size: 15px;
+}
+
+.editor-strumenti button:hover {
+  background: #ececef;
+}
+
+.editor-strumenti button[aria-pressed='true'] {
+  background: var(--viola-tenue);
+  color: var(--viola-scuro);
+}
+
+.editor-testo {
+  min-height: 260px;
+  padding: 22px 26px;
+  font-size: 18px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.editor-testo:focus {
+  outline: none;
+}
+
+:is(.editor-testo, .originale) :is(p, h2, h3, ul, ol) {
+  margin: 0 0 0.8em;
+}
+
+:is(.editor-testo, .originale) h2 {
+  font: 400 28px/1.2 var(--titoli);
+}
+
+:is(.editor-testo, .originale) h3 {
+  font: 400 22px/1.2 var(--titoli);
+}
+
+:is(.editor-testo, .originale) a {
+  color: var(--viola);
+}

@@ -1,0 +1,34 @@
+---
+/* Frecce per cambiare l'ordine (si può anche trascinare). Sono un modulo vero: funzionano anche senza JavaScript. */
+import { actions } from 'astro:actions';
+import Icona from '../Icona.astro';
+import { indirizzo, type Stato } from '../../lib/admin/sfoglia';
+import type { NomeCollezione } from '../../lib/modello';
+
+interface Props {
+  collezione: NomeCollezione;
+  id: string;
+  titolo: string;
+  qui: string;
+  stato: Stato;
+  primo?: boolean;
+  ultimo?: boolean;
+  /** Le categorie sono una sotto l'altra, le card una accanto all'altra. */
+  verticale?: boolean;
+}
+
+const { collezione, id, titolo, qui, stato, primo, ultimo, verticale } = Astro.props;
+const base = indirizzo(qui, stato);
+const azione = `${base}${base.includes('?') ? '&' : '?'}${actions.admin.sposta.toString().slice(1)}`;
+---
+
+<form class="ordine" method="POST" action={azione} data-ordine>
+  <input type="hidden" name="collezione" value={collezione} />
+  <input type="hidden" name="id" value={id} />
+  <button type="submit" name="verso" value="su" disabled={primo} data-nome="Sposta prima" aria-label={`Sposta «${titolo}» prima`}>
+    <Icona nome={verticale ? 'su' : 'indietro'} />
+  </button>
+  <button type="submit" name="verso" value="giu" disabled={ultimo} data-nome="Sposta dopo" aria-label={`Sposta «${titolo}» dopo`}>
+    <Icona nome={verticale ? 'giu' : 'arrow-right'} />
+  </button>
+</form>

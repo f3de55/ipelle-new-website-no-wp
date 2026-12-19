@@ -1,0 +1,60 @@
+---
+import { actions } from 'astro:actions';
+import Admin from '../../../layouts/Admin.astro';
+import Icona from '../../../components/Icona.astro';
+import { leggiCestino, MASSIMO_CESTINO } from '../../../lib/admin/cestino';
+import { esitoElenco } from '../../../lib/admin/esito';
+import { collezioni, immagineVoce, nomeVoce } from '../../../lib/admin/schema';
+import { urlQuadrata } from '../../../lib/immagini';
+import { sfondoDi } from '../../../lib/sfondo';
+
+const { vai, avviso } = esitoElenco(Astro, '/admin/cestino/');
+if (vai) return Astro.redirect(vai);
+
+const tipi = { servizi: 'Servizio', categorie: 'Categoria', prodotti: 'Prodotto', eventi: 'Evento' };
+const quando = new Intl.DateTimeFormat('it', { dateStyle: 'long', timeStyle: 'short', timeZone: 'Europe/Rome' });
+const eliminate = await leggiCestino();
+---
+
+<Admin titolo="Cestino" attiva="cestino" avviso={avviso}>
+  <main class="principale principale--stretta">
+    <div class="testa">
+      <h1>Cestino</h1>
+    </div>
+    <p class="filtri-nota">Le ultime {MASSIMO_CESTINO} voci eliminate. Sul sito non si vedono.</p>
+    {eliminate.length ? (
+      <ul class="cestino">
+        {eliminate.map((e) => {
+          const c = collezioni[e.collezione];
+          const titolo = nomeVoce(c, e.voce);
+          return (
+            <li>
+              <img src={urlQuadrata(immagineVoce(c, e.voce) ?? sfondoDi(e.voce))} alt="" width="56" height="56" loading="lazy" />
+              <div>
+                <h2>{titolo}</h2>
+                <p>
+                  {tipi[e.collezione]}, eliminato il {quando.format(new Date(e.quando))}
+                </p>
+              </div>
+              <form method="POST" action={actions.admin.ripristina}>
+                <input type="hidden" name="codice" value={e.codice} />
+                <button class="btn btn--secondario" type="submit" aria-label={`Ripristina «${titolo}»`}>
+                  <Icona nome="history" />
+                  Ripristina
+                </button>
+              </form>
+            </li>
+          );
+        })}
+      </ul>
+    ) : (
+      <div class="vuoto">
+        <p>Il cestino è vuoto.</p>
+      </div>
+    )}
+  </main>
+</Admin>
+
+<script>
+  import '../../../scripts/admin/avvisi';
+</script>

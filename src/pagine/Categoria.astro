@@ -1,4 +1,4 @@
----
+﻿---
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import CardProdotto from '../components/CardProdotto.astro';
@@ -8,6 +8,7 @@ import type { Lingua } from '../i18n/lingue';
 import { pubblicati, traduci, urlCategoria } from '../lib/contenuti';
 import type { Categoria } from '../lib/modello';
 import { seoVoce } from '../lib/seo';
+import { sfondoDi } from '../lib/sfondo';
 import '../styles/pagine/categoria.css';
 
 interface Props {
@@ -16,19 +17,21 @@ interface Props {
 }
 
 const { lingua, voce } = Astro.props;
+const sfondo = sfondoDi(voce);
 const c = traduci(voce, lingua)!;
 const prodotti = (await pubblicati('prodotti', lingua)).filter((p) => p.categoria === voce.id);
 const etichettaProdotti = menu.find((m) => m.pagina === 'prodotti')!.etichetta[lingua];
+const briciole = [{ nome: comuni[lingua].home, href: pagine.home[lingua] }, { nome: etichettaProdotti, href: pagine.prodotti[lingua] }, { nome: c.nome }];
 ---
 
-<Base lingua={lingua} seo={seoVoce(c, voce.sfondo)} percorsi={{ it: urlCategoria(voce, 'it'), en: urlCategoria(voce, 'en') }}>
-  <Hero
-    sfondo={voce.sfondo}
-    briciole={[{ nome: comuni[lingua].home, href: pagine.home[lingua] }, { nome: etichettaProdotti, href: pagine.prodotti[lingua] }, { nome: c.nome }]}
-    titolo={c.nome}
-  >
-    <p class="hero-sottotitolo">{c.sottotitolo}</p>
-  </Hero>
+<Base
+  lingua={lingua}
+  seo={seoVoce(c, sfondo)}
+  percorsi={{ it: urlCategoria(voce, 'it'), en: urlCategoria(voce, 'en') }}
+  tipo="CollectionPage"
+  briciole={briciole}
+>
+  <Hero {sfondo} briciole={briciole} titolo={c.titolo || c.seo?.titolo || c.nome} sottotitolo={c.sottotitolo} />
   <section class="sezione sezione--chiara categoria-prodotti">
     <div class="contenitore">
       <ul class="griglia-prodotti griglia-prodotti--categoria">

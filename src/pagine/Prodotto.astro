@@ -7,6 +7,7 @@ import { pagine, percorso } from '../i18n/rotte';
 import type { Lingua } from '../i18n/lingue';
 import { leggi, traduci, urlProdotto } from '../lib/contenuti';
 import type { Prodotto } from '../lib/modello';
+import { nodoProdotto } from '../lib/dati-strutturati';
 import { seoVoce } from '../lib/seo';
 import '../styles/pagine/prodotto.css';
 
@@ -25,13 +26,18 @@ const briciole = [
   ...(categoria ? [{ nome: categoria.nome, href: percorso('categoria', lingua, categoria.slug) }] : []),
   { nome: p.nome },
 ];
+const seo = { ...seoVoce(p, voce.immagine), ogTipo: 'product' as const };
+const url = new URL(urlProdotto(voce, lingua)!, Astro.site).href;
+const prodotto = nodoProdotto(url, Astro.site!, { nome: p.nome, descrizione: seo.descrizione, categoria: categoria?.nome, immagine: voce.immagine });
 ---
 
-<Base lingua={lingua} seo={seoVoce(p, voce.immagine)} percorsi={{ it: urlProdotto(voce, 'it'), en: urlProdotto(voce, 'en') }}>
+<Base lingua={lingua} seo={seo} percorsi={{ it: urlProdotto(voce, 'it'), en: urlProdotto(voce, 'en') }} tipo="ItemPage" briciole={briciole} schema={[prodotto]}>
   <section class="sezione prodotto">
-    <div class="contenitore">
+    <div class="contenitore prodotto-briciole">
+      <Briciole voci={briciole} />
+    </div>
+    <div class="contenitore contenitore--diviso">
       <div class="prodotto-testo">
-        <Briciole voci={briciole} />
         <h1>{p.nome}</h1>
         <div class="testo" set:html={p.descrizione} />
       </div>

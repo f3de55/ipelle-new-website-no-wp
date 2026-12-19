@@ -1,0 +1,37 @@
+{
+  "version": 6,
+  "mode": "image_gen built-in",
+  "assets": [
+    {
+      "key": "home",
+      "source": "backup-immagini/2026-12-12T20-48-28/public/media/pagine/home-hero-2206.webp",
+      "prompt": "Use case: conservative photographic recomposition / outpainting. Edit target is the ORIGINAL backup photo attached, not a previous AI version. Preserve the actual original palm, natural fingers, glowing white human-profile outline and brain gear/icon network EXACTLY in concept, scale relationships and photographic style. Recompose into 3:1 panorama by widening only the original blue-black background and gently zooming out, keeping the complete hand and complete head graphic within x52–82% and y12–94%. The arm must flow naturally OUT THROUGH THE BOTTOM EDGE like the original close-up. No cut-out look, no isolated shoulder or free-floating amputated arm, do not add a visible shoulder, no head, no face, no full person, no new torso. Keep the original abstract blue ambient photographic background continuous across the entire scene, no panels, no alpha, no blur padding, no artificial insert. Remove only the tiny meaningless Latin placeholder text. Natural original photographic composition, hand must not look pasted in. Main fingertips and head outline fully inside with breathing room. Image only, no webpage or words.",
+      "tool": "image_gen built-in",
+      "selected": "C:\\Users\\feder\\.codex\\generated_images\\01a26bff-ed00-76d1-b968-fe9537323029\\exec-4daa70d5-6b4d-4573-832e-b932abf1bb78.png",
+      "destination": "public/media/elaborate/home-master-v6.png"
+    },
+    {
+      "key": "servizi",
+      "source": "backup-immagini/2026-12-12T20-48-28/public/media/pagine/servizi-hero-2560.webp",
+      "prompt": "Use case: conservative photographic recomposition. Restore the visual concept of this ORIGINAL backup hero: ANONYMOUS BLUE-SUIT TORSO and natural hands operating a tablet, with subtle communication/gear/network symbols. The client explicitly REJECTS a full stock man or visible head/face. Do NOT add a head, face, full person or model; the neck/body naturally continues outside the TOP and BOTTOM edges, as an intentional anonymous editorial torso close-up. Recompose to 3:1 panorama so the COMPLETE tablet and both hands/fingers/elbows are comfortably visible at x55–82%, y20–91%, with quiet blue original photographic atmosphere across the left half for a title. Keep all body parts naturally connected, no cutout shoulder, no floating upper body, no clipped hands at left/right edges. Keep original blue suit, tablet and photographic lighting rather than redesigning the subject. Only extend/recompose background and reduce crowded dated floating icons; no legible new words/logos. Full opaque continuous photograph, no isolated cutout, no pasted panel, no blurred padding. No webpage.",
+      "tool": "image_gen built-in",
+      "selected": "C:\\Users\\feder\\.codex\\generated_images\\01a26bff-ed00-76d1-b968-fe9537323029\\exec-0dd3f8fd-5897-49b8-98d4-34923b49eacc.png",
+      "destination": "public/media/elaborate/servizi-master-v6.png"
+    },
+    {
+      "key": "prodotti",
+      "source": "backup-immagini/2026-12-12T20-48-28/public/media/pagine/prodotti-hero-2560.webp",
+      "prompt": "Use case: conservative photographic recomposition / outpainting. Edit the ORIGINAL attached logistics hero, not a previous AI image. Preserve its warehouse/conveyor/parcels and ANONYMOUS black-shirted TORSO with forearms and hands holding/using a tablet. The client rejects the added stock warehouse worker: DO NOT ADD ANY HEAD, FACE, PERSON IN SAFETY VEST, SAFETY GLASSES, OR FULL-BODY MODEL. Recompose to a 3:1 panorama, with the original anonymous torso/head deliberately outside the TOP edge, torso continuing through BOTTOM edge. Place whole tablet, both natural hands and both elbows clearly within x55–82% and y25–90%; no clipped fingers, disconnected limb or side-edge amputation. Keep original warm warehouse photographic atmosphere and restrained supply-chain graphics around tablet. Left half gives quiet warehouse depth for existing title. Natural continuous editorial crop, not a cut-out figure/panel. No alpha, blur padding, fake floating shoulder, text, watermark, or website layout.",
+      "tool": "image_gen built-in",
+      "selected": "C:\\Users\\feder\\.codex\\generated_images\\01a26bff-ed00-76d1-b968-fe9537323029\\exec-f39d34d6-5ef0-4d01-ac79-3ef339e4285a.png",
+      "destination": "public/media/elaborate/prodotti-master-v6.png"
+    },
+    {
+      "key": "contatti",
+      "prompt": "Create one contemporary photorealistic 3:1 panoramic hero photograph for I.Pelle, an Italian B2B engineering, marketing and sales consultancy. A real-looking premium modern slim laptop open on a clean graphite workspace, seen in natural three-quarter perspective. Screen shows a restrained modern digital consultation workspace: a technical CAD/product drawing beside a simple email/conversation pane and a small calendar widget, no readable invented messages or names, no faces. A slim modern smartphone lies discreetly beside the laptop with an incoming business-message notification represented by subtle shapes, not text. The complete laptop including screen and keyboard and whole phone are inside x54–84%, y12–91%, with generous margins; believable photographic materials and reflections. Left half is calm dark charcoal architectural/desk space with natural depth for title overlay. Sophisticated real commercial photography, NOT a sci-fi render or hologram, restrained project accent colors muted warm yellow (#d9ca27) and small violet (#5627d9) only in UI/details. No paper notebook, no landline phone, no paper sheets, no headset, no floating icons, no people, no hands, no logos or watermarks, no fake company office or address, no mockup of the entire website.",
+      "tool": "image_gen built-in",
+      "selected": "C:\\Users\\feder\\.codex\\generated_images\\01a26bff-ed00-76d1-b968-fe9537323029\\exec-4b921156-ac62-41c1-9a39-643b654b965a.png",
+      "destination": "public/media/elaborate/contatti-master-v6.png"
+    }
+  ]
+}

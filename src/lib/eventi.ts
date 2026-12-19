@@ -12,9 +12,17 @@ export const nomiCategoria: Record<Lingua, Record<Categoria, string>> = {
   en: { next: 'Next', archivio: 'Archive' },
 };
 
-const oggi = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Rome' }).format(new Date());
+const dataRoma = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Rome' });
+let giorno = { scade: 0, data: '' };
 
-/** Senza nessuna data l'evento non è né Next né Archivio: compare solo nell'elenco completo. */
+/** Data di oggi a Roma, ricalcolata al massimo una volta al secondo: con migliaia di eventi la si chiede per ognuno. */
+function oggi() {
+  const ora = Date.now();
+  if (ora >= giorno.scade) giorno = { scade: ora + 1000, data: dataRoma.format(ora) };
+  return giorno.data;
+}
+
+/** Senza nessuna data l'evento non è né Next né Archivio: compare in tutti gli elenchi. */
 export const senzaData = (e: Evento) => !e.inizio && !e.fine;
 
 export const categoria = (e: Evento): Categoria | null => (senzaData(e) ? null : e.fine && e.fine < oggi() ? 'archivio' : 'next');
@@ -25,20 +33,20 @@ export const percorsiEvento = (e: Evento) => ({ it: urlEvento(e, 'it'), en: urlE
 
 export const dataBreve = (iso: string | null) => (iso ? iso.split('-').reverse().join('/') : '');
 
-export function estratto(html: string, parole = 13) {
-  const testo = html
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/&nbsp;/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-  return testo.split(' ').slice(0, parole).join(' ') + '...';
+/** Prima gli eventi senza data, poi per data di fine (o di inizio, se manca la fine) decrescente. */
+export function perFine(a: Evento, b: Evento) {
+  const [dataA, dataB] = [a.fine ?? a.inizio, b.fine ?? b.inizio];
+  if (dataA === dataB) return 0;
+  if (!dataA || !dataB) return dataA ? 1 : -1;
+  return dataA < dataB ? 1 : -1;
 }
 
-/** Prima gli eventi senza data, poi per data di fine decrescente. */
-export const perFine = (a: Evento, b: Evento) => Number(senzaData(b)) - Number(senzaData(a)) || (b.fine ?? '').localeCompare(a.fine ?? '');
+/** L'ordine segue le date finché non si sposta un evento a mano: da allora vale quello dell'elenco salvato. */
+export const aMano = (eventi: Evento[]) => eventi.some((e) => e.aMano);
+export const inOrdine = (eventi: Evento[]) => (aMano(eventi) ? eventi : eventi.toSorted(perFine));
 
 export async function eventiPubblicati(lingua: Lingua, filtro?: Categoria) {
-  return (await leggi('eventi')).filter((e) => e.pubblicato && e[lingua] && (!filtro || categoria(e) === filtro)).sort(perFine);
+  return inOrdine(await leggi('eventi')).filter((e) => e.pubblicato && e[lingua] && (!filtro || senzaData(e) || categoria(e) === filtro));
 }
 
 export async function eventoDaSlug(lingua: Lingua, slug: string) {

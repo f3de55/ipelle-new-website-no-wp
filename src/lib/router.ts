@@ -1,6 +1,6 @@
 import { lingue, type Lingua } from '../i18n/lingue';
 import { pagine, prefissi, type Pagina } from '../i18n/rotte';
-import { leggi } from './contenuti';
+import { leggi, urlCategoria, urlProdotto, urlServizio } from './contenuti';
 import { urlEvento, type Categoria as CategoriaEvento } from './eventi';
 import type { Categoria, Evento, Prodotto, Servizio } from './modello';
 
@@ -15,8 +15,13 @@ export type Vista =
 
 const filtri: Partial<Record<Pagina, CategoriaEvento | null>> = { eventi: null, eventiNext: 'next', eventiArchivio: 'archivio' };
 
-const trovaSlug = <T extends { pubblicato: boolean } & Partial<Record<Lingua, { slug: string }>>>(voci: T[], lingua: Lingua, slug: string) =>
-  voci.find((v) => v.pubblicato && v[lingua]?.slug === slug);
+type ConSlug = { pubblicato: boolean; precedenti?: Partial<Record<Lingua, string[]>> } & Partial<Record<Lingua, { slug: string }>>;
+
+const trovaSlug = <T extends ConSlug>(voci: T[], lingua: Lingua, slug: string) => voci.find((v) => v.pubblicato && v[lingua]?.slug === slug);
+
+/** Voce che un tempo aveva questo indirizzo: il link vecchio porta a quello di oggi. */
+const trovaPrecedente = <T extends ConSlug>(voci: T[], lingua: Lingua, slug: string) =>
+  voci.find((v) => v.pubblicato && v[lingua] && v.precedenti?.[lingua]?.includes(slug));
 
 export async function risolvi(richiesto: string): Promise<Vista | undefined> {
   if (!richiesto.endsWith('/')) return { tipo: 'sposta', verso: `${richiesto}/` };
@@ -36,16 +41,22 @@ export async function risolvi(richiesto: string): Promise<Vista | undefined> {
     if (servizio) {
       const voce = trovaSlug(await leggi('servizi'), lingua, servizio);
       if (voce) return { tipo: 'servizio', voce, lingua };
+      const spostata = trovaPrecedente(await leggi('servizi'), lingua, servizio);
+      if (spostata) return { tipo: 'sposta', verso: urlServizio(spostata, lingua)! };
     }
     const prodotto = slugDopo(prefissi.prodotto[lingua]);
     if (prodotto) {
       const voce = trovaSlug(await leggi('prodotti'), lingua, prodotto);
       if (voce) return { tipo: 'prodotto', voce, lingua };
+      const spostata = trovaPrecedente(await leggi('prodotti'), lingua, prodotto);
+      if (spostata) return { tipo: 'sposta', verso: urlProdotto(spostata, lingua)! };
     }
     const cat = slugDopo(prefissi.categoria[lingua]);
     if (cat) {
       const voce = trovaSlug(await leggi('categorie'), lingua, cat);
       if (voce) return { tipo: 'categoria', voce, lingua };
+      const spostata = trovaPrecedente(await leggi('categorie'), lingua, cat);
+      if (spostata) return { tipo: 'sposta', verso: urlCategoria(spostata, lingua)! };
     }
     for (const prefisso of [
       prefissi.next[lingua],
@@ -55,7 +66,8 @@ export async function risolvi(richiesto: string): Promise<Vista | undefined> {
     ]) {
       const slug = slugDopo(prefisso);
       if (!slug) continue;
-      const voce = trovaSlug(await leggi('eventi'), lingua, slug);
+      const eventi = await leggi('eventi');
+      const voce = trovaSlug(eventi, lingua, slug) ?? trovaPrecedente(eventi, lingua, slug);
       if (!voce) continue;
       const giusto = urlEvento(voce, lingua)!;
       return giusto === richiesto ? { tipo: 'evento', voce, lingua } : { tipo: 'sposta', verso: giusto };

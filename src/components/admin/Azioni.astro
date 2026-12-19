@@ -1,0 +1,55 @@
+---
+/* Azioni di una voce, tutte in vista: un solo modulo, ogni pulsante ha la sua. Niente conferma per eliminare: si può annullare. */
+import { actions } from 'astro:actions';
+import Icona from '../Icona.astro';
+import { collezioni } from '../../lib/admin/schema';
+import { indirizzo, type Stato } from '../../lib/admin/sfoglia';
+import type { Contenuti, NomeCollezione } from '../../lib/modello';
+
+interface Props {
+  collezione: NomeCollezione;
+  voce: Contenuti[NomeCollezione][number];
+  titolo: string;
+  qui: string;
+  stato: Stato;
+  /** Motivo per cui la voce non si può eliminare. */
+  impedito?: string;
+}
+
+const { collezione, voce, titolo, qui, stato, impedito } = Astro.props;
+const base = indirizzo(qui, stato);
+const azione = (a: { toString(): string }) => `${base}${base.includes('?') ? '&' : '?'}${a.toString().slice(1)}`;
+const link = voce.pubblicato ? collezioni[collezione].url(voce as never, 'it') : undefined;
+---
+
+<form class="azioni" method="POST" data-azione data-azioni>
+  <input type="hidden" name="collezione" value={collezione} />
+  <input type="hidden" name="id" value={voce.id} />
+  <input type="hidden" name="pubblicato" value={voce.pubblicato ? '0' : '1'} />
+  {link && (
+    <a href={link} target="_blank" rel="noopener" data-nome="Vedi sul sito" aria-label={`Vedi «${titolo}» sul sito`}>
+      <Icona nome="esterno" />
+    </a>
+  )}
+  <button
+    type="submit"
+    formaction={azione(actions.admin.mostra)}
+    data-nome={voce.pubblicato ? 'Nascondi' : 'Mostra'}
+    aria-label={`${voce.pubblicato ? 'Nascondi' : 'Mostra'} «${titolo}»`}
+  >
+    <Icona nome={voce.pubblicato ? 'occhio' : 'occhio-barrato'} />
+  </button>
+  <button type="submit" formaction={azione(actions.admin.duplica)} data-nome="Duplica" aria-label={`Duplica «${titolo}»`}>
+    <Icona nome="duplica" />
+  </button>
+  <button
+    type="submit"
+    class="azioni-elimina"
+    formaction={azione(actions.admin.elimina)}
+    disabled={!!impedito}
+    data-nome={impedito ?? 'Elimina'}
+    aria-label={`Elimina «${titolo}»${impedito ? `: ${impedito}` : ''}`}
+  >
+    <Icona nome="cestino" />
+  </button>
+</form>

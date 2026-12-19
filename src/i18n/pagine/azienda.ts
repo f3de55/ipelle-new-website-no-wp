@@ -1,39 +1,43 @@
 export default {
   it: {
-    titolo: 'Azienda',
+    breadcrumb: 'Azienda',
+    titolo: 'Chi siamo',
+    sottotitolo: 'Fondata da Christian e Giada Pellegrino, I.Pelle² è una realtà familiare di Rho, alle porte di Milano, con un’ambizione internazionale.',
     storiaEtichetta: 'La nostra storia',
-    storiaTitolo: 'La nostra storia: da realtà familiare a partner globale',
+    storiaTitolo: 'La nostra storia: da realtà familiare a partner internazionale',
     storiaTesto:
-      '<p>I.Pelle² nasce da un’intuizione di <strong>Christian Pellegrino,</strong> CEO dell’azienda ed ex direttore commerciale con oltre <strong>30 anni</strong> di esperienza nel settore industriale e tecnico. Partendo da una realtà familiare, l’obiettivo è chiaro: trasformare I.Pelle² in un’<strong>azienda di riferimento</strong> per le imprese che vogliono espandere il proprio mercato, sia a livello nazionale che internazionale.</p><p>Affiancato da <strong>Giada Pellegrino</strong>, socia dell’azienda, e da un team di professionisti con competenze trasversali, I.Pelle² ha già consolidato una rete di <strong>collaborazioni strategiche</strong>, offrendo <strong>supporto tecnico, commerciale e marketing</strong> per migliorare il posizionamento delle aziende nel<strong> mercato globale.</strong></p>',
-    valori: [
-      'Vendita, sviluppo, ideazione di prodotti ed organizzazione delle politiche aziendali',
-      'Diversificare, Innovare, crescere nel mercato europeo ed internazionale',
-      'Aiutare i nostri clienti ad aumentare e consolidare il loro fatturato',
+      '<p>I.Pelle² nasce da un’intuizione di <strong>Christian Pellegrino</strong>, CEO dell’azienda ed ex direttore commerciale con oltre <strong>30 anni</strong> di esperienza nel settore industriale e tecnico. Da una realtà familiare con sede a Rho, alle porte di Milano, l’obiettivo è chiaro: diventare un <strong>punto di riferimento</strong> per le imprese che vogliono crescere sul mercato italiano e internazionale.</p><p>Con <strong>Giada Pellegrino</strong>, socia dell’azienda, e un team di professionisti dalle competenze trasversali, I.Pelle² ha costruito una rete di <strong>collaborazioni strategiche</strong>. Alle aziende offre in un unico interlocutore <strong>supporto tecnico, commerciale e di marketing</strong>, per migliorare il loro posizionamento sul <strong>mercato globale</strong>.</p>',
+    punti: [
+      { titolo: 'Vision', testo: 'Un unico partner per ideare, sviluppare e vendere prodotti e organizzare le politiche aziendali' },
+      { titolo: 'Mission', testo: 'Aiutare le aziende a diversificare, innovare e crescere in Europa e nel mondo' },
+      { titolo: 'Goal', testo: 'Far crescere e consolidare il fatturato dei nostri clienti' },
     ],
     networkEtichetta: 'Strategie di vendita internazionali',
-    networkTitolo: 'Un network strategico per connettere le aziende ai mercati internazionali',
+    networkTitolo: 'Un network strategico per i mercati internazionali',
     networkTesto:
-      '<p>I.Pelle² conosce a fondo il <strong>mercato europeo</strong> e individua le migliori opportunità di crescita per le aziende. Opera attraverso agenti esterni a provvigione in paesi chiave come <strong>Francia e Spagna</strong>, garantendo una rete commerciale efficace. Inoltre, trasforma i clienti esteri in partner strategici, favorendo relazioni durature e un’espansione stabile. Questo approccio offre alle aziende un accesso privilegiato ai <strong>mercati internazionali</strong>, accelerando la loro crescita commerciale.</p>',
+      '<p>I.Pelle² conosce a fondo il <strong>mercato europeo</strong> e individua le migliori opportunità di crescita. In <strong>Francia e Spagna</strong> lavora con agenti a provvigione presenti sul territorio: così le aziende raggiungono i <strong>mercati internazionali</strong> in modo diretto e con relazioni durature.</p>',
     ctaTitolo: 'Pronto a far crescere il tuo business?',
     ctaTesto:
       '<p>Vuoi raggiungere <strong>nuovi traguardi</strong>? Scopri come possiamo aiutarti a <strong>crescere e ad affrontare</strong> le sfide del mercato.</p>',
     ctaBottone: 'CONTATTACI',
   },
   en: {
-    titolo: 'Company',
+    breadcrumb: 'Company',
+    titolo: 'About us',
+    sottotitolo: 'Founded by Christian and Giada Pellegrino, I.Pelle² is a family business from Rho, just outside Milan, with an international ambition.',
     storiaEtichetta: 'Our story',
-    storiaTitolo: 'Our story: from a family business to a global partner',
+    storiaTitolo: 'Our story: from a family business to an international partner',
     storiaTesto:
-      '<p>I.Pelle² was born from an insight by<strong> Christian Pellegrino</strong>, CEO of the company and former sales director with over <strong>30 years </strong>of experience in the industrial and technical sectors. Starting from a family business, the goal is clear: to transform I.Pelle² into a <strong>reference company</strong> for businesses looking to expand their market, both nationally and internationally.</p><p>Supported by<strong> Giada Pellegrino</strong>, company partner, and a team of professionals with cross-disciplinary skills, I.Pelle² has already established a network of<strong> strategic collaborations, offering technical, commercial, and marketing support</strong> to enhance companies’ positioning in the<strong> global market.</strong></p>',
-    valori: [
-      'Sales, development, product design, and business policy management',
-      'Diversify, innovate, and grow in the European and international markets',
-      'Helping our clients increase and strengthen their revenue',
+      '<p>I.Pelle² was born from an insight by <strong>Christian Pellegrino</strong>, CEO of the company and a former sales director with over <strong>30 years</strong> of experience in the industrial and technical sectors. Starting from a family business based in Rho, on the outskirts of Milan, the goal is clear: to become a <strong>point of reference</strong> for companies that want to grow in the Italian and international markets.</p><p>Together with <strong>Giada Pellegrino</strong>, company partner, and a team of professionals with cross-disciplinary skills, I.Pelle² has built a network of <strong>strategic collaborations</strong>. It offers companies <strong>technical, sales and marketing support</strong> from a single partner, to strengthen their position in the <strong>global market</strong>.</p>',
+    punti: [
+      { titolo: 'Vision', testo: 'One partner to conceive, develop and sell products and to shape business policies' },
+      { titolo: 'Mission', testo: 'Helping companies diversify, innovate and grow in Europe and worldwide' },
+      { titolo: 'Goal', testo: 'Growing and consolidating our clients’ revenue' },
     ],
     networkEtichetta: 'International sales strategies',
-    networkTitolo: 'A strategic network to connect companies with international markets',
+    networkTitolo: 'A strategic network for international markets',
     networkTesto:
-      '<p>I.Pelle² has deep knowledge of the <strong>European market</strong> and identifies the best growth opportunities for companies. It operates through commission-based external agents in key countries such as <strong>France and Spain</strong>, ensuring an effective sales network. Additionally, it transforms foreign clients into strategic partners, fostering long-lasting relationships and stable expansion. This approach provides companies with privileged access to <strong>international markets</strong>, accelerating their commercial growth.</p>',
+      '<p>I.Pelle² knows the <strong>European market</strong> inside out and identifies the best growth opportunities. In <strong>France and Spain</strong> it works with commission-based local agents, so companies reach <strong>international markets</strong> directly and build long-lasting relationships.</p>',
     ctaTitolo: 'Ready to grow your business?',
     ctaTesto: '<p>Looking to reach <strong>new milestones</strong>? Discover how we can help you <strong>grow and tackle</strong> market challenges.</p>',
     ctaBottone: 'CONTACT US',

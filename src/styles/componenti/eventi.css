@@ -31,16 +31,24 @@
   margin-right: 0;
 }
 
+/* Niente gap verticale: con il subgrid entrerebbe anche tra le righe interne delle card.
+   La distanza tra le righe di card è il margine inferiore delle card. */
 .griglia-eventi {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  grid-auto-rows: 1fr;
-  gap: var(--spazio);
+  column-gap: var(--spazio);
+  margin-bottom: calc(-1 * var(--spazio));
 }
 
+/* Ogni card occupa 5 righe della griglia (subgrid): immagine, titolo, date e luogo,
+   estratto e bottone sono allineati tra le card della stessa riga. */
 .card-evento {
-  display: flex;
-  flex-direction: column;
+  position: relative;
+  display: grid;
+  grid-row: span 5;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  margin-bottom: var(--spazio);
   padding: 20px;
   border: 2px solid var(--giallo);
   border-radius: var(--raggio-card);
@@ -51,7 +59,7 @@
   display: none;
 }
 
-.card-evento-immagine img {
+.card-evento-immagine {
   display: block;
   width: 100%;
   height: 265px;
@@ -59,14 +67,15 @@
   border-radius: var(--raggio-card);
 }
 
-.card-evento-corpo {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+/* Spazi come padding, non come gap: senza date né luogo la riga vuota non lascia buchi. */
+.card-evento h3,
+.card-evento .info-evento,
+.card-evento-estratto,
+.card-evento-azione {
+  padding-top: 20px;
 }
 
 .card-evento h3 {
-  margin-top: 20px;
   font-size: var(--h4);
 }
 
@@ -82,6 +91,10 @@
 .card-evento-estratto,
 .card-evento-azione {
   margin: 0;
+}
+
+.card-evento-azione {
+  align-self: end;
 }
 
 .elenco-eventi--categoria .card-evento-estratto {
@@ -127,19 +140,99 @@
   color: var(--chiaro);
 }
 
+/* «Mostra altri eventi»: conteggio, barra di avanzamento e link, diverso dai pulsanti delle card. */
 .elenco-eventi-altro {
-  margin: 0;
-  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin-top: 20px;
+  color: var(--nero);
 }
 
-.elenco-eventi-fine {
+.elenco-eventi-altro[hidden] {
+  display: none;
+}
+
+.elenco-eventi-conto {
+  margin: 0;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+}
+
+.elenco-eventi-barra {
+  display: block;
+  width: min(240px, 100%);
+  height: 3px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: #dcdcdc;
+}
+
+.elenco-eventi-barra > span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--nero);
+  transform: scaleX(var(--quota, 0));
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+
+.elenco-eventi-carica {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 6px;
+  padding: 6px 4px;
+  border: 0;
+  background: none;
+  color: var(--nero);
+  font-family: var(--font-titoli);
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.elenco-eventi-freccia {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--giallo);
+  transition:
+    background-color var(--durata),
+    transform var(--durata);
+}
+
+.elenco-eventi-freccia svg {
+  width: 13px;
+  height: 13px;
+  fill: currentColor;
+}
+
+.elenco-eventi-carica:hover .elenco-eventi-freccia,
+.elenco-eventi-carica:focus-visible .elenco-eventi-freccia {
+  background: var(--giallo-scuro);
+  transform: translateY(3px);
+}
+
+.elenco-eventi-carica:focus-visible {
+  outline: 2px solid var(--viola);
+  outline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .elenco-eventi-barra > span,
+  .elenco-eventi-freccia {
+    transition: none;
+  }
+}
+
+.elenco-eventi-vuoto {
   margin: 0;
   color: var(--nero);
   text-align: center;
-}
-
-.evento-corpo {
-  padding-block: var(--sezione-media);
 }
 
 @media (max-width: 1024px) {

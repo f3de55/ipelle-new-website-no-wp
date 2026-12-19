@@ -1,0 +1,458 @@
+:root {
+  --nero: #0d0e0e;
+  --grafite: #201f1f;
+  --giallo: #d9ca27;
+  --viola: #5627d9;
+  --viola-scuro: #38198c;
+  --viola-tenue: #eeeafb;
+  --fondo: #f8f8f8;
+  --bianco: #fff;
+  --linea: #e2e2e4;
+  --bordo: #8b8b93;
+  --tenue: #5f5f67;
+  --rosso: #b3261e;
+  --nota: #fbf3b4;
+  --titoli: 'Tilt Warp', sans-serif;
+  --anello: 0 0 0 3px rgb(86 39 217 / 0.35);
+  --curva: cubic-bezier(0.2, 0, 0, 1);
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(*) {
+  animation-duration: 0.28s;
+  animation-timing-function: var(--curva);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: var(--fondo);
+  color: var(--nero);
+  font:
+    16px/1.5 'Lato',
+    system-ui,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+fieldset {
+  margin: 0;
+}
+
+fieldset {
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+svg {
+  flex-shrink: 0;
+  width: 1em;
+  height: 1em;
+  fill: currentColor;
+}
+
+button,
+input,
+select,
+textarea {
+  color: inherit;
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 3px solid var(--viola);
+  outline-offset: 2px;
+}
+
+::placeholder {
+  color: #6b6b73;
+  opacity: 1;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Menu */
+
+.con-menu {
+  display: grid;
+  grid-template-columns: 232px minmax(0, 1fr);
+}
+
+.menu {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding: 28px 0 20px;
+  background: var(--nero);
+  color: var(--bianco);
+}
+
+.menu :focus-visible {
+  outline-color: var(--giallo);
+  outline-offset: -3px;
+}
+
+.menu a {
+  text-decoration: none;
+}
+
+.menu-logo {
+  padding: 0 24px;
+}
+
+.menu-sezioni {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 40px;
+}
+
+.menu-sezioni a {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 52px;
+  margin-right: 14px;
+  padding: 0 28px 0 24px;
+  color: #d6d6da;
+  font-family: var(--titoli);
+  font-size: 18px;
+}
+
+.menu-sezioni a:hover {
+  color: var(--bianco);
+}
+
+/* La voce accesa è tagliata in diagonale come le fasce del sito. */
+.menu-sezioni a[aria-current] {
+  background: var(--giallo);
+  color: var(--nero);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 18px) 100%, 0 100%);
+}
+
+.menu-sezioni a[aria-current]:focus-visible {
+  outline-color: var(--nero);
+}
+
+.menu-numero {
+  margin-left: auto;
+  font-family: 'Lato', sans-serif;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.menu-fondo {
+  display: flex;
+  flex-direction: column;
+  margin-top: auto;
+}
+
+.menu-fondo form {
+  display: contents;
+}
+
+.menu-fondo :is(a, button) {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 44px;
+  padding: 0 24px;
+  border: 0;
+  background: none;
+  color: #b9b9c2;
+  font-size: 15px;
+}
+
+.menu-fondo :is(a, button):hover,
+.menu-fondo a[aria-current] {
+  color: var(--giallo);
+}
+
+/* Pulsanti e campi */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 46px;
+  padding: 0 22px;
+  border: 2px solid var(--viola);
+  border-radius: 15px;
+  background: var(--viola);
+  color: var(--bianco);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 0.18s,
+    border-color 0.18s;
+}
+
+.btn:hover {
+  border-color: var(--viola-scuro);
+  background: var(--viola-scuro);
+}
+
+.btn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.btn--secondario {
+  border-color: var(--bordo);
+  background: var(--bianco);
+  color: var(--nero);
+}
+
+.btn--secondario:hover {
+  border-color: var(--nero);
+  background: var(--bianco);
+}
+
+.cerca input[type='search'],
+.campo :is(input, select, textarea),
+.accesso input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 10px 14px;
+  border: 1px solid var(--bordo);
+  border-radius: 12px;
+  background: var(--bianco);
+}
+
+:is(.cerca, .campo, .accesso) :is(input, select, textarea):focus {
+  border-color: var(--viola);
+  outline: none;
+  box-shadow: var(--anello);
+}
+
+.segnale {
+  display: inline-block;
+  padding: 1px 10px;
+  border-radius: 10px;
+  background: var(--nota);
+  color: #4a4300;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.sagoma {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 60px;
+  color: var(--giallo);
+  transform: scaleY(-1);
+}
+
+/* Avvisi */
+
+.avvisi {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: min(440px, calc(100vw - 32px));
+}
+
+.avviso {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 20px;
+  border-radius: 16px;
+  background: var(--nero);
+  color: var(--bianco);
+  box-shadow: 0 12px 40px rgb(0 0 0 / 0.3);
+  animation: entra 0.3s var(--curva);
+}
+
+@keyframes entra {
+  from {
+    transform: translateY(24px);
+  }
+}
+
+.avviso > svg {
+  color: var(--giallo);
+  font-size: 18px;
+}
+
+.avviso--errore {
+  background: var(--rosso);
+}
+
+.avviso--errore > svg {
+  color: inherit;
+}
+
+.avviso p {
+  overflow-wrap: anywhere;
+}
+
+.avviso a {
+  color: inherit;
+}
+
+.avviso form {
+  display: contents;
+}
+
+.avviso button {
+  min-height: 36px;
+  margin: -4px -8px -4px auto;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--giallo);
+  color: var(--nero);
+  font-weight: 700;
+}
+
+.avviso--errore button {
+  background: var(--bianco);
+}
+
+.avviso :focus-visible {
+  outline-color: var(--bianco);
+}
+
+/* Finestre */
+
+.finestra {
+  width: min(480px, calc(100vw - 32px));
+  padding: 28px;
+  border: 0;
+  border-radius: 20px;
+  color: var(--nero);
+  box-shadow: 0 24px 80px rgb(0 0 0 / 0.4);
+}
+
+.finestra::backdrop {
+  background: rgb(13 14 14 / 0.6);
+}
+
+.finestra h2 {
+  margin-bottom: 14px;
+  font: 400 24px/1.2 var(--titoli);
+}
+
+.finestra-azioni {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+/* Accesso */
+
+.accesso {
+  position: relative;
+  display: grid;
+  min-height: 100vh;
+  padding: 32px 20px 110px;
+  overflow: hidden;
+  place-items: center;
+  background: var(--nero);
+  color: var(--bianco);
+}
+
+.accesso form {
+  width: min(380px, 100%);
+}
+
+.accesso form > img {
+  margin-bottom: 44px;
+}
+
+.accesso h1 {
+  margin-bottom: 28px;
+  color: var(--giallo);
+  font: 400 40px/1.1 var(--titoli);
+}
+
+.accesso label {
+  display: block;
+  margin-bottom: 8px;
+}
+
+.accesso input {
+  min-height: 52px;
+  color: var(--nero);
+}
+
+.accesso input:focus {
+  border-color: var(--giallo);
+  box-shadow: 0 0 0 3px rgb(217 202 39 / 0.45);
+}
+
+.accesso .btn {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 18px;
+}
+
+.accesso-errore {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: var(--rosso);
+}
+
+.accesso-sito {
+  display: inline-block;
+  margin-top: 28px;
+  color: var(--bianco);
+  text-underline-offset: 4px;
+}
+
+.accesso :is(a, .btn):focus-visible {
+  outline-color: var(--giallo);
+}

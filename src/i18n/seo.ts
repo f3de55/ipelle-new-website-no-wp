@@ -1,6 +1,10 @@
 import type { Lingua } from './lingue';
 import type { Pagina } from './rotte';
 
+/**
+ * Meta di una pagina. `ogTitolo` e `ogDescrizione` servono solo se diversi da titolo e descrizione;
+ * `robots` solo per le pagine da non indicizzare (il predefinito è in Base.astro).
+ */
 export interface Seo {
   titolo: string;
   descrizione?: string;
@@ -12,234 +16,165 @@ export interface Seo {
   ogImmagineAlt?: string;
 }
 
+/** Marchio aggiunto in coda ai titoli delle voci della dashboard. */
+export const marchio = 'I.Pelle²';
+
+const nonIndicizzare = 'follow, noindex, nosnippet';
+
 export const seo: Record<Pagina, Record<Lingua, Seo>> = {
   home: {
     it: {
-      titolo: 'I.Pelle 2: Servizi Tecnici, Marketing e Commerciali B2B',
-      descrizione: 'Partner affidabile per servizi tecnici industriali, marketing avanzato e supporto commerciale B2B. Progettazione CAD 3D e reti vendita.',
-      robots: 'follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large',
-      ogTipo: 'website',
-      ogTitolo: 'I.Pelle 2 : Il tuo partner affidabile per servizi tecnici, marketing e commerciali',
-      ogDescrizione: 'Servizi tecnici, marketing strategico e sviluppo commerciale per aziende B2B. Dalla progettazione CAD 3D alle reti vendita.',
+      titolo: 'Partner tecnico-commerciale B2B per l’industria | I.Pelle²',
+      descrizione:
+        'I.Pelle² unisce 30 anni di esperienza industriale a strategie progettuali e commerciali per far crescere le aziende sui mercati nazionali e internazionali.',
+      ogTitolo: 'I.Pelle²: ingegneria, marketing e vendite per l’industria',
       ogImmagine: '/media/condivisione/ipelle.jpg',
-      ogImmagineAlt: 'Home',
+      ogImmagineAlt: 'I.Pelle², partner tecnico-commerciale B2B a Rho (Milano)',
     },
     en: {
-      titolo: 'I.Pelle 2: B2B Technical, Marketing, and Commercial Services',
-      descrizione: 'A reliable partner for industrial technical services, advanced marketing, and B2B sales support. 3D CAD design and sales networks.',
-      robots: 'follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large',
-      ogTipo: 'website',
-      ogTitolo: 'I.Pelle 2: Your reliable partner for technical, marketing, and sales services',
-      ogDescrizione: 'Technical services, strategic marketing, and business development for B2B companies. From 3D CAD design to sales networks.',
+      titolo: 'B2B technical and sales partner for industry | I.Pelle²',
+      descrizione:
+        'I.Pelle² combines 30 years of industrial experience with design and sales strategies to help companies grow in national and international markets.',
+      ogTitolo: 'I.Pelle²: engineering, marketing and sales for industry',
       ogImmagine: '/media/condivisione/ipelle.jpg',
-      ogImmagineAlt: 'Home',
+      ogImmagineAlt: 'I.Pelle², B2B technical and sales partner in Rho (Milan, Italy)',
     },
   },
   servizi: {
     it: {
-      titolo: 'Servizi per le Imprese B2B - I.Pelle 2',
+      titolo: 'Servizi B2B: engineering, marketing e vendite | I.Pelle²',
       descrizione:
-        'Scopri i servizi I.Pelle: engineering, prototipazione, procurement, marketing e business development. Innovazione e precisione per le imprese B2B.',
-      robots: 'follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large',
-      ogTipo: 'article',
-      ogTitolo: 'Servizi per le Imprese B2B - I.Pelle 2',
-      ogDescrizione:
-        'Scopri i servizi I.Pelle: engineering, prototipazione, procurement, marketing e business development. Innovazione e precisione per le imprese B2B.',
+        'Engineering, prototipazione, procurement, marketing, vendite e business development: soluzioni per ottimizzare i processi e far crescere la tua azienda.',
       ogImmagine: '/media/condivisione/servizi.jpg',
-      ogImmagineAlt: 'Servizi',
+      ogImmagineAlt: 'I servizi di I.Pelle²',
     },
     en: {
-      titolo: 'Services for B2B Companies - I.Pelle 2',
+      titolo: 'B2B services: engineering, marketing and sales | I.Pelle²',
       descrizione:
-        "Discover I.Pelle's services: engineering, prototyping, procurement, marketing, and business development. Innovation and precision for B2B companies.",
-      robots: 'follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large',
-      ogTipo: 'article',
-      ogTitolo: 'Services for B2B Companies - I.Pelle 2',
-      ogDescrizione:
-        "Discover I.Pelle's services: engineering, prototyping, procurement, marketing, and business development. Innovation and precision for B2B companies.",
+        'Engineering, prototyping, procurement, marketing, sales and business development: solutions to optimize your processes and grow your business.',
       ogImmagine: '/media/condivisione/servizi.jpg',
-      ogImmagineAlt: 'Services',
+      ogImmagineAlt: 'I.Pelle² services',
     },
   },
   prodotti: {
     it: {
-      titolo: 'Prodotti - I.Pelle 2 s.r.l.s – Precisione e Innovazione nell’Industria Metalmeccanica',
-      descrizione: 'gwewe',
-      robots: 'follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large',
-      ogTipo: 'article',
-      ogTitolo: 'Prodotti - I.Pelle 2 s.r.l.s – Precisione e Innovazione nell’Industria Metalmeccanica',
-      ogDescrizione: 'gwewe',
+      titolo: 'Prodotti e componenti per l’industria | I.Pelle²',
+      descrizione:
+        'Interruttori e microswitch, ventilatori industriali, elettronica, meccanica specializzata e sanificazione senza chimica: soluzioni per l’industria.',
       ogImmagine: '/media/condivisione/ipelle.jpg',
+      ogImmagineAlt: 'I prodotti di I.Pelle²',
     },
     en: {
-      titolo: 'Products - I.Pelle 2 s.r.l.s – Precision and Innovation in the Metalworking Industry',
-      descrizione: 'gwewe',
-      robots: 'follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large',
-      ogTipo: 'article',
-      ogTitolo: 'Products - I.Pelle 2 s.r.l.s – Precision and Innovation in the Metalworking Industry',
-      ogDescrizione: 'gwewe',
+      titolo: 'Industrial products and components | I.Pelle²',
+      descrizione: 'Switches and microswitches, industrial fans, electronics, specialized mechanics and chemical-free sanitization: solutions for industry.',
       ogImmagine: '/media/condivisione/ipelle.jpg',
+      ogImmagineAlt: 'I.Pelle² products',
     },
   },
   azienda: {
     it: {
-      titolo: 'La nostra Trasformazione Aziendale - I.Pelle 2',
+      titolo: 'Chi siamo: storia, visione e network | I.Pelle²',
       descrizione:
-        'Christian e Giada Pellegrino: da azienda familiare a partner globale. 30+ anni di esperienza, network Francia-Spagna e strategie internazionali B2B.',
-      robots: 'follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large',
-      ogTipo: 'article',
-      ogTitolo: 'La nostra Trasformazione Aziendale - I.Pelle 2',
-      ogDescrizione:
-        'Christian e Giada Pellegrino: da azienda familiare a partner globale. 30+ anni di esperienza, network Francia-Spagna e strategie internazionali B2B.',
+        'Azienda di famiglia con sede a Rho (Milano), nata dai 30 anni di esperienza industriale di Christian Pellegrino, con una rete in Italia, Francia e Spagna.',
       ogImmagine: '/media/condivisione/mappa.jpg',
-      ogImmagineAlt: 'Azienda',
+      ogImmagineAlt: 'La rete commerciale europea di I.Pelle²',
     },
     en: {
-      titolo: 'Our Business Transformation - I.Pelle 2',
+      titolo: 'About us: story, vision and network | I.Pelle²',
       descrizione:
-        'Christian and Giada Pellegrino: from family business to global partner. 30+ years of experience, a France-Spain network, and international B2B strategies.',
-      robots: 'follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large',
-      ogTipo: 'article',
-      ogTitolo: 'Our Business Transformation - I.Pelle 2',
-      ogDescrizione:
-        'Christian and Giada Pellegrino: from family business to global partner. 30+ years of experience, a France-Spain network, and international B2B strategies.',
+        'A family business based in Rho (Milan), built on Christian Pellegrino’s 30 years of industrial experience, with a sales network in Italy, France and Spain.',
       ogImmagine: '/media/condivisione/mappa.jpg',
-      ogImmagineAlt: 'Company',
+      ogImmagineAlt: 'The I.Pelle² European sales network',
     },
   },
   eventi: {
     it: {
-      titolo: 'Eventi & Fiere Industriali - I.Pelle 2',
+      titolo: 'Fiere ed eventi di settore | I.Pelle²',
       descrizione:
-        'Partecipa agli eventi con I.Pelle 2: fiere e incontri dedicati a imprese B2B con soluzioni innovative e particolari tecnici per l’industria.',
-      robots: 'follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large',
+        'Le fiere internazionali in cui incontrare I.Pelle²: HVAC e refrigerazione, automazione, elettrotecnica, food equipment ed energia, in Italia e in Europa.',
       ogTipo: 'website',
-      ogTitolo: 'Eventi & Fiere Industriali - I.Pelle 2',
-      ogDescrizione:
-        'Partecipa agli eventi con I.Pelle 2: fiere e incontri dedicati a imprese B2B con soluzioni innovative e particolari tecnici per l’industria.',
       ogImmagine: '/media/condivisione/ipelle.jpg',
     },
     en: {
-      titolo: 'Events & Industrial Fairs - I.Pelle 2',
+      titolo: 'Trade fairs and industry events | I.Pelle²',
       descrizione:
-        'Attend events with I.Pelle 2: trade shows and meetings dedicated to B2B companies with innovative solutions and technical details for industry.',
-      robots: 'follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large',
+        'The international trade fairs where you can meet I.Pelle²: HVAC and refrigeration, automation, electrical engineering, food equipment and energy across Europe.',
       ogTipo: 'website',
-      ogTitolo: 'Events & Industrial Fairs - I.Pelle 2',
-      ogDescrizione:
-        'Attend events with I.Pelle 2: trade shows and meetings dedicated to B2B companies with innovative solutions and technical details for industry.',
       ogImmagine: '/media/condivisione/ipelle.jpg',
     },
   },
   eventiNext: {
     it: {
-      titolo: 'Next - I.Pelle 2 s.r.l.s – Precisione e Innovazione nell’Industria Metalmeccanica',
-      robots: 'follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large',
-      ogTipo: 'article',
-      ogTitolo: 'Next - I.Pelle 2 s.r.l.s – Precisione e Innovazione nell’Industria Metalmeccanica',
+      titolo: 'Prossime fiere ed eventi | I.Pelle²',
+      descrizione: 'Le prossime fiere di settore a cui partecipa I.Pelle²: date e luoghi per fissare un incontro con il nostro team.',
+      ogTipo: 'website',
       ogImmagine: '/media/condivisione/ipelle.jpg',
     },
     en: {
-      titolo: 'Next - I.Pelle 2 s.r.l.s – Precision and Innovation in the Metalworking Industry',
-      robots: 'follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large',
-      ogTipo: 'article',
-      ogTitolo: 'Next - I.Pelle 2 s.r.l.s – Precision and Innovation in the Metalworking Industry',
+      titolo: 'Upcoming trade fairs and events | I.Pelle²',
+      descrizione: 'The upcoming industry trade fairs I.Pelle² will attend: dates and venues to arrange a meeting with our team.',
+      ogTipo: 'website',
       ogImmagine: '/media/condivisione/ipelle.jpg',
     },
   },
   eventiArchivio: {
     it: {
-      titolo: 'Eventi & Fiere Industriali Terminate - I.Pelle 2',
+      titolo: 'Archivio fiere ed eventi | I.Pelle²',
       descrizione:
-        'Scopri tutti gli eventi a cui ha partecipato I.Pelle 2: fiere e incontri dedicati a imprese B2B con soluzioni innovative e particolari tecnici per l’industria.',
-      robots: 'follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large',
-      ogTipo: 'article',
-      ogTitolo: 'Eventi & Fiere Industriali Terminate - I.Pelle 2',
-      ogDescrizione:
-        'Scopri tutti gli eventi a cui ha partecipato I.Pelle 2: fiere e incontri dedicati a imprese B2B con soluzioni innovative e particolari tecnici per l’industria.',
+        'Le fiere e gli eventi a cui ha partecipato I.Pelle²: HVAC e refrigerazione, automazione, elettrotecnica, food equipment ed energia, in Italia e in Europa.',
+      ogTipo: 'website',
       ogImmagine: '/media/condivisione/ipelle.jpg',
     },
     en: {
-      titolo: 'Events & Industrial Fairs Completed - I.Pelle 2',
+      titolo: 'Past trade fairs and events | I.Pelle²',
       descrizione:
-        'Discover all the events I.Pelle 2 has attended: trade fairs and meetings dedicated to B2B companies with innovative solutions and technical details for industry.',
-      robots: 'follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large',
-      ogTipo: 'article',
-      ogTitolo: 'Events & Industrial Fairs Completed - I.Pelle 2',
-      ogDescrizione:
-        'Discover all the events I.Pelle 2 has attended: trade fairs and meetings dedicated to B2B companies with innovative solutions and technical details for industry.',
+        'The trade fairs and events I.Pelle² has attended: HVAC and refrigeration, automation, electrical engineering, food equipment and energy across Europe.',
+      ogTipo: 'website',
       ogImmagine: '/media/condivisione/ipelle.jpg',
     },
   },
   contatti: {
     it: {
-      titolo: 'Richiedi una Consulenza Professionale - I.Pelle 2',
-      descrizione: 'Richiedi una consulenza personalizzata per far crescere la tua azienda. Supporto tecnico, marketing strategico e sviluppo commerciale B2B.',
-      robots: 'follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large',
-      ogTipo: 'article',
-      ogTitolo: 'Richiedi una Consulenza Professionale - I.Pelle 2',
-      ogDescrizione:
-        'Richiedi una consulenza personalizzata per far crescere la tua azienda. Supporto tecnico, marketing strategico e sviluppo commerciale B2B.',
+      titolo: 'Contatti: richiedi una consulenza | I.Pelle²',
+      descrizione:
+        'Parla con I.Pelle² del tuo progetto: telefono, e-mail e sede a Rho (Milano), in Via della Vittoria 37. Supporto tecnico, marketing e commerciale B2B.',
       ogImmagine: '/media/condivisione/ipelle.jpg',
-      ogImmagineAlt: 'Contatti',
+      ogImmagineAlt: 'Contatti I.Pelle²',
     },
     en: {
-      titolo: 'Request a Professional Consultation - I.Pelle 2',
-      descrizione: 'Request a personalized consultation to help your business grow. Technical support, strategic marketing, and B2B business development.',
-      robots: 'follow, index, max-snippet:-1, max-video-preview:-1, max-image-preview:large',
-      ogTipo: 'article',
-      ogTitolo: 'Request a Professional Consultation - I.Pelle 2',
-      ogDescrizione: 'Request a personalized consultation to help your business grow. Technical support, strategic marketing, and B2B business development.',
+      titolo: 'Contact us: request a consultation | I.Pelle²',
+      descrizione:
+        'Talk to I.Pelle² about your project: phone, e-mail and our office in Rho (Milan), Via della Vittoria 37. B2B technical, marketing and sales support.',
       ogImmagine: '/media/condivisione/ipelle.jpg',
-      ogImmagineAlt: 'Contacts',
+      ogImmagineAlt: 'Contact I.Pelle²',
     },
   },
   privacy: {
     it: {
-      titolo: 'Privacy Policy - I.Pelle 2 s.r.l.s – Precisione e Innovazione nell’Industria Metalmeccanica',
-      descrizione:
-        'Titolare del Trattamento dei DatiIl titolare del trattamento dei dati è I.Pelle2 S.R.L.S, con sede legale in Via della Vittoria, 37 20017 Rho MI.Tipologie di',
-      robots: 'follow, noindex, nosnippet',
-      ogTipo: 'article',
-      ogTitolo: 'Privacy Policy - I.Pelle 2 s.r.l.s – Precisione e Innovazione nell’Industria Metalmeccanica',
-      ogDescrizione:
-        'Titolare del Trattamento dei DatiIl titolare del trattamento dei dati è I.Pelle2 S.R.L.S, con sede legale in Via della Vittoria, 37 20017 Rho MI.Tipologie di',
+      titolo: 'Privacy Policy | I.Pelle²',
+      descrizione: 'Informativa sul trattamento dei dati personali degli utenti del sito ipelle.eu.',
+      robots: nonIndicizzare,
       ogImmagine: '/media/condivisione/ipelle.jpg',
-      ogImmagineAlt: 'Privacy Policy',
     },
     en: {
-      titolo: 'Privacy Policy - I.Pelle 2 s.r.l.s – Precision and Innovation in the Metalworking Industry',
-      descrizione:
-        'Data ControllerThe data controller is I.Pelle2 S.R.L.S, with registered office at Via della Vittoria, 37 20017 Rho MI.Types of Data CollectedThe website',
-      robots: 'follow, noindex, nosnippet',
-      ogTipo: 'article',
-      ogTitolo: 'Privacy Policy - I.Pelle 2 s.r.l.s – Precision and Innovation in the Metalworking Industry',
-      ogDescrizione:
-        'Data ControllerThe data controller is I.Pelle2 S.R.L.S, with registered office at Via della Vittoria, 37 20017 Rho MI.Types of Data CollectedThe website',
+      titolo: 'Privacy Policy | I.Pelle²',
+      descrizione: 'How the ipelle.eu website processes its users’ personal data.',
+      robots: nonIndicizzare,
       ogImmagine: '/media/condivisione/ipelle.jpg',
-      ogImmagineAlt: 'Privacy Policy',
     },
   },
   termini: {
     it: {
-      titolo: 'Termini e condizioni - I.Pelle 2 s.r.l.s – Precisione e Innovazione nell’Industria Metalmeccanica',
-      descrizione: 'Per ulteriori informazioni, contattaci a pellegrino@ipelle.eu.',
-      robots: 'follow, noindex, nosnippet',
-      ogTipo: 'article',
-      ogTitolo: 'Termini e condizioni - I.Pelle 2 s.r.l.s – Precisione e Innovazione nell’Industria Metalmeccanica',
-      ogDescrizione: 'Per ulteriori informazioni, contattaci a pellegrino@ipelle.eu.',
+      titolo: 'Termini e condizioni | I.Pelle²',
+      descrizione: 'Termini e condizioni d’uso del sito ipelle.eu.',
+      robots: nonIndicizzare,
       ogImmagine: '/media/condivisione/ipelle.jpg',
-      ogImmagineAlt: 'Termini e condizioni',
     },
     en: {
-      titolo: 'Terms and Conditions - I.Pelle 2 s.r.l.s – Precision and Innovation in the Metalworking Industry',
-      descrizione: 'For further information, contact us at pellegrino@ipelle.eu.',
-      robots: 'follow, noindex, nosnippet',
-      ogTipo: 'article',
-      ogTitolo: 'Terms and Conditions - I.Pelle 2 s.r.l.s – Precision and Innovation in the Metalworking Industry',
-      ogDescrizione: 'For further information, contact us at pellegrino@ipelle.eu.',
+      titolo: 'Terms and Conditions | I.Pelle²',
+      descrizione: 'Terms and conditions of use of the ipelle.eu website.',
+      robots: nonIndicizzare,
       ogImmagine: '/media/condivisione/ipelle.jpg',
-      ogImmagineAlt: 'Terms and Conditions',
     },
   },
 };

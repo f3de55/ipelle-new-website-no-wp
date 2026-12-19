@@ -31,12 +31,13 @@ export async function leggi<N extends NomeCollezione>(nome: N): Promise<Contenut
   return voci;
 }
 
+/** `cambia` riceve una copia dell'elenco: può aggiungere, togliere, spostare o sostituire le voci, non modificarle sul posto. */
 export function modifica<N extends NomeCollezione>(nome: N, cambia: (voci: Contenuti[N]) => Contenuti[N] | void) {
   return inSerie(async () => {
-    const voci = structuredClone(await leggi(nome));
+    const voci = [...(await leggi(nome))] as Contenuti[N];
     const nuove = cambia(voci) ?? voci;
     await scriviJson(file(nome), nuove);
-    memoria.delete(nome);
+    memoria.set(nome, { versione: await versione(nome), voci: nuove });
     return nuove;
   });
 }

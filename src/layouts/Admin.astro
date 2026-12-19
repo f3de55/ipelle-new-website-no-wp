@@ -1,11 +1,18 @@
 ---
+import Avvisi from '../components/admin/Avvisi.astro';
+import Menu from '../components/admin/Menu.astro';
+import type { Avviso } from '../lib/admin/esito';
+import type { Sezione } from '../lib/admin/schema';
 import '../styles/admin.css';
 
 interface Props {
   titolo: string;
+  /** Voce accesa nel menu; senza (pagina di accesso) il menu non c'è. */
+  attiva?: Sezione | 'cestino';
+  avviso?: Avviso;
 }
 
-const { titolo } = Astro.props;
+const { titolo, attiva, avviso } = Astro.props;
 ---
 
 <!doctype html>
@@ -14,11 +21,15 @@ const { titolo } = Astro.props;
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#0d0e0e" />
     <title>{titolo} · Dashboard I.Pelle²</title>
     <link rel="icon" href="/media/favicon-32.png" sizes="32x32" />
     <link rel="preload" href="/fonts/lato-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/tilt-warp-400-latin.woff2" as="font" type="font/woff2" crossorigin />
   </head>
-  <body>
+  <body class:list={{ 'con-menu': attiva }}>
+    {attiva && <Menu attiva={attiva} />}
     <slot />
+    {attiva && <Avvisi avviso={avviso} />}
   </body>
 </html>

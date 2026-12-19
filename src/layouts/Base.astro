@@ -4,20 +4,40 @@ import Testata from '../components/Testata.astro';
 import Piede from '../components/Piede.astro';
 import { comuni } from '../i18n/comuni';
 import { datiLingua, linguaPredefinita, lingue, type Lingua } from '../i18n/lingue';
-import type { Seo } from '../i18n/seo';
+import { marchio, type Seo } from '../i18n/seo';
+import { percorso } from '../i18n/rotte';
+import { pubblicati } from '../lib/contenuti';
+import { jsonLd, nodoAzienda, nodoBriciole, nodoPagina, nodoSito, type Nodo, type TipoPagina } from '../lib/dati-strutturati';
+import type { Briciola } from '../components/Briciole.astro';
 
 interface Props {
   lingua: Lingua;
   seo: Seo;
   percorsi: Partial<Record<Lingua, string>>;
   precarica?: { srcset: string; sizes: string };
+  /** Tipo schema.org della pagina (predefinito WebPage). */
+  tipo?: TipoPagina;
+  /** Le stesse briciole mostrate nella pagina: diventano BreadcrumbList. */
+  briciole?: Briciola[];
+  /** Nodi JSON-LD propri della pagina (servizio, FAQ, evento). */
+  schema?: Nodo[];
 }
 
-const { lingua, seo, percorsi, precarica } = Astro.props;
-const assoluto = (p: string) => new URL(p, Astro.site).href;
+const { lingua, seo, percorsi, precarica, tipo = 'WebPage', briciole, schema = [] } = Astro.props;
+const sito = Astro.site!;
+const assoluto = (p: string) => new URL(p, sito).href;
 const canonico = assoluto(percorsi[lingua] ?? Astro.url.pathname);
 const immagine = seo.ogImmagine ? assoluto(seo.ogImmagine) : undefined;
 const alternativi = lingue.filter((l) => percorsi[l]);
+const indicizzabile = !seo.robots?.includes('noindex');
+const servizi = (await pubblicati('servizi', lingua)).map((s) => ({ nome: s.nome, url: percorso('servizio', lingua, s.slug) }));
+const grafo: Nodo[] = [
+  nodoAzienda(sito, lingua, servizi),
+  nodoSito(sito, lingua),
+  nodoPagina(sito, lingua, { url: canonico, titolo: seo.titolo, descrizione: seo.descrizione, tipo, immagine, briciole: !!briciole }),
+  ...(briciole ? [nodoBriciole(canonico, briciole, sito)] : []),
+  ...schema,
+];
 ---
 
 <!doctype html>
@@ -32,11 +52,16 @@ const alternativi = lingue.filter((l) => percorsi[l]);
     {alternativi.length > 1 && alternativi.map((l) => <link rel="alternate" hreflang={l} href={assoluto(percorsi[l]!)} />)}
     {alternativi.length > 1 && percorsi[linguaPredefinita] && <link rel="alternate" hreflang="x-default" href={assoluto(percorsi[linguaPredefinita]!)} />}
     <meta property="og:locale" content={datiLingua[lingua].locale.replace('-', '_')} />
+    {alternativi
+      .filter((l) => l !== lingua)
+      .map((l) => (
+        <meta property="og:locale:alternate" content={datiLingua[l].locale.replace('-', '_')} />
+      ))}
     <meta property="og:type" content={seo.ogTipo ?? 'website'} />
     <meta property="og:title" content={seo.ogTitolo ?? seo.titolo} />
     {(seo.ogDescrizione ?? seo.descrizione) && <meta property="og:description" content={seo.ogDescrizione ?? seo.descrizione} />}
     <meta property="og:url" content={canonico} />
-    <meta property="og:site_name" content="I.Pelle 2 s.r.l.s – Precisione e Innovazione nell’Industria Metalmeccanica" />
+    <meta property="og:site_name" content={marchio} />
     {immagine && <meta property="og:image" content={immagine} />}
     {immagine && seo.ogImmagineAlt && <meta property="og:image:alt" content={seo.ogImmagineAlt} />}
     <meta name="twitter:card" content="summary_large_image" />
@@ -57,7 +82,16 @@ const alternativi = lingue.filter((l) => percorsi[l]);
       gtag('js', new Date());
       gtag('config', 'GT-MBH9XQ72');
     </script>
+    <script is:inline>
+      // Fuori da ipelle.eu (tunnel, anteprime) iubenda scriverebbe il consenso su un dominio
+      // padre che il browser rifiuta (es. trycloudflare.com): lo salviamo sull'host esatto.
+      if (!/(^|\.)ipelle\.eu$/.test(location.hostname)) {
+        window._iub = window._iub || [];
+        _iub.csConfiguration = { localConsentDomain: location.hostname, localConsentDomainExact: true };
+      }
+    </script>
     <script is:inline src="https://embeds.iubenda.com/widgets/1aed0c7c-6a02-4c02-bc5a-06114d4860a4.js"></script>
+    {indicizzabile && <script is:inline type="application/ld+json" set:html={jsonLd(grafo)} />}
     <slot name="head" />
   </head>
   <body>

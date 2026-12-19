@@ -1,0 +1,48 @@
+---
+import { actions } from 'astro:actions';
+import Icona from '../Icona.astro';
+import { leggiCestino } from '../../lib/admin/cestino';
+import { sezioni, type Sezione } from '../../lib/admin/schema';
+import { leggi } from '../../lib/contenuti';
+
+interface Props {
+  attiva: Sezione | 'cestino';
+}
+
+const { attiva } = Astro.props;
+const quante = await Promise.all(sezioni.map(async (s) => (await leggi(s.id)).length));
+const cestino = (await leggiCestino()).length;
+---
+
+<header class="menu" data-menu>
+  <a class="menu-logo" href="/admin/" aria-label="Dashboard I.Pelle²">
+    <img src="/media/logo-ipelle.svg" alt="" width="132" height="37" />
+  </a>
+  <nav class="menu-sezioni" aria-label="Sezioni">
+    {sezioni.map((s, i) => (
+      <a href={`/admin/${s.id}/`} aria-current={s.id === attiva ? 'page' : undefined}>
+        <Icona nome={s.icona} />
+        <span>{s.titolo}</span>
+        <span class="menu-numero">{quante[i].toLocaleString('it')}</span>
+      </a>
+    ))}
+  </nav>
+  <div class="menu-fondo">
+    {(cestino > 0 || attiva === 'cestino') && (
+      <a href="/admin/cestino/" aria-current={attiva === 'cestino' ? 'page' : undefined} title="Cestino">
+        <Icona nome="cestino" />
+        <span>Cestino</span>
+      </a>
+    )}
+    <a href="/" target="_blank" rel="noopener" title="Vedi il sito">
+      <Icona nome="esterno" />
+      <span>Vedi il sito</span>
+    </a>
+    <form method="POST" action={`/admin/accedi/${actions.admin.esci}`}>
+      <button type="submit" title="Esci">
+        <Icona nome="esci" />
+        <span>Esci</span>
+      </button>
+    </form>
+  </div>
+</header>

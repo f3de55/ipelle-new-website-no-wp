@@ -3,10 +3,12 @@
 
 const PERMESSI = new Set(['p', 'h2', 'h3', 'strong', 'b', 'em', 'i', 'u', 'ul', 'ol', 'li', 'a', 'br']);
 const RINOMINA: Record<string, string> = { div: 'p', h1: 'h2', h4: 'h3', h5: 'h3', h6: 'h3' };
+const BLOCCO = '<(?:p|h2|h3|ul|ol)\\b';
+const TESTO_SCIOLTO = new RegExp(`^(?!${BLOCCO})[\\s\\S]+?(?=${BLOCCO}|$)`);
 const LINK_SICURO = /^(https?:|mailto:|tel:|\/|#)/i;
 
 export function pulisciHtml(html: string): string {
-  return html
+  const pulito = html
     .replace(/<(script|style|template|iframe|object)[\s\S]*?<\/\1\s*>/gi, '')
     .replace(/<!--[\s\S]*?-->/g, '')
     .replace(/<(\/?)([a-z0-9]+)\b([^>]*)>/gi, (_, chiusura: string, tag: string, attributi: string) => {
@@ -21,4 +23,7 @@ export function pulisciHtml(html: string): string {
     })
     .replace(/&nbsp;/g, ' ')
     .trim();
+  // Un editor svuotato lascia tag senza testo; la prima riga scritta può restare fuori da ogni paragrafo.
+  if (!pulito.replace(/<[^>]+>/g, '').trim()) return '';
+  return pulito.replace(TESTO_SCIOLTO, (testo) => `<p>${testo.trim()}</p>`);
 }

@@ -1,0 +1,7 @@
+{
+  "mode": "image_gen built-in",
+  "source": "migrazione/revisione-v7/guida-consulenza.png",
+  "prompt": "OUTPAINT ONLY the flat mid-grey UNFINISHED AREA of this layout guide. The rectangular existing photograph is the completed real scene; its size and location in this 2172x724 canvas are LOCKED. Do not zoom the laptop, move it, increase its size, or change the screen, phone, plant or existing wall. Fill every grey unfinished pixel by naturally CONTINUING that SAME desk surface, graphite wall, warm light and right wooden slats into one single seamless continuous physical photograph. Join the former rectangle edges invisibly: no frame, inset picture, new layer, black band, blurred padding or solid background; preserve coherent desk/wall perspective and lighting across the entire wide panorama. Output exactly the guide's 3:1 composition, retaining the laptop+phone at the existing small scale and location (only about 28-32% of full image height). No new props or people. This exact restrained layout is necessary for ultra-wide direct banner cropping. The grey is a work area to replace, NOT a desired color band. Keep one clean original photograph edge-to-edge.",
+  "selected": "C:/Users/feder/.codex/generated_images/01a26bff-ed00-76d1-b968-fe9537323029/exec-fce42e70-ca69-44eb-91c5-4a88741d1d6b.png",
+  "destination": "public/media/elaborate/contatti-master-v7.png"
+}

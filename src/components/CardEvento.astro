@@ -4,7 +4,8 @@ import InfoEvento from './InfoEvento.astro';
 import { comuni } from '../i18n/comuni';
 import type { Lingua } from '../i18n/lingue';
 import { srcset, url } from '../lib/immagini';
-import { categoria, estratto, urlEvento } from '../lib/eventi';
+import { categoria, urlEvento } from '../lib/eventi';
+import { estratto } from '../lib/testo';
 import type { Evento } from '../lib/modello';
 
 interface Props {
@@ -18,27 +19,27 @@ const testi = evento[lingua]!;
 const link = urlEvento(evento, lingua);
 ---
 
+<!-- Tutta la card è cliccabile: il link del titolo si estende sull'intera card. -->
 <article class="card-evento" data-categoria={categoria(evento) ?? ''} hidden={nascosto}>
-  <a class="card-evento-immagine" href={link} tabindex="-1" aria-hidden="true">
-    <img
-      src={url(evento.copertina, 960)}
-      srcset={srcset(evento.copertina)}
-      sizes="(max-width: 550px) 100vw, (max-width: 1024px) 50vw, 316px"
-      alt=""
-      loading="lazy"
-    />
-  </a>
-  <div class="card-evento-corpo">
-    <h3>
-      <a href={link}>{testi.titolo}</a>
-    </h3>
-    <InfoEvento inizio={evento.inizio} fine={evento.fine} luogo={testi.luogo} link={link} />
-    <p class="card-evento-estratto">{estratto(testi.contenuto)}</p>
-    <p class="card-evento-azione">
-      <a class="bottone" href={link}>
-        {comuni[lingua].scopriDiPiu}
-        <Icona nome="long-arrow-alt-right" />
-      </a>
-    </p>
+  <img
+    class="card-evento-immagine"
+    src={url(evento.copertina, 960)}
+    srcset={srcset(evento.copertina)}
+    sizes="(max-width: 550px) 100vw, (max-width: 1024px) 50vw, 316px"
+    alt=""
+    loading="lazy"
+  />
+  <h3>
+    <a href={link}>{testi.titolo}</a>
+  </h3>
+  <div class="card-evento-info">
+    <InfoEvento inizio={evento.inizio} fine={evento.fine} luogo={testi.luogo} />
   </div>
+  <p class="card-evento-estratto">{estratto(testi.contenuto)}</p>
+  <p class="card-evento-azione">
+    <span class="bottone" aria-hidden="true">
+      {comuni[lingua].scopriDiPiu}
+      <Icona nome="long-arrow-alt-right" />
+    </span>
+  </p>
 </article>

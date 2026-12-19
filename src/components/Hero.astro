@@ -1,23 +1,30 @@
 ---
 import Briciole, { type Briciola } from './Briciole.astro';
 import Sagoma from './Sagoma.astro';
-import { srcset, url, type Immagine } from '../lib/immagini';
+import ImmagineRitagliata from './ImmagineRitagliata.astro';
+import type { Immagine } from '../lib/immagini';
 
 interface Props {
   sfondo: Immagine;
   briciole: Briciola[];
+  /* H1: poche parole, coerenti con il title SEO della pagina. */
   titolo: string;
+  /* Una frase intera che dice di cosa parla la pagina (circa 90-160 caratteri). */
+  sottotitolo?: string;
+  /* Opacità del velo nero sulla foto. Non sotto 0.75: con qualunque foto, anche bianca,
+     il giallo resta ≥ 5:1 e il bianco ≥ 8:1 (WCAG AA). */
   velo?: number;
 }
 
-const { sfondo, briciole, titolo, velo = 0.65 } = Astro.props;
+const { sfondo, briciole, titolo, sottotitolo, velo = 0.75 } = Astro.props;
 ---
 
 <section class="hero sezione" style={`--velo:${velo}`}>
-  <img class="hero-sfondo" src={url(sfondo)} srcset={srcset(sfondo)} sizes="100vw" alt="" fetchpriority="high" />
+  <ImmagineRitagliata immagine={sfondo} uso="hero" class="hero-sfondo" sizes="100vw" alt="" fetchpriority="high" />
   <div class="contenitore">
     <Briciole voci={briciole} />
     <h1>{titolo}</h1>
+    {sottotitolo && <p class="hero-sottotitolo">{sottotitolo}</p>}
     <slot />
   </div>
   <Sagoma posizione="basso" capovolta ridotta gialla />

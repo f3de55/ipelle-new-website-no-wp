@@ -2,7 +2,8 @@
 import { comuni } from '../i18n/comuni';
 import type { Lingua } from '../i18n/lingue';
 import { percorso } from '../i18n/rotte';
-import { LATO_QUADRATA, urlQuadrata } from '../lib/immagini';
+import Icona from './Icona.astro';
+import ImmagineRitagliata from './ImmagineRitagliata.astro';
 import type { Categoria, Prodotto, Tradotto } from '../lib/modello';
 
 interface Props {
@@ -17,13 +18,23 @@ const href = percorso(tipo, lingua, voce.slug);
 ---
 
 <li class="card-prodotto">
-  <a href={href} aria-label={tipo === 'categoria' ? t.visitaCategoria(voce.nome) : undefined}>
-    <img src={urlQuadrata(voce.immagine)} alt={voce.nome} width={LATO_QUADRATA} height={LATO_QUADRATA} loading="lazy" />
-    <h3>{voce.nome}</h3>
-  </a>
-  {tipo === 'prodotto' && (
-    <a class="card-prodotto-bottone" href={href} aria-label={t.leggiDiPiuSu(voce.nome)}>
-      {t.leggiTutto}
-    </a>
-  )}
+  <ImmagineRitagliata
+    immagine={voce.immagine}
+    uso="prodotto"
+    alt=""
+    sizes="auto, (max-width: 550px) calc(100vw - 40px), (max-width: 1024px) calc((100vw - 80px) / 2), 370px"
+    loading="lazy"
+    quadrata
+    intera="(max-width: 550px)"
+  />
+  <div class="card-prodotto-testo">
+    <h3>
+      <a href={href} aria-label={tipo === 'categoria' ? t.visitaCategoria(voce.nome) : t.leggiDiPiuSu(voce.nome)}>
+        {voce.nome}
+      </a>
+    </h3>
+    <span class="card-prodotto-freccia" aria-hidden="true">
+      <Icona nome="angle-right" />
+    </span>
+  </div>
 </li>

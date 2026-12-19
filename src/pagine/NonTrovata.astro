@@ -18,9 +18,12 @@ const home = pagine.home[lingua];
 ---
 
 <Base lingua={lingua} seo={{ titolo: t.titoloPagina, robots: 'noindex, follow' }} percorsi={{}}>
-  <Hero sfondo={immaginiPagine['legale-hero']} briciole={[{ nome: comuni[lingua].home, href: home }, { nome: '404' }]} titolo={t.titolo}>
-    <p class="hero-sottotitolo">{t.testo}</p>
-  </Hero>
+  <Hero
+    sfondo={immaginiPagine['legale-hero']}
+    briciole={[{ nome: comuni[lingua].home, href: home }, { nome: '404' }]}
+    titolo={t.titolo}
+    sottotitolo={t.testo}
+  />
   <section class="sezione legale">
     <div class="contenitore">
       <p>

@@ -1,61 +1,146 @@
 ---
+import { actions } from 'astro:actions';
 import Admin from '../../../layouts/Admin.astro';
-import Barra from '../../../components/admin/Barra.astro';
-import Messaggi from '../../../components/admin/Messaggi.astro';
-import RigaElenco from '../../../components/admin/RigaElenco.astro';
+import CardVoce from '../../../components/admin/CardVoce.astro';
+import Cerca from '../../../components/admin/Cerca.astro';
+import Pagine from '../../../components/admin/Pagine.astro';
 import Icona from '../../../components/Icona.astro';
-import { collezioni, eCollezione, elencoDi } from '../../../lib/admin/schema';
-import { esitoElenco } from '../../../lib/admin/esito-elenco';
+import { esitoElenco } from '../../../lib/admin/esito';
+import { ancora, collezioni, eCollezione, elencoDi, periodo, testoRicerca } from '../../../lib/admin/schema';
+import { indirizzo, MINIMO_RICERCA, PER_PAGINA, sfoglia } from '../../../lib/admin/sfoglia';
 import { leggi } from '../../../lib/contenuti';
-import { perFine } from '../../../lib/eventi';
-import type { Contenuti } from '../../../lib/modello';
+import { aMano, categoria, inOrdine } from '../../../lib/eventi';
+import type { Contenuti, Evento, NomeCollezione } from '../../../lib/modello';
 
 const nome = Astro.params.collezione;
 if (!eCollezione(nome)) return Astro.rewrite('/404/');
 const c = collezioni[nome];
 const qui = elencoDi(c);
-
-const { vai, messaggio, errore } = esitoElenco(Astro, qui);
+const { vai, avviso } = esitoElenco(Astro, qui);
 if (vai) return Astro.redirect(vai);
 
-const tutte = await leggi(nome);
-const voci = nome === 'eventi' ? [...(tutte as Contenuti['eventi'])].sort(perFine) : tutte;
+type Voce = Contenuti[NomeCollezione][number];
+const tutte: Voce[] = await leggi(nome);
+const eventi = nome === 'eventi';
+
+// Gli stessi gruppi del sito; un evento senza date sta in entrambi.
+const filtri = [
+  { id: '', titolo: 'Tutti', voci: eventi ? inOrdine(tutte as Evento[]) : tutte },
+  ...(eventi
+    ? [
+        { id: 'next', titolo: 'Next', voci: [] as Voce[] },
+        { id: 'archivio', titolo: 'Archivio', voci: [] as Voce[] },
+        { id: 'nascosti', titolo: 'Nascosti', voci: [] as Voce[] },
+      ]
+    : []),
+];
+if (eventi)
+  for (const e of filtri[0].voci as Evento[]) {
+    const dove = categoria(e);
+    if (dove !== 'archivio') filtri[1].voci.push(e);
+    if (dove !== 'next') filtri[2].voci.push(e);
+    if (!e.pubblicato) filtri[3].voci.push(e);
+  }
+const filtro = filtri.find((f) => f.id === Astro.url.searchParams.get('stato')) ?? filtri[0];
+const { voci } = filtro;
+const stato = sfoglia(
+  voci,
+  Astro.url,
+  (v) => testoRicerca(c, v),
+  (v) => ancora(nome, v.id),
+);
+const base = indirizzo(qui, stato);
+const perData = `${base}${base.includes('?') ? '&' : '?'}${actions.admin.perData.toString().slice(1)}`;
+const ordinabile = !stato.cerca && voci.length > 1;
+// Gli eventi seguono le date finché non se ne sposta uno.
+const manuale = eventi && aMano(tutte as Evento[]);
 ---
 
-<Admin titolo={c.titolo}>
-  <Barra attiva={c.sezione} />
+<Admin titolo={c.titolo} attiva={c.sezione} avviso={avviso}>
   <main class="principale">
-    <div class="testa">
-      <div>
-        <h1>{c.titolo}</h1>
-        <p>
-          {voci.length} in totale{c.ordinabile && ' · l’ordine è quello del sito'}
-        </p>
-      </div>
+    <div class="testa" data-testa>
+      <h1>{c.titolo}</h1>
       <a class="btn" href={`${qui}nuovo/`}>
         <Icona nome="plus" />
         {c.nuovo}
       </a>
     </div>
 
-    <Messaggi messaggio={messaggio} errore={errore} />
+    <div class="filtri">
+      {eventi && tutte.length > 0 && (
+        <nav class="filtri-schede" aria-label="Quali eventi" data-filtri>
+          {filtri.map(
+            (f) =>
+              (f.id !== 'nascosti' || f.voci.length > 0 || f === filtro) && (
+                <a href={indirizzo(qui, { cerca: stato.cerca, filtro: f.id })} aria-current={f === filtro ? 'page' : undefined}>
+                  {f.titolo}
+                  <span>{f.voci.length.toLocaleString('it')}</span>
+                </a>
+              ),
+          )}
+        </nav>
+      )}
+      {(tutte.length > MINIMO_RICERCA || stato.cerca) && (
+        <Cerca
+          qui={qui}
+          cerca={stato.cerca}
+          filtro={filtro.id}
+          totale={stato.totale}
+          suggerimento={eventi ? 'Cerca per titolo, luogo, mese o anno' : 'Cerca per nome'}
+        />
+      )}
+    </div>
 
-    {voci.length > 8 && (
-      <label class="cerca">
-        <span class="sr-only">Cerca</span>
-        <input type="search" placeholder="Cerca…" autocomplete="off" data-cerca />
-      </label>
-    )}
-
-    {voci.length ? (
-      <ul class="elenco">
-        {voci.map((v, i) => (
-          <RigaElenco collezione={nome} voce={v} qui={qui} primo={i === 0} ultimo={i === voci.length - 1} dettagli={c.dettagli?.(v as never)} />
-        ))}
-      </ul>
-    ) : (
-      <p class="vuoto">Ancora niente qui: inizia con «{c.nuovo}».</p>
-    )}
+    <div data-risultati>
+      {ordinabile && manuale && (
+        <form class="ordine-nota" method="POST" data-azione data-conferma="Rimettere tutti gli eventi in ordine di data? L’ordine scelto da te andrà perso.">
+          <button type="submit" class="btn btn--secondario" formaction={perData}>
+            <Icona nome="calendario" />
+            Rimetti in ordine di data
+          </button>
+        </form>
+      )}
+      {stato.totale ? (
+        <ul class="griglia" data-ordina={ordinabile ? nome : undefined} data-da={(stato.pagina - 1) * PER_PAGINA + 1}>
+          {stato.voci.map((v) => (
+            <CardVoce
+              collezione={nome}
+              voce={v}
+              qui={qui}
+              stato={stato}
+              numero={voci.indexOf(v) + 1}
+              ordinabile={ordinabile}
+              primo={v === voci[0]}
+              ultimo={v === voci.at(-1)}
+            >
+              {'inizio' in v && <p>{[periodo(v), v.it?.luogo].filter(Boolean).join(', ')}</p>}
+            </CardVoce>
+          ))}
+        </ul>
+      ) : (
+        <div class="vuoto">
+          {stato.cerca ? (
+            <>
+              <p>Nessun risultato per «{stato.cerca}».</p>
+              <a class="btn btn--secondario" href={indirizzo(qui, { filtro: filtro.id })}>
+                Togli la ricerca
+              </a>
+            </>
+          ) : filtro.id ? (
+            <p>Nessun evento in «{filtro.titolo}».</p>
+          ) : (
+            <>
+              <p>Qui non c’è ancora niente.</p>
+              <a class="btn" href={`${qui}nuovo/`}>
+                <Icona nome="plus" />
+                {c.nuovo}
+              </a>
+            </>
+          )}
+        </div>
+      )}
+      <Pagine qui={qui} stato={stato} />
+    </div>
   </main>
 </Admin>
 

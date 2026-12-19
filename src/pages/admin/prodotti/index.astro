@@ -1,34 +1,58 @@
 ---
 import Admin from '../../../layouts/Admin.astro';
-import Barra from '../../../components/admin/Barra.astro';
-import Messaggi from '../../../components/admin/Messaggi.astro';
-import RigaElenco from '../../../components/admin/RigaElenco.astro';
+import Azioni from '../../../components/admin/Azioni.astro';
+import CardVoce from '../../../components/admin/CardVoce.astro';
+import Cerca from '../../../components/admin/Cerca.astro';
+import Numero from '../../../components/admin/Numero.astro';
+import Ordine from '../../../components/admin/Ordine.astro';
+import Pagine from '../../../components/admin/Pagine.astro';
+import Segnali from '../../../components/admin/Segnali.astro';
 import Icona from '../../../components/Icona.astro';
-import { esitoElenco } from '../../../lib/admin/esito-elenco';
-import { elencoDi, collezioni } from '../../../lib/admin/schema';
+import { esitoElenco } from '../../../lib/admin/esito';
+import { ancora, collezioni, elencoDi, nomeVoce, testoRicerca } from '../../../lib/admin/schema';
+import { MINIMO_RICERCA, sfoglia } from '../../../lib/admin/sfoglia';
 import { leggi } from '../../../lib/contenuti';
+import { urlQuadrata } from '../../../lib/immagini';
+import type { Categoria, Prodotto } from '../../../lib/modello';
 
 const qui = elencoDi(collezioni.prodotti);
-const { vai, messaggio, errore } = esitoElenco(Astro, qui);
+const { vai, avviso } = esitoElenco(Astro, qui);
 if (vai) return Astro.redirect(vai);
 
 const [categorie, prodotti] = await Promise.all([leggi('categorie'), leggi('prodotti')]);
-const gruppi = categorie.map((categoria) => ({ categoria, prodotti: prodotti.filter((p) => p.categoria === categoria.id) }));
-const quanti = (n: number) => (n === 1 ? '1 prodotto' : `${n} prodotti`);
+const perCategoria = new Map<string, Prodotto[]>(categorie.map((c) => [c.id, []]));
+// Un prodotto rimasto senza la sua categoria deve restare raggiungibile, altrimenti non si potrebbe più correggere.
+const orfani: Prodotto[] = [];
+for (const p of prodotti) (perCategoria.get(p.categoria) ?? orfani).push(p);
+
+// Un'unica sequenza (categoria, i suoi prodotti, categoria successiva…) da dividere in pagine.
+type Riga = { categoria?: Categoria; prodotto?: Prodotto; numero?: number; primo?: boolean; ultimo?: boolean };
+const conPosizione = (categoria: Categoria | undefined, suoi: Prodotto[]) =>
+  suoi.map((prodotto, i): Riga => ({ categoria, prodotto, numero: i + 1, primo: i === 0, ultimo: i === suoi.length - 1 }));
+const righe = [...conPosizione(undefined, orfani), ...categorie.flatMap((c): Riga[] => [{ categoria: c }, ...conPosizione(c, perCategoria.get(c.id)!)])];
+
+const stato = sfoglia(
+  righe,
+  Astro.url,
+  ({ categoria, prodotto }) => (prodotto ? testoRicerca(collezioni.prodotti, prodotto) : testoRicerca(collezioni.categorie, categoria!)),
+  ({ categoria, prodotto }) => (prodotto ? ancora('prodotti', prodotto.id) : ancora('categorie', categoria!.id)),
+);
+const gruppi = new Map<Categoria | undefined, Riga[]>();
+for (const r of stato.voci) {
+  if (!gruppi.has(r.categoria)) gruppi.set(r.categoria, []);
+  if (r.prodotto) gruppi.get(r.categoria)!.push(r);
+}
+
+const ordinabile = !stato.cerca;
+const quanti = (n: number) => (n === 1 ? '1 prodotto' : `${n.toLocaleString('it')} prodotti`);
 ---
 
-<Admin titolo="Prodotti">
-  <Barra attiva="prodotti" />
+<Admin titolo="Prodotti" attiva="prodotti" avviso={avviso}>
   <main class="principale">
-    <div class="testa">
-      <div>
-        <h1>Prodotti</h1>
-        <p>
-          {categorie.length} categorie · {quanti(prodotti.length)} · l’ordine è quello del sito
-        </p>
-      </div>
+    <div class="testa" data-testa>
+      <h1>Prodotti</h1>
       <div class="testa-azioni">
-        <a class="btn btn--secondario" href="/admin/categorie/nuovo/">
+        <a class:list={['btn', { 'btn--secondario': categorie.length > 0 }]} href="/admin/categorie/nuovo/">
           <Icona nome="plus" />
           Nuova categoria
         </a>
@@ -41,38 +65,122 @@ const quanti = (n: number) => (n === 1 ? '1 prodotto' : `${n} prodotti`);
       </div>
     </div>
 
-    <Messaggi messaggio={messaggio} errore={errore} />
+    <div class="filtri">
+      {(righe.length > MINIMO_RICERCA || stato.cerca) && (
+        <Cerca qui={qui} cerca={stato.cerca} totale={stato.totale} suggerimento="Cerca un prodotto o una categoria" />
+      )}
+    </div>
 
-    {gruppi.length ? (
-      gruppi.map(({ categoria, prodotti }, i) => (
-        <section class="gruppo" aria-label={categoria.it?.nome}>
-          <ul class="elenco">
-            <RigaElenco
-              collezione="categorie"
-              voce={categoria}
-              qui={qui}
-              primo={i === 0}
-              ultimo={i === gruppi.length - 1}
-              dettagli={`Categoria · ${quanti(prodotti.length)}`}
-              eliminabile={prodotti.length === 0}
-              perche="Contiene dei prodotti: spostali in un’altra categoria o eliminali prima"
-              classe="riga--categoria"
-            />
-            {prodotti.map((p, j) => (
-              <RigaElenco collezione="prodotti" voce={p} qui={qui} primo={j === 0} ultimo={j === prodotti.length - 1} classe="riga--figlia" />
-            ))}
-            <li class="riga riga--figlia riga--aggiungi">
-              <a href={`/admin/prodotti/nuovo/?categoria=${categoria.id}`}>
-                <Icona nome="plus" />
-                Aggiungi un prodotto a «{categoria.it?.nome}»
+    <div data-risultati>
+      <div
+        class="categorie"
+        data-ordina={ordinabile && categorie.length > 1 ? 'categorie' : undefined}
+        data-da={categorie.indexOf([...gruppi.keys()].find(Boolean)!) + 1 || 1}
+      >
+        {[...gruppi].map(([categoria, suoi]) => {
+          const titolo = categoria ? nomeVoce(collezioni.categorie, categoria) : 'Senza categoria';
+          const id = categoria ? ancora('categorie', categoria.id) : 'senza-categoria';
+          const contiene = categoria ? perCategoria.get(categoria.id)!.length : 0;
+          return (
+            <section class="categoria" id={id} aria-labelledby={`${id}-nome`} data-voce={categoria?.id} data-presa={ordinabile && categoria ? '' : undefined}>
+              <div class:list={['categoria-testa', { 'voce--nascosta': categoria && !categoria.pubblicato }]} data-testa-categoria>
+                {categoria && <Numero numero={categorie.indexOf(categoria) + 1} />}
+                {categoria && <img src={urlQuadrata(categoria.immagine)} alt="" width="56" height="56" draggable="false" />}
+                <div class="categoria-testo">
+                  <h2 id={`${id}-nome`}>
+                    {categoria ? (
+                      <a href={`/admin/categorie/${categoria.id}/`} draggable="false">
+                        {titolo}
+                      </a>
+                    ) : (
+                      titolo
+                    )}
+                  </h2>
+                  <p>
+                    {categoria ? quanti(contiene) : 'Trascina questi prodotti in una categoria: finché non ce l’hanno non si trovano nel sito.'}
+                    {categoria && !categoria.pubblicato && <span class="segnale">Nascosta</span>}
+                    {categoria && <Segnali voce={categoria} />}
+                  </p>
+                </div>
+                {categoria && ordinabile && categorie.length > 1 && (
+                  <Ordine
+                    collezione="categorie"
+                    id={categoria.id}
+                    titolo={titolo}
+                    qui={qui}
+                    stato={stato}
+                    primo={categoria === categorie[0]}
+                    ultimo={categoria === categorie.at(-1)}
+                    verticale
+                  />
+                )}
+                {categoria && (
+                  <Azioni
+                    collezione="categorie"
+                    voce={categoria}
+                    titolo={titolo}
+                    qui={qui}
+                    stato={stato}
+                    impedito={contiene ? 'Prima sposta o elimina i suoi prodotti' : undefined}
+                  />
+                )}
+              </div>
+              {(suoi.length > 0 || ordinabile) && (
+                <ul
+                  class="griglia griglia--prodotti"
+                  data-ordina={ordinabile ? 'prodotti' : undefined}
+                  data-categoria={categoria?.id}
+                  data-da={suoi[0]?.numero ?? 1}
+                >
+                  {suoi.map(({ prodotto, numero, primo, ultimo }) => (
+                    <CardVoce
+                      collezione="prodotti"
+                      voce={prodotto!}
+                      qui={qui}
+                      stato={stato}
+                      numero={numero!}
+                      ordinabile={ordinabile}
+                      primo={primo}
+                      ultimo={ultimo}
+                      quadrata
+                    />
+                  ))}
+                  {categoria && ordinabile && (
+                    <li class="aggiungi">
+                      <a href={`/admin/prodotti/nuovo/?categoria=${categoria.id}`} aria-label={`Aggiungi un prodotto a «${titolo}»`}>
+                        <Icona nome="plus" />
+                        Aggiungi
+                      </a>
+                    </li>
+                  )}
+                </ul>
+              )}
+            </section>
+          );
+        })}
+      </div>
+      {!stato.totale && (
+        <div class="vuoto">
+          {stato.cerca ? (
+            <>
+              <p>Nessun risultato per «{stato.cerca}».</p>
+              <a class="btn btn--secondario" href={qui}>
+                Togli la ricerca
               </a>
-            </li>
-          </ul>
-        </section>
-      ))
-    ) : (
-      <p class="vuoto">Inizia creando la prima categoria: poi potrai aggiungerci i prodotti.</p>
-    )}
+            </>
+          ) : (
+            <>
+              <p>Crea la prima categoria, poi potrai aggiungerci i prodotti.</p>
+              <a class="btn" href="/admin/categorie/nuovo/">
+                <Icona nome="plus" />
+                Nuova categoria
+              </a>
+            </>
+          )}
+        </div>
+      )}
+      <Pagine qui={qui} stato={stato} />
+    </div>
   </main>
 </Admin>
 

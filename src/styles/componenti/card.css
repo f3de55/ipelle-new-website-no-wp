@@ -6,6 +6,7 @@
 }
 
 .card-servizio {
+  position: relative;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -32,72 +33,136 @@
   align-self: flex-start;
 }
 
-.griglia-prodotti {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 40px 20px;
+/* Card cliccabili per intero: il link del titolo copre tutta la card. */
+.card-servizio h3 a::after,
+.card-evento h3 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--raggio-card);
 }
 
-.griglia-prodotti--categorie {
+.card-servizio h3 a:focus-visible,
+.card-evento h3 a:focus-visible {
+  outline: none;
+}
+
+.card-servizio:has(h3 a:focus-visible),
+.card-evento:has(h3 a:focus-visible) {
+  outline: 2px solid var(--viola);
+  outline-offset: 3px;
+}
+
+.card-servizio:hover .bottone,
+.card-evento:hover .bottone {
+  background: var(--viola-scuro);
+}
+
+/* Prodotti e categorie: tre per riga; foto, a chi appartiene, nome. Tutta la card è il link. */
+.griglia-prodotti {
+  display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: var(--spazio);
 }
 
 .card-prodotto {
+  position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  text-align: center;
+  overflow: hidden;
+  border: 1px solid #e4e4e4;
+  border-radius: var(--raggio-card);
+  background: #fff;
+  transition:
+    border-color var(--durata),
+    box-shadow var(--durata);
 }
 
 .card-prodotto img {
   display: block;
   width: 100%;
-  margin: 0 0 1em;
-  border: 3px solid var(--giallo);
-  border-radius: var(--raggio-card);
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+/* Nome e freccia sulla stessa riga: la freccia ha una colonna fissa, il nome va a capo
+   nel suo spazio, così distanza e allineamento non cambiano con la lunghezza del testo. */
+.card-prodotto-testo {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr) 40px;
+  align-items: center;
+  column-gap: 20px;
+  padding: 20px 22px;
 }
 
 .card-prodotto h3 {
-  padding: 0.5em 0;
   color: var(--nero);
-  font-size: 30px;
-  line-height: 1.2;
+  font-size: 26px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
 }
 
-.card-prodotto-bottone {
-  align-self: center;
-  margin-top: 10px;
-  padding: 12px 24px;
-  border-radius: var(--raggio-bottone);
-  background: var(--viola);
-  color: var(--chiaro);
-  font-size: 15px;
-  font-weight: 900;
-  line-height: 1;
-  text-transform: uppercase;
+.card-prodotto h3 a {
+  color: inherit;
+}
+
+.card-prodotto h3 a::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.card-prodotto h3 a:focus-visible {
+  outline: none;
+}
+
+.card-prodotto:has(h3 a:focus-visible) {
+  outline: 2px solid var(--viola);
+  outline-offset: 3px;
+}
+
+.card-prodotto-freccia {
+  display: grid;
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--giallo);
+  color: var(--nero);
   transition: background-color var(--durata);
 }
 
-.card-prodotto-bottone:hover {
-  background: var(--viola-scuro);
+.card-prodotto-freccia svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+.card-prodotto:hover {
+  border-color: var(--giallo);
+  box-shadow: 0 14px 36px rgb(0 0 0 / 0.1);
+}
+
+.card-prodotto:hover img {
+  transform: scale(1.04);
+}
+
+.card-prodotto:hover .card-prodotto-freccia {
+  background: var(--giallo-scuro);
 }
 
 @media (max-width: 1024px) {
-  .griglia-servizi {
+  .griglia-servizi,
+  .griglia-prodotti {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .griglia-prodotti {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
   .card-prodotto h3 {
-    font-size: 26px;
-  }
-
-  .griglia-prodotti--categorie .card-prodotto h3 {
-    font-size: 18px;
+    font-size: 23px;
   }
 }
 
@@ -107,33 +172,20 @@
     grid-template-columns: 1fr;
   }
 
-  .card-prodotto h3 {
-    font-size: 24px;
+  /* Una card per riga: foto bassa (2:1, due terzi del 4:3), così l’elenco non obbliga a scorrere troppo.
+     Su mobile arriva la foto intera, non il ritaglio quadrato, e si perde meno soggetto. */
+  .card-prodotto img {
+    aspect-ratio: 2 / 1;
   }
 
-  .griglia-prodotti--categorie .card-prodotto h3 {
-    font-size: 18px;
+  .card-prodotto-testo {
+    column-gap: 16px;
+    padding: 18px;
   }
 }
 
-.griglia-prodotti--categoria {
-  gap: var(--spazio);
-}
-
-.griglia-prodotti--categoria .card-prodotto img {
-  border: 0;
-}
-
-.griglia-prodotti--categoria .card-prodotto h3 {
-  font-size: 26px;
-}
-
-.griglia-prodotti--categoria .card-prodotto-bottone {
-  margin-top: 15px;
-}
-
-@media (max-width: 1024px) {
-  .griglia-prodotti--categoria {
-    gap: 40px 20px;
+@media (prefers-reduced-motion: reduce) {
+  .card-prodotto img {
+    transition: none;
   }
 }

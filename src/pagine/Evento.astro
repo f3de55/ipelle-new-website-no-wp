@@ -10,6 +10,8 @@ import { traduci } from '../lib/contenuti';
 import { categoria, nomiCategoria, percorsiEvento } from '../lib/eventi';
 import type { Evento } from '../lib/modello';
 import { seoVoce } from '../lib/seo';
+import { sfondoDi } from '../lib/sfondo';
+import { nodoEvento } from '../lib/dati-strutturati';
 
 interface Props {
   lingua: Lingua;
@@ -17,21 +19,24 @@ interface Props {
 }
 
 const { lingua, voce } = Astro.props;
+const sfondo = sfondoDi(voce);
 const e = traduci(voce, lingua)!;
 const cat = categoria(voce);
+const meta = seoVoce(e, sfondo);
+const percorsi = percorsiEvento(voce);
+const url = new URL(percorsi[lingua] ?? Astro.url.pathname, Astro.site).href;
+const briciole = [
+  { nome: comuni[lingua].home, href: pagine.home[lingua] },
+  { nome: testi[lingua].breadcrumb, href: pagine.eventi[lingua] },
+  ...(cat ? [{ nome: nomiCategoria[lingua][cat], href: pagine[cat === 'next' ? 'eventiNext' : 'eventiArchivio'][lingua] }] : []),
+  { nome: e.titolo },
+];
+const evento =
+  voce.inizio || voce.fine ? [nodoEvento(url, { titolo: e.titolo, luogo: e.luogo, inizio: voce.inizio, fine: voce.fine, descrizione: meta.descrizione })] : [];
 ---
 
-<Base lingua={lingua} seo={seoVoce(e, voce.sfondo)} percorsi={percorsiEvento(voce)}>
-  <Hero
-    sfondo={voce.sfondo}
-    briciole={[
-      { nome: comuni[lingua].home, href: pagine.home[lingua] },
-      { nome: testi[lingua].breadcrumb, href: pagine.eventi[lingua] },
-      ...(cat ? [{ nome: nomiCategoria[lingua][cat], href: pagine[cat === 'next' ? 'eventiNext' : 'eventiArchivio'][lingua] }] : []),
-      { nome: e.titolo },
-    ]}
-    titolo={e.titolo}
-  >
+<Base lingua={lingua} seo={meta} percorsi={percorsi} briciole={briciole} schema={evento}>
+  <Hero {sfondo} briciole={briciole} titolo={e.titolo}>
     <InfoEvento inizio={voce.inizio} fine={voce.fine} luogo={e.luogo} />
   </Hero>
   <section class="sezione sezione--chiara evento-corpo">

@@ -1,65 +1,10 @@
-.azienda-storia {
-  padding-block: 60px 120px;
-}
-
-.azienda-valori {
-  padding-block: var(--sezione-media);
-}
-
 .azienda-network {
   overflow: hidden;
-  padding-block: 100px;
   color: var(--nero);
-}
-
-.azienda-network .contenitore {
-  flex-direction: row;
-  align-items: center;
 }
 
 .azienda-network-testo {
   display: flex;
-  flex: 0 1 100%;
   flex-direction: column;
   gap: 20px;
-}
-
-.azienda-network img {
-  flex: 0 1 800px;
-  min-width: 0;
-  border-radius: var(--raggio-card);
-}
-
-@media (max-width: 1024px) {
-  .azienda-storia {
-    padding-block: 80px;
-  }
-
-  .azienda-network {
-    padding-block: 100px 150px;
-  }
-
-  .azienda-network .contenitore {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .azienda-network-testo,
-  .azienda-network img {
-    flex: none;
-  }
-
-  .azienda-network-testo {
-    width: 100%;
-  }
-
-  .azienda-network img {
-    width: min(100%, 800px);
-  }
-}
-
-@media (max-width: 550px) {
-  .azienda-storia {
-    padding-block: 40px 80px;
-  }
 }

@@ -1,0 +1,121 @@
+---
+// Solo decorativa: il link a Google Maps è la card che la contiene.
+---
+
+<div class="mappa-sede">
+  <div class="mappa-sede-fondo"></div>
+</div>
+<div class="mappa-sede mappa-sede--marcatore">
+  <div class="mappa-sede-piano">
+    <span class="mappa-sede-segnaposto" aria-hidden="true">
+      <span class="mappa-sede-targhetta">
+        <img src="/media/logo-ipelle.svg" alt="" width="350" height="100" loading="lazy" />
+      </span>
+      <svg viewBox="0 0 48 58" width="48" height="58" aria-hidden="true">
+        <path d="M24 56S3 34 3 23a21 21 0 0 1 42 0c0 11-21 33-21 33Z" fill="#d9ca27" stroke="#0d0e0e" stroke-width="2" />
+        <circle cx="24" cy="23" r="7" fill="#0d0e0e" />
+      </svg>
+    </span>
+  </div>
+</div>
+
+<style>
+  .mappa-sede {
+    position: absolute;
+    inset: 0;
+    container-type: size;
+    pointer-events: none;
+  }
+  .mappa-sede--marcatore {
+    z-index: 2;
+  }
+  /* Foto e segnaposto condividono lo stesso piano, mantenendo il punto di Maps
+     anche quando cambiano le proporzioni del riquadro. */
+  .mappa-sede-fondo,
+  .mappa-sede-piano {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100cqw, 207.2727cqh);
+    height: max(100cqh, 48.2456cqw);
+    transform: translate(-50%, -50%);
+  }
+  .mappa-sede-fondo::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url('/media/elaborate/mappa-sede-v8-google.webp') center / 100% 100% no-repeat;
+    filter: grayscale(1) contrast(0.88) brightness(1.08);
+    opacity: 0.82;
+  }
+  .mappa-sede-segnaposto {
+    position: absolute;
+    top: 50%;
+    left: 73.09%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 0;
+    color: #0d0e0e;
+    text-decoration: none;
+    transform: translate(-50%, calc(-100% + 2px));
+    pointer-events: auto;
+    border-radius: 12px;
+  }
+  .mappa-sede-targhetta {
+    display: flex;
+    align-items: center;
+    padding: 8px 12px;
+    border: 1px solid rgb(217 202 39 / 0.35);
+    border-radius: 12px;
+    background: #0d0e0e;
+    box-shadow: 0 8px 26px rgb(13 14 14 / 0.12);
+  }
+  .mappa-sede-targhetta img {
+    display: block;
+    width: 150px;
+    height: auto;
+  }
+  .mappa-sede-segnaposto::after {
+    content: '';
+    position: absolute;
+    bottom: -15px;
+    left: 50%;
+    z-index: -1;
+    width: 82px;
+    height: 32px;
+    border: 1px solid rgb(217 202 39 / 0.6);
+    border-radius: 50%;
+    background: rgb(217 202 39 / 0.16);
+    box-shadow: 0 0 0 8px rgb(217 202 39 / 0.08);
+    transform: translateX(-50%);
+  }
+  .mappa-sede-segnaposto svg {
+    display: block;
+    flex-shrink: 0;
+    width: 40px;
+    height: 48px;
+    filter: drop-shadow(0 3px 4px rgb(13 14 14 / 0.18));
+  }
+  @media (max-width: 767px) {
+    .mappa-sede-fondo,
+    .mappa-sede-piano {
+      top: calc(100% - 35px);
+      left: 50%;
+      width: max(900px, 160cqw);
+      height: max(434.21px, 77.193cqw);
+      transform: translate(-73.09%, -50%);
+    }
+    .mappa-sede-targhetta {
+      padding: 7px 10px;
+    }
+    .mappa-sede-targhetta img {
+      width: 128px;
+    }
+    .mappa-sede-segnaposto svg {
+      width: 32px;
+      height: 39px;
+    }
+  }
+</style>

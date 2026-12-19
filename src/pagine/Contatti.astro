@@ -1,14 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
-import ModuloContatti from '../components/ModuloContatti.astro';
+import Icona from '../components/Icona.astro';
 import testi from '../i18n/pagine/contatti';
-import { comuni } from '../i18n/comuni';
+import { comuni, contatti } from '../i18n/comuni';
 import { seo } from '../i18n/seo';
 import { pagine } from '../i18n/rotte';
 import type { Lingua } from '../i18n/lingue';
+import type { NomeIcona } from '../lib/icone';
 import { immaginiPagine } from '../data/immagini-pagine';
-import { srcset, url } from '../lib/immagini';
+import MappaSede from '../components/MappaSede.astro';
 import '../styles/pagine/contatti.css';
 
 interface Props {
@@ -17,20 +18,71 @@ interface Props {
 
 const { lingua } = Astro.props;
 const t = testi[lingua];
-const sfondo = immaginiPagine['contatti-recapiti'];
+const briciole = [{ nome: comuni[lingua].home, href: pagine.home[lingua] }, { nome: t.breadcrumb }];
+const recapiti: { icona: NomeIcona; etichetta: string; valore: string; href: string; azione: string }[] = [
+  { icona: 'phone-alt', etichetta: t.ufficio, valore: contatti.telefono.numero, href: contatti.telefono.link, azione: t.chiama },
+  { icona: 'mobile-alt', etichetta: t.mobile, valore: contatti.cellulare.numero, href: contatti.cellulare.link, azione: t.chiama },
+  { icona: 'envelope', etichetta: t.email, valore: contatti.email, href: `mailto:${contatti.email}`, azione: t.scrivi },
+];
 ---
 
-<Base lingua={lingua} seo={seo.contatti[lingua]} percorsi={pagine.contatti}>
-  <Hero sfondo={immaginiPagine.mappa} briciole={[{ nome: comuni[lingua].home, href: pagine.home[lingua] }, { nome: t.titolo }]} titolo={t.titolo} />
+<Base lingua={lingua} seo={seo.contatti[lingua]} percorsi={pagine.contatti} tipo="ContactPage" briciole={briciole}>
+  <Hero sfondo={immaginiPagine.mappa} briciole={briciole} titolo={t.titolo} sottotitolo={t.sottotitolo} />
   <section class="sezione contatti">
-    <div class="contenitore contatti-griglia">
-      <div class="contatti-modulo">
-        <ModuloContatti lingua={lingua} />
-      </div>
-      <address class="contatti-recapiti">
-        <img src={url(sfondo, 960)} srcset={srcset(sfondo)} sizes="(max-width: 550px) 100vw, 40vw" alt="" loading="lazy" />
-        <h2>{t.recapitiTitolo}</h2>
-        <div class="testo" set:html={t.recapiti} />
+    <div class="contenitore">
+      <header class="contatti-intestazione">
+        <h2 class="titolo-sezione">{t.intestazione}</h2>
+        <p>{t.introduzione}</p>
+      </header>
+
+      <ul class="contatti-recapiti">
+        {recapiti.map((r) => (
+          <li>
+            <a class="recapito" href={r.href}>
+              <span class="recapito-icona">
+                <Icona nome={r.icona} />
+              </span>
+              <span class="recapito-etichetta">{r.etichetta}</span>
+              <span class="recapito-valore">{r.valore}</span>
+              <span class="recapito-azione">
+                {r.azione}
+                <Icona nome="angle-right" />
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <!-- Tutta la card è il link a Google Maps, come le card dei recapiti. -->
+      <address class="contatti-sede-indirizzo">
+        <a class="contatti-sede" href={contatti.mappa} target="_blank" rel="noopener">
+          <div class="contatti-sede-livelli" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+          <div class="contatti-sede-testo">
+            <h2>
+              <span class="recapito-icona">
+                <Icona nome="map-pin" />
+              </span>
+              <span class="recapito-etichetta">{t.doveSiamo}</span>
+            </h2>
+            <p class="contatti-sede-nome recapito-valore">{contatti.ragioneSociale}</p>
+            <p>
+              <span class="contatti-sede-etichetta">{t.sede}</span>
+              {contatti.indirizzo[0]}
+              <br />
+              {contatti.indirizzo[1]}
+            </p>
+            <span class="recapito-azione contatti-sede-indicazioni">
+              {t.indicazioni}
+              <Icona nome="angle-right" />
+              <span class="sr-only">{t.nuovaFinestra}</span>
+            </span>
+          </div>
+          <MappaSede />
+        </a>
       </address>
     </div>
   </section>

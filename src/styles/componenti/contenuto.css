@@ -4,7 +4,7 @@
 
 .contenuto h2 {
   margin: 0.5rem 0 1rem;
-  color: var(--giallo);
+  color: var(--nero);
   font-size: var(--h2);
   line-height: 1.2;
 }
@@ -28,4 +28,19 @@
 
 .contenuto figure + p {
   margin-top: 30px;
+}
+
+/* Più respiro prima di un nuovo titolo dentro il testo. */
+.contenuto * + h2 {
+  margin-top: 2.5rem;
+}
+
+/* I margini interni non si sommano allo spazio esterno delle sezioni. */
+.testo > :first-child,
+.contenuto > :first-child {
+  margin-top: 0;
+}
+.testo > :last-child,
+.contenuto > :last-child {
+  margin-bottom: 0;
 }

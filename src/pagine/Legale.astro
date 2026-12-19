@@ -22,9 +22,12 @@ const chiusura = 'chiusura' in t ? t.chiusura : undefined;
 ---
 
 <Base lingua={lingua} seo={seo[pagina][lingua]} percorsi={pagine[pagina]}>
-  <Hero sfondo={immaginiPagine['legale-hero']} briciole={[{ nome: comuni[lingua].home, href: pagine.home[lingua] }, { nome: voce }]} titolo={t.titolo}>
-    <p class="hero-sottotitolo">{t.sottotitolo}</p>
-  </Hero>
+  <Hero
+    sfondo={immaginiPagine['legale-hero']}
+    briciole={[{ nome: comuni[lingua].home, href: pagine.home[lingua] }, { nome: voce }]}
+    titolo={t.titolo}
+    sottotitolo={t.sottotitolo}
+  />
   <section class="sezione legale">
     <div class="contenitore">
       <div class="testo" set:html={t.testo} />

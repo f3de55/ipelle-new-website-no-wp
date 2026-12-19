@@ -9,13 +9,29 @@ interface Props {
 }
 
 const { voci } = Astro.props;
+// Home e la sezione (Prodotti, Eventi…) restano sempre intere: i tre puntini toccano solo i livelli più profondi.
+const fissa = (v: Briciola, i: number) => (i <= 1 && v.nome.length <= 12) || undefined;
+// Livelli intermedi lunghi (la categoria di un prodotto): su mobile diventano «…», il nome resta per gli screen reader.
+const intermedia = (v: Briciola, i: number) => (i >= 2 && v.nome.length > 12) || undefined;
 ---
 
 <nav class="briciole" aria-label="breadcrumbs">
   {voci.map((v, i) => (
     <>
-      {i > 0 && <span class="briciole-separatore"> » </span>}
-      {v.href ? <a href={v.href}>{v.nome}</a> : <span aria-current="page">{v.nome}</span>}
+      {i > 0 && (
+        <span class="briciole-separatore" aria-hidden="true">
+          »
+        </span>
+      )}
+      {v.href ? (
+        <a href={v.href} title={v.nome} data-fissa={fissa(v, i)} data-intermedia={intermedia(v, i)}>
+          <span class="briciole-nome">{v.nome}</span>
+        </a>
+      ) : (
+        <span aria-current="page" title={v.nome} data-fissa={fissa(v, i)}>
+          {v.nome}
+        </span>
+      )}
     </>
   ))}
 </nav>

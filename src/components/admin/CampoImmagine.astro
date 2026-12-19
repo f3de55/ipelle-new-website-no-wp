@@ -1,0 +1,42 @@
+---
+/* Comandi di una foto. La foto stessa (`img[data-foto]`) la mette chi usa il componente, dentro lo stesso `[data-immagine]`. */
+import Icona from '../Icona.astro';
+import type { CampoComune } from '../../lib/admin/schema';
+
+interface Props {
+  campo: Extract<CampoComune, { tipo: 'immagine' }>;
+  presente: boolean;
+}
+
+const { campo, presente } = Astro.props;
+const nome = campo.etichetta.toLowerCase();
+---
+
+<div class="foto-comandi">
+  <label class="foto-carica">
+    <Icona nome="carica" />
+    <span data-cambia={`Cambia ${nome}`} data-aggiungi={`Aggiungi ${nome}`}>
+      {presente ? 'Cambia' : 'Aggiungi'}
+      {nome}
+    </span>
+    <input
+      type="file"
+      id={campo.nome}
+      name={campo.nome}
+      accept="image/jpeg,image/png,image/webp,image/avif,image/gif"
+      required={!presente && !campo.facoltativa}
+      aria-describedby={`${campo.nome}-nota ${campo.nome}-errore`}
+      data-file
+    />
+  </label>
+  {campo.facoltativa && (
+    <>
+      <button type="button" class="foto-togli" data-togli hidden={!presente}>
+        Togli
+      </button>
+      <input type="hidden" name={`${campo.nome}.togli`} value="" data-tolta />
+    </>
+  )}
+</div>
+<p class="foto-nota" id={`${campo.nome}-nota`} data-nota></p>
+<p class="foto-errore" id={`${campo.nome}-errore`} role="alert" data-errore-immagine></p>

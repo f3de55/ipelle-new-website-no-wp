@@ -1,52 +1,102 @@
 .piede {
+  --spazio-piede: 64px;
+
   padding-inline: var(--margine);
   border-top: 2px solid var(--giallo);
   background: var(--nero);
 }
 
+/* Tre blocchi (marchio, link utili, informativa) equidistanti: il primo a sinistra, l'ultimo a destra,
+   lo stesso spazio tra l'uno e l'altro. Sotto i 900px il marchio va sopra e i due elenchi sotto,
+   con lo stesso spazio in orizzontale e in verticale; sotto i 550px tutto in colonna. */
 .piede-interno {
   display: flex;
-  gap: var(--spazio);
+  justify-content: space-between;
+  gap: 64px;
   max-width: var(--contenuto);
   margin-inline: auto;
-  padding-block: 30px;
+  /* Più raccolto delle sezioni: 64px, 56px sotto i 1024px, 48px sotto i 550px. */
+  padding-block: var(--spazio-piede);
 }
 
-.piede-marchio,
-.piede-colonne {
-  flex: 1;
+.piede-marchio {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  /* Il logo ha già margine trasparente in basso: 8px bastano per uno stacco ottico di circa 20px. */
+  gap: 8px;
 }
 
 .piede-logo {
-  width: 50%;
+  width: min(220px, 100%);
 }
 
 .piede-logo img {
   width: 100%;
 }
 
-.piede-marchio h2 {
-  margin: 8px 0 16px;
-  color: var(--giallo);
-  font-size: var(--h6);
-  line-height: 1.2;
-}
-
-.piede-marchio p {
-  max-width: 80%;
-  margin: 0;
-  font-size: 16px;
-  line-height: 1.5;
-}
-
-.piede-colonne {
+/* Stesso corpo e interlinea dei link a fianco. */
+.piede-sede {
   display: flex;
-  gap: var(--spazio);
+  flex-direction: column;
+  gap: 8px;
+  font-style: normal;
+  font-size: 16px;
+  line-height: 20px;
+}
+
+.piede-ragione {
+  color: var(--giallo);
+  font-weight: 700;
+}
+
+.piede-sede a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--chiaro);
+  transition: color var(--durata);
+}
+
+.piede-sede a:hover,
+.piede-sede a:focus-visible {
+  color: var(--giallo);
+}
+
+.piede-sede svg {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  fill: var(--giallo);
+}
+
+.piede-dati {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  /* Con lo spazio del marchio (8px): 16px tra indirizzo e dati societari. */
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.piede-dati div {
+  display: flex;
+  gap: 6px;
+}
+
+.piede-dati dt {
+  color: var(--grigio);
+}
+
+.piede-dati dd {
+  margin: 0;
+  color: var(--chiaro);
+  font-variant-numeric: tabular-nums;
 }
 
 .piede-colonna {
   display: flex;
-  flex: 1;
   flex-direction: column;
   gap: var(--spazio);
 }
@@ -76,7 +126,6 @@
   grid-template-columns: repeat(3, 1fr);
   gap: 20px;
   width: max-content;
-  padding-bottom: 20px;
 }
 
 .piede-elenco {
@@ -85,64 +134,32 @@
   gap: 15px;
 }
 
-@media (max-width: 1054px) {
-  .piede-griglia {
-    grid-template-columns: repeat(2, 1fr);
+@media (max-width: 1024px) {
+  .piede {
+    --spazio-piede: 56px;
   }
 }
 
-@media (max-width: 767px) {
-  .piede-griglia {
-    grid-template-columns: repeat(3, 1fr);
+@media (max-width: 900px) {
+  .piede-interno {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+    justify-content: start;
+    gap: 56px;
   }
 
-  .piede-elenco {
-    align-items: center;
-  }
-}
-
-@media (min-width: 551px) and (max-width: 767px) {
   .piede-marchio {
-    text-align: center;
-  }
-
-  .piede-logo {
-    margin-inline: auto;
-  }
-
-  .piede-colonna {
-    align-items: center;
+    grid-column: 1 / -1;
   }
 }
 
 @media (max-width: 550px) {
+  .piede {
+    --spazio-piede: 48px;
+  }
+
   .piede-interno {
-    flex-wrap: wrap;
-  }
-
-  .piede-marchio,
-  .piede-colonne {
-    flex-basis: 100%;
-  }
-
-  .piede-marchio {
-    text-align: center;
-  }
-
-  .piede-logo {
-    margin-inline: auto;
-  }
-
-  .piede-marchio p {
-    max-width: 100%;
-  }
-
-  .piede-colonne {
-    flex-wrap: wrap;
-  }
-
-  .piede-colonna {
-    flex-basis: 100%;
-    align-items: center;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 48px;
   }
 }

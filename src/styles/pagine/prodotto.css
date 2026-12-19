@@ -1,16 +1,13 @@
 .prodotto {
-  padding-block: var(--sezione-media);
   color: var(--nero);
 }
 
-.prodotto .contenitore {
-  flex-direction: row;
+.prodotto-briciole {
+  margin-bottom: var(--spazio);
 }
 
-.prodotto-testo,
-.prodotto-galleria {
+.prodotto-testo {
   display: flex;
-  flex: 0 1 100%;
   flex-direction: column;
   gap: var(--spazio);
 }
@@ -20,28 +17,14 @@
   color: var(--nero);
 }
 
+.prodotto .briciole [aria-current] {
+  color: var(--nero);
+  font-weight: 700;
+}
+
 .prodotto h1 {
   color: var(--nero);
   font-size: var(--h1);
 }
 
-@media (max-width: 1024px) {
-  .prodotto-testo {
-    padding-right: 5%;
-  }
-}
-
-@media (max-width: 550px) {
-  .prodotto .contenitore {
-    flex-wrap: wrap;
-  }
-
-  .prodotto-testo,
-  .prodotto-galleria {
-    flex-basis: 100%;
-  }
-
-  .prodotto-galleria {
-    margin-top: 10%;
-  }
-}
+/* Sotto i 1024px la foto va sotto al testo (vedi .contenitore--diviso). */

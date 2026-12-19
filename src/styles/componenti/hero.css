@@ -13,13 +13,36 @@
   object-fit: cover;
 }
 
-.hero::before {
+.hero::before,
+.home-hero::before {
   content: '';
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: var(--nero);
-  opacity: var(--velo);
+  background: rgb(13 14 14 / var(--velo, 0.75));
+}
+
+/* La home tiene il suo velo, come prima. */
+.home-hero::before {
+  background: linear-gradient(
+    90deg,
+    transparent 0,
+    rgb(13 14 14 / var(--velo, 0.75)) max(var(--margine), calc((100vw - var(--contenuto)) / 2)),
+    rgb(13 14 14 / 0.85) 100%
+  );
+}
+
+/* Pagine interne: il nero parte da sinistra, resta pieno dietro al testo e sfuma fino a sparire a destra.
+   Sotto i 768px il testo occupa tutta la larghezza: il velo resta uniforme. */
+@media (min-width: 768px) {
+  .hero::before {
+    background: linear-gradient(
+      90deg,
+      rgb(13 14 14 / 0.82) 0,
+      rgb(13 14 14 / var(--velo, 0.75)) calc(max(var(--margine), (100% - var(--contenuto)) / 2) + min(62ch, 60%)),
+      rgb(13 14 14 / 0) 100%
+    );
+  }
 }
 
 .hero h1 {
@@ -27,8 +50,51 @@
   font-size: var(--h1);
 }
 
+/* Briciole su una riga: le voci troppo lunghe si accorciano con i tre puntini (il nome intero resta nel title). */
 .briciole {
+  display: flex;
+  align-items: baseline;
+  gap: 0.4em;
+  min-width: 0;
+  max-width: 100%;
   color: var(--chiaro);
+  white-space: nowrap;
+}
+
+/* Si accorciano prima le voci intermedie, poi la pagina corrente; Home e la sezione mai (data-fissa).
+   Fattori ≥ 1: sotto 1 il browser recupera solo una parte dello spazio e la riga sfora. */
+.briciole > :is(a, span[aria-current]) {
+  overflow: hidden;
+  max-width: 28ch;
+  flex-shrink: 40;
+  text-overflow: ellipsis;
+}
+
+.briciole > span[aria-current] {
+  max-width: 40ch;
+  flex-shrink: 10;
+}
+
+.briciole > :is(a, span)[data-fissa],
+.briciole-separatore {
+  flex-shrink: 0;
+}
+
+/* Minimi in proporzione alla riga (cqi), mai fissi: la loro somma non supera lo spazio. */
+@media (max-width: 550px) {
+  .briciole {
+    container-type: inline-size;
+  }
+
+  .briciole > a:not([data-fissa]) {
+    min-width: min(6ch, 12cqi);
+    max-width: 10ch;
+  }
+
+  .briciole > span[aria-current] {
+    min-width: min(8ch, 18cqi);
+    max-width: none;
+  }
 }
 
 .briciole a {
@@ -45,6 +111,33 @@
   }
 }
 
+/* Sottotitolo: una frase intera, al massimo due righe su desktop. Vale anche per la hero della home. */
 .hero-sottotitolo {
+  max-width: 62ch;
   margin: 0;
+  color: var(--chiaro);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+/* Su mobile la voce intermedia lunga lascia il posto alla pagina corrente: resta un «…» cliccabile. */
+@media (max-width: 550px) {
+  .briciole > a[data-intermedia] {
+    flex-shrink: 0;
+    min-width: 0;
+    max-width: none;
+  }
+
+  .briciole > a[data-intermedia] .briciole-nome {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .briciole > a[data-intermedia]::after {
+    content: '…' / '';
+  }
 }

@@ -1,0 +1,58 @@
+---
+import { srcset, url, urlQuadrata, type Immagine } from '../lib/immagini';
+import { srcsetRitaglio, variantiRitaglio, type UsoRitaglio } from '../lib/ritagli-immagini';
+
+interface Props {
+  immagine: Immagine;
+  uso: UsoRitaglio;
+  alt: string;
+  sizes: string;
+  class?: string;
+  loading?: 'lazy' | 'eager';
+  fetchpriority?: 'high' | 'low' | 'auto';
+  quadrata?: boolean;
+  /* Media query in cui usare la foto intera invece del ritaglio (es. card basse su mobile). */
+  intera?: string;
+}
+
+const { immagine, uso, alt, sizes, class: classe, loading, fetchpriority, quadrata = false, intera } = Astro.props;
+const varianti = variantiRitaglio(immagine, uso, Astro.url.pathname);
+const desktop = varianti.find((variante) => variante.dispositivo === 'desktop');
+const fallback = desktop?.immagini.find((foto) => foto.larghezza >= 960) ?? desktop?.immagini.at(-1);
+---
+
+<picture class:list={{ ritratto: uso === 'ritratto' }}>
+  {intera && <source type="image/webp" media={intera} srcset={srcset(immagine)} sizes={sizes} />}
+  {varianti.map((variante) => (
+    <source type="image/webp" media={variante.media} srcset={srcsetRitaglio(variante)} sizes={sizes} />
+  ))}
+  <img
+    data-immagine={immagine.src}
+    data-uso={uso}
+    class={classe}
+    style={uso === 'hero' && immagine.src === '/media/pagine/azienda-hero' ? 'object-position: center top' : undefined}
+    src={fallback?.src ?? (quadrata ? urlQuadrata(immagine) : url(immagine))}
+    srcset={desktop ? srcsetRitaglio(desktop) : quadrata ? undefined : srcset(immagine)}
+    sizes={sizes}
+    alt={alt}
+    width={quadrata ? 600 : immagine.larghezza}
+    height={quadrata ? 600 : immagine.altezza}
+    loading={loading}
+    fetchpriority={fetchpriority}
+    decoding={fetchpriority === 'high' ? 'auto' : 'async'}
+  />
+</picture>
+
+<style>
+  picture {
+    display: contents;
+  }
+
+  picture.ritratto {
+    display: block;
+  }
+
+  source {
+    display: none;
+  }
+</style>

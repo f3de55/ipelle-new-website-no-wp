@@ -1,0 +1,7 @@
+{
+  "mode": "image_gen built-in",
+  "source": "migrazione/revisione-v7/guida-contatti-finale.png",
+  "prompt": "Fill ONLY the thin flat-grey unfinished perimeter of this 2172x724 guide with a seamless natural continuation of the existing photograph's desk, graphite textured wall and wooden slats. LOCK everything inside the existing photograph: no enlargement, reframing, movement or replacement of laptop, smartphone, plant or existing wall. Grey is only a placeholder area to replace, not a desired band. It must become ONE continuous photographic office scene edge-to-edge without inset edges, layers, duplicate scene, black void, gradient padding or seam. Keep exact 3:1 canvas composition and current small laptop+phone scale/position. No new props or people, do not change the screen. Only extend surfaces at the thin perimeter.",
+  "selected": "C:/Users/feder/.codex/generated_images/01a26bff-ed00-76d1-b968-fe9537323029/exec-9d4d1d9c-459b-4d7a-9289-4fd71498d49b.png",
+  "destination": "public/media/elaborate/contatti-master-v7.png"
+}

@@ -1,4 +1,6 @@
 ---
+/* Foto del prodotto: un clic la apre a tutto schermo. Lì un clic la ingrandisce dove si è cliccato,
+   si sposta trascinando, e si chiude con la X, con Esc, cliccando fuori dalla foto o trascinandola in giù. */
 import { LARGHEZZE, srcset, url, type Immagine } from '../lib/immagini';
 import Icona from './Icona.astro';
 
@@ -13,24 +15,26 @@ const grande = url(immagine, LARGHEZZE.at(-1));
 ---
 
 <div class="galleria" data-galleria>
-  <button class="galleria-lente" type="button" aria-label={etichette.apri} aria-haspopup="dialog" data-apri></button>
-  <a class="galleria-immagine" href={grande} data-zoom={grande}>
+  <a class="galleria-immagine" href={grande} aria-label={etichette.apri} aria-haspopup="dialog" data-apri>
     <img
       src={url(immagine, 960)}
       srcset={srcset(immagine)}
-      sizes="(max-width: 550px) 100vw, 50vw"
+      sizes="(max-width: 550px) calc(100vw - 40px), (max-width: 1024px) 480px, 470px"
       alt={alt}
       width={immagine.larghezza}
       height={immagine.altezza}
       fetchpriority="high"
     />
+    <span class="galleria-lente" aria-hidden="true">
+      <Icona nome="lente" />
+    </span>
   </a>
   <dialog class="galleria-dialogo" aria-label={alt}>
     <button class="galleria-chiudi" type="button" aria-label={etichette.chiudi} data-chiudi>
       <Icona nome="chiudi" />
     </button>
     <figure>
-      <img src={grande} alt={alt} loading="lazy" />
+      <img src={grande} alt={alt} loading="lazy" draggable="false" data-foto />
       {immagine.didascalia && <figcaption>{immagine.didascalia}</figcaption>}
     </figure>
   </dialog>

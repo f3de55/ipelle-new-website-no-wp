@@ -1,0 +1,4 @@
+Foto ricomposte a partire dagli asset originali I.Pelle con image_gen (strumento integrato).
+Le pagine e i CSS sono ripristinati alla versione precedente.
+Sorgenti: azienda-master-v3.png e contatti-master-v3.png.
+Export: scripts/ricomponi-foto-azienda.mjs

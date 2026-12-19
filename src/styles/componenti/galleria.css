@@ -1,88 +1,72 @@
-.galleria {
-  position: relative;
-  margin-bottom: 2em;
-}
-
+/* Foto del prodotto nella pagina: tutta cliccabile, con la lente in un angolo. */
 .galleria-immagine {
   position: relative;
   display: block;
   overflow: hidden;
   border-radius: var(--raggio-card);
+  cursor: zoom-in;
 }
 
 .galleria-immagine > img {
   display: block;
   width: 100%;
+  height: auto;
+  transition: transform 0.5s ease;
 }
 
-.galleria-zoom {
-  position: absolute;
-  top: 0;
-  left: 0;
-  max-width: none;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.12s;
+.galleria-immagine:hover > img {
+  transform: scale(1.03);
 }
 
-.zoom-attivo .galleria-zoom {
-  opacity: 1;
+.galleria-immagine:focus-visible {
+  outline: 2px solid var(--viola);
+  outline-offset: 3px;
 }
 
 .galleria-lente {
   position: absolute;
-  top: 0.5em;
-  right: 0.5em;
-  z-index: 99;
-  width: 36px;
-  height: 36px;
-  padding: 0;
-  border: 0;
-  border-radius: 100%;
-  background: var(--bianco);
-  font-size: 2em;
-  cursor: pointer;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--giallo);
+  color: var(--nero);
+  transition: background-color var(--durata);
 }
 
-.galleria-lente::before {
-  content: '';
-  position: absolute;
-  top: 9px;
-  left: 9px;
-  width: 10px;
-  height: 10px;
-  border: 2px solid #000;
-  border-radius: 100%;
-  box-sizing: content-box;
+.galleria-immagine:hover .galleria-lente {
+  background: var(--giallo-scuro);
 }
 
-.galleria-lente::after {
-  content: '';
-  position: absolute;
-  top: 19px;
-  left: 22px;
-  width: 2px;
-  height: 8px;
-  border-radius: 6px;
-  background: #000;
-  transform: rotate(-45deg);
-  box-sizing: content-box;
+.galleria-lente svg {
+  width: 16px;
+  height: 16px;
+  fill: currentColor;
 }
 
+/* A tutto schermo */
 .galleria-dialogo {
   width: 100%;
   max-width: none;
   height: 100%;
   max-height: none;
   margin: 0;
-  padding: 44px 0;
+  padding: 0;
+  overflow: hidden;
   border: 0;
-  background: #000;
+  background: transparent;
   color: var(--bianco);
 }
 
 .galleria-dialogo::backdrop {
-  background: #000;
+  background: rgb(13 14 14 / 0.94);
+}
+
+html:has(.galleria-dialogo[open]) {
+  overflow: hidden;
 }
 
 .galleria-dialogo figure {
@@ -90,38 +74,69 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 12px;
   height: 100%;
+  margin: 0;
+  padding: 64px 20px 32px;
 }
 
 .galleria-dialogo img {
+  max-width: min(100%, 1200px);
   max-height: calc(100% - 40px);
   object-fit: contain;
+  border-radius: 8px;
+  cursor: zoom-in;
+  touch-action: none;
+  user-select: none;
+  transition: transform 0.25s ease;
+}
+
+.galleria-dialogo img.ingrandita {
+  border-radius: 0;
+  cursor: grab;
+}
+
+.galleria-dialogo img.ingrandita:active {
+  cursor: grabbing;
 }
 
 .galleria-dialogo figcaption {
-  padding: 10px;
   color: #ccc;
-  font-size: 13px;
+  font-size: 14px;
   text-align: center;
 }
 
 .galleria-chiudi {
   position: absolute;
-  top: 0;
-  right: 0;
-  width: 44px;
-  height: 44px;
-  padding: 12px;
+  top: 16px;
+  right: 16px;
+  z-index: 1;
+  display: grid;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  place-items: center;
   border: 0;
-  background: transparent;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.12);
   cursor: pointer;
+  transition: background-color var(--durata);
 }
 
 .galleria-chiudi:hover,
 .galleria-chiudi:focus-visible {
-  background: rgb(255 255 255 / 0.1);
+  background: rgb(255 255 255 / 0.24);
 }
 
 .galleria-chiudi svg {
+  width: 18px;
+  height: 18px;
   fill: var(--bianco);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .galleria-immagine > img,
+  .galleria-dialogo img {
+    transition: none;
+  }
 }

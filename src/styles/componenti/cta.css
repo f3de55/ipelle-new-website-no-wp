@@ -1,22 +1,74 @@
-.cta {
-  padding-block: 30px 60px;
+/* Due colonne uguali: la domanda a sinistra, testo e pulsante a destra, centrati in altezza sul titolo. */
+.cta-corpo {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 32px 80px;
 }
 
 .cta h2 {
   color: var(--giallo);
-  font-size: var(--h3);
+  font-size: var(--h2);
+  line-height: 1.1;
+  text-wrap: balance;
 }
 
-.cta p {
+.cta-azione {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 28px;
+}
+
+.cta .testo {
+  color: var(--chiaro);
+}
+
+.cta .testo > :last-child {
   margin-bottom: 0;
 }
 
-.cta .testo p {
-  margin-bottom: 0.9rem;
+/* Pulsante giallo e nero, più grande degli altri: è l'azione principale della pagina. */
+.cta-bottone {
+  gap: 10px;
+  padding: 20px 36px;
+  background: var(--giallo);
+  color: var(--nero);
+  font-size: 18px;
+}
+
+.cta-bottone:hover,
+.cta-bottone:focus-visible {
+  background: var(--giallo-scuro);
+}
+
+.cta-bottone svg {
+  transition: transform var(--durata);
+}
+
+.cta-bottone:hover svg {
+  transform: translateX(4px);
 }
 
 @media (max-width: 1024px) {
-  .cta {
-    padding-block: 40px;
+  .cta-corpo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cta h2 {
+    max-width: 18ch;
+  }
+}
+
+@media (max-width: 550px) {
+  .cta-azione {
+    align-items: stretch;
+    gap: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cta-bottone svg {
+    transition: none;
   }
 }

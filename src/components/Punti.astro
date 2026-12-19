@@ -1,0 +1,28 @@
+---
+import Icona from './Icona.astro';
+import type { NomeIcona } from '../lib/icone';
+
+/* Fascia scura con tre punti (icona, titolo, testo) e separatori: la stessa in home e in Azienda. */
+interface Props {
+  voci: { titolo: string; testo: string }[];
+}
+
+const { voci } = Astro.props;
+const icone: NomeIcona[] = ['business-time', 'comment-dollar', 'network-wired'];
+---
+
+<section class="sezione sezione--scura punti">
+  <ul class="contenitore">
+    {voci.map((v, i) => (
+      <li>
+        <Icona nome={icone[i % icone.length]} />
+        <h2>{v.titolo}</h2>
+        <p>{v.testo}</p>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<script>
+  import '../scripts/punti';
+</script>

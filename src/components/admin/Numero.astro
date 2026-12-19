@@ -1,0 +1,13 @@
+---
+/* Posto della voce nell'ordine del sito. */
+interface Props {
+  numero: number;
+}
+
+const { numero } = Astro.props;
+---
+
+<span class="numero">
+  <span class="sr-only">Posizione</span>
+  <b data-numero>{String(numero).padStart(2, '0')}</b>
+</span>

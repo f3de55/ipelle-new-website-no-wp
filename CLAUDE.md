@@ -2,6 +2,13 @@
 
 Sito di I.Pelle² (https://www.ipelle.eu) in Astro, identico al vecchio sito WordPress + Elementor Pro + WPML + WooCommerce, senza WordPress, senza Elementor e senza plugin a pagamento. Contenuti gestiti da una dashboard propria (`/admin/`).
 
+## Anteprima Cloudflare
+
+Istruzione permanente dell'utente: dopo ogni modifica a I.Pelle, aggiornare anche
+l'anteprima pubblica Cloudflare. Eseguire `scripts/aggiorna-anteprima.ps1`, che fa
+controlli, build, riavvio del server, riuso del tunnel e verifica pubblica.
+Fornire sempre il link funzionante. Dettagli e autorizzazione in `AGENTS.md`.
+
 ## Comandi
 
 ```bash
@@ -20,7 +27,7 @@ Prima di cambiare il layout, confrontare con il riferimento (vedi Migrazione): n
 
 ## Architettura
 
-Astro 7, `output: 'server'` con adapter Node, `trailingSlash: 'always'`. Dipendenze runtime: `astro`, `@astrojs/node`, `sharp`, `nodemailer`.
+Astro 7, `output: 'server'` con adapter Node, `trailingSlash: 'always'`. Dipendenze runtime: `astro`, `@astrojs/node`, `sharp`.
 
 ### Rotte
 
@@ -35,46 +42,74 @@ Astro 7, `output: 'server'` con adapter Node, `trailingSlash: 'always'`. Dipende
 - `src/i18n/lingue.ts`: `it` predefinita senza prefisso, `en` sotto `/en/`.
 - `src/i18n/rotte.ts`: `pagine` (chiave → percorso per lingua, slug identici a WPML) e `prefissi` per servizi, prodotti, categorie, eventi Next/Archivio.
 - `src/i18n/comuni.ts` (menu, recapiti, testi di header/footer), `src/i18n/pagine/<pagina>.ts` (testi statici per lingua), `src/i18n/seo.ts` (title, description, Open Graph presi da Rank Math).
-- Una voce senza traduzione `en` non compare nel sito inglese e il selettore lingua non la propone.
+- Una voce senza traduzione `en` non compare nel sito inglese e il selettore lingua non la propone; una pagina in una sola lingua non mostra il selettore (né la bandiera).
 
 ### Contenuti
 
 - `src/lib/modello.ts`: tipi di Servizio, Categoria, Prodotto, Evento (campi comuni + testi `it`/`en`).
 - `src/lib/contenuti.ts`: `leggi(nome)` legge `DATA_DIR/<nome>.json` (cache per mtime); finché il file non esiste usa i dati migrati in `src/data/iniziali/`. `modifica` scrive in modo atomico e in serie (`src/lib/storage.ts`).
-- `src/lib/eventi.ts`: categoria calcolata (Next finché `fine` non è passata, ora di Roma; con la sola `inizio` resta in Next; **senza nessuna data** non è né Next né Archivio: compare solo nell'elenco completo, per primo, con URL `/eventi/<slug>/`), URL, estratto di 13 parole, ordinamento per data di fine.
+- `src/lib/eventi.ts`: categoria calcolata (Next finché `fine` non è passata, ora di Roma; con la sola `inizio` resta in Next; **senza nessuna data** non è né Next né Archivio: compare in tutti gli elenchi (completo, Next, Archivio), per primo, con URL `/eventi/<slug>/`), URL, estratto di 13 parole, ordinamento per data di fine (di inizio, se manca la fine).
 - Immagini (`src/lib/immagini.ts`, `elaborazione-immagini.ts`): WebP con sharp nelle larghezze 480/960/1440/1920/2560 (`<src>-<w>.webp`) più un quadrato 600×600 (`<src>-q.webp`). Quelle del sito stanno in `public/media/`, quelle caricate in `DATA_DIR/media`.
 - `src/data/immagini-pagine.ts`: immagini fisse delle pagine statiche.
 
 ### Front-end
 
 - `src/layouts/Base.astro`: head (SEO, `hreflang`, `canonical`, OG, Google tag `GT-MBH9XQ72`, banner iubenda), `Testata`, `Piede`.
-- `src/components/`: componenti del sito (Hero, Sagoma, Briciole, card, Carosello, Galleria, ModuloContatti, ElencoEventi…).
+- `src/components/`: componenti del sito (Hero, Sagoma, Briciole, card, Carosello, Galleria, ElencoEventi…).
 - `src/styles/globale.css` importa base (font, variabili, reset, layout, tipografia) e componenti; ogni vista importa il suo `styles/pagine/<pagina>.css`.
-- `src/scripts/` (TypeScript puro, niente librerie): menu e sottomenu lingua, carosello, galleria con `<dialog>` e zoom, modulo contatti, elenco eventi (filtro, «Carica altro», altezze allineate per riga).
+- Spaziatura delle sezioni: unica regola in `base/layout.css` (`--sezione-media`: 96/72/56px). Una diagonale (`Sagoma`) aggiunge solo la sua altezza dal suo lato (`:has`), così lo spazio visibile è uguale con o senza diagonale. Le pagine non mettono `padding-block` alle sezioni; gli hero hanno le loro misure.
+- Sezione scura subito sotto una diagonale nera (CTA, Punti, Chi siamo in home): toglie il 35% dell'altezza della diagonale dal suo spazio sopra, perché la parte piena della diagonale fa già da nero (`base/layout.css`). Misurato a pixel: sopra e sotto uguali.
+- Sezioni testo + immagine (Chi siamo in home, Network in Azienda, scheda prodotto): `.contenitore--diviso` in `base/layout.css` (griglia a due colonne con spazio ampio, impilata sotto i 1024px).
+- `src/scripts/` (TypeScript puro, niente librerie): menu e sottomenu lingua, carosello, galleria a tutto schermo con `<dialog>` (clic sulla foto ingrandisce dove si clicca, trascinando si sposta; si chiude con X, Esc, clic fuori o trascinandola in giù), elenco eventi (filtro con messaggio se vuoto; «Mostra altri eventi» non è un pulsante come quelli delle card ma conteggio, barra e link con freccia; le card sono allineate per riga dal CSS con `subgrid`). Card di servizi ed eventi cliccabili per intero (il link del titolo si estende con `::after`).
 - Icone SVG inline da `src/lib/icone.ts` tramite `Icona.astro`.
+- Accessibilità dei colori (WCAG AA, verificata con axe su tutte le pagine): niente testo giallo su fondo chiaro (titoli e briciole neri, link nei testi neri sottolineati in giallo); il giallo `--giallo` va su fondo scuro (11,4:1 sul nero). Velo degli hero non sotto 0.75 dietro al testo, così resta leggibile con qualunque foto caricata.
+- Citazione in home (`citazione` in `i18n/pagine/home.ts`, stile in `pagine/home.css`): tra prodotti e domande frequenti, senza diagonale sopra le domande: sobria, frase intera centrata su fondo `--nero` con le diagonali del sito, verbi in giallo, corpo `--h6`. L'utente ha bocciato i testi enormi e la foto di sfondo. `Citazione.astro` è solo quella firmata di Azienda.
+- Card di prodotti e categorie (`CardProdotto.astro`, `componenti/card.css`): tre per riga (due sotto i 1024px, una sotto i 550px), bianche, foto 4:3 (2:1 sotto i 550px, con la foto intera al posto del ritaglio quadrato: prop `intera` di `ImmagineRitagliata`), nome (26px, 23px sotto i 1024px) e freccia sulla stessa riga, la freccia in una colonna fissa (niente righe sopra il nome: l’utente non le vuole); tutta la card è il link. Hanno sostituito lo stile WooCommerce su richiesta dell'utente.
+- Banner di Servizi (`ritagli-immagini.json`, file `servizi-banner-v8-*`): rigenerato con `migrazione/esporta-banner-servizi-v8.mjs`, il bordo destro della foto si prolunga invece di sfumare su uno sfondo più chiaro (prima c'era una giuntura netta).
+- Velo degli hero delle pagine interne: nero da sinistra, pieno dietro al testo (`--velo`) e sfumato fino a trasparente a destra; sotto i 768px uniforme. La home ha il suo.
+- Pulsanti tondi a freccia (card prodotto, lente della foto, «Mostra altri eventi») gialli con icona nera, hover `--giallo-scuro`: l'utente non li vuole neri.
+- CTA (`Cta.astro`): direttamente sulla fascia nera, niente pannello né telefono (l'utente li trovava «da AI»): due colonne uguali, la domanda (`--h2`) a sinistra, a destra testo e pulsante giallo subito sotto, centrati in altezza sul titolo; impilata sotto i 1024px.
+- Briciole su una riga, mai oltre lo schermo: Home e la sezione restano intere (`data-fissa`), il resto si accorcia con i tre puntini (prima le voci intermedie, poi la pagina corrente; fattori di `flex-shrink` ≥ 1, minimi in `cqi`). Su mobile la categoria di un prodotto (voce intermedia lunga, `data-intermedia`) diventa «…».
+- Footer: tre blocchi fratelli (marchio, Link utili, Informativa) equidistanti con `space-between`; sotto i 900px marchio sopra e i due elenchi sotto, con 56px in orizzontale e in verticale; sotto i 550px in colonna (48px). Marchio compatto: logo 220px, ragione sociale, indirizzo su una riga con link a Maps, REA e codice fiscale piccoli. Spazio sopra e sotto più raccolto delle sezioni (`--spazio-piede`: 64/56/48px); 16px tra indirizzo e dati societari.
+- Contatti, card «Dove siamo»: tutta la card è un unico link a Google Maps (come le card dei recapiti); il segnaposto di `MappaSede.astro` è decorativo.
+- Carosello (`Carosello.astro`): scorre (trascinamento, frecce, tastiera, autoplay) solo se qualche voce resta fuori vista; altrimenti niente frecce né trascinamento.
 - Font self-hosted in `public/fonts`: Lato e Tilt Warp.
+
+### SEO e GEO
+
+- Meta delle pagine statiche in `src/i18n/seo.ts`: titoli «… | I.Pelle²» entro 60 caratteri, descrizioni di frasi intere entro 160.
+- Voci della dashboard (`src/lib/seo.ts`, `seoVoce`): il marchio si aggiunge da solo al titolo SEO; senza descrizione SEO si usano le prime frasi del testo (`riassunto`).
+- Dati strutturati JSON-LD in `src/lib/dati-strutturati.ts`, montati da `Base.astro` in un unico `@graph`: azienda (`ProfessionalService`), sito, pagina (prop `tipo`), `BreadcrumbList` (prop `briciole`, le stesse dell'Hero) e nodi propri via prop `schema` (FAQ in home, `Service`, `Product`, `Event`; i prodotti senza prezzo né disponibilità, perché non si vendono online). Non nelle pagine `noindex`.
+- Chi è l'azienda, in poche frasi fattuali: `azienda` in `src/i18n/comuni.ts`, usata da JSON-LD e da `src/pages/llms.txt.ts` (`/llms.txt` per gli assistenti AI).
 
 ### Contatti
 
-`ModuloContatti` invia con l'Astro Action `contatti.invia` (`src/actions/index.ts`) via SMTP (`src/lib/posta.ts`). Antispam: honeypot, tempo minimo di compilazione, 5 invii l'ora per IP. Invio disabilitato finché non si accetta la privacy.
+Nessun modulo di contatto: la pagina Contatti mostra i recapiti (card cliccabili `tel:`/`mailto:`) e la sede con link a Google Maps. Recapiti e dati societari in `contatti` di `src/i18n/comuni.ts` (usati anche dalla testata).
 
 ### Dashboard (`/admin/`)
 
 - Accesso con `DASHBOARD_PASSWORD` (`src/lib/admin/accesso.ts`), sessione Astro su file in `<DATA_DIR>/sessioni` (il percorso è fissato alla build: con `DATA_DIR` non impostato è `./data/sessioni`, relativo alla cartella di avvio), blocco dopo 10 tentativi in 15 minuti.
-- `src/lib/admin/schema.ts`: unica descrizione delle collezioni (servizi, categorie, prodotti, eventi): campi comuni (immagini, date, categoria) e campi tradotti (riga, area, testo ricco, slug, SEO). Elenco, modulo e salvataggio sono generati da qui: per un nuovo campo basta aggiungerlo al modello e allo schema.
-- `src/lib/admin/salva.ts`: validazione, slug unici, elaborazione immagini, ordine, eliminazione (una categoria con prodotti non si elimina), pulizia dei file non più usati. `html.ts` ripulisce l'HTML dell'editor.
-- Menu: Servizi, Prodotti, Eventi (`sezioni` nello schema). Categorie e prodotti stanno in un'unica pagina `admin/prodotti/` (ogni categoria con i suoi prodotti, ordine dentro la categoria, «Aggiungi un prodotto» precompila la categoria; una categoria con prodotti non si elimina); `admin/categorie/` rimanda lì.
-- Altre pagine: `admin/accedi`, `admin/[collezione]/` (elenco con ordine, bozze, lingue presenti), `admin/[collezione]/[id]/` (`nuovo` per creare, ci si torna all'elenco della sezione). Riga condivisa in `components/admin/RigaElenco.astro`. Script in `src/scripts/admin/`, stile in `src/styles/admin.css`.
+- Aspetto: gli stessi colori, caratteri e diagonali del sito. Elenchi a card con foto; la pagina di modifica **è** la pagina del sito (parte alta sulla foto, testo, card, anteprima di Google) e si scrive direttamente lì. Si segnala solo ciò che manca («Manca l'inglese», «Nascosto»).
+- `src/lib/admin/schema.ts`: unica descrizione delle collezioni: campi comuni (foto, date, categoria) e campi tradotti, ognuno con il suo `posto` (`hero`, `card`, `google`, altrimenti corpo). Per un nuovo campo basta aggiungerlo al modello e allo schema. Il solo testo obbligatorio è `principale` in italiano; `nome` vuoto prende il titolo.
+- `src/lib/admin/salva.ts`: validazione, foto, conflitti (campo nascosto `impronta`), id e slug unici dentro `modifica` (scritture in serie). Slug cambiato: il vecchio va in `precedenti` e il router risponde 301. Italiano cambiato e inglese no: `daRivedere`. `html.ts` ripulisce l'HTML dell'editor.
+- `src/lib/admin/azioni.ts`: ordina, sposta, mostra/nascondi, duplica (copia nascosta, SEO vuota), elimina, ripristina. `modifica` non deve mai cambiare le voci sul posto.
+- Eliminare non chiede conferma: la voce va in `DATA_DIR/cestino.json` (ultime 50, `cestino.ts`), l'avviso propone «Annulla» e c'è `admin/cestino/`. I file delle foto si cancellano solo se nessuna voce e nessuna eliminata li usa (`file-immagini.ts`).
+- Foto di sfondo facoltativa (`src/lib/sfondo.ts`): senza, la pagina usa la foto della card, poi una generica. Obbligatorie solo la foto della card (eventi, categorie) e quella del prodotto.
+- Ordine (`scripts/admin/trascina.ts`): ogni voce ha il suo numero (01, 02…) e le frecce; si trascina tutta la card (mouse subito, dito tenendo premuto), senza maniglia; i prodotti passano anche da una categoria all'altra. Ogni spostamento manda le due voci vicine (`ordina`); se fallisce si torna all'ordine salvato.
+- Eventi: in ordine di data finché non se ne sposta uno; allora tutti prendono `aMano` e vale l'ordine salvato, anche sul sito (`inOrdine` in `lib/eventi.ts`). Un evento nuovo entra dove lo metterebbe la data; «Rimetti in ordine di data» toglie il segno.
+- Elenchi senza menu a tendina: frecce e azioni (vedi, nascondi, duplica, elimina) sono in vista sotto la foto; i pulsanti «Nuovo» stanno sotto il titolo, a sinistra.
+- Elenchi (`src/lib/admin/sfoglia.ts`): ricerca (`?q=`), filtro eventi (`?stato=`) e pagine da 48 voci fatti sul server; `?voce=<collezione>-<id>` apre la pagina che contiene la voce. Durante una ricerca non si cambia l'ordine. Provati con 100.000 eventi.
+- Le azioni sono moduli veri: funzionano anche senza JavaScript (tranne trascinamento ed editor). Con JavaScript `scripts/admin/elenco.ts` sostituisce solo le parti cambiate.
+- Categorie e prodotti stanno in `admin/prodotti/` (`admin/categorie/` rimanda lì); una categoria con prodotti non si elimina.
+- Stile in `src/styles/admin/` (`base`, `elenchi`, `modifica`, `schermi`), script in `src/scripts/admin/`, componenti in `src/components/admin/`.
+- Per provare la dashboard usare sempre un server separato con una copia dei dati (`DATA_DIR` temporanea), mai `data/`.
 
 ## Variabili d'ambiente (`.env`, senza virgolette)
 
-| Variabile | Significato |
-| --- | --- |
-| `DATA_DIR` | cartella dati runtime (default `./data`): JSON dei contenuti, immagini caricate, sessioni |
-| `DASHBOARD_PASSWORD` | password della dashboard (senza, l'accesso è impossibile) |
-| `SMTP_HOST`, `SMTP_PORT`, `SMTP_SICURO`, `SMTP_USER`, `SMTP_PASSWORD` | server di posta del modulo contatti |
-| `MAIL_MITTENTE` | mittente (default `SMTP_USER`) |
-| `MAIL_DESTINATARIO` | destinatario (default `contactme@ipelle.eu`) |
+| Variabile            | Significato                                                                               |
+| -------------------- | ----------------------------------------------------------------------------------------- |
+| `DATA_DIR`           | cartella dati runtime (default `./data`): JSON dei contenuti, immagini caricate, sessioni |
+| `DASHBOARD_PASSWORD` | password della dashboard (senza, l'accesso è impossibile)                                 |
 
 `DATA_DIR` va su un volume persistente (Dockerfile: `/app/data`).
 

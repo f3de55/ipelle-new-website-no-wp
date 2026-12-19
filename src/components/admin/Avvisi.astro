@@ -1,0 +1,52 @@
+---
+/* Avvisi in basso: l'esito dell'ultima azione. Gli stessi modelli servono agli avvisi creati nel browser. */
+import { actions } from 'astro:actions';
+import Icona from '../Icona.astro';
+import type { Avviso } from '../../lib/admin/esito';
+
+interface Props {
+  avviso?: Avviso;
+}
+
+const { avviso } = Astro.props;
+---
+
+<div class="avvisi" data-avvisi>
+  <div role="status" data-avvisi-esito>
+    {avviso && !avviso.errore && (
+      <div class="avviso">
+        <Icona nome="spunta" />
+        <p>{avviso.testo}</p>
+        {avviso.annulla && (
+          <form method="POST" action={actions.admin.ripristina} data-azione>
+            <input type="hidden" name="codice" value={avviso.annulla} />
+            <button type="submit">Annulla</button>
+          </form>
+        )}
+      </div>
+    )}
+  </div>
+  <div role="alert" data-avvisi-errore>
+    {avviso?.errore && (
+      <div class="avviso avviso--errore">
+        <Icona nome="avviso" />
+        <p>{avviso.testo}</p>
+      </div>
+    )}
+  </div>
+  <template data-modello-esito>
+    <div class="avviso">
+      <Icona nome="spunta" />
+      <p></p>
+    </div>
+  </template>
+  <template data-modello-errore>
+    <div class="avviso avviso--errore">
+      <Icona nome="avviso" />
+      <p></p>
+      <button type="button" data-chiudi>
+        Chiudi
+      </button>
+    </div>
+  </template>
+</div>
