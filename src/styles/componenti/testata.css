@@ -289,7 +289,7 @@
     gap: 8px;
     min-height: 44px;
     margin: 0;
-    padding: 8px 18px;
+    padding: 8px 16px;
     border: 2px solid var(--giallo);
     border-radius: var(--raggio-bottone);
     font-size: 16px;
@@ -322,6 +322,14 @@
     padding: 0;
     border: 2px solid var(--giallo);
     border-radius: 50%;
+  }
+
+  /* Lingue e recapiti sono due cose diverse: una riga sottile li separa. Quando i recapiti vanno a capo (telefoni stretti) la riga non serve. */
+  @media (min-width: 388px) {
+    .menu-recapiti ul {
+      padding-left: 10px;
+      border-left: 1px solid rgb(248 248 248 / 0.3);
+    }
   }
 
   .menu-recapiti svg {
