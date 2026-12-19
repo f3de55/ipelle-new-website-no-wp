@@ -2,7 +2,7 @@ import { traduzioni } from '../lingue';
 
 export default traduzioni({
   it: {
-    heroTitolo: 'Il tuo partner affidabile per servizi tecnici, marketing e commerciali',
+    heroTitolo: 'Ingegneria, marketing e vendite per l’industria',
     heroSottotitolo: '30 anni di esperienza industriale per far crescere la tua azienda.',
     heroBottone: 'Scopri i nostri servizi',
     punti: [
@@ -72,7 +72,7 @@ export default traduzioni({
     ],
   },
   en: {
-    heroTitolo: 'Your reliable partner for technical, marketing and sales services',
+    heroTitolo: 'Engineering, marketing and sales for industry',
     heroSottotitolo: '30 years of industrial experience to grow your business.',
     heroBottone: 'DISCOVER OUR SERVICES',
     punti: [

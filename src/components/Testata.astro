@@ -38,10 +38,19 @@ const rapidi = [
       <img src="/media/logo-ipelle.svg" alt="I.Pelle²" width="350" height="100" />
     </a>
     <nav class="menu" aria-label={t.navigazione} data-menu>
-      <button class="menu-pulsante" type="button" aria-label={t.apriMenu} aria-expanded="false" aria-controls="menu-voci">
+      <button
+        class="menu-pulsante"
+        type="button"
+        aria-label={t.apriMenu}
+        aria-expanded="false"
+        aria-controls="menu-voci"
+        data-apri={t.apriMenu}
+        data-chiudi={t.chiudiMenu}
+      >
         <Icona nome="menu" class="menu-apri" />
         <Icona nome="chiudi" class="menu-chiudi" />
       </button>
+      <!-- Sul desktop una riga di voci; sotto i 1024px un pannello a tutto schermo (testata.css). -->
       <ul class="menu-voci" id="menu-voci">
         {menu.map(({ pagina, etichetta }) => {
           const href = pagine[pagina][lingua];
@@ -49,24 +58,25 @@ const rapidi = [
             <li>
               <a href={href} aria-current={href === qui ? 'page' : undefined}>
                 {etichetta[lingua]}
+                <Icona nome="angle-right" class="menu-voce-freccia" />
               </a>
             </li>
           );
         })}
         {/* Pagina in una sola lingua: niente selettore (né bandiera). */}
         {altre.length > 0 && (
-          <li class="menu-lingua" data-sottomenu>
-            <a href={percorsi[lingua] ?? qui}>
+          <li class="menu-lingua">
+            <a href={percorsi[lingua] ?? qui} aria-current="true">
               <img src={datiLingua[lingua].bandiera} alt="" width="18" height="12" />
               <span lang={lingua}>{datiLingua[lingua].codice}</span>
-              <span class="menu-freccia" data-apri-sottomenu>
+              <span class="menu-freccia">
                 <Icona nome="caret-down" />
               </span>
             </a>
             <ul class="menu-sottomenu">
               {altre.map((l) => (
                 <li>
-                  <a href={percorsi[l]} hreflang={l} title={t.passaA(datiLingua[l].nome)} aria-label={t.passaA(datiLingua[l].nome)}>
+                  <a href={percorsi[l]} hreflang={l} title={t.passaA(datiLingua[l].nome)}>
                     <img src={datiLingua[l].bandiera} alt="" width="18" height="12" />
                     <span lang={l}>{datiLingua[l].codice}</span>
                   </a>
@@ -75,6 +85,19 @@ const rapidi = [
             </ul>
           </li>
         )}
+        {/* Solo nel pannello mobile: sotto i 1024px la barra dei recapiti sparisce e i recapiti stanno qui. */}
+        <li class="menu-recapiti">
+          <ul>
+            {rapidi.map(({ href, icona, testo }) => (
+              <li>
+                <a href={href}>
+                  <Icona nome={icona} />
+                  <span>{testo}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </li>
       </ul>
     </nav>
   </div>

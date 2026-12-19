@@ -94,14 +94,14 @@
   margin-left: 0;
 }
 
-.menu-voci > li:last-child > a {
+/* Ultima voce visibile: l'ultimo elemento è sempre quello dei recapiti, solo mobile. */
+.menu-voci > li:nth-last-child(2) > a {
   margin-right: 0;
 }
 
 .menu-voci a:hover,
 .menu-voci a:focus,
-.menu-voci a[aria-current='page'],
-.menu-lingua.aperto > a {
+.menu-voci a[aria-current='page'] {
   color: var(--giallo);
 }
 
@@ -138,8 +138,7 @@
 }
 
 .menu-lingua:hover > .menu-sottomenu,
-.menu-lingua:focus-within > .menu-sottomenu,
-.menu-lingua.aperto > .menu-sottomenu {
+.menu-lingua:focus-within > .menu-sottomenu {
   display: block;
 }
 
@@ -149,13 +148,16 @@
   font-size: 15px;
 }
 
-.menu-pulsante {
+.menu-pulsante,
+.menu-voce-freccia,
+.menu-voci > .menu-recapiti {
   display: none;
 }
 
+/* Telefono e tablet: la testata è solo logo e pulsante; voci, lingue e recapiti stanno nel pannello del menu. */
 @media (max-width: 1024px) {
-  .contatti-rapidi ul {
-    column-gap: 30px;
+  .contatti-rapidi {
+    display: none;
   }
 
   .testata-barra {
@@ -166,29 +168,31 @@
     height: 50px;
   }
 
+  /* Area di tocco di 44px; l'icona resta allineata al margine. */
   .menu-pulsante {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 5.5px;
+    width: 44px;
+    height: 44px;
+    margin-right: -11px;
+    padding: 0;
     border: 0;
-    border-radius: 3px;
-    background: rgb(0 0 0 / 0.05);
+    border-radius: 50%;
+    background: transparent;
     color: var(--chiaro);
-    font-size: 22px;
-    line-height: 1.5;
     cursor: pointer;
   }
 
-  .menu-pulsante:hover,
-  .menu-pulsante:focus {
-    background: rgb(0 0 0 / 0.05);
+  .menu-pulsante:focus-visible {
+    outline: 2px solid var(--giallo);
+    outline-offset: -4px;
   }
 
   .menu-pulsante svg {
     width: 22px;
     height: 22px;
-    fill: var(--chiaro);
+    fill: currentColor;
   }
 
   .menu-chiudi,
@@ -200,79 +204,160 @@
     display: block;
   }
 
+  /* Con il menu aperto la pagina dietro non scorre (classe messa da menu.ts). */
+  html.menu-aperto {
+    overflow: hidden;
+  }
+
+  /* Pannello a tutto schermo sotto la testata (--menu-alto da menu.ts), colonna larga al massimo 600px. */
   .menu-voci {
-    position: absolute;
-    top: calc(100% + 16px);
-    left: var(--menu-sinistra, 0);
-    z-index: 9997;
-    display: block;
-    width: var(--larghezza-menu, 100vw);
-    max-height: 0;
+    position: fixed;
+    inset: var(--menu-alto, 0) 0 0;
+    z-index: 98;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    padding: 8px max(var(--margine), calc((100% - 600px) / 2)) calc(28px + env(safe-area-inset-bottom));
+    border-top: 1px solid rgb(248 248 248 / 0.1);
     overflow-y: auto;
-    background: var(--grafite);
-    transform: scaleY(0);
-    transform-origin: top;
-    /* Chiuso è anche invisibile: il Tab non entra nei link nascosti. Sparisce a fine animazione. */
+    overscroll-behavior: contain;
+    background: var(--nero);
+    /* Chiuso è anche invisibile: il Tab non entra nei link nascosti. */
     visibility: hidden;
+    opacity: 0;
+    transform: translateY(-8px);
     transition:
-      max-height 0.3s,
-      transform 0.3s,
-      visibility 0s 0.3s;
+      opacity 0.25s,
+      transform 0.25s,
+      visibility 0s 0.25s;
   }
 
   .menu[data-aperto] .menu-voci {
-    max-height: var(--altezza-menu, 100vh);
-    transform: scaleY(1);
     visibility: visible;
+    opacity: 1;
+    transform: none;
     transition-delay: 0s;
   }
 
   .menu-voci > li {
-    flex-direction: column;
-  }
-
-  .menu-voci > li > a,
-  .menu-voci > li:first-child > a,
-  .menu-voci > li:last-child > a {
-    justify-content: center;
-    margin: 0;
-    padding: 15px 20px;
-  }
-
-  .menu-sottomenu {
-    position: static;
-    background: transparent;
-  }
-
-  .menu-lingua:hover > .menu-sottomenu {
-    display: none;
-  }
-
-  .menu-lingua.aperto > .menu-sottomenu {
     display: block;
   }
 
-  .menu-sottomenu a {
+  /* Voci delle pagine: grandi, a sinistra, separate da una riga, con la freccia a destra. */
+  .menu-voci > li:not(.menu-lingua, .menu-recapiti) {
+    border-bottom: 1px solid rgb(248 248 248 / 0.12);
+  }
+
+  .menu-voci > li:not(.menu-lingua, .menu-recapiti) > a {
+    justify-content: space-between;
+    gap: 16px;
+    margin: 0;
+    padding: 16px 0;
+    font-family: var(--font-titoli);
+    font-size: var(--h4);
+    font-weight: 400;
+    line-height: 1.2;
+    text-transform: none;
+  }
+
+  .menu-voce-freccia {
+    display: block;
+    flex-shrink: 0;
+    width: 12px;
+    height: 20px;
+    fill: currentColor;
+    opacity: 0.5;
+  }
+
+  .menu-voci a:hover .menu-voce-freccia,
+  .menu-voci a[aria-current='page'] .menu-voce-freccia {
+    opacity: 1;
+  }
+
+  .menu-voci a:focus-visible {
+    outline: 2px solid var(--giallo);
+    outline-offset: 4px;
+  }
+
+  /* In fondo al pannello: lingue e recapiti. */
+  .menu-voci > li:not(.menu-lingua, .menu-recapiti) + :is(.menu-lingua, .menu-recapiti) {
+    margin-top: auto;
+    padding-top: 32px;
+  }
+
+  .menu-voci > .menu-lingua {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .menu .menu-lingua > .menu-sottomenu {
+    position: static;
+    display: flex;
+    gap: 10px;
+    background: transparent;
+  }
+
+  .menu-voci .menu-lingua a {
+    gap: 8px;
+    min-height: 44px;
+    margin: 0;
+    padding: 8px 18px;
+    border: 2px solid var(--giallo);
+    border-radius: var(--raggio-bottone);
     font-size: 16px;
+  }
+
+  .menu-voci .menu-lingua > a[aria-current] {
+    background: var(--giallo);
+    color: var(--nero);
+  }
+
+  .menu-lingua span[lang] {
+    margin-left: 0;
+  }
+
+  .menu-lingua .menu-freccia {
+    display: none;
+  }
+
+  .menu-voci > .menu-recapiti {
+    display: block;
+  }
+
+  .menu-lingua + .menu-recapiti {
+    padding-top: 24px;
+  }
+
+  .menu-recapiti ul {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .menu-voci .menu-recapiti a {
+    gap: 10px;
+    padding: 10px 0;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+    text-transform: none;
+    white-space: normal;
+  }
+
+  .menu-recapiti svg {
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+    fill: var(--giallo);
+  }
+}
+
+@media (max-width: 1024px) and (prefers-reduced-motion: reduce) {
+  .menu-voci {
+    transition: none;
   }
 }
 
 @media (max-width: 550px) {
-  .contatti-rapidi ul {
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .contatti-rapidi a {
-    font-size: 14px;
-  }
-
-  .contatti-rapidi svg {
-    width: 12px;
-    height: 12px;
-    margin-right: 3px;
-  }
-
   .testata-logo img {
     height: 45px;
   }
