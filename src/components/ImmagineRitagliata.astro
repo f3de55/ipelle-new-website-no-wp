@@ -27,8 +27,6 @@ const fallback = desktop?.immagini.find((foto) => foto.larghezza >= 960) ?? desk
     <source type="image/webp" media={variante.media} srcset={srcsetRitaglio(variante)} sizes={sizes} />
   ))}
   <img
-    data-immagine={immagine.src}
-    data-uso={uso}
     class={classe}
     style={uso === 'hero' && immagine.src === '/media/pagine/azienda-hero' ? 'object-position: center top' : undefined}
     src={fallback?.src ?? (quadrata ? urlQuadrata(immagine) : url(immagine))}

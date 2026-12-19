@@ -10,6 +10,7 @@
   --grigio: #979797;
   --rosso: #fa5050;
   --testo-citazione: #3f444b;
+  --velo: 0.75; /* nero sulla foto degli hero: mai sotto 0.75, il testo resta leggibile (WCAG AA) con qualunque foto */
 
   --font-testo: 'Lato', sans-serif;
   --font-titoli: 'Tilt Warp', sans-serif;

@@ -2,8 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import testi from '../i18n/pagine/non-trovata';
-import { comuni } from '../i18n/comuni';
-import { pagine } from '../i18n/rotte';
+import { briciola } from '../i18n/comuni';
 import type { Lingua } from '../i18n/lingue';
 import { immaginiPagine } from '../data/immagini-pagine';
 import '../styles/pagine/legale.css';
@@ -14,20 +13,15 @@ interface Props {
 
 const { lingua } = Astro.props;
 const t = testi[lingua];
-const home = pagine.home[lingua];
+const home = briciola('home', lingua);
 ---
 
 <Base lingua={lingua} seo={{ titolo: t.titoloPagina, robots: 'noindex, follow' }} percorsi={{}}>
-  <Hero
-    sfondo={immaginiPagine['legale-hero']}
-    briciole={[{ nome: comuni[lingua].home, href: home }, { nome: '404' }]}
-    titolo={t.titolo}
-    sottotitolo={t.testo}
-  />
+  <Hero sfondo={immaginiPagine['legale-hero']} briciole={[home, { nome: '404' }]} titolo={t.titolo} sottotitolo={t.testo} />
   <section class="sezione legale">
     <div class="contenitore">
       <p>
-        <a class="bottone" href={home}>
+        <a class="bottone" href={home.href}>
           {t.bottone}
         </a>
       </p>

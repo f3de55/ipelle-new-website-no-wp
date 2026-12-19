@@ -86,14 +86,14 @@ document.querySelectorAll<HTMLElement>('[data-carosello]').forEach((carosello) =
     vai(indice + (e.key === 'ArrowRight' ? 1 : -1), false);
   });
 
-  prec.addEventListener('click', () => {
-    ferma();
-    vai(indice - 1, false);
-  });
-  succ.addEventListener('click', () => {
-    ferma();
-    vai(indice + 1, false);
-  });
+  for (const [freccia, passo] of [
+    [prec, -1],
+    [succ, 1],
+  ] as const)
+    freccia.addEventListener('click', () => {
+      ferma();
+      vai(indice + passo, false);
+    });
 
   carosello.addEventListener('mouseenter', ferma);
   carosello.addEventListener('mouseleave', avvia);

@@ -5,13 +5,12 @@ import type { NomeIcona } from '../lib/icone';
 interface Props {
   icona: NomeIcona;
   testo: string;
-  centrataMobile?: boolean;
 }
 
-const { icona, testo, centrataMobile = false } = Astro.props;
+const { icona, testo } = Astro.props;
 ---
 
-<p class:list={['etichetta', { 'etichetta--centrata-mobile': centrataMobile }]}>
+<p class="etichetta">
   <Icona nome={icona} />
   <span>{testo}</span>
 </p>

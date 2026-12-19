@@ -1,7 +1,7 @@
 import manifest from '../data/ritagli-immagini.json';
 import type { Immagine } from './immagini';
 
-export type UsoRitaglio = 'home' | 'hero' | 'ritratto' | 'prodotto' | 'tecnologia' | 'sede';
+export type UsoRitaglio = 'home' | 'hero' | 'ritratto' | 'prodotto' | 'tecnologia';
 
 interface VarianteRitaglio {
   dispositivo: 'mobile' | 'tablet' | 'desktop' | 'desktopLargo' | 'desktopXL';

@@ -6,16 +6,18 @@ import { azienda, contatti } from '../i18n/comuni';
 import { datiLingua, lingue, type Lingua } from '../i18n/lingue';
 import { pagine } from '../i18n/rotte';
 import { url as urlImmagine, type Immagine } from './immagini';
-import { testoSemplice } from './seo';
+import { testoSemplice } from './testo';
 
 export type Nodo = Record<string, unknown>;
 export type TipoPagina = 'WebPage' | 'AboutPage' | 'ContactPage' | 'CollectionPage' | 'ItemPage' | 'FAQPage';
 
-export const idAzienda = (sito: URL) => new URL('/#azienda', sito).href;
+const idAzienda = (sito: URL) => new URL('/#azienda', sito).href;
 const idSito = (sito: URL) => new URL('/#sito', sito).href;
+const telefono = contatti.telefono.link.replace('tel:', '');
 
 export function nodoAzienda(sito: URL, lingua: Lingua, servizi: { nome: string; url: string }[]): Nodo {
   const assoluto = (p: string) => new URL(p, sito).href;
+  const fondatore = { '@type': 'Person', name: azienda.fondatore.nome, jobTitle: azienda.fondatore.ruolo[lingua] };
   return {
     '@type': 'ProfessionalService',
     '@id': idAzienda(sito),
@@ -28,7 +30,7 @@ export function nodoAzienda(sito: URL, lingua: Lingua, servizi: { nome: string; 
     logo: { '@type': 'ImageObject', url: assoluto('/media/logo-ipelle.svg'), width: 350, height: 100 },
     image: assoluto('/media/condivisione/ipelle.jpg'),
     email: contatti.email,
-    telephone: contatti.telefono.link.replace('tel:', ''),
+    telephone: telefono,
     taxID: contatti.codiceFiscale,
     identifier: { '@type': 'PropertyValue', propertyID: 'REA', value: `MI-${contatti.rea}` },
     address: {
@@ -41,18 +43,15 @@ export function nodoAzienda(sito: URL, lingua: Lingua, servizi: { nome: string; 
     },
     hasMap: contatti.mappa,
     areaServed: [{ '@type': 'Place', name: 'Europe' }, ...azienda.paesi.map((p) => ({ '@type': 'Country', name: p }))],
-    founder: { '@type': 'Person', name: azienda.fondatore.nome, jobTitle: azienda.fondatore.ruolo[lingua] },
-    member: [
-      { '@type': 'Person', name: azienda.fondatore.nome, jobTitle: azienda.fondatore.ruolo[lingua] },
-      { '@type': 'Person', name: azienda.socia.nome, jobTitle: azienda.socia.ruolo[lingua] },
-    ],
+    founder: fondatore,
+    member: [fondatore, { '@type': 'Person', name: azienda.socia.nome, jobTitle: azienda.socia.ruolo[lingua] }],
     knowsAbout: azienda.competenze[lingua],
     knowsLanguage: lingue.map((l) => datiLingua[l].locale),
     contactPoint: [
       {
         '@type': 'ContactPoint',
         contactType: lingua === 'it' ? 'Ufficio commerciale' : 'Sales',
-        telephone: contatti.telefono.link.replace('tel:', ''),
+        telephone: telefono,
         email: contatti.email,
         areaServed: ['IT', 'EU'],
         availableLanguage: ['Italian', 'English'],

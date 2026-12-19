@@ -4,7 +4,7 @@ import servizi from '../data/iniziali/servizi.json';
 import categorie from '../data/iniziali/categorie.json';
 import prodotti from '../data/iniziali/prodotti.json';
 import eventi from '../data/iniziali/eventi.json';
-import type { Lingua } from '../i18n/lingue';
+import { lingue, type Lingua } from '../i18n/lingue';
 import { percorso } from '../i18n/rotte';
 import type { Categoria, Contenuti, Evento, NomeCollezione, Prodotto, Servizio, Tradotto } from './modello';
 import { inSerie, leggiJson, percorsi, scriviJson } from './storage';
@@ -58,3 +58,7 @@ export async function pubblicati<N extends 'servizi' | 'categorie' | 'prodotti'>
 export const urlServizio = (s: Servizio, lingua: Lingua) => s[lingua] && percorso('servizio', lingua, s[lingua]!.slug);
 export const urlProdotto = (p: Prodotto, lingua: Lingua) => p[lingua] && percorso('prodotto', lingua, p[lingua]!.slug);
 export const urlCategoria = (c: Categoria, lingua: Lingua) => c[lingua] && percorso('categoria', lingua, c[lingua]!.slug);
+
+/** Indirizzi di una voce nelle lingue in cui esiste. */
+export const percorsiDi = <T>(voce: T, url: (v: T, l: Lingua) => string | undefined): Partial<Record<Lingua, string>> =>
+  Object.fromEntries(lingue.flatMap((l) => (url(voce, l) ? [[l, url(voce, l)]] : [])));

@@ -1,16 +1,14 @@
 ---
 import Icona from './Icona.astro';
-import { dataBreve } from '../lib/eventi';
+import { dataBreve } from '../lib/date';
 
 interface Props {
   inizio: string | null;
   fine: string | null;
   luogo: string;
-  link?: string;
 }
 
-const { inizio, fine, luogo, link } = Astro.props;
-const Luogo = link ? 'a' : Fragment;
+const { inizio, fine, luogo } = Astro.props;
 ---
 
 {(inizio || fine || luogo) && (
@@ -24,10 +22,8 @@ const Luogo = link ? 'a' : Fragment;
     )}
     {luogo && (
       <p class="info-evento-luogo">
-        <Luogo {...(link ? { href: link } : {})}>
-          <Icona nome="map-pin" />
-          <span>{luogo}</span>
-        </Luogo>
+        <Icona nome="map-pin" />
+        <span>{luogo}</span>
       </p>
     )}
   </div>

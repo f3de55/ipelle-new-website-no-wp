@@ -2,10 +2,10 @@
 import Base from '../layouts/Base.astro';
 import Briciole from '../components/Briciole.astro';
 import Galleria from '../components/Galleria.astro';
-import { comuni, menu } from '../i18n/comuni';
-import { pagine, percorso } from '../i18n/rotte';
+import { briciola, comuni } from '../i18n/comuni';
+import { percorso } from '../i18n/rotte';
 import type { Lingua } from '../i18n/lingue';
-import { leggi, traduci, urlProdotto } from '../lib/contenuti';
+import { leggi, percorsiDi, traduci, urlProdotto } from '../lib/contenuti';
 import type { Prodotto } from '../lib/modello';
 import { nodoProdotto } from '../lib/dati-strutturati';
 import { seoVoce } from '../lib/seo';
@@ -21,8 +21,8 @@ const p = traduci(voce, lingua)!;
 const t = comuni[lingua];
 const categoria = (await leggi('categorie')).find((c) => c.id === voce.categoria)?.[lingua];
 const briciole = [
-  { nome: t.home, href: pagine.home[lingua] },
-  { nome: menu.find((m) => m.pagina === 'prodotti')!.etichetta[lingua], href: pagine.prodotti[lingua] },
+  briciola('home', lingua),
+  briciola('prodotti', lingua),
   ...(categoria ? [{ nome: categoria.nome, href: percorso('categoria', lingua, categoria.slug) }] : []),
   { nome: p.nome },
 ];
@@ -31,7 +31,7 @@ const url = new URL(urlProdotto(voce, lingua)!, Astro.site).href;
 const prodotto = nodoProdotto(url, Astro.site!, { nome: p.nome, descrizione: seo.descrizione, categoria: categoria?.nome, immagine: voce.immagine });
 ---
 
-<Base lingua={lingua} seo={seo} percorsi={{ it: urlProdotto(voce, 'it'), en: urlProdotto(voce, 'en') }} tipo="ItemPage" briciole={briciole} schema={[prodotto]}>
+<Base lingua={lingua} seo={seo} percorsi={percorsiDi(voce, urlProdotto)} tipo="ItemPage" briciole={briciole} schema={[prodotto]}>
   <section class="sezione prodotto">
     <div class="contenitore prodotto-briciole">
       <Briciole voci={briciole} />

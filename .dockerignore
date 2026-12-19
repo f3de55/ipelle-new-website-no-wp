@@ -1,7 +1,6 @@
 node_modules
 dist
-data
+/data
 migrazione
-backup-immagini
 .env
 .git

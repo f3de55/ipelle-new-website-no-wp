@@ -55,12 +55,6 @@ export const immaginiPagine = {
     altezza: 1280,
     larghezze: [480, 960, 1440, 1920, 2560],
   },
-  'contatti-recapiti': {
-    src: '/media/pagine/contatti-recapiti',
-    larghezza: 1920,
-    altezza: 2560,
-    larghezze: [480, 960, 1440, 1920],
-  },
   'legale-hero': {
     src: '/media/pagine/legale-hero',
     larghezza: 1920,

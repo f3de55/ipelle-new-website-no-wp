@@ -17,9 +17,9 @@ document.querySelectorAll<HTMLElement>('[data-elenco-eventi]').forEach((elenco) 
     altro.querySelector('[data-visti]')!.textContent = String(viste);
     altro.querySelector('[data-totale]')!.textContent = String(valide.length);
     altro.querySelector<HTMLElement>('[data-barra]')!.style.setProperty('--quota', String(viste / Math.max(1, valide.length)));
-    return valide;
-    vuoto.hidden = valide.length > 0;
+    vuoto.hidden = !filtro || valide.length > 0;
     if (filtro) vuoto.textContent = filtro === 'next' ? elenco.dataset.vuotoNext! : elenco.dataset.vuotoArchivio!;
+    return valide;
   };
 
   // Il fuoco va sul primo evento comparso, così con la tastiera si prosegue da lì.

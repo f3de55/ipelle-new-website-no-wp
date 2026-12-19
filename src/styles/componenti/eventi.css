@@ -21,16 +21,6 @@
   flex-wrap: wrap;
 }
 
-.info-evento-luogo a {
-  display: flex;
-  align-items: center;
-  color: inherit;
-}
-
-.info-evento-luogo a svg {
-  margin-right: 0;
-}
-
 /* Niente gap verticale: con il subgrid entrerebbe anche tra le righe interne delle card.
    La distanza tra le righe di card è il margine inferiore delle card. */
 .griglia-eventi {

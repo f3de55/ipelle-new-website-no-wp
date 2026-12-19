@@ -2,8 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import InfoEvento from '../components/InfoEvento.astro';
-import testi from '../i18n/pagine/eventi';
-import { comuni } from '../i18n/comuni';
+import { briciola } from '../i18n/comuni';
 import { pagine } from '../i18n/rotte';
 import type { Lingua } from '../i18n/lingue';
 import { traduci } from '../lib/contenuti';
@@ -26,8 +25,8 @@ const meta = seoVoce(e, sfondo);
 const percorsi = percorsiEvento(voce);
 const url = new URL(percorsi[lingua] ?? Astro.url.pathname, Astro.site).href;
 const briciole = [
-  { nome: comuni[lingua].home, href: pagine.home[lingua] },
-  { nome: testi[lingua].breadcrumb, href: pagine.eventi[lingua] },
+  briciola('home', lingua),
+  briciola('eventi', lingua),
   ...(cat ? [{ nome: nomiCategoria[lingua][cat], href: pagine[cat === 'next' ? 'eventiNext' : 'eventiArchivio'][lingua] }] : []),
   { nome: e.titolo },
 ];

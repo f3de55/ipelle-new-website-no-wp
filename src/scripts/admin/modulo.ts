@@ -1,8 +1,9 @@
 import { actions } from 'astro:actions';
-import type { Lingua } from '../../i18n/lingue';
+import { lingue, type Lingua } from '../../i18n/lingue';
 import { dove } from '../../lib/admin/dove';
-import { estratto } from '../../lib/testo';
-import { conMarchio, riassunto, testoSemplice } from '../../lib/seo';
+import { dataBreve } from '../../lib/date';
+import { estratto, testoSemplice } from '../../lib/testo';
+import { conMarchio, riassunto } from '../../lib/seo';
 import { slugDa } from '../../lib/slug';
 import { spiegaErrore, togliErrore } from './avvisi';
 import { preparaEditor } from './editor';
@@ -13,11 +14,10 @@ type Campo = HTMLInputElement | HTMLTextAreaElement;
 const modulo = document.querySelector<HTMLFormElement>('[data-modulo]')!;
 const salva = modulo.querySelector<HTMLButtonElement>('[data-salva]')!;
 const statoModulo = modulo.querySelector<HTMLElement>('[data-stato-modulo]')!;
-const LINGUE: Lingua[] = ['it', 'en'];
 
 /** Campi di una lingua per nome (`titolo`, `seo.descrizione`…). */
 const campi = Object.fromEntries(
-  LINGUE.map((l) => [l, Object.fromEntries([...modulo.querySelectorAll<Campo>(`[name^="${l}."]`)].map((c) => [c.dataset.campo!, c]))]),
+  lingue.map((l) => [l, Object.fromEntries([...modulo.querySelectorAll<Campo>(`[name^="${l}."]`)].map((c) => [c.dataset.campo!, c]))]),
 ) as Record<Lingua, Record<string, Campo>>;
 const principale = (l: Lingua) => Object.values(campi[l]).find((c) => 'principale' in c.dataset)!;
 const testoDi = (l: Lingua, campo: string) => campi[l][campo]?.value.trim() ?? '';
@@ -68,7 +68,7 @@ function aggiorna() {
     conta.classList.toggle('campo-conta--piena', campo.value.length >= campo.maxLength);
   });
 
-  for (const l of LINGUE) {
+  for (const l of lingue) {
     const indirizzo = campi[l].slug as HTMLInputElement;
     indirizzo.placeholder = slugDa(nomeDi(l));
     if (campi[l].nome && campi[l].nome !== principale(l)) campi[l].nome.placeholder = principale(l).value.trim() || (l === 'en' ? 'Da tradurre' : '');
@@ -88,10 +88,10 @@ function aggiorna() {
   }
 
   // Card dell'evento: titolo, date e luogo, prime parole del testo.
-  for (const l of LINGUE) {
+  for (const l of lingue) {
     const card = modulo.querySelector<HTMLElement>(`[data-card="${l}"]`);
     if (!card) continue;
-    const date = dateEvento.map((d) => d!.value.split('-').reverse().join('/')).filter(Boolean);
+    const date = dateEvento.map((d) => dataBreve(d!.value)).filter(Boolean);
     card.querySelector('[data-card-titolo]')!.textContent = nomeDi(l) || 'Titolo';
     card.querySelector('[data-card-date]')!.textContent = [date.join(' - '), testoDi(l, 'luogo')].filter(Boolean).join(', ');
     card.querySelector('[data-card-estratto]')!.textContent = estratto(testoDi(l, 'contenuto'));

@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import ElencoEventi from '../components/ElencoEventi.astro';
 import testi from '../i18n/pagine/eventi';
-import { comuni } from '../i18n/comuni';
+import { briciola, etichetta } from '../i18n/comuni';
 import { seo } from '../i18n/seo';
 import { pagine } from '../i18n/rotte';
 import type { Lingua } from '../i18n/lingue';
@@ -19,8 +19,8 @@ const { lingua, filtro } = Astro.props;
 const t = testi[lingua];
 const eventi = await eventiPubblicati(lingua, filtro);
 const pagina = filtro === 'next' ? 'eventiNext' : filtro === 'archivio' ? 'eventiArchivio' : 'eventi';
-const home = { nome: comuni[lingua].home, href: pagine.home[lingua] };
-const briciole = filtro ? [home, { nome: t.breadcrumb, href: pagine.eventi[lingua] }, { nome: nomiCategoria[lingua][filtro] }] : [home, { nome: t.breadcrumb }];
+const home = briciola('home', lingua);
+const briciole = filtro ? [home, briciola('eventi', lingua), { nome: nomiCategoria[lingua][filtro] }] : [home, { nome: etichetta('eventi', lingua) }];
 ---
 
 <Base lingua={lingua} seo={seo[pagina][lingua]} percorsi={pagine[pagina]} tipo="CollectionPage" briciole={briciole}>

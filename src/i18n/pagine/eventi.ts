@@ -1,6 +1,5 @@
 export default {
   it: {
-    breadcrumb: 'Eventi',
     hero: {
       tutti: {
         titolo: 'Fiere ed eventi di settore',
@@ -21,7 +20,6 @@ export default {
     vuoto: { next: 'Non ci sono eventi in Next.', archivio: 'Non ci sono eventi in Archivio.' },
   },
   en: {
-    breadcrumb: 'Events',
     hero: {
       tutti: {
         titolo: 'Trade fairs and industry events',

@@ -1,6 +1,5 @@
 export default {
   it: {
-    breadcrumb: 'Contatti',
     titolo: 'Richiedi una consulenza',
     sottotitolo: 'Informazioni, preventivi o collaborazioni: chiamaci, scrivici o vieni a trovarci nella nostra sede di Rho, alle porte di Milano.',
     intestazione: 'Parliamo del tuo progetto',
@@ -18,7 +17,6 @@ export default {
     nuovaFinestra: '(si apre in una nuova finestra)',
   },
   en: {
-    breadcrumb: 'Contacts',
     titolo: 'Request a consultation',
     sottotitolo: 'Information, quotes or partnerships: call us, write to us or visit our office in Rho, just outside Milan.',
     intestazione: 'Let’s talk about your project',

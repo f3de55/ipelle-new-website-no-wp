@@ -1,5 +1,5 @@
 {
   "extends": "astro/tsconfigs/strict",
   "include": [".astro/types.d.ts", "**/*"],
-  "exclude": ["dist", "migrazione", "public", "backup-immagini"]
+  "exclude": ["dist", "migrazione", "public"]
 }

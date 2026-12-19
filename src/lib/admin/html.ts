@@ -5,7 +5,7 @@ const PERMESSI = new Set(['p', 'h2', 'h3', 'strong', 'b', 'em', 'i', 'u', 'ul', 
 const RINOMINA: Record<string, string> = { div: 'p', h1: 'h2', h4: 'h3', h5: 'h3', h6: 'h3' };
 const BLOCCO = '<(?:p|h2|h3|ul|ol)\\b';
 const TESTO_SCIOLTO = new RegExp(`^(?!${BLOCCO})[\\s\\S]+?(?=${BLOCCO}|$)`);
-const LINK_SICURO = /^(https?:|mailto:|tel:|\/|#)/i;
+export const LINK_SICURO = /^(https?:|mailto:|tel:|\/|#)/i;
 
 export function pulisciHtml(html: string): string {
   const pulito = html

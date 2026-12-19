@@ -1,6 +1,5 @@
 export default {
   it: {
-    breadcrumb: 'Termini e condizioni',
     titolo: 'I nostri termini e condizioni',
     sottotitolo: 'Le condizioni d’uso del nostro sito e i tuoi diritti come utente.',
     testo:
@@ -8,7 +7,6 @@ export default {
     chiusura: '<p>Per ulteriori informazioni, contattaci a <a href="mailto:pellegrino@ipelle.eu">pellegrino@ipelle.eu</a>.</p>',
   },
   en: {
-    breadcrumb: 'Terms and Conditions',
     titolo: 'Our Terms and Conditions',
     sottotitolo: 'The terms of use of our website and your rights as a user.',
     testo:

@@ -1,5 +1,5 @@
 import type { Lingua } from './lingue';
-import type { Pagina } from './rotte';
+import { pagine, type Pagina } from './rotte';
 
 export const menu: { pagina: Pagina; etichetta: Record<Lingua, string> }[] = [
   { pagina: 'home', etichetta: { it: 'Home', en: 'Home' } },
@@ -9,6 +9,12 @@ export const menu: { pagina: Pagina; etichetta: Record<Lingua, string> }[] = [
   { pagina: 'eventi', etichetta: { it: 'Eventi', en: 'Events' } },
   { pagina: 'contatti', etichetta: { it: 'Contatti', en: 'Contacts' } },
 ];
+
+/** Nome di una pagina del menu, lo stesso usato nelle briciole. */
+export const etichetta = (pagina: Pagina, lingua: Lingua) => menu.find((m) => m.pagina === pagina)!.etichetta[lingua];
+
+/** Briciola che porta a una pagina del menu. */
+export const briciola = (pagina: Pagina, lingua: Lingua) => ({ nome: etichetta(pagina, lingua), href: pagine[pagina][lingua] });
 
 export const contatti = {
   telefono: { numero: '+39 376 004 4178', link: 'tel:+393760044178' },
@@ -81,7 +87,6 @@ export const comuni = {
     apriMenu: 'Apri il menu',
     navigazione: 'Menu principale',
     passaA: (lingua: string) => `Passa a ${lingua}`,
-    ragioneSociale: 'I.Pelle² S.R.L.S.',
     sede: 'Sede legale e operativa',
     rea: 'REA MI',
     codiceFiscale: 'Codice fiscale',
@@ -97,7 +102,6 @@ export const comuni = {
     scopriDiPiu: 'Scopri di più',
     precedente: 'Precedente',
     successiva: 'Successiva',
-    home: 'Home',
     apriGalleria: 'Visualizza la galleria di immagini a schermo intero',
     chiudi: 'Chiudi (Esc)',
   },
@@ -108,7 +112,6 @@ export const comuni = {
     apriMenu: 'Open menu',
     navigazione: 'Main menu',
     passaA: (lingua: string) => `Switch to ${lingua}`,
-    ragioneSociale: 'I.Pelle² S.R.L.S.',
     sede: 'Registered office and headquarters',
     rea: 'REA MI',
     codiceFiscale: 'Tax code',
@@ -124,7 +127,6 @@ export const comuni = {
     scopriDiPiu: 'Discover more',
     precedente: 'Previous',
     successiva: 'Next',
-    home: 'Home',
     apriGalleria: 'View full-screen image gallery',
     chiudi: 'Close (Esc)',
   },

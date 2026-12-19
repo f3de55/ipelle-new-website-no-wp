@@ -25,52 +25,26 @@ I dettagli del processo e l'URL corrente sono salvati localmente in
 
 Per il contesto tecnico del sito, consultare anche `CLAUDE.md`.
 
-## Ritagli delle immagini
+## Immagini: preferenze dell'utente (dicembre 2026)
 
-L'utente richiede una verifica visiva reale nel browser headless su PC, tablet e
-mobile, prima e dopo gli interventi. Valutare gli screenshot delle pagine, non
-soltanto le dimensioni o il caricamento dei file. Scegliere centro e zoom per ogni
-dispositivo in base al soggetto e al testo sovrapposto. Non aggiungere fasce nere
-o rimpicciolire automaticamente le foto dentro i banner: devono riempire il
-riquadro. Conservare sempre un backup prima di sostituire i ritagli.
+Le foto attuali sono approvate. Se vanno rifatte:
 
-Precisazione esplicita dell'utente del 13 dicembre 2026: gli interventi sulle foto
-devono modificare i file immagine (ritaglio, ricomposizione, estensione e ritocco
-come in Photoshop). Non ridisegnare Company/Azienda, non spostare i testi e non
-cambiare struttura, sezioni o impaginazione per adattarle alle fotografie.
-Adattare le fotografie ai riquadri esistenti, evitando volti enormi o tagliati.
+- Verificare a occhio, con screenshot nel browser headless su PC, tablet e
+  mobile, prima e dopo. Non basta controllare misure o caricamento.
+- Modificare i file immagine (ritaglio, ricomposizione, estensione, ritocco),
+  mai testi, sezioni o impaginazione. Conservare un backup prima di sostituire.
+- Le foto riempiono il riquadro: niente fasce nere, due livelli o ingrandimenti
+  duplicati; scene fotografiche naturali, una sola foto continua per banner.
+- Soggetti ben visibili nella zona centrale destra, vicini ai titoli senza
+  coprirli, allineati al contenitore centrale (non al bordo del monitor). Volti
+  né enormi né tagliati; mani, teste, braccia e oggetti principali interi.
+- Non aggiungere volti o persone ai busti anonimi; non scontornare la spalla
+  della Home. Eventi: scena di fiera industriale; Azienda: le persone di
+  I.Pelle in fiera; Contatti: immagine digitale attuale (niente telefono fisso
+  o blocco note), nessun edificio estraneo o sede inventata.
+- "Dove siamo": cartografia reale della sede (Via della Vittoria 37) come
+  sfondo statico in grigio, con segnaposto ancorato al punto vero anche nei
+  ritagli responsive; recapiti a sinistra, testo sempre leggibile.
 
-Posizionamento richiesto il 13 dicembre 2026: soggetti ben visibili nella zona
-centrale destra, vicini ai titoli senza coprirli. Nei banner larghi seguire il
-contenitore centrale dei testi, evitando di ancorare le persone al bordo destro
-del monitor. Applicare il criterio anche agli altri banner con persone.
-
-Revisione del 13 dicembre 2026: controllare tutte le immagini, comprese Home,
-Servizi, Prodotti, Eventi e Contatti. Conservare mano, testa, braccia, tablet e
-oggetti principali interi. Per Eventi mostrare le persone di I.Pelle nelle fiere
-documentate dalle foto disponibili; per Contatti usare un'immagine coerente con
-la comunicazione e il lavoro tecnico, evitando edifici estranei o sedi inventate.
-
-Ultima precisazione sulle immagini: ripartire dai backup di Home, Servizi e
-Prodotti, conservando scene fotografiche naturali. Non aggiungere volti o uomini
-interi ai vecchi busti anonimi; non scontornare la spalla della Home. In Azienda
-ingrandire lievemente i soggetti e avvicinarli a sinistra senza cambiare layout.
-Contatti deve avere un'immagine digitale attuale, senza telefono fisso o blocco
-note. In "Dove siamo" è richiesta una mappa leggibile della sede, nei colori del
-progetto, con punto verificato sul link Google Maps di Via della Vittoria 37.
-
-Revisione del 14 dicembre 2026: Prodotti e Consulenza devono essere fotografie
-continue, senza due livelli, ingrandimenti duplicati o fasce nere ai lati.
-Esportare i banner dalla singola foto con soli ritagli e ridimensionamento
-(`scripts/esporta-banner-v7.mjs`). Spostare la precedente foto di Eventi con le
-persone di I.Pelle in Azienda; per Eventi usare una nuova scena coerente di fiera
-industriale. Servizi è approvato. Non cambiare testi o impaginazione.
-
-Revisione esplicita del 14 dicembre 2026 per "Dove siamo": l'utente autorizza
-la rielaborazione UX/UI di questa sezione. Usare uno screenshot reale di Google
-Maps della sede come sfondo statico della sezione, senza mappa interattiva o
-riquadro cartografico separato. Recapiti a sinistra, cartografia chiara in grigio,
-accenti del progetto e testo sempre leggibile. Su mobile la cartografia emerge
-nella parte bassa dello stesso sfondo. Il segnaposto deve restare ancorato al
-punto reale della schermata anche nei ritagli responsive. Fonte e coordinate
-verificate sono in `scripts/dati/mappa-sede-v8.json`.
+I ritagli per dispositivo sono descritti in `src/data/ritagli-immagini.json`
+(vedi `CLAUDE.md`).

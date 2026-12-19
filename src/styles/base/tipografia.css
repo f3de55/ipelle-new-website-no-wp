@@ -39,12 +39,6 @@
   fill: var(--chiaro);
 }
 
-@media (max-width: 550px) {
-  .etichetta--centrata-mobile {
-    justify-content: center;
-  }
-}
-
 /* Link nei testi: stesso colore del testo, sottolineati in giallo (niente testo giallo su fondo chiaro). */
 .testo a:not(.bottone),
 .contenuto a:not(.bottone) {

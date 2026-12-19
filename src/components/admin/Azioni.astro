@@ -3,7 +3,7 @@
 import { actions } from 'astro:actions';
 import Icona from '../Icona.astro';
 import { collezioni } from '../../lib/admin/schema';
-import { indirizzo, type Stato } from '../../lib/admin/sfoglia';
+import { conAzione, indirizzo, type Stato } from '../../lib/admin/sfoglia';
 import type { Contenuti, NomeCollezione } from '../../lib/modello';
 
 interface Props {
@@ -17,8 +17,7 @@ interface Props {
 }
 
 const { collezione, voce, titolo, qui, stato, impedito } = Astro.props;
-const base = indirizzo(qui, stato);
-const azione = (a: { toString(): string }) => `${base}${base.includes('?') ? '&' : '?'}${a.toString().slice(1)}`;
+const azione = (a: { toString(): string }) => conAzione(indirizzo(qui, stato), a);
 const link = voce.pubblicato ? collezioni[collezione].url(voce as never, 'it') : undefined;
 ---
 

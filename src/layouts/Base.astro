@@ -14,7 +14,6 @@ interface Props {
   lingua: Lingua;
   seo: Seo;
   percorsi: Partial<Record<Lingua, string>>;
-  precarica?: { srcset: string; sizes: string };
   /** Tipo schema.org della pagina (predefinito WebPage). */
   tipo?: TipoPagina;
   /** Le stesse briciole mostrate nella pagina: diventano BreadcrumbList. */
@@ -23,7 +22,7 @@ interface Props {
   schema?: Nodo[];
 }
 
-const { lingua, seo, percorsi, precarica, tipo = 'WebPage', briciole, schema = [] } = Astro.props;
+const { lingua, seo, percorsi, tipo = 'WebPage', briciole, schema = [] } = Astro.props;
 const sito = Astro.site!;
 const assoluto = (p: string) => new URL(p, sito).href;
 const canonico = assoluto(percorsi[lingua] ?? Astro.url.pathname);
@@ -71,7 +70,6 @@ const grafo: Nodo[] = [
     <link rel="apple-touch-icon" href="/media/favicon-192.png" />
     <link rel="preload" href="/fonts/lato-400-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/tilt-warp-400-latin.woff2" as="font" type="font/woff2" crossorigin />
-    {precarica && <link rel="preload" as="image" imagesrcset={precarica.srcset} imagesizes={precarica.sizes} fetchpriority="high" />}
     <script is:inline src="https://www.googletagmanager.com/gtag/js?id=GT-MBH9XQ72" async></script>
     <script is:inline>
       window.dataLayer = window.dataLayer || [];

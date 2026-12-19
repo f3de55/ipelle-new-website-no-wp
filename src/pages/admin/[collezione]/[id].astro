@@ -4,7 +4,7 @@ import Admin from '../../../layouts/Admin.astro';
 import CampoComune from '../../../components/admin/CampoComune.astro';
 import CampoImmagine from '../../../components/admin/CampoImmagine.astro';
 import CampoTesto from '../../../components/admin/CampoTesto.astro';
-import SagomaGialla from '../../../components/admin/SagomaGialla.astro';
+import Diagonale from '../../../components/Diagonale.astro';
 import Icona from '../../../components/Icona.astro';
 import { datiLingua, lingue, type Lingua } from '../../../i18n/lingue';
 import { prefissi } from '../../../i18n/rotte';
@@ -149,7 +149,7 @@ const statoInglese = voce?.daRivedere ? 'da rivedere' : voce && !voce.en ? 'manc
           <div class="hero-sfondo">
             <CampoImmagine campo={sfondo} presente={!!foto(sfondo.nome)} />
           </div>
-          <SagomaGialla />
+          <Diagonale class="sagoma" />
         </section>
       )}
 

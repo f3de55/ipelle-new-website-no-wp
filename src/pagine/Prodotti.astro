@@ -3,13 +3,12 @@ import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import CardProdotto from '../components/CardProdotto.astro';
 import testi from '../i18n/pagine/prodotti';
-import { comuni } from '../i18n/comuni';
+import { briciola, etichetta } from '../i18n/comuni';
 import { seo } from '../i18n/seo';
 import { pagine } from '../i18n/rotte';
 import type { Lingua } from '../i18n/lingue';
 import { immaginiPagine } from '../data/immagini-pagine';
 import { pubblicati } from '../lib/contenuti';
-import '../styles/pagine/prodotti.css';
 
 interface Props {
   lingua: Lingua;
@@ -18,7 +17,7 @@ interface Props {
 const { lingua } = Astro.props;
 const t = testi[lingua];
 const categorie = await pubblicati('categorie', lingua);
-const briciole = [{ nome: comuni[lingua].home, href: pagine.home[lingua] }, { nome: t.breadcrumb }];
+const briciole = [briciola('home', lingua), { nome: etichetta('prodotti', lingua) }];
 ---
 
 <Base lingua={lingua} seo={seo.prodotti[lingua]} percorsi={pagine.prodotti} tipo="CollectionPage" briciole={briciole}>

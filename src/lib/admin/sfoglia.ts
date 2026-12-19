@@ -49,3 +49,6 @@ export function indirizzo(qui: string, { cerca, filtro, pagina = 1 }: Stato, alt
   });
   return parametri.size ? `${qui}?${parametri}` : qui;
 }
+
+/** Indirizzo a cui un modulo invia un'azione Astro restando su `pagina` (che può avere già dei parametri). */
+export const conAzione = (pagina: string, azione: { toString(): string }) => `${pagina}${pagina.includes('?') ? '&' : '?'}${azione.toString().slice(1)}`;

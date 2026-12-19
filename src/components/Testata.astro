@@ -13,32 +13,23 @@ const { lingua, percorsi } = Astro.props;
 const t = comuni[lingua];
 const qui = Astro.url.pathname;
 const altre = lingue.filter((l) => l !== lingua && percorsi[l]);
+const rapidi = [
+  { href: contatti.telefono.link, icona: 'phone-alt', testo: `${t.ufficio} ${contatti.telefono.numero}` },
+  { href: contatti.cellulare.link, icona: 'phone-alt', testo: `${t.mobile} ${contatti.cellulare.numero}` },
+  { href: `mailto:${contatti.email}`, icona: 'envelope', testo: contatti.email },
+] as const;
 ---
 
 <div class="contatti-rapidi">
   <ul>
-    <li>
-      <a href={contatti.telefono.link}>
-        <Icona nome="phone-alt" />
-        <span>
-          {t.ufficio} {contatti.telefono.numero}
-        </span>
-      </a>
-    </li>
-    <li>
-      <a href={contatti.cellulare.link}>
-        <Icona nome="phone-alt" />
-        <span>
-          {t.mobile} {contatti.cellulare.numero}
-        </span>
-      </a>
-    </li>
-    <li>
-      <a href={`mailto:${contatti.email}`}>
-        <Icona nome="envelope" />
-        <span>{contatti.email}</span>
-      </a>
-    </li>
+    {rapidi.map(({ href, icona, testo }) => (
+      <li>
+        <a href={href}>
+          <Icona nome={icona} />
+          <span>{testo}</span>
+        </a>
+      </li>
+    ))}
   </ul>
 </div>
 <header class="testata">

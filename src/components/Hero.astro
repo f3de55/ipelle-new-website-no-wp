@@ -11,15 +11,12 @@ interface Props {
   titolo: string;
   /* Una frase intera che dice di cosa parla la pagina (circa 90-160 caratteri). */
   sottotitolo?: string;
-  /* Opacità del velo nero sulla foto. Non sotto 0.75: con qualunque foto, anche bianca,
-     il giallo resta ≥ 5:1 e il bianco ≥ 8:1 (WCAG AA). */
-  velo?: number;
 }
 
-const { sfondo, briciole, titolo, sottotitolo, velo = 0.75 } = Astro.props;
+const { sfondo, briciole, titolo, sottotitolo } = Astro.props;
 ---
 
-<section class="hero sezione" style={`--velo:${velo}`}>
+<section class="hero sezione">
   <ImmagineRitagliata immagine={sfondo} uso="hero" class="hero-sfondo" sizes="100vw" alt="" fetchpriority="high" />
   <div class="contenitore">
     <Briciole voci={briciole} />

@@ -1,15 +1,8 @@
 import { marchio, type Seo } from '../i18n/seo';
 import { url, type Immagine } from './immagini';
+import { testoSemplice } from './testo';
 
 const MAX_DESCRIZIONE = 160;
-
-export const testoSemplice = (html: string) =>
-  html
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/&nbsp;/g, ' ')
-    .replace(/\s+/g, ' ')
-    .replace(/\s([.,;:!?»”])/g, '$1')
-    .trim();
 
 /** Descrizione per Google: le frasi intere che stanno in 160 caratteri, altrimenti taglio a parola con «…». */
 export function riassunto(testo: string, max = MAX_DESCRIZIONE) {

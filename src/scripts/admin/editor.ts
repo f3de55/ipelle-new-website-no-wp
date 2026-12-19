@@ -1,8 +1,9 @@
 // Editor di testo: comandi nativi del browser, l'HTML viene ripulito al salvataggio.
+import { LINK_SICURO } from '../../lib/admin/html';
 
 /** «www.sito.it» e «nome@sito.it» diventano link validi. */
 function linkCompleto(testo: string) {
-  if (/^(https?:|mailto:|tel:|\/|#)/i.test(testo)) return testo;
+  if (LINK_SICURO.test(testo)) return testo;
   return /^[^\s/]+@[^\s/]+$/.test(testo) ? `mailto:${testo}` : `https://${testo}`;
 }
 

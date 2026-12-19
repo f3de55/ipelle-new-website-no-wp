@@ -41,22 +41,23 @@ Astro 7, `output: 'server'` con adapter Node, `trailingSlash: 'always'`. Dipende
 
 - `src/i18n/lingue.ts`: `it` predefinita senza prefisso, `en` sotto `/en/`.
 - `src/i18n/rotte.ts`: `pagine` (chiave → percorso per lingua, slug identici a WPML) e `prefissi` per servizi, prodotti, categorie, eventi Next/Archivio.
-- `src/i18n/comuni.ts` (menu, recapiti, testi di header/footer), `src/i18n/pagine/<pagina>.ts` (testi statici per lingua), `src/i18n/seo.ts` (title, description, Open Graph presi da Rank Math).
+- `src/i18n/comuni.ts` (menu, recapiti, testi di header/footer; `etichetta(pagina, lingua)` per i nomi di menu e `briciola(pagina, lingua)` per le briciole), `src/i18n/pagine/<pagina>.ts` (testi statici per lingua), `src/i18n/seo.ts` (title, description, Open Graph presi da Rank Math).
 - Una voce senza traduzione `en` non compare nel sito inglese e il selettore lingua non la propone; una pagina in una sola lingua non mostra il selettore (né la bandiera).
 
 ### Contenuti
 
 - `src/lib/modello.ts`: tipi di Servizio, Categoria, Prodotto, Evento (campi comuni + testi `it`/`en`).
-- `src/lib/contenuti.ts`: `leggi(nome)` legge `DATA_DIR/<nome>.json` (cache per mtime); finché il file non esiste usa i dati migrati in `src/data/iniziali/`. `modifica` scrive in modo atomico e in serie (`src/lib/storage.ts`).
+- `src/lib/contenuti.ts`: `percorsiDi(voce, url)` dà gli URL di una voce nelle lingue in cui esiste (selettore lingua, sitemap). `leggi(nome)` legge `DATA_DIR/<nome>.json` (cache per mtime); finché il file non esiste usa i dati migrati in `src/data/iniziali/`. `modifica` scrive in modo atomico e in serie (`src/lib/storage.ts`).
 - `src/lib/eventi.ts`: categoria calcolata (Next finché `fine` non è passata, ora di Roma; con la sola `inizio` resta in Next; **senza nessuna data** non è né Next né Archivio: compare in tutti gli elenchi (completo, Next, Archivio), per primo, con URL `/eventi/<slug>/`), URL, estratto di 13 parole, ordinamento per data di fine (di inizio, se manca la fine).
 - Immagini (`src/lib/immagini.ts`, `elaborazione-immagini.ts`): WebP con sharp nelle larghezze 480/960/1440/1920/2560 (`<src>-<w>.webp`) più un quadrato 600×600 (`<src>-q.webp`). Quelle del sito stanno in `public/media/`, quelle caricate in `DATA_DIR/media`.
-- `src/data/immagini-pagine.ts`: immagini fisse delle pagine statiche.
+- `src/data/immagini-pagine.ts`: immagini fisse delle pagine statiche. `src/data/ritagli-immagini.json` (letto da `lib/ritagli-immagini.ts`, chiave `uso:src:percorso`): ritagli per dispositivo dei banner, file in `public/media/elaborate` e `public/media/ritagli`.
+- `src/lib/date.ts` (`oggi()` a Roma, `dataBreve`) e `src/lib/testo.ts` (`testoSemplice`, `estratto`): usati da sito e dashboard.
 
 ### Front-end
 
 - `src/layouts/Base.astro`: head (SEO, `hreflang`, `canonical`, OG, Google tag `GT-MBH9XQ72`, banner iubenda), `Testata`, `Piede`.
-- `src/components/`: componenti del sito (Hero, Sagoma, Briciole, card, Carosello, Galleria, ElencoEventi…).
-- `src/styles/globale.css` importa base (font, variabili, reset, layout, tipografia) e componenti; ogni vista importa il suo `styles/pagine/<pagina>.css`.
+- `src/components/`: componenti del sito (Hero, Sagoma, Briciole, card, Carosello, Galleria, ElencoEventi…). `Diagonale.astro` è l'unico SVG della diagonale, usato da `Sagoma` e dalla dashboard.
+- `src/styles/globale.css` importa base (font, variabili, reset, layout, tipografia) e componenti; le viste che hanno stili propri importano `styles/pagine/<pagina>.css` (azienda, contatti, home, legale, prodotto). Variabili (colori, misure, `--velo` degli hero) solo in `base/variabili.css`.
 - Spaziatura delle sezioni: unica regola in `base/layout.css` (`--sezione-media`: 96/72/56px). Una diagonale (`Sagoma`) aggiunge solo la sua altezza dal suo lato (`:has`), così lo spazio visibile è uguale con o senza diagonale. Le pagine non mettono `padding-block` alle sezioni; gli hero hanno le loro misure.
 - Sezione scura subito sotto una diagonale nera (CTA, Punti, Chi siamo in home): toglie il 35% dell'altezza della diagonale dal suo spazio sopra, perché la parte piena della diagonale fa già da nero (`base/layout.css`). Misurato a pixel: sopra e sotto uguali.
 - Sezioni testo + immagine (Chi siamo in home, Network in Azienda, scheda prodotto): `.contenitore--diviso` in `base/layout.css` (griglia a due colonne con spazio ampio, impilata sotto i 1024px).
@@ -65,7 +66,7 @@ Astro 7, `output: 'server'` con adapter Node, `trailingSlash: 'always'`. Dipende
 - Accessibilità dei colori (WCAG AA, verificata con axe su tutte le pagine): niente testo giallo su fondo chiaro (titoli e briciole neri, link nei testi neri sottolineati in giallo); il giallo `--giallo` va su fondo scuro (11,4:1 sul nero). Velo degli hero non sotto 0.75 dietro al testo, così resta leggibile con qualunque foto caricata.
 - Citazione in home (`citazione` in `i18n/pagine/home.ts`, stile in `pagine/home.css`): tra prodotti e domande frequenti, senza diagonale sopra le domande: sobria, frase intera centrata su fondo `--nero` con le diagonali del sito, verbi in giallo, corpo `--h6`. L'utente ha bocciato i testi enormi e la foto di sfondo. `Citazione.astro` è solo quella firmata di Azienda.
 - Card di prodotti e categorie (`CardProdotto.astro`, `componenti/card.css`): tre per riga (due sotto i 1024px, una sotto i 550px), bianche, foto 4:3 (2:1 sotto i 550px, con la foto intera al posto del ritaglio quadrato: prop `intera` di `ImmagineRitagliata`), nome (26px, 23px sotto i 1024px) e freccia sulla stessa riga, la freccia in una colonna fissa (niente righe sopra il nome: l’utente non le vuole); tutta la card è il link. Hanno sostituito lo stile WooCommerce su richiesta dell'utente.
-- Banner di Servizi (`ritagli-immagini.json`, file `servizi-banner-v8-*`): rigenerato con `migrazione/esporta-banner-servizi-v8.mjs`, il bordo destro della foto si prolunga invece di sfumare su uno sfondo più chiaro (prima c'era una giuntura netta).
+- Banner di Servizi (`ritagli-immagini.json`, file `servizi-banner-v8-*`): il bordo destro della foto si prolunga invece di sfumare su uno sfondo più chiaro (prima c'era una giuntura netta).
 - Velo degli hero delle pagine interne: nero da sinistra, pieno dietro al testo (`--velo`) e sfumato fino a trasparente a destra; sotto i 768px uniforme. La home ha il suo.
 - Pulsanti tondi a freccia (card prodotto, lente della foto, «Mostra altri eventi») gialli con icona nera, hover `--giallo-scuro`: l'utente non li vuole neri.
 - CTA (`Cta.astro`): direttamente sulla fascia nera, niente pannello né telefono (l'utente li trovava «da AI»): due colonne uguali, la domanda (`--h2`) a sinistra, a destra testo e pulsante giallo subito sotto, centrati in altezza sul titolo; impilata sotto i 1024px.
@@ -98,7 +99,7 @@ Nessun modulo di contatto: la pagina Contatti mostra i recapiti (card cliccabili
 - Ordine (`scripts/admin/trascina.ts`): ogni voce ha il suo numero (01, 02…) e le frecce; si trascina tutta la card (mouse subito, dito tenendo premuto), senza maniglia; i prodotti passano anche da una categoria all'altra. Ogni spostamento manda le due voci vicine (`ordina`); se fallisce si torna all'ordine salvato.
 - Eventi: in ordine di data finché non se ne sposta uno; allora tutti prendono `aMano` e vale l'ordine salvato, anche sul sito (`inOrdine` in `lib/eventi.ts`). Un evento nuovo entra dove lo metterebbe la data; «Rimetti in ordine di data» toglie il segno.
 - Elenchi senza menu a tendina: frecce e azioni (vedi, nascondi, duplica, elimina) sono in vista sotto la foto; i pulsanti «Nuovo» stanno sotto il titolo, a sinistra.
-- Elenchi (`src/lib/admin/sfoglia.ts`): ricerca (`?q=`), filtro eventi (`?stato=`) e pagine da 48 voci fatti sul server; `?voce=<collezione>-<id>` apre la pagina che contiene la voce. Durante una ricerca non si cambia l'ordine. Provati con 100.000 eventi.
+- Elenchi (`src/lib/admin/sfoglia.ts`; `conAzione` costruisce l'URL delle azioni dei moduli): ricerca (`?q=`), filtro eventi (`?stato=`) e pagine da 48 voci fatti sul server; `?voce=<collezione>-<id>` apre la pagina che contiene la voce. Durante una ricerca non si cambia l'ordine. Provati con 100.000 eventi.
 - Le azioni sono moduli veri: funzionano anche senza JavaScript (tranne trascinamento ed editor). Con JavaScript `scripts/admin/elenco.ts` sostituisce solo le parti cambiate.
 - Categorie e prodotti stanno in `admin/prodotti/` (`admin/categorie/` rimanda lì); una categoria con prodotti non si elimina.
 - Stile in `src/styles/admin/` (`base`, `elenchi`, `modifica`, `schermi`), script in `src/scripts/admin/`, componenti in `src/components/admin/`.

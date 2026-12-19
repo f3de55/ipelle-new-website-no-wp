@@ -1,7 +1,8 @@
 import { lingue, type Lingua } from '../../i18n/lingue';
 import { prefissi } from '../../i18n/rotte';
 import { leggi, urlCategoria, urlProdotto, urlServizio } from '../contenuti';
-import { categoria as categoriaEvento, dataBreve, nomiCategoria, urlEvento } from '../eventi';
+import { dataBreve } from '../date';
+import { categoria as categoriaEvento, nomiCategoria, urlEvento } from '../eventi';
 import type { NomeIcona } from '../icone';
 import type { Immagine } from '../immagini';
 import type { Contenuti, Evento, NomeCollezione } from '../modello';

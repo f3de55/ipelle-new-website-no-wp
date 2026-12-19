@@ -7,7 +7,7 @@ import Citazione from '../components/Citazione.astro';
 import Punti from '../components/Punti.astro';
 import Cta from '../components/Cta.astro';
 import testi from '../i18n/pagine/azienda';
-import { comuni } from '../i18n/comuni';
+import { briciola, etichetta } from '../i18n/comuni';
 import { seo } from '../i18n/seo';
 import { pagine } from '../i18n/rotte';
 import type { Lingua } from '../i18n/lingue';
@@ -22,7 +22,7 @@ interface Props {
 const { lingua } = Astro.props;
 const t = testi[lingua];
 const mappa = immaginiPagine.mappa;
-const briciole = [{ nome: comuni[lingua].home, href: pagine.home[lingua] }, { nome: t.breadcrumb }];
+const briciole = [briciola('home', lingua), { nome: etichetta('azienda', lingua) }];
 ---
 
 <Base lingua={lingua} seo={seo.azienda[lingua]} percorsi={pagine.azienda} tipo="AboutPage" briciole={briciole}>

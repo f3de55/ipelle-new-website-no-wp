@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import privacy from '../i18n/pagine/privacy';
 import termini from '../i18n/pagine/termini';
-import { comuni } from '../i18n/comuni';
+import { briciola, comuni } from '../i18n/comuni';
 import { seo } from '../i18n/seo';
 import { pagine } from '../i18n/rotte';
 import type { Lingua } from '../i18n/lingue';
@@ -17,14 +17,13 @@ interface Props {
 
 const { lingua, pagina } = Astro.props;
 const t = { privacy: privacy[lingua], termini: termini[lingua] }[pagina];
-const voce = pagina === 'privacy' ? comuni[lingua].privacy : termini[lingua].breadcrumb;
 const chiusura = 'chiusura' in t ? t.chiusura : undefined;
 ---
 
 <Base lingua={lingua} seo={seo[pagina][lingua]} percorsi={pagine[pagina]}>
   <Hero
     sfondo={immaginiPagine['legale-hero']}
-    briciole={[{ nome: comuni[lingua].home, href: pagine.home[lingua] }, { nome: voce }]}
+    briciole={[briciola('home', lingua), { nome: comuni[lingua][pagina] }]}
     titolo={t.titolo}
     sottotitolo={t.sottotitolo}
   />

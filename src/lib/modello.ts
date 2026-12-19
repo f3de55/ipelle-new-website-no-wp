@@ -1,7 +1,7 @@
 import type { Lingua } from '../i18n/lingue';
 import type { Immagine } from './immagini';
 
-export interface Seo {
+interface Seo {
   titolo?: string;
   descrizione?: string;
 }
@@ -17,7 +17,7 @@ interface Voce<T> {
   daRivedere?: boolean;
 }
 
-export interface TestiServizio {
+interface TestiServizio {
   slug: string;
   nome: string;
   titolo: string;
@@ -31,7 +31,7 @@ export interface Servizio extends Voce<TestiServizio> {
   sfondo?: Immagine;
 }
 
-export interface TestiCategoria {
+interface TestiCategoria {
   slug: string;
   nome: string;
   titolo?: string;
@@ -44,7 +44,7 @@ export interface Categoria extends Voce<TestiCategoria> {
   immagine: Immagine;
 }
 
-export interface TestiProdotto {
+interface TestiProdotto {
   slug: string;
   nome: string;
   descrizione: string;
@@ -56,7 +56,7 @@ export interface Prodotto extends Voce<TestiProdotto> {
   immagine: Immagine;
 }
 
-export interface TestiEvento {
+interface TestiEvento {
   slug: string;
   titolo: string;
   luogo: string;

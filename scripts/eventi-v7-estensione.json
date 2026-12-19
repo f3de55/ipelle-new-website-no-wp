@@ -1,7 +1,0 @@
-{
-  "mode": "image_gen built-in",
-  "source": "migrazione/revisione-v7/guida-eventi.png",
-  "prompt": "OUTPAINT only the flat grey unfinished areas in this 2172x724 layout guide into ONE seamless continuous industrial trade fair photograph. LOCK the size and position of the existing photograph (1195x398 placed x650 y180); never zoom or enlarge the foreground hands, samples or counter. Preserve their current small scale. Fill every grey pixel by naturally extending the same exhibition hall architecture, floor and graphite demo counter, with coherent perspective and lighting, no inset, frame, black areas, enlarged duplicate scene or seams. Extend sleeves/torso naturally toward canvas edges, but NO heads or faces added, no new foreground people or extra hands. Existing visitors in distant booths remain small. The foreground demo scene must stay compact centered at x68%, y52%, with all fingers and the three engineering samples retained at their existing scale and location. The whole banner must read as one original editorial photograph of an industrial fair, with real fair space on the left and behind. No writing or new logos. Grey is only a placeholder to replace with photographed scene, never leave flat grey padding.",
-  "selected": "C:/Users/feder/.codex/generated_images/01a26bff-ed00-76d1-b968-fe9537323029/exec-e443c228-34d6-4c58-a77c-090fd96b8762.png",
-  "destination": "public/media/elaborate/eventi-master-v7.png"
-}

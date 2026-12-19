@@ -7,7 +7,7 @@ import Pagine from '../../../components/admin/Pagine.astro';
 import Icona from '../../../components/Icona.astro';
 import { esitoElenco } from '../../../lib/admin/esito';
 import { ancora, collezioni, eCollezione, elencoDi, periodo, testoRicerca } from '../../../lib/admin/schema';
-import { indirizzo, MINIMO_RICERCA, PER_PAGINA, sfoglia } from '../../../lib/admin/sfoglia';
+import { conAzione, indirizzo, MINIMO_RICERCA, PER_PAGINA, sfoglia } from '../../../lib/admin/sfoglia';
 import { leggi } from '../../../lib/contenuti';
 import { aMano, categoria, inOrdine } from '../../../lib/eventi';
 import type { Contenuti, Evento, NomeCollezione } from '../../../lib/modello';
@@ -49,8 +49,7 @@ const stato = sfoglia(
   (v) => testoRicerca(c, v),
   (v) => ancora(nome, v.id),
 );
-const base = indirizzo(qui, stato);
-const perData = `${base}${base.includes('?') ? '&' : '?'}${actions.admin.perData.toString().slice(1)}`;
+const perData = conAzione(indirizzo(qui, stato), actions.admin.perData);
 const ordinabile = !stato.cerca && voci.length > 1;
 // Gli eventi seguono le date finché non se ne sposta uno.
 const manuale = eventi && aMano(tutte as Evento[]);

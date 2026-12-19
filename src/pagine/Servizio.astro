@@ -1,16 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
-import { comuni } from '../i18n/comuni';
-import { menu } from '../i18n/comuni';
-import { pagine } from '../i18n/rotte';
+import { briciola } from '../i18n/comuni';
 import type { Lingua } from '../i18n/lingue';
-import { traduci, urlServizio } from '../lib/contenuti';
+import { percorsiDi, traduci, urlServizio } from '../lib/contenuti';
 import type { Servizio } from '../lib/modello';
 import { seoVoce } from '../lib/seo';
 import { sfondoDi } from '../lib/sfondo';
 import { nodoServizio } from '../lib/dati-strutturati';
-import '../styles/pagine/servizio.css';
 
 interface Props {
   lingua: Lingua;
@@ -20,16 +17,15 @@ interface Props {
 const { lingua, voce } = Astro.props;
 const sfondo = sfondoDi(voce);
 const s = traduci(voce, lingua)!;
-const servizi = menu.find((m) => m.pagina === 'servizi')!.etichetta[lingua];
 const meta = seoVoce(s, sfondo);
 const url = new URL(urlServizio(voce, lingua)!, Astro.site).href;
-const briciole = [{ nome: comuni[lingua].home, href: pagine.home[lingua] }, { nome: servizi, href: pagine.servizi[lingua] }, { nome: s.nome }];
+const briciole = [briciola('home', lingua), briciola('servizi', lingua), { nome: s.nome }];
 ---
 
 <Base
   lingua={lingua}
   seo={meta}
-  percorsi={{ it: urlServizio(voce, 'it'), en: urlServizio(voce, 'en') }}
+  percorsi={percorsiDi(voce, urlServizio)}
   briciole={briciole}
   schema={[nodoServizio(url, Astro.site!, lingua, { nome: s.nome, titolo: s.titolo, descrizione: meta.descrizione })]}
 >

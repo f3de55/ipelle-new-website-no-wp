@@ -9773,56 +9773,6 @@
       ]
     }
   ],
-  "sede:/media/pagine/contatti-recapiti:": [
-    {
-      "dispositivo": "mobile",
-      "media": "(max-width: 550px)",
-      "immagini": [
-        {
-          "src": "/media/elaborate/pagine-contatti-recapiti-v5-mobile-f8073acaa71a-350x365.webp",
-          "larghezza": 350,
-          "altezza": 365
-        },
-        {
-          "src": "/media/elaborate/pagine-contatti-recapiti-v5-mobile-b75721399e1a-700x729.webp",
-          "larghezza": 700,
-          "altezza": 729
-        }
-      ]
-    },
-    {
-      "dispositivo": "tablet",
-      "media": "(min-width: 551px) and (max-width: 1024px)",
-      "immagini": [
-        {
-          "src": "/media/elaborate/pagine-contatti-recapiti-v5-tablet-90f0b46a71a2-728x340.webp",
-          "larghezza": 728,
-          "altezza": 340
-        },
-        {
-          "src": "/media/elaborate/pagine-contatti-recapiti-v5-tablet-d525cc0530d1-1456x680.webp",
-          "larghezza": 1456,
-          "altezza": 680
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktop",
-      "media": "(min-width: 1025px)",
-      "immagini": [
-        {
-          "src": "/media/elaborate/pagine-contatti-recapiti-v5-desktop-4f0eefe53df8-1140x345.webp",
-          "larghezza": 1140,
-          "altezza": 345
-        },
-        {
-          "src": "/media/elaborate/pagine-contatti-recapiti-v5-desktop-0fe9d40891eb-2280x689.webp",
-          "larghezza": 2280,
-          "altezza": 689
-        }
-      ]
-    }
-  ],
   "prodotto:/media/categorie/sistemi-sanificazione:": [
     {
       "dispositivo": "mobile",

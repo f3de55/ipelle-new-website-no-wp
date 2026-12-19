@@ -1,6 +1,5 @@
 export default {
   it: {
-    breadcrumb: 'Servizi',
     titolo: 'Servizi B2B per l’industria',
     sottotitolo:
       'Engineering, prototipazione, procurement, marketing, vendite e business development: competenze tecniche e soluzioni su misura per far crescere la tua azienda.',
@@ -14,7 +13,6 @@ export default {
     ctaBottone: 'CONTATTACI',
   },
   en: {
-    breadcrumb: 'Services',
     titolo: 'B2B services for industry',
     sottotitolo:
       'Engineering, prototyping, procurement, marketing, sales and business development: technical expertise and tailor-made solutions to grow your company.',

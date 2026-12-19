@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import Icona from '../components/Icona.astro';
 import testi from '../i18n/pagine/contatti';
-import { comuni, contatti } from '../i18n/comuni';
+import { briciola, contatti, etichetta } from '../i18n/comuni';
 import { seo } from '../i18n/seo';
 import { pagine } from '../i18n/rotte';
 import type { Lingua } from '../i18n/lingue';
@@ -18,7 +18,7 @@ interface Props {
 
 const { lingua } = Astro.props;
 const t = testi[lingua];
-const briciole = [{ nome: comuni[lingua].home, href: pagine.home[lingua] }, { nome: t.breadcrumb }];
+const briciole = [briciola('home', lingua), { nome: etichetta('contatti', lingua) }];
 const recapiti: { icona: NomeIcona; etichetta: string; valore: string; href: string; azione: string }[] = [
   { icona: 'phone-alt', etichetta: t.ufficio, valore: contatti.telefono.numero, href: contatti.telefono.link, azione: t.chiama },
   { icona: 'mobile-alt', etichetta: t.mobile, valore: contatti.cellulare.numero, href: contatti.cellulare.link, azione: t.chiama },

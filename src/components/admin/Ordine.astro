@@ -2,7 +2,7 @@
 /* Frecce per cambiare l'ordine (si può anche trascinare). Sono un modulo vero: funzionano anche senza JavaScript. */
 import { actions } from 'astro:actions';
 import Icona from '../Icona.astro';
-import { indirizzo, type Stato } from '../../lib/admin/sfoglia';
+import { conAzione, indirizzo, type Stato } from '../../lib/admin/sfoglia';
 import type { NomeCollezione } from '../../lib/modello';
 
 interface Props {
@@ -18,8 +18,7 @@ interface Props {
 }
 
 const { collezione, id, titolo, qui, stato, primo, ultimo, verticale } = Astro.props;
-const base = indirizzo(qui, stato);
-const azione = `${base}${base.includes('?') ? '&' : '?'}${actions.admin.sposta.toString().slice(1)}`;
+const azione = conAzione(indirizzo(qui, stato), actions.admin.sposta);
 ---
 
 <form class="ordine" method="POST" action={azione} data-ordine>

@@ -6,13 +6,12 @@ import CardServizio from '../components/CardServizio.astro';
 import Carosello from '../components/Carosello.astro';
 import Cta from '../components/Cta.astro';
 import testi from '../i18n/pagine/servizi';
-import { comuni } from '../i18n/comuni';
+import { briciola, etichetta } from '../i18n/comuni';
 import { seo } from '../i18n/seo';
 import { pagine } from '../i18n/rotte';
 import type { Lingua } from '../i18n/lingue';
 import { immaginiPagine } from '../data/immagini-pagine';
 import { pubblicati } from '../lib/contenuti';
-import '../styles/pagine/servizi.css';
 
 interface Props {
   lingua: Lingua;
@@ -20,9 +19,8 @@ interface Props {
 
 const { lingua } = Astro.props;
 const t = testi[lingua];
-const c = comuni[lingua];
 const servizi = await pubblicati('servizi', lingua);
-const briciole = [{ nome: c.home, href: pagine.home[lingua] }, { nome: t.breadcrumb }];
+const briciole = [briciola('home', lingua), { nome: etichetta('servizi', lingua) }];
 const immaginiTecnologie = [
   immaginiPagine['tecnologia-sistemi-elettrici'],
   immaginiPagine['tecnologia-stampi-a-passo'],

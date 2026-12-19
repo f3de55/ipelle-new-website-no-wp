@@ -10,7 +10,7 @@ import { leggiCestino } from './cestino';
 import { errore } from './errore';
 import { collezioni, valore } from './schema';
 
-export const CARTELLA_PUBBLICA = '/media/caricate';
+const CARTELLA_PUBBLICA = '/media/caricate';
 const PESO_MASSIMO = 20 * 1024 * 1024;
 
 export async function caricaImmagine(file: File, base: string) {

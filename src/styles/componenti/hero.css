@@ -4,7 +4,8 @@
   overflow: hidden;
 }
 
-.hero-sfondo {
+.hero-sfondo,
+.home-hero-sfondo {
   position: absolute;
   inset: 0;
   z-index: -2;
@@ -19,7 +20,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: rgb(13 14 14 / var(--velo, 0.75));
+  background: rgb(13 14 14 / var(--velo));
 }
 
 /* La home tiene il suo velo, come prima. */
@@ -27,7 +28,7 @@
   background: linear-gradient(
     90deg,
     transparent 0,
-    rgb(13 14 14 / var(--velo, 0.75)) max(var(--margine), calc((100vw - var(--contenuto)) / 2)),
+    rgb(13 14 14 / var(--velo)) max(var(--margine), calc((100vw - var(--contenuto)) / 2)),
     rgb(13 14 14 / 0.85) 100%
   );
 }
@@ -39,7 +40,7 @@
     background: linear-gradient(
       90deg,
       rgb(13 14 14 / 0.82) 0,
-      rgb(13 14 14 / var(--velo, 0.75)) calc(max(var(--margine), (100% - var(--contenuto)) / 2) + min(62ch, 60%)),
+      rgb(13 14 14 / var(--velo)) calc(max(var(--margine), (100% - var(--contenuto)) / 2) + min(62ch, 60%)),
       rgb(13 14 14 / 0) 100%
     );
   }
