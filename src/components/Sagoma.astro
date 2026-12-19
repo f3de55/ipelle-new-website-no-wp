@@ -6,13 +6,19 @@ interface Props {
   capovolta?: boolean;
   ridotta?: boolean;
   gialla?: boolean;
+  /** Colore della sezione chiara: per staccare una fascia scura da quella scura che segue. */
+  chiara?: boolean;
 }
 
-const { posizione, capovolta = false, ridotta = false, gialla = false } = Astro.props;
+const { posizione, capovolta = false, ridotta = false, gialla = false, chiara = false } = Astro.props;
 ---
 
 <div
-  class:list={['sagoma', `sagoma--${posizione}`, { 'sagoma--capovolta': capovolta, 'sagoma--ridotta': ridotta, 'sagoma--gialla': gialla }]}
+  class:list={[
+    'sagoma',
+    `sagoma--${posizione}`,
+    { 'sagoma--capovolta': capovolta, 'sagoma--ridotta': ridotta, 'sagoma--gialla': gialla, 'sagoma--chiara': chiara },
+  ]}
   aria-hidden="true"
 >
   <Diagonale />

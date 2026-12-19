@@ -61,7 +61,10 @@
 
 .home-citazione figure::before {
   content: '“' / '';
-  height: 68px;
+  /* Il segno sta in alto nella riga: si toglie il vuoto sopra (circa 0,17em), così
+     lo spazio visibile sopra le virgolette è uguale a quello sotto il testo. */
+  height: 0.45em;
+  margin: -0.17em 0 0.22em;
   color: var(--giallo);
   font-family: var(--font-titoli);
   font-size: 110px;
@@ -77,9 +80,15 @@
   text-wrap: balance;
 }
 
+/* I verbi sono il titoletto della citazione. */
 .home-citazione strong {
   display: block;
+  margin-bottom: 0.4em;
   color: var(--giallo);
+  font-family: var(--font-titoli);
+  font-size: var(--h3);
+  font-weight: 400;
+  line-height: 1.15;
 }
 
 .home-chi-siamo-testo {

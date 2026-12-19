@@ -26,13 +26,13 @@
   padding-bottom: calc(var(--sezione-media) + var(--altezza-sagoma-ridotta));
 }
 
-/* Sezione scura sotto una diagonale nera: la parte piena della diagonale (circa il 35% della sua
+/* Sezione scura sotto una diagonale nera (non gialla né chiara): la parte piena della diagonale (circa il 35% della sua
    altezza, misurato) si somma al nero sopra il contenuto. Si toglie, così sopra e sotto il respiro è uguale. */
-:where(.sezione:has(> .sagoma--basso:not(.sagoma--gialla)) + .sezione--scura) {
+:where(.sezione:has(> .sagoma--basso:not(.sagoma--gialla, .sagoma--chiara)) + .sezione--scura) {
   padding-top: calc(var(--sezione-media) - 0.35 * var(--altezza-sagoma));
 }
 
-:where(.sezione:has(> .sagoma--basso.sagoma--ridotta:not(.sagoma--gialla)) + .sezione--scura) {
+:where(.sezione:has(> .sagoma--basso.sagoma--ridotta:not(.sagoma--gialla, .sagoma--chiara)) + .sezione--scura) {
   padding-top: calc(var(--sezione-media) - 0.35 * var(--altezza-sagoma-ridotta));
 }
 
@@ -93,6 +93,10 @@
 
 .sagoma--gialla {
   --colore-sagoma: var(--giallo);
+}
+
+.sagoma--chiara {
+  --colore-sagoma: var(--chiaro);
 }
 
 .sagoma--ridotta svg {
