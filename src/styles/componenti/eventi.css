@@ -235,8 +235,26 @@
   }
 }
 
+/* Telefono: card più basse, così se ne vedono di più senza scorrere. Stessa foto, taglio 2:1
+   (come le card prodotto) e spazi interni più raccolti. */
 @media (max-width: 550px) {
   .griglia-eventi {
     grid-template-columns: 1fr;
+  }
+
+  .card-evento {
+    padding: 16px;
+  }
+
+  .card-evento-immagine {
+    height: auto;
+    aspect-ratio: 2 / 1;
+  }
+
+  .card-evento-nome,
+  .card-evento .info-evento,
+  .card-evento-estratto,
+  .card-evento-azione {
+    padding-top: 14px;
   }
 }
