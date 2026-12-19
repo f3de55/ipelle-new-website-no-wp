@@ -13,7 +13,9 @@ const { voci } = Astro.props;
     <details class="faq-voce">
       <summary>
         <h3 class="faq-domanda">{domanda}</h3>
-        <Icona nome="triangolo" />
+        <span class="faq-segno" aria-hidden="true">
+          <Icona nome="plus" />
+        </span>
       </summary>
       <div class="faq-risposta testo testo--compatto" set:html={risposta} />
     </details>

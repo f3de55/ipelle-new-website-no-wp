@@ -1,22 +1,35 @@
+/* Domande frequenti: elenco leggero, righe sottili tra le voci, nessun riquadro.
+   Il «+» in un cerchio ruota in «×» (giallo) quando la voce è aperta. */
 .faq {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
+  border-top: 1px solid rgb(13 13 13 / 0.14);
+  interpolate-size: allow-keywords;
+}
+
+.faq-voce {
+  border-bottom: 1px solid rgb(13 13 13 / 0.14);
 }
 
 .faq-voce summary {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  padding: 10px;
-  border: 2px solid var(--nero);
-  border-radius: 10px;
-  color: #1f2124;
-  font-size: 22px;
+  gap: 24px;
+  padding: 24px 0;
+  color: var(--nero);
+  font-size: 20px;
   font-weight: 700;
+  line-height: 1.4;
   list-style: none;
   cursor: pointer;
+}
+
+.faq-voce summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-voce summary:focus-visible {
+  outline: 2px solid var(--nero);
+  outline-offset: 4px;
 }
 
 /* La domanda è un titolo vero (h3 sotto l'h2 della sezione) per Google e gli assistenti AI,
@@ -25,38 +38,75 @@
   font: inherit;
 }
 
-.faq-voce summary::-webkit-details-marker {
-  display: none;
+.faq-segno {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1.5px solid rgb(13 13 13 / 0.25);
+  border-radius: 50%;
+  transition:
+    background-color var(--durata),
+    border-color var(--durata);
 }
 
-/* Un solo triangolo che ruota: resta sempre nello stesso punto. */
-.faq-voce summary svg {
-  flex-shrink: 0;
-  width: 10px;
-  height: 6px;
-  fill: currentColor;
+.faq-segno svg {
+  width: 12px;
+  height: 12px;
+  fill: var(--nero);
   transition: transform var(--durata);
 }
 
-.faq-voce[open] summary svg {
-  transform: rotate(180deg);
+.faq-voce summary:hover .faq-segno,
+.faq-voce[open] .faq-segno {
+  border-color: var(--giallo);
+  background: var(--giallo);
+}
+
+.faq-voce[open] .faq-segno svg {
+  transform: rotate(45deg);
 }
 
 .faq-risposta {
-  margin-top: 10px;
-  padding: 20px;
-  border: 2px solid var(--giallo);
-  border-radius: 10px;
-  color: var(--nero);
+  padding: 0 60px 28px 0;
+  color: var(--testo-citazione);
   font-size: 18px;
+}
+
+/* Apertura morbida dove il browser la supporta; altrove si apre di colpo. */
+.faq-voce::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition:
+    block-size var(--durata),
+    content-visibility var(--durata) allow-discrete;
+}
+
+.faq-voce[open]::details-content {
+  block-size: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-voce::details-content {
+    transition: none;
+  }
 }
 
 @media (max-width: 550px) {
   .faq-voce summary {
+    gap: 16px;
+    padding: 20px 0;
     font-size: 18px;
   }
 
+  .faq-segno {
+    width: 32px;
+    height: 32px;
+  }
+
   .faq-risposta {
+    padding-right: 0;
     font-size: 16px;
   }
 }
