@@ -1,12 +1,11 @@
-/* Domande frequenti: elenco leggero, righe sottili tra le voci, nessun riquadro.
+/* Domande frequenti: elenco leggero, righe da 2px solo tra una voce e l'altra (niente sopra la prima né sotto l'ultima), nessun riquadro.
    Il «+» in un cerchio ruota in «×» (giallo) quando la voce è aperta. */
 .faq {
-  border-top: 1px solid rgb(13 13 13 / 0.14);
   interpolate-size: allow-keywords;
 }
 
-.faq-voce {
-  border-bottom: 1px solid rgb(13 13 13 / 0.14);
+.faq-voce + .faq-voce {
+  border-top: 2px solid rgb(13 13 13 / 0.18);
 }
 
 .faq-voce summary {
