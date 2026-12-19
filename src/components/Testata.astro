@@ -14,9 +14,9 @@ const t = comuni[lingua];
 const qui = Astro.url.pathname;
 const altre = lingue.filter((l) => l !== lingua && percorsi[l]);
 const rapidi = [
-  { href: contatti.telefono.link, icona: 'phone-alt', testo: `${t.ufficio} ${contatti.telefono.numero}` },
-  { href: contatti.cellulare.link, icona: 'phone-alt', testo: `${t.mobile} ${contatti.cellulare.numero}` },
-  { href: `mailto:${contatti.email}`, icona: 'envelope', testo: contatti.email },
+  { href: contatti.telefono.link, icona: 'phone-alt', simbolo: 'phone-alt', testo: `${t.ufficio} ${contatti.telefono.numero}` },
+  { href: contatti.cellulare.link, icona: 'phone-alt', simbolo: 'mobile-alt', testo: `${t.mobile} ${contatti.cellulare.numero}` },
+  { href: `mailto:${contatti.email}`, icona: 'envelope', simbolo: 'envelope', testo: contatti.email },
 ] as const;
 ---
 
@@ -58,7 +58,6 @@ const rapidi = [
             <li>
               <a href={href} aria-current={href === qui ? 'page' : undefined}>
                 {etichetta[lingua]}
-                <Icona nome="angle-right" class="menu-voce-freccia" />
               </a>
             </li>
           );
@@ -85,14 +84,13 @@ const rapidi = [
             </ul>
           </li>
         )}
-        {/* Solo nel pannello mobile: sotto i 1024px la barra dei recapiti sparisce e i recapiti stanno qui. */}
+        {/* Solo nel pannello mobile: sotto i 1024px la barra dei recapiti sparisce e i recapiti stanno qui, come icone accanto alle lingue. */}
         <li class="menu-recapiti">
           <ul>
-            {rapidi.map(({ href, icona, testo }) => (
+            {rapidi.map(({ href, simbolo, testo }) => (
               <li>
-                <a href={href}>
-                  <Icona nome={icona} />
-                  <span>{testo}</span>
+                <a href={href} aria-label={testo} title={testo}>
+                  <Icona nome={simbolo} />
                 </a>
               </li>
             ))}
