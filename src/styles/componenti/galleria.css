@@ -7,14 +7,18 @@
   cursor: zoom-in;
 }
 
-.galleria-immagine > img {
+.galleria-immagine > picture {
+  display: contents;
+}
+
+.galleria-immagine img {
   display: block;
   width: 100%;
   height: auto;
   transition: transform 0.5s ease;
 }
 
-.galleria-immagine:hover > img {
+.galleria-immagine:hover img {
   transform: scale(1.03);
 }
 
@@ -135,7 +139,7 @@ html:has(.galleria-dialogo[open]) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .galleria-immagine > img,
+  .galleria-immagine img,
   .galleria-dialogo img {
     transition: none;
   }

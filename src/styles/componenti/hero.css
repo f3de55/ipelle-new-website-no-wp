@@ -65,6 +65,17 @@
   .hero-sfondo {
     object-position: 83% center;
   }
+
+  .hero--velo-uniforme .hero-sfondo {
+    object-position: center;
+  }
+}
+
+/* Foto rielaborate a mano, già inquadrate per il banner: velo nero uniforme, il testo resta leggibile su qualunque foto. */
+@media (min-width: 768px) {
+  .hero--velo-uniforme::before {
+    background: rgb(13 14 14 / var(--velo));
+  }
 }
 
 /* La grafica SVG è la stessa per ogni hero interno e sostituisce la foto anche nel download. */

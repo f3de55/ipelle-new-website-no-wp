@@ -1,6 +1,7 @@
 ---
 /* Foto del prodotto: un clic la apre a tutto schermo. Lì un clic la ingrandisce dove si è cliccato,
    si sposta trascinando, e si chiude con la X, con Esc, cliccando fuori dalla foto o trascinandola in giù. */
+import { srcsetRitaglio, variantiRitaglio } from '../lib/ritagli-immagini';
 import { LARGHEZZE, srcset, url, type Immagine } from '../lib/immagini';
 import Icona from './Icona.astro';
 
@@ -12,19 +13,26 @@ interface Props {
 
 const { immagine, alt, etichette } = Astro.props;
 const grande = url(immagine, LARGHEZZE.at(-1));
+// Inquadratura della pagina fatta a mano; la foto a tutto schermo resta l'originale.
+const scheda = variantiRitaglio(immagine, 'scheda');
 ---
 
 <div class="galleria" data-galleria>
   <a class="galleria-immagine" href={grande} aria-label={etichette.apri} aria-haspopup="dialog" data-apri>
-    <img
-      src={url(immagine, 960)}
-      srcset={srcset(immagine)}
-      sizes="(max-width: 550px) calc(100vw - 40px), (max-width: 1024px) 480px, 470px"
-      alt={alt}
-      width={immagine.larghezza}
-      height={immagine.altezza}
-      fetchpriority="high"
-    />
+    <picture>
+      {scheda.map((variante) => (
+        <source type="image/webp" media={variante.media} srcset={srcsetRitaglio(variante)} />
+      ))}
+      <img
+        src={url(immagine, 960)}
+        srcset={srcset(immagine)}
+        sizes="(max-width: 550px) calc(100vw - 40px), (max-width: 1024px) 480px, 470px"
+        alt={alt}
+        width={immagine.larghezza}
+        height={immagine.altezza}
+        fetchpriority="high"
+      />
+    </picture>
     <span class="galleria-lente" aria-hidden="true">
       <Icona nome="lente" />
     </span>

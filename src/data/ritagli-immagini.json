@@ -279,63 +279,48 @@
     {
       "dispositivo": "mobile",
       "media": "(max-width: 550px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/elaborate/prodotti-sanificazione-ambientale-v5-mobile-c3118e4a88de-400x400.webp",
-          "larghezza": 400,
-          "altezza": 400
-        },
-        {
-          "src": "/media/elaborate/prodotti-sanificazione-ambientale-v5-mobile-21148c97d3b8-720x720.webp",
-          "larghezza": 720,
-          "altezza": 720
-        },
-        {
-          "src": "/media/elaborate/prodotti-sanificazione-ambientale-v5-mobile-9cbcf466b3c2-1080x1080.webp",
-          "larghezza": 1080,
-          "altezza": 1080
+          "src": "/media/ritagli/sanificazione-card-mobile-4a0ac6f62e44-348x174.webp",
+          "larghezza": 348,
+          "altezza": 174
         }
       ]
     },
     {
       "dispositivo": "tablet",
-      "media": "(min-width: 551px) and (max-width: 1024px)",
+      "media": "(min-width: 551px) and (max-width: 899px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/elaborate/prodotti-sanificazione-ambientale-v5-tablet-c3118e4a88de-400x400.webp",
-          "larghezza": 400,
-          "altezza": 400
-        },
+          "src": "/media/ritagli/sanificazione-card-tablet-piccolo-e4bfee13ed6f-347x260.webp",
+          "larghezza": 347,
+          "altezza": 260
+        }
+      ]
+    },
+    {
+      "dispositivo": "tablet",
+      "media": "(min-width: 900px) and (max-width: 1024px)",
+      "manuale": true,
+      "immagini": [
         {
-          "src": "/media/elaborate/prodotti-sanificazione-ambientale-v5-tablet-21148c97d3b8-720x720.webp",
-          "larghezza": 720,
-          "altezza": 720
-        },
-        {
-          "src": "/media/elaborate/prodotti-sanificazione-ambientale-v5-tablet-9cbcf466b3c2-1080x1080.webp",
-          "larghezza": 1080,
-          "altezza": 1080
+          "src": "/media/ritagli/sanificazione-card-tablet-8075e2980967-475x356.webp",
+          "larghezza": 475,
+          "altezza": 356
         }
       ]
     },
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/elaborate/prodotti-sanificazione-ambientale-v5-desktop-c3118e4a88de-400x400.webp",
-          "larghezza": 400,
-          "altezza": 400
-        },
-        {
-          "src": "/media/elaborate/prodotti-sanificazione-ambientale-v5-desktop-21148c97d3b8-720x720.webp",
-          "larghezza": 720,
-          "altezza": 720
-        },
-        {
-          "src": "/media/elaborate/prodotti-sanificazione-ambientale-v5-desktop-9cbcf466b3c2-1080x1080.webp",
-          "larghezza": 1080,
-          "altezza": 1080
+          "src": "/media/ritagli/sanificazione-card-desktop-d00ae14ab724-358x269.webp",
+          "larghezza": 358,
+          "altezza": 269
         }
       ]
     }
@@ -409,63 +394,48 @@
     {
       "dispositivo": "mobile",
       "media": "(max-width: 550px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/elaborate/prodotti-ventilatori-v5-mobile-7b728fbbbbdb-400x400.webp",
-          "larghezza": 400,
-          "altezza": 400
-        },
-        {
-          "src": "/media/elaborate/prodotti-ventilatori-v5-mobile-4ea7418849d8-720x720.webp",
-          "larghezza": 720,
-          "altezza": 720
-        },
-        {
-          "src": "/media/elaborate/prodotti-ventilatori-v5-mobile-d5c44d0b4b0e-1080x1080.webp",
-          "larghezza": 1080,
-          "altezza": 1080
+          "src": "/media/ritagli/ventilatori-card-mobile-25478edb16db-348x174.webp",
+          "larghezza": 348,
+          "altezza": 174
         }
       ]
     },
     {
       "dispositivo": "tablet",
-      "media": "(min-width: 551px) and (max-width: 1024px)",
+      "media": "(min-width: 551px) and (max-width: 899px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/elaborate/prodotti-ventilatori-v5-tablet-7b728fbbbbdb-400x400.webp",
-          "larghezza": 400,
-          "altezza": 400
-        },
+          "src": "/media/ritagli/ventilatori-card-tablet-piccolo-18c630e5af94-347x260.webp",
+          "larghezza": 347,
+          "altezza": 260
+        }
+      ]
+    },
+    {
+      "dispositivo": "tablet",
+      "media": "(min-width: 900px) and (max-width: 1024px)",
+      "manuale": true,
+      "immagini": [
         {
-          "src": "/media/elaborate/prodotti-ventilatori-v5-tablet-4ea7418849d8-720x720.webp",
-          "larghezza": 720,
-          "altezza": 720
-        },
-        {
-          "src": "/media/elaborate/prodotti-ventilatori-v5-tablet-d5c44d0b4b0e-1080x1080.webp",
-          "larghezza": 1080,
-          "altezza": 1080
+          "src": "/media/ritagli/ventilatori-card-tablet-02da8cdc7cd6-475x356.webp",
+          "larghezza": 475,
+          "altezza": 356
         }
       ]
     },
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/elaborate/prodotti-ventilatori-v5-desktop-7b728fbbbbdb-400x400.webp",
-          "larghezza": 400,
-          "altezza": 400
-        },
-        {
-          "src": "/media/elaborate/prodotti-ventilatori-v5-desktop-4ea7418849d8-720x720.webp",
-          "larghezza": 720,
-          "altezza": 720
-        },
-        {
-          "src": "/media/elaborate/prodotti-ventilatori-v5-desktop-d5c44d0b4b0e-1080x1080.webp",
-          "larghezza": 1080,
-          "altezza": 1080
+          "src": "/media/ritagli/ventilatori-card-desktop-5acf569ff580-358x269.webp",
+          "larghezza": 358,
+          "altezza": 269
         }
       ]
     }
@@ -494,43 +464,37 @@
     },
     {
       "dispositivo": "tablet",
-      "media": "(min-width: 551px) and (max-width: 1024px)",
+      "media": "(min-width: 551px) and (max-width: 899px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/elaborate/prodotti-elettronica-v5-tablet-c3470dc0892f-400x400.webp",
-          "larghezza": 400,
-          "altezza": 400
-        },
+          "src": "/media/ritagli/elettronica-card-tablet-piccolo-5f736c5404df-347x260.webp",
+          "larghezza": 347,
+          "altezza": 260
+        }
+      ]
+    },
+    {
+      "dispositivo": "tablet",
+      "media": "(min-width: 900px) and (max-width: 1024px)",
+      "manuale": true,
+      "immagini": [
         {
-          "src": "/media/elaborate/prodotti-elettronica-v5-tablet-5b738c671979-720x720.webp",
-          "larghezza": 720,
-          "altezza": 720
-        },
-        {
-          "src": "/media/elaborate/prodotti-elettronica-v5-tablet-632a7e909008-1080x1080.webp",
-          "larghezza": 1080,
-          "altezza": 1080
+          "src": "/media/ritagli/elettronica-card-tablet-80f1a90586c8-475x356.webp",
+          "larghezza": 475,
+          "altezza": 356
         }
       ]
     },
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/elaborate/prodotti-elettronica-v5-desktop-c3470dc0892f-400x400.webp",
-          "larghezza": 400,
-          "altezza": 400
-        },
-        {
-          "src": "/media/elaborate/prodotti-elettronica-v5-desktop-5b738c671979-720x720.webp",
-          "larghezza": 720,
-          "altezza": 720
-        },
-        {
-          "src": "/media/elaborate/prodotti-elettronica-v5-desktop-632a7e909008-1080x1080.webp",
-          "larghezza": 1080,
-          "altezza": 1080
+          "src": "/media/ritagli/elettronica-card-desktop-6ac53108a047-358x269.webp",
+          "larghezza": 358,
+          "altezza": 269
         }
       ]
     }
@@ -539,77 +503,48 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/azienda-89c3fd1f237d-899x313.webp",
-          "larghezza": 899,
-          "altezza": 313
+          "src": "/media/ritagli/azienda-banner-tablet-piccolo-682abc13b40b-768x284.webp",
+          "larghezza": 768,
+          "altezza": 284
         }
       ]
     },
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/azienda-58b0df247a4a-1024x313.webp",
+          "src": "/media/ritagli/azienda-banner-tablet-d95c3dbdf39e-1024x403.webp",
           "larghezza": 1024,
-          "altezza": 313
+          "altezza": 403
         }
       ]
     },
     {
       "dispositivo": "desktop",
-      "media": "(min-width: 1025px) and (max-width: 1279px)",
+      "media": "(min-width: 1025px) and (max-width: 1440px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/azienda-47189b47cd49-1279x397.webp",
-          "larghezza": 1279,
-          "altezza": 397
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktop",
-      "media": "(min-width: 1280px) and (max-width: 1599px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/azienda-85fd2bfd35b1-1599x397.webp",
-          "larghezza": 1599,
-          "altezza": 397
+          "src": "/media/ritagli/azienda-banner-desktop-1440-4ea1dbaf6bcc-1440x365.webp",
+          "larghezza": 1440,
+          "altezza": 365
         }
       ]
     },
     {
       "dispositivo": "desktopLargo",
-      "media": "(min-width: 1600px) and (max-width: 2199px)",
+      "media": "(min-width: 1441px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/azienda-5ea024b392e6-2199x397.webp",
-          "larghezza": 2199,
-          "altezza": 397
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktopXL",
-      "media": "(min-width: 2200px) and (max-width: 2999px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/azienda-7022e36f63db-2999x397.webp",
-          "larghezza": 2999,
-          "altezza": 397
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktopXL",
-      "media": "(min-width: 3000px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/azienda-d0a0951f4fa8-3840x397.webp",
-          "larghezza": 3840,
-          "altezza": 397
+          "src": "/media/ritagli/azienda-banner-desktop-373ff15c0f6e-1920x459.webp",
+          "larghezza": 1920,
+          "altezza": 459
         }
       ]
     }
@@ -618,77 +553,48 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/servizi-1913e318fc8c-899x313.webp",
-          "larghezza": 899,
-          "altezza": 313
+          "src": "/media/ritagli/servizi-banner-tablet-piccolo-76cef3513dfe-768x284.webp",
+          "larghezza": 768,
+          "altezza": 284
         }
       ]
     },
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/servizi-cb1ef9b80cab-1024x313.webp",
+          "src": "/media/ritagli/servizi-banner-tablet-1a607929d6ff-1024x403.webp",
           "larghezza": 1024,
-          "altezza": 313
+          "altezza": 403
         }
       ]
     },
     {
       "dispositivo": "desktop",
-      "media": "(min-width: 1025px) and (max-width: 1279px)",
+      "media": "(min-width: 1025px) and (max-width: 1440px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/servizi-f8826e92be8b-1279x397.webp",
-          "larghezza": 1279,
-          "altezza": 397
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktop",
-      "media": "(min-width: 1280px) and (max-width: 1599px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/servizi-eb6cfbdb9189-1599x397.webp",
-          "larghezza": 1599,
-          "altezza": 397
+          "src": "/media/ritagli/servizi-banner-desktop-1440-70ed0eeb8d60-1440x365.webp",
+          "larghezza": 1440,
+          "altezza": 365
         }
       ]
     },
     {
       "dispositivo": "desktopLargo",
-      "media": "(min-width: 1600px) and (max-width: 2199px)",
+      "media": "(min-width: 1441px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/servizi-d5b2fcc0e170-2199x397.webp",
-          "larghezza": 2199,
-          "altezza": 397
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktopXL",
-      "media": "(min-width: 2200px) and (max-width: 2999px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/servizi-dc1fc90f1d90-2999x397.webp",
-          "larghezza": 2999,
-          "altezza": 397
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktopXL",
-      "media": "(min-width: 3000px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/servizi-0e54a8e5824c-3840x397.webp",
-          "larghezza": 3840,
-          "altezza": 397
+          "src": "/media/ritagli/servizi-banner-desktop-610bef9ab4e1-1920x459.webp",
+          "larghezza": 1920,
+          "altezza": 459
         }
       ]
     }
@@ -892,77 +798,48 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/prodotti-2fa5d00b1c90-899x313.webp",
-          "larghezza": 899,
-          "altezza": 313
+          "src": "/media/ritagli/prodotti-banner-tablet-piccolo-af5f8191c18c-768x284.webp",
+          "larghezza": 768,
+          "altezza": 284
         }
       ]
     },
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/prodotti-199e340e205b-1024x313.webp",
+          "src": "/media/ritagli/prodotti-banner-tablet-3964b57c017e-1024x403.webp",
           "larghezza": 1024,
-          "altezza": 313
+          "altezza": 403
         }
       ]
     },
     {
       "dispositivo": "desktop",
-      "media": "(min-width: 1025px) and (max-width: 1279px)",
+      "media": "(min-width: 1025px) and (max-width: 1440px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/prodotti-5eddade2916d-1279x397.webp",
-          "larghezza": 1279,
-          "altezza": 397
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktop",
-      "media": "(min-width: 1280px) and (max-width: 1599px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/prodotti-b751603621be-1599x397.webp",
-          "larghezza": 1599,
-          "altezza": 397
+          "src": "/media/ritagli/prodotti-banner-desktop-1440-4cadaf610df1-1440x365.webp",
+          "larghezza": 1440,
+          "altezza": 365
         }
       ]
     },
     {
       "dispositivo": "desktopLargo",
-      "media": "(min-width: 1600px) and (max-width: 2199px)",
+      "media": "(min-width: 1441px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/prodotti-f58ce4ee7b52-2199x397.webp",
-          "larghezza": 2199,
-          "altezza": 397
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktopXL",
-      "media": "(min-width: 2200px) and (max-width: 2999px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/prodotti-b873d9466bc9-2999x397.webp",
-          "larghezza": 2999,
-          "altezza": 397
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktopXL",
-      "media": "(min-width: 3000px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/prodotti-393c274555f4-3840x397.webp",
-          "larghezza": 3840,
-          "altezza": 397
+          "src": "/media/ritagli/prodotti-banner-desktop-2b5c6ea7842f-1920x459.webp",
+          "larghezza": 1920,
+          "altezza": 459
         }
       ]
     }
@@ -1050,77 +927,48 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/eventi-5a19367caad3-899x313.webp",
-          "larghezza": 899,
-          "altezza": 313
+          "src": "/media/ritagli/eventi-banner-tablet-piccolo-c2fd9e94db04-768x284.webp",
+          "larghezza": 768,
+          "altezza": 284
         }
       ]
     },
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/eventi-321940610d47-1024x284.webp",
+          "src": "/media/ritagli/eventi-banner-tablet-ec897e69d786-1024x403.webp",
           "larghezza": 1024,
-          "altezza": 284
+          "altezza": 403
         }
       ]
     },
     {
       "dispositivo": "desktop",
-      "media": "(min-width: 1025px) and (max-width: 1279px)",
+      "media": "(min-width: 1025px) and (max-width: 1440px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/eventi-385448dec833-1279x365.webp",
-          "larghezza": 1279,
-          "altezza": 365
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktop",
-      "media": "(min-width: 1280px) and (max-width: 1599px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/eventi-072af83eaf99-1599x365.webp",
-          "larghezza": 1599,
+          "src": "/media/ritagli/eventi-banner-desktop-1440-4abf7e614d0a-1440x365.webp",
+          "larghezza": 1440,
           "altezza": 365
         }
       ]
     },
     {
       "dispositivo": "desktopLargo",
-      "media": "(min-width: 1600px) and (max-width: 2199px)",
+      "media": "(min-width: 1441px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/eventi-8d12a5ed4835-2199x365.webp",
-          "larghezza": 2199,
-          "altezza": 365
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktopXL",
-      "media": "(min-width: 2200px) and (max-width: 2999px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/eventi-d1e8ef3a9280-2999x365.webp",
-          "larghezza": 2999,
-          "altezza": 365
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktopXL",
-      "media": "(min-width: 3000px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/eventi-88145f5db82d-3840x365.webp",
-          "larghezza": 3840,
-          "altezza": 365
+          "src": "/media/ritagli/eventi-banner-desktop-5a9d30d22535-1920x459.webp",
+          "larghezza": 1920,
+          "altezza": 459
         }
       ]
     }
@@ -1129,77 +977,48 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/eventi-5a19367caad3-899x313.webp",
-          "larghezza": 899,
-          "altezza": 313
+          "src": "/media/ritagli/eventi-banner-tablet-piccolo-c2fd9e94db04-768x284.webp",
+          "larghezza": 768,
+          "altezza": 284
         }
       ]
     },
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/eventi-321940610d47-1024x284.webp",
+          "src": "/media/ritagli/eventi-banner-tablet-ec897e69d786-1024x403.webp",
           "larghezza": 1024,
-          "altezza": 284
+          "altezza": 403
         }
       ]
     },
     {
       "dispositivo": "desktop",
-      "media": "(min-width: 1025px) and (max-width: 1279px)",
+      "media": "(min-width: 1025px) and (max-width: 1440px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/eventi-385448dec833-1279x365.webp",
-          "larghezza": 1279,
-          "altezza": 365
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktop",
-      "media": "(min-width: 1280px) and (max-width: 1599px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/eventi-072af83eaf99-1599x365.webp",
-          "larghezza": 1599,
+          "src": "/media/ritagli/eventi-banner-desktop-1440-4abf7e614d0a-1440x365.webp",
+          "larghezza": 1440,
           "altezza": 365
         }
       ]
     },
     {
       "dispositivo": "desktopLargo",
-      "media": "(min-width: 1600px) and (max-width: 2199px)",
+      "media": "(min-width: 1441px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/eventi-8d12a5ed4835-2199x365.webp",
-          "larghezza": 2199,
-          "altezza": 365
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktopXL",
-      "media": "(min-width: 2200px) and (max-width: 2999px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/eventi-d1e8ef3a9280-2999x365.webp",
-          "larghezza": 2999,
-          "altezza": 365
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktopXL",
-      "media": "(min-width: 3000px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/eventi-88145f5db82d-3840x365.webp",
-          "larghezza": 3840,
-          "altezza": 365
+          "src": "/media/ritagli/eventi-banner-desktop-5a9d30d22535-1920x459.webp",
+          "larghezza": 1920,
+          "altezza": 459
         }
       ]
     }
@@ -1208,77 +1027,48 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/eventi-5a19367caad3-899x313.webp",
-          "larghezza": 899,
-          "altezza": 313
+          "src": "/media/ritagli/eventi-banner-tablet-piccolo-c2fd9e94db04-768x284.webp",
+          "larghezza": 768,
+          "altezza": 284
         }
       ]
     },
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/eventi-321940610d47-1024x284.webp",
+          "src": "/media/ritagli/eventi-banner-tablet-ec897e69d786-1024x403.webp",
           "larghezza": 1024,
-          "altezza": 284
+          "altezza": 403
         }
       ]
     },
     {
       "dispositivo": "desktop",
-      "media": "(min-width: 1025px) and (max-width: 1279px)",
+      "media": "(min-width: 1025px) and (max-width: 1440px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/eventi-385448dec833-1279x365.webp",
-          "larghezza": 1279,
-          "altezza": 365
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktop",
-      "media": "(min-width: 1280px) and (max-width: 1599px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/eventi-072af83eaf99-1599x365.webp",
-          "larghezza": 1599,
+          "src": "/media/ritagli/eventi-banner-desktop-1440-4abf7e614d0a-1440x365.webp",
+          "larghezza": 1440,
           "altezza": 365
         }
       ]
     },
     {
       "dispositivo": "desktopLargo",
-      "media": "(min-width: 1600px) and (max-width: 2199px)",
+      "media": "(min-width: 1441px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/eventi-8d12a5ed4835-2199x365.webp",
-          "larghezza": 2199,
-          "altezza": 365
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktopXL",
-      "media": "(min-width: 2200px) and (max-width: 2999px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/eventi-d1e8ef3a9280-2999x365.webp",
-          "larghezza": 2999,
-          "altezza": 365
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktopXL",
-      "media": "(min-width: 3000px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/eventi-88145f5db82d-3840x365.webp",
-          "larghezza": 3840,
-          "altezza": 365
+          "src": "/media/ritagli/eventi-banner-desktop-5a9d30d22535-1920x459.webp",
+          "larghezza": 1920,
+          "altezza": 459
         }
       ]
     }
@@ -1287,77 +1077,48 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/legale-a2f58ee305b0-899x313.webp",
-          "larghezza": 899,
-          "altezza": 313
+          "src": "/media/ritagli/legale-banner-tablet-piccolo-ca2c8cf27229-768x284.webp",
+          "larghezza": 768,
+          "altezza": 284
         }
       ]
     },
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/legale-55b0055c41a8-1024x313.webp",
+          "src": "/media/ritagli/legale-banner-tablet-94b217a4f836-1024x403.webp",
           "larghezza": 1024,
-          "altezza": 313
+          "altezza": 403
         }
       ]
     },
     {
       "dispositivo": "desktop",
-      "media": "(min-width: 1025px) and (max-width: 1279px)",
+      "media": "(min-width: 1025px) and (max-width: 1440px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/legale-951cbb68240a-1279x397.webp",
-          "larghezza": 1279,
-          "altezza": 397
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktop",
-      "media": "(min-width: 1280px) and (max-width: 1599px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/legale-158e61f80522-1599x397.webp",
-          "larghezza": 1599,
-          "altezza": 397
+          "src": "/media/ritagli/legale-banner-desktop-1440-d1a9c7b44f3a-1440x365.webp",
+          "larghezza": 1440,
+          "altezza": 365
         }
       ]
     },
     {
       "dispositivo": "desktopLargo",
-      "media": "(min-width: 1600px) and (max-width: 2199px)",
+      "media": "(min-width: 1441px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/legale-3fbfb1845887-2199x397.webp",
-          "larghezza": 2199,
-          "altezza": 397
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktopXL",
-      "media": "(min-width: 2200px) and (max-width: 2999px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/legale-1962813a5505-2999x397.webp",
-          "larghezza": 2999,
-          "altezza": 397
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktopXL",
-      "media": "(min-width: 3000px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/legale-20786cbf9246-3840x397.webp",
-          "larghezza": 3840,
-          "altezza": 397
+          "src": "/media/ritagli/legale-banner-desktop-9340f828200a-1920x459.webp",
+          "larghezza": 1920,
+          "altezza": 459
         }
       ]
     }
@@ -1366,77 +1127,48 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/legale-4fa976acbab9-899x329.webp",
-          "larghezza": 899,
-          "altezza": 329
+          "src": "/media/ritagli/legale-banner-tablet-piccolo-ca2c8cf27229-768x284.webp",
+          "larghezza": 768,
+          "altezza": 284
         }
       ]
     },
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/legale-e07c672a39f5-1024x284.webp",
+          "src": "/media/ritagli/legale-banner-tablet-94b217a4f836-1024x403.webp",
           "larghezza": 1024,
-          "altezza": 284
+          "altezza": 403
         }
       ]
     },
     {
       "dispositivo": "desktop",
-      "media": "(min-width: 1025px) and (max-width: 1279px)",
+      "media": "(min-width: 1025px) and (max-width: 1440px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/legale-bd558f3099d4-1279x425.webp",
-          "larghezza": 1279,
-          "altezza": 425
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktop",
-      "media": "(min-width: 1280px) and (max-width: 1599px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/legale-b058b9b7c208-1599x425.webp",
-          "larghezza": 1599,
-          "altezza": 425
+          "src": "/media/ritagli/legale-banner-desktop-1440-d1a9c7b44f3a-1440x365.webp",
+          "larghezza": 1440,
+          "altezza": 365
         }
       ]
     },
     {
       "dispositivo": "desktopLargo",
-      "media": "(min-width: 1600px) and (max-width: 2199px)",
+      "media": "(min-width: 1441px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/legale-9bb33dae506f-2199x425.webp",
-          "larghezza": 2199,
-          "altezza": 425
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktopXL",
-      "media": "(min-width: 2200px) and (max-width: 2999px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/legale-ef672bcfb819-2999x425.webp",
-          "larghezza": 2999,
-          "altezza": 425
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktopXL",
-      "media": "(min-width: 3000px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/legale-338fd64c9526-3840x425.webp",
-          "larghezza": 3840,
-          "altezza": 425
+          "src": "/media/ritagli/legale-banner-desktop-9340f828200a-1920x459.webp",
+          "larghezza": 1920,
+          "altezza": 459
         }
       ]
     }
@@ -1445,77 +1177,48 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/sanificazione-feab85a4039d-899x329.webp",
-          "larghezza": 899,
-          "altezza": 329
+          "src": "/media/ritagli/categoria-sistemi-sanificazione-banner-tablet-piccolo-bde32d8c3bcc-768x284.webp",
+          "larghezza": 768,
+          "altezza": 284
         }
       ]
     },
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/sanificazione-e514f0f09f5b-1024x329.webp",
+          "src": "/media/ritagli/categoria-sistemi-sanificazione-banner-tablet-88ae7ce19264-1024x403.webp",
           "larghezza": 1024,
-          "altezza": 329
+          "altezza": 403
         }
       ]
     },
     {
       "dispositivo": "desktop",
-      "media": "(min-width: 1025px) and (max-width: 1279px)",
+      "media": "(min-width: 1025px) and (max-width: 1440px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/sanificazione-e636ef258692-1279x425.webp",
-          "larghezza": 1279,
-          "altezza": 425
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktop",
-      "media": "(min-width: 1280px) and (max-width: 1599px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/sanificazione-28e6fc1a56b2-1599x425.webp",
-          "larghezza": 1599,
-          "altezza": 425
+          "src": "/media/ritagli/categoria-sistemi-sanificazione-banner-desktop-1440-f82946448cb7-1440x365.webp",
+          "larghezza": 1440,
+          "altezza": 365
         }
       ]
     },
     {
       "dispositivo": "desktopLargo",
-      "media": "(min-width: 1600px) and (max-width: 2199px)",
+      "media": "(min-width: 1441px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/sanificazione-2220d2ce97b4-2199x425.webp",
-          "larghezza": 2199,
-          "altezza": 425
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktopXL",
-      "media": "(min-width: 2200px) and (max-width: 2999px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/sanificazione-3f0260163ea6-2999x425.webp",
-          "larghezza": 2999,
-          "altezza": 425
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktopXL",
-      "media": "(min-width: 3000px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/sanificazione-4f71f9339684-3840x425.webp",
-          "larghezza": 3840,
-          "altezza": 425
+          "src": "/media/ritagli/categoria-sistemi-sanificazione-banner-desktop-82a6fedfe0b2-1920x459.webp",
+          "larghezza": 1920,
+          "altezza": 459
         }
       ]
     }
@@ -1840,77 +1543,48 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/engineering-07fdb8d2a84e-899x358.webp",
-          "larghezza": 899,
-          "altezza": 358
+          "src": "/media/ritagli/servizio-engineering-tablet-piccolo-e04161532dd9-768x284.webp",
+          "larghezza": 768,
+          "altezza": 284
         }
       ]
     },
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/engineering-505818d2b92d-1024x358.webp",
+          "src": "/media/ritagli/servizio-engineering-tablet-1bf0ce657cd3-1024x403.webp",
           "larghezza": 1024,
-          "altezza": 358
+          "altezza": 403
         }
       ]
     },
     {
       "dispositivo": "desktop",
-      "media": "(min-width: 1025px) and (max-width: 1279px)",
+      "media": "(min-width: 1025px) and (max-width: 1440px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/engineering-0f412e40981c-1279x457.webp",
-          "larghezza": 1279,
-          "altezza": 457
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktop",
-      "media": "(min-width: 1280px) and (max-width: 1599px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/engineering-e0c3f8b8ec2a-1599x457.webp",
-          "larghezza": 1599,
-          "altezza": 457
+          "src": "/media/ritagli/servizio-engineering-desktop-1440-832112a559a6-1440x365.webp",
+          "larghezza": 1440,
+          "altezza": 365
         }
       ]
     },
     {
       "dispositivo": "desktopLargo",
-      "media": "(min-width: 1600px) and (max-width: 2199px)",
+      "media": "(min-width: 1441px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/engineering-1976ae5e9d36-2199x457.webp",
-          "larghezza": 2199,
-          "altezza": 457
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktopXL",
-      "media": "(min-width: 2200px) and (max-width: 2999px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/engineering-9d0c71eff494-2999x457.webp",
-          "larghezza": 2999,
-          "altezza": 457
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktopXL",
-      "media": "(min-width: 3000px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/engineering-0b41cba40729-3840x457.webp",
-          "larghezza": 3840,
-          "altezza": 457
+          "src": "/media/ritagli/servizio-engineering-desktop-713872813502-1920x459.webp",
+          "larghezza": 1920,
+          "altezza": 459
         }
       ]
     }
@@ -1919,77 +1593,48 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/marketing-8561f5861d25-899x358.webp",
-          "larghezza": 899,
-          "altezza": 358
+          "src": "/media/ritagli/servizio-marketing-tablet-piccolo-ac76d2593923-768x284.webp",
+          "larghezza": 768,
+          "altezza": 284
         }
       ]
     },
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/marketing-997079a5b3fc-1024x329.webp",
+          "src": "/media/ritagli/servizio-marketing-tablet-d4281dd14056-1024x403.webp",
           "larghezza": 1024,
-          "altezza": 329
+          "altezza": 403
         }
       ]
     },
     {
       "dispositivo": "desktop",
-      "media": "(min-width: 1025px) and (max-width: 1279px)",
+      "media": "(min-width: 1025px) and (max-width: 1440px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/marketing-548199c48edd-1279x425.webp",
-          "larghezza": 1279,
-          "altezza": 425
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktop",
-      "media": "(min-width: 1280px) and (max-width: 1599px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/marketing-fc3ef0056266-1599x425.webp",
-          "larghezza": 1599,
-          "altezza": 425
+          "src": "/media/ritagli/servizio-marketing-desktop-1440-f68f3d0d40aa-1440x365.webp",
+          "larghezza": 1440,
+          "altezza": 365
         }
       ]
     },
     {
       "dispositivo": "desktopLargo",
-      "media": "(min-width: 1600px) and (max-width: 2199px)",
+      "media": "(min-width: 1441px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/marketing-903de12e1104-2199x425.webp",
-          "larghezza": 2199,
-          "altezza": 425
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktopXL",
-      "media": "(min-width: 2200px) and (max-width: 2999px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/marketing-6bea95e7a222-2999x425.webp",
-          "larghezza": 2999,
-          "altezza": 425
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktopXL",
-      "media": "(min-width: 3000px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/marketing-5809494542dd-3840x425.webp",
-          "larghezza": 3840,
-          "altezza": 425
+          "src": "/media/ritagli/servizio-marketing-desktop-55afdc87c892-1920x459.webp",
+          "larghezza": 1920,
+          "altezza": 459
         }
       ]
     }
@@ -1998,77 +1643,48 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/sales-6c7c87e791b9-899x358.webp",
-          "larghezza": 899,
-          "altezza": 358
+          "src": "/media/ritagli/servizio-sales-tablet-piccolo-61a8dcc040d5-768x284.webp",
+          "larghezza": 768,
+          "altezza": 284
         }
       ]
     },
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/sales-acac7475cf53-1024x358.webp",
+          "src": "/media/ritagli/servizio-sales-tablet-cbf9d47c0bfa-1024x403.webp",
           "larghezza": 1024,
-          "altezza": 358
+          "altezza": 403
         }
       ]
     },
     {
       "dispositivo": "desktop",
-      "media": "(min-width: 1025px) and (max-width: 1279px)",
+      "media": "(min-width: 1025px) and (max-width: 1440px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/sales-d31b9e1afeb1-1279x457.webp",
-          "larghezza": 1279,
-          "altezza": 457
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktop",
-      "media": "(min-width: 1280px) and (max-width: 1599px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/sales-d2488d2115e1-1599x457.webp",
-          "larghezza": 1599,
-          "altezza": 457
+          "src": "/media/ritagli/servizio-sales-desktop-1440-24a4707afb4a-1440x365.webp",
+          "larghezza": 1440,
+          "altezza": 365
         }
       ]
     },
     {
       "dispositivo": "desktopLargo",
-      "media": "(min-width: 1600px) and (max-width: 2199px)",
+      "media": "(min-width: 1441px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/sales-6b5fb75fa364-2199x457.webp",
-          "larghezza": 2199,
-          "altezza": 457
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktopXL",
-      "media": "(min-width: 2200px) and (max-width: 2999px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/sales-719fb91613f6-2999x457.webp",
-          "larghezza": 2999,
-          "altezza": 457
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktopXL",
-      "media": "(min-width: 3000px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/sales-7574b91006eb-3840x457.webp",
-          "larghezza": 3840,
-          "altezza": 457
+          "src": "/media/ritagli/servizio-sales-desktop-eaf195b40ff7-1920x459.webp",
+          "larghezza": 1920,
+          "altezza": 459
         }
       ]
     }
@@ -2156,77 +1772,48 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/procurement-6c0f06de6f5d-899x358.webp",
-          "larghezza": 899,
-          "altezza": 358
+          "src": "/media/ritagli/servizio-procurement-tablet-piccolo-2e7b07c61953-768x284.webp",
+          "larghezza": 768,
+          "altezza": 284
         }
       ]
     },
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/procurement-e976b8f8a3df-1024x358.webp",
+          "src": "/media/ritagli/servizio-procurement-tablet-6ccc8a3452a2-1024x403.webp",
           "larghezza": 1024,
-          "altezza": 358
+          "altezza": 403
         }
       ]
     },
     {
       "dispositivo": "desktop",
-      "media": "(min-width: 1025px) and (max-width: 1279px)",
+      "media": "(min-width: 1025px) and (max-width: 1440px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/procurement-8e40395ea826-1279x457.webp",
-          "larghezza": 1279,
-          "altezza": 457
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktop",
-      "media": "(min-width: 1280px) and (max-width: 1599px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/procurement-e500b703c57a-1599x457.webp",
-          "larghezza": 1599,
-          "altezza": 457
+          "src": "/media/ritagli/servizio-procurement-desktop-1440-032cd3063306-1440x365.webp",
+          "larghezza": 1440,
+          "altezza": 365
         }
       ]
     },
     {
       "dispositivo": "desktopLargo",
-      "media": "(min-width: 1600px) and (max-width: 2199px)",
+      "media": "(min-width: 1441px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/procurement-332b2f6d6a71-2199x457.webp",
-          "larghezza": 2199,
-          "altezza": 457
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktopXL",
-      "media": "(min-width: 2200px) and (max-width: 2999px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/procurement-1c9514cf312c-2999x457.webp",
-          "larghezza": 2999,
-          "altezza": 457
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktopXL",
-      "media": "(min-width: 3000px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/procurement-b3ffabc91f10-3840x457.webp",
-          "larghezza": 3840,
-          "altezza": 457
+          "src": "/media/ritagli/servizio-procurement-desktop-39a9949168a4-1920x459.webp",
+          "larghezza": 1920,
+          "altezza": 459
         }
       ]
     }
@@ -2235,77 +1822,48 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/business-development-78f53840c3ac-899x358.webp",
-          "larghezza": 899,
-          "altezza": 358
+          "src": "/media/ritagli/servizio-business-development-tablet-piccolo-72f09885b4e7-768x284.webp",
+          "larghezza": 768,
+          "altezza": 284
         }
       ]
     },
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/business-development-0f95f8d7ed62-1024x358.webp",
+          "src": "/media/ritagli/servizio-business-development-tablet-01958b9ddb5a-1024x403.webp",
           "larghezza": 1024,
-          "altezza": 358
+          "altezza": 403
         }
       ]
     },
     {
       "dispositivo": "desktop",
-      "media": "(min-width: 1025px) and (max-width: 1279px)",
+      "media": "(min-width: 1025px) and (max-width: 1440px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/business-development-2ad02bb3ff18-1279x457.webp",
-          "larghezza": 1279,
-          "altezza": 457
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktop",
-      "media": "(min-width: 1280px) and (max-width: 1599px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/business-development-8a8767a24b4c-1599x457.webp",
-          "larghezza": 1599,
-          "altezza": 457
+          "src": "/media/ritagli/servizio-business-development-desktop-1440-ea20849ffc1c-1440x365.webp",
+          "larghezza": 1440,
+          "altezza": 365
         }
       ]
     },
     {
       "dispositivo": "desktopLargo",
-      "media": "(min-width: 1600px) and (max-width: 2199px)",
+      "media": "(min-width: 1441px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/business-development-e0bb4fd31080-2199x457.webp",
-          "larghezza": 2199,
-          "altezza": 457
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktopXL",
-      "media": "(min-width: 2200px) and (max-width: 2999px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/business-development-cc34d5d8cb97-2999x457.webp",
-          "larghezza": 2999,
-          "altezza": 457
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktopXL",
-      "media": "(min-width: 3000px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/business-development-664194f41a86-3840x457.webp",
-          "larghezza": 3840,
-          "altezza": 457
+          "src": "/media/ritagli/servizio-business-development-desktop-76fc69682a3e-1920x459.webp",
+          "larghezza": 1920,
+          "altezza": 459
         }
       ]
     }
@@ -3973,77 +3531,48 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/azienda-89c3fd1f237d-899x313.webp",
-          "larghezza": 899,
-          "altezza": 313
+          "src": "/media/ritagli/azienda-banner-tablet-piccolo-682abc13b40b-768x284.webp",
+          "larghezza": 768,
+          "altezza": 284
         }
       ]
     },
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/azienda-58b0df247a4a-1024x313.webp",
+          "src": "/media/ritagli/azienda-banner-tablet-d95c3dbdf39e-1024x403.webp",
           "larghezza": 1024,
-          "altezza": 313
+          "altezza": 403
         }
       ]
     },
     {
       "dispositivo": "desktop",
-      "media": "(min-width: 1025px) and (max-width: 1279px)",
+      "media": "(min-width: 1025px) and (max-width: 1440px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/azienda-47189b47cd49-1279x397.webp",
-          "larghezza": 1279,
-          "altezza": 397
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktop",
-      "media": "(min-width: 1280px) and (max-width: 1599px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/azienda-85fd2bfd35b1-1599x397.webp",
-          "larghezza": 1599,
-          "altezza": 397
+          "src": "/media/ritagli/azienda-banner-desktop-1440-4ea1dbaf6bcc-1440x365.webp",
+          "larghezza": 1440,
+          "altezza": 365
         }
       ]
     },
     {
       "dispositivo": "desktopLargo",
-      "media": "(min-width: 1600px) and (max-width: 2199px)",
+      "media": "(min-width: 1441px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/azienda-5ea024b392e6-2199x397.webp",
-          "larghezza": 2199,
-          "altezza": 397
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktopXL",
-      "media": "(min-width: 2200px) and (max-width: 2999px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/azienda-7022e36f63db-2999x397.webp",
-          "larghezza": 2999,
-          "altezza": 397
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktopXL",
-      "media": "(min-width: 3000px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/azienda-d0a0951f4fa8-3840x397.webp",
-          "larghezza": 3840,
-          "altezza": 397
+          "src": "/media/ritagli/azienda-banner-desktop-373ff15c0f6e-1920x459.webp",
+          "larghezza": 1920,
+          "altezza": 459
         }
       ]
     }
@@ -4052,77 +3581,48 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/servizi-1913e318fc8c-899x313.webp",
-          "larghezza": 899,
-          "altezza": 313
+          "src": "/media/ritagli/servizi-banner-tablet-piccolo-76cef3513dfe-768x284.webp",
+          "larghezza": 768,
+          "altezza": 284
         }
       ]
     },
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/servizi-cb1ef9b80cab-1024x313.webp",
+          "src": "/media/ritagli/servizi-banner-tablet-1a607929d6ff-1024x403.webp",
           "larghezza": 1024,
-          "altezza": 313
+          "altezza": 403
         }
       ]
     },
     {
       "dispositivo": "desktop",
-      "media": "(min-width: 1025px) and (max-width: 1279px)",
+      "media": "(min-width: 1025px) and (max-width: 1440px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/servizi-f8826e92be8b-1279x397.webp",
-          "larghezza": 1279,
-          "altezza": 397
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktop",
-      "media": "(min-width: 1280px) and (max-width: 1599px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/servizi-eb6cfbdb9189-1599x397.webp",
-          "larghezza": 1599,
-          "altezza": 397
+          "src": "/media/ritagli/servizi-banner-desktop-1440-70ed0eeb8d60-1440x365.webp",
+          "larghezza": 1440,
+          "altezza": 365
         }
       ]
     },
     {
       "dispositivo": "desktopLargo",
-      "media": "(min-width: 1600px) and (max-width: 2199px)",
+      "media": "(min-width: 1441px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/servizi-d5b2fcc0e170-2199x397.webp",
-          "larghezza": 2199,
-          "altezza": 397
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktopXL",
-      "media": "(min-width: 2200px) and (max-width: 2999px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/servizi-dc1fc90f1d90-2999x397.webp",
-          "larghezza": 2999,
-          "altezza": 397
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktopXL",
-      "media": "(min-width: 3000px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/servizi-0e54a8e5824c-3840x397.webp",
-          "larghezza": 3840,
-          "altezza": 397
+          "src": "/media/ritagli/servizi-banner-desktop-610bef9ab4e1-1920x459.webp",
+          "larghezza": 1920,
+          "altezza": 459
         }
       ]
     }
@@ -4131,77 +3631,48 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/prodotti-2fa5d00b1c90-899x313.webp",
-          "larghezza": 899,
-          "altezza": 313
+          "src": "/media/ritagli/prodotti-banner-tablet-piccolo-af5f8191c18c-768x284.webp",
+          "larghezza": 768,
+          "altezza": 284
         }
       ]
     },
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/prodotti-199e340e205b-1024x313.webp",
+          "src": "/media/ritagli/prodotti-banner-tablet-3964b57c017e-1024x403.webp",
           "larghezza": 1024,
-          "altezza": 313
+          "altezza": 403
         }
       ]
     },
     {
       "dispositivo": "desktop",
-      "media": "(min-width: 1025px) and (max-width: 1279px)",
+      "media": "(min-width: 1025px) and (max-width: 1440px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/prodotti-5eddade2916d-1279x397.webp",
-          "larghezza": 1279,
-          "altezza": 397
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktop",
-      "media": "(min-width: 1280px) and (max-width: 1599px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/prodotti-b751603621be-1599x397.webp",
-          "larghezza": 1599,
-          "altezza": 397
+          "src": "/media/ritagli/prodotti-banner-desktop-1440-4cadaf610df1-1440x365.webp",
+          "larghezza": 1440,
+          "altezza": 365
         }
       ]
     },
     {
       "dispositivo": "desktopLargo",
-      "media": "(min-width: 1600px) and (max-width: 2199px)",
+      "media": "(min-width: 1441px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/prodotti-f58ce4ee7b52-2199x397.webp",
-          "larghezza": 2199,
-          "altezza": 397
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktopXL",
-      "media": "(min-width: 2200px) and (max-width: 2999px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/prodotti-b873d9466bc9-2999x397.webp",
-          "larghezza": 2999,
-          "altezza": 397
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktopXL",
-      "media": "(min-width: 3000px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/prodotti-393c274555f4-3840x397.webp",
-          "larghezza": 3840,
-          "altezza": 397
+          "src": "/media/ritagli/prodotti-banner-desktop-2b5c6ea7842f-1920x459.webp",
+          "larghezza": 1920,
+          "altezza": 459
         }
       ]
     }
@@ -4289,77 +3760,48 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/eventi-6b473bcfbebf-899x358.webp",
-          "larghezza": 899,
-          "altezza": 358
+          "src": "/media/ritagli/eventi-banner-tablet-piccolo-c2fd9e94db04-768x284.webp",
+          "larghezza": 768,
+          "altezza": 284
         }
       ]
     },
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/eventi-b9853313bae3-1024x329.webp",
+          "src": "/media/ritagli/eventi-banner-tablet-ec897e69d786-1024x403.webp",
           "larghezza": 1024,
-          "altezza": 329
+          "altezza": 403
         }
       ]
     },
     {
       "dispositivo": "desktop",
-      "media": "(min-width: 1025px) and (max-width: 1279px)",
+      "media": "(min-width: 1025px) and (max-width: 1440px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/eventi-af6a60654628-1279x425.webp",
-          "larghezza": 1279,
-          "altezza": 425
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktop",
-      "media": "(min-width: 1280px) and (max-width: 1599px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/eventi-fe934be230c9-1599x425.webp",
-          "larghezza": 1599,
-          "altezza": 425
+          "src": "/media/ritagli/eventi-banner-desktop-1440-4abf7e614d0a-1440x365.webp",
+          "larghezza": 1440,
+          "altezza": 365
         }
       ]
     },
     {
       "dispositivo": "desktopLargo",
-      "media": "(min-width: 1600px) and (max-width: 2199px)",
+      "media": "(min-width: 1441px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/eventi-866089dcd9fb-2199x425.webp",
-          "larghezza": 2199,
-          "altezza": 425
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktopXL",
-      "media": "(min-width: 2200px) and (max-width: 2999px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/eventi-5394f7733aa1-2999x425.webp",
-          "larghezza": 2999,
-          "altezza": 425
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktopXL",
-      "media": "(min-width: 3000px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/eventi-43131f50d756-3840x425.webp",
-          "larghezza": 3840,
-          "altezza": 425
+          "src": "/media/ritagli/eventi-banner-desktop-5a9d30d22535-1920x459.webp",
+          "larghezza": 1920,
+          "altezza": 459
         }
       ]
     }
@@ -4368,77 +3810,48 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/eventi-6b473bcfbebf-899x358.webp",
-          "larghezza": 899,
-          "altezza": 358
+          "src": "/media/ritagli/eventi-banner-tablet-piccolo-c2fd9e94db04-768x284.webp",
+          "larghezza": 768,
+          "altezza": 284
         }
       ]
     },
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/eventi-b9853313bae3-1024x329.webp",
+          "src": "/media/ritagli/eventi-banner-tablet-ec897e69d786-1024x403.webp",
           "larghezza": 1024,
-          "altezza": 329
+          "altezza": 403
         }
       ]
     },
     {
       "dispositivo": "desktop",
-      "media": "(min-width: 1025px) and (max-width: 1279px)",
+      "media": "(min-width: 1025px) and (max-width: 1440px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/eventi-af6a60654628-1279x425.webp",
-          "larghezza": 1279,
-          "altezza": 425
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktop",
-      "media": "(min-width: 1280px) and (max-width: 1599px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/eventi-fe934be230c9-1599x425.webp",
-          "larghezza": 1599,
-          "altezza": 425
+          "src": "/media/ritagli/eventi-banner-desktop-1440-4abf7e614d0a-1440x365.webp",
+          "larghezza": 1440,
+          "altezza": 365
         }
       ]
     },
     {
       "dispositivo": "desktopLargo",
-      "media": "(min-width: 1600px) and (max-width: 2199px)",
+      "media": "(min-width: 1441px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/eventi-866089dcd9fb-2199x425.webp",
-          "larghezza": 2199,
-          "altezza": 425
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktopXL",
-      "media": "(min-width: 2200px) and (max-width: 2999px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/eventi-5394f7733aa1-2999x425.webp",
-          "larghezza": 2999,
-          "altezza": 425
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktopXL",
-      "media": "(min-width: 3000px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/eventi-43131f50d756-3840x425.webp",
-          "larghezza": 3840,
-          "altezza": 425
+          "src": "/media/ritagli/eventi-banner-desktop-5a9d30d22535-1920x459.webp",
+          "larghezza": 1920,
+          "altezza": 459
         }
       ]
     }
@@ -4447,77 +3860,48 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/eventi-6b473bcfbebf-899x358.webp",
-          "larghezza": 899,
-          "altezza": 358
+          "src": "/media/ritagli/eventi-banner-tablet-piccolo-c2fd9e94db04-768x284.webp",
+          "larghezza": 768,
+          "altezza": 284
         }
       ]
     },
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/eventi-f6e962c96e53-1024x313.webp",
+          "src": "/media/ritagli/eventi-banner-tablet-ec897e69d786-1024x403.webp",
           "larghezza": 1024,
-          "altezza": 313
+          "altezza": 403
         }
       ]
     },
     {
       "dispositivo": "desktop",
-      "media": "(min-width: 1025px) and (max-width: 1279px)",
+      "media": "(min-width: 1025px) and (max-width: 1440px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/eventi-1b0d0b097e06-1279x457.webp",
-          "larghezza": 1279,
-          "altezza": 457
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktop",
-      "media": "(min-width: 1280px) and (max-width: 1599px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/eventi-a6446b0481f5-1599x457.webp",
-          "larghezza": 1599,
-          "altezza": 457
+          "src": "/media/ritagli/eventi-banner-desktop-1440-4abf7e614d0a-1440x365.webp",
+          "larghezza": 1440,
+          "altezza": 365
         }
       ]
     },
     {
       "dispositivo": "desktopLargo",
-      "media": "(min-width: 1600px) and (max-width: 2199px)",
+      "media": "(min-width: 1441px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/eventi-ed83daa814fb-2199x457.webp",
-          "larghezza": 2199,
-          "altezza": 457
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktopXL",
-      "media": "(min-width: 2200px) and (max-width: 2999px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/eventi-6680bbb3e4f8-2999x457.webp",
-          "larghezza": 2999,
-          "altezza": 457
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktopXL",
-      "media": "(min-width: 3000px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/eventi-ffe228dde089-3840x457.webp",
-          "larghezza": 3840,
-          "altezza": 457
+          "src": "/media/ritagli/eventi-banner-desktop-5a9d30d22535-1920x459.webp",
+          "larghezza": 1920,
+          "altezza": 459
         }
       ]
     }
@@ -4526,77 +3910,48 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/legale-a2f58ee305b0-899x313.webp",
-          "larghezza": 899,
-          "altezza": 313
+          "src": "/media/ritagli/legale-banner-tablet-piccolo-ca2c8cf27229-768x284.webp",
+          "larghezza": 768,
+          "altezza": 284
         }
       ]
     },
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/legale-55b0055c41a8-1024x313.webp",
+          "src": "/media/ritagli/legale-banner-tablet-94b217a4f836-1024x403.webp",
           "larghezza": 1024,
-          "altezza": 313
+          "altezza": 403
         }
       ]
     },
     {
       "dispositivo": "desktop",
-      "media": "(min-width: 1025px) and (max-width: 1279px)",
+      "media": "(min-width: 1025px) and (max-width: 1440px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/legale-951cbb68240a-1279x397.webp",
-          "larghezza": 1279,
-          "altezza": 397
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktop",
-      "media": "(min-width: 1280px) and (max-width: 1599px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/legale-158e61f80522-1599x397.webp",
-          "larghezza": 1599,
-          "altezza": 397
+          "src": "/media/ritagli/legale-banner-desktop-1440-d1a9c7b44f3a-1440x365.webp",
+          "larghezza": 1440,
+          "altezza": 365
         }
       ]
     },
     {
       "dispositivo": "desktopLargo",
-      "media": "(min-width: 1600px) and (max-width: 2199px)",
+      "media": "(min-width: 1441px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/legale-3fbfb1845887-2199x397.webp",
-          "larghezza": 2199,
-          "altezza": 397
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktopXL",
-      "media": "(min-width: 2200px) and (max-width: 2999px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/legale-1962813a5505-2999x397.webp",
-          "larghezza": 2999,
-          "altezza": 397
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktopXL",
-      "media": "(min-width: 3000px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/legale-20786cbf9246-3840x397.webp",
-          "larghezza": 3840,
-          "altezza": 397
+          "src": "/media/ritagli/legale-banner-desktop-9340f828200a-1920x459.webp",
+          "larghezza": 1920,
+          "altezza": 459
         }
       ]
     }
@@ -4605,10 +3960,11 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/legale-2112dd5cde99-899x284.webp",
-          "larghezza": 899,
+          "src": "/media/ritagli/legale-banner-tablet-piccolo-ca2c8cf27229-768x284.webp",
+          "larghezza": 768,
           "altezza": 284
         }
       ]
@@ -4616,66 +3972,36 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/legale-e07c672a39f5-1024x284.webp",
+          "src": "/media/ritagli/legale-banner-tablet-94b217a4f836-1024x403.webp",
           "larghezza": 1024,
-          "altezza": 284
+          "altezza": 403
         }
       ]
     },
     {
       "dispositivo": "desktop",
-      "media": "(min-width: 1025px) and (max-width: 1279px)",
+      "media": "(min-width: 1025px) and (max-width: 1440px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/legale-03bdafea7373-1279x365.webp",
-          "larghezza": 1279,
-          "altezza": 365
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktop",
-      "media": "(min-width: 1280px) and (max-width: 1599px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/legale-d481f41b846d-1599x365.webp",
-          "larghezza": 1599,
+          "src": "/media/ritagli/legale-banner-desktop-1440-d1a9c7b44f3a-1440x365.webp",
+          "larghezza": 1440,
           "altezza": 365
         }
       ]
     },
     {
       "dispositivo": "desktopLargo",
-      "media": "(min-width: 1600px) and (max-width: 2199px)",
+      "media": "(min-width: 1441px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/legale-f19660d3e038-2199x365.webp",
-          "larghezza": 2199,
-          "altezza": 365
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktopXL",
-      "media": "(min-width: 2200px) and (max-width: 2999px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/legale-acfbbf93c7ff-2999x365.webp",
-          "larghezza": 2999,
-          "altezza": 365
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktopXL",
-      "media": "(min-width: 3000px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/legale-3530bae522c1-3840x365.webp",
-          "larghezza": 3840,
-          "altezza": 365
+          "src": "/media/ritagli/legale-banner-desktop-9340f828200a-1920x459.webp",
+          "larghezza": 1920,
+          "altezza": 459
         }
       ]
     }
@@ -4684,77 +4010,48 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/sanificazione-feab85a4039d-899x329.webp",
-          "larghezza": 899,
-          "altezza": 329
+          "src": "/media/ritagli/categoria-sistemi-sanificazione-banner-tablet-piccolo-bde32d8c3bcc-768x284.webp",
+          "larghezza": 768,
+          "altezza": 284
         }
       ]
     },
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/sanificazione-e514f0f09f5b-1024x329.webp",
+          "src": "/media/ritagli/categoria-sistemi-sanificazione-banner-tablet-88ae7ce19264-1024x403.webp",
           "larghezza": 1024,
-          "altezza": 329
+          "altezza": 403
         }
       ]
     },
     {
       "dispositivo": "desktop",
-      "media": "(min-width: 1025px) and (max-width: 1279px)",
+      "media": "(min-width: 1025px) and (max-width: 1440px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/sanificazione-e636ef258692-1279x425.webp",
-          "larghezza": 1279,
-          "altezza": 425
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktop",
-      "media": "(min-width: 1280px) and (max-width: 1599px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/sanificazione-28e6fc1a56b2-1599x425.webp",
-          "larghezza": 1599,
-          "altezza": 425
+          "src": "/media/ritagli/categoria-sistemi-sanificazione-banner-desktop-1440-f82946448cb7-1440x365.webp",
+          "larghezza": 1440,
+          "altezza": 365
         }
       ]
     },
     {
       "dispositivo": "desktopLargo",
-      "media": "(min-width: 1600px) and (max-width: 2199px)",
+      "media": "(min-width: 1441px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/sanificazione-2220d2ce97b4-2199x425.webp",
-          "larghezza": 2199,
-          "altezza": 425
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktopXL",
-      "media": "(min-width: 2200px) and (max-width: 2999px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/sanificazione-3f0260163ea6-2999x425.webp",
-          "larghezza": 2999,
-          "altezza": 425
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktopXL",
-      "media": "(min-width: 3000px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/sanificazione-4f71f9339684-3840x425.webp",
-          "larghezza": 3840,
-          "altezza": 425
+          "src": "/media/ritagli/categoria-sistemi-sanificazione-banner-desktop-82a6fedfe0b2-1920x459.webp",
+          "larghezza": 1920,
+          "altezza": 459
         }
       ]
     }
@@ -5079,77 +4376,48 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/engineering-07fdb8d2a84e-899x358.webp",
-          "larghezza": 899,
-          "altezza": 358
+          "src": "/media/ritagli/servizio-engineering-tablet-piccolo-e04161532dd9-768x284.webp",
+          "larghezza": 768,
+          "altezza": 284
         }
       ]
     },
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/engineering-505818d2b92d-1024x358.webp",
+          "src": "/media/ritagli/servizio-engineering-tablet-1bf0ce657cd3-1024x403.webp",
           "larghezza": 1024,
-          "altezza": 358
+          "altezza": 403
         }
       ]
     },
     {
       "dispositivo": "desktop",
-      "media": "(min-width: 1025px) and (max-width: 1279px)",
+      "media": "(min-width: 1025px) and (max-width: 1440px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/engineering-0f412e40981c-1279x457.webp",
-          "larghezza": 1279,
-          "altezza": 457
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktop",
-      "media": "(min-width: 1280px) and (max-width: 1599px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/engineering-e0c3f8b8ec2a-1599x457.webp",
-          "larghezza": 1599,
-          "altezza": 457
+          "src": "/media/ritagli/servizio-engineering-desktop-1440-832112a559a6-1440x365.webp",
+          "larghezza": 1440,
+          "altezza": 365
         }
       ]
     },
     {
       "dispositivo": "desktopLargo",
-      "media": "(min-width: 1600px) and (max-width: 2199px)",
+      "media": "(min-width: 1441px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/engineering-1976ae5e9d36-2199x457.webp",
-          "larghezza": 2199,
-          "altezza": 457
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktopXL",
-      "media": "(min-width: 2200px) and (max-width: 2999px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/engineering-9d0c71eff494-2999x457.webp",
-          "larghezza": 2999,
-          "altezza": 457
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktopXL",
-      "media": "(min-width: 3000px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/engineering-0b41cba40729-3840x457.webp",
-          "larghezza": 3840,
-          "altezza": 457
+          "src": "/media/ritagli/servizio-engineering-desktop-713872813502-1920x459.webp",
+          "larghezza": 1920,
+          "altezza": 459
         }
       ]
     }
@@ -5158,77 +4426,48 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/marketing-8561f5861d25-899x358.webp",
-          "larghezza": 899,
-          "altezza": 358
+          "src": "/media/ritagli/servizio-marketing-tablet-piccolo-ac76d2593923-768x284.webp",
+          "larghezza": 768,
+          "altezza": 284
         }
       ]
     },
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/marketing-997079a5b3fc-1024x329.webp",
+          "src": "/media/ritagli/servizio-marketing-tablet-d4281dd14056-1024x403.webp",
           "larghezza": 1024,
-          "altezza": 329
+          "altezza": 403
         }
       ]
     },
     {
       "dispositivo": "desktop",
-      "media": "(min-width: 1025px) and (max-width: 1279px)",
+      "media": "(min-width: 1025px) and (max-width: 1440px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/marketing-548199c48edd-1279x425.webp",
-          "larghezza": 1279,
-          "altezza": 425
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktop",
-      "media": "(min-width: 1280px) and (max-width: 1599px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/marketing-fc3ef0056266-1599x425.webp",
-          "larghezza": 1599,
-          "altezza": 425
+          "src": "/media/ritagli/servizio-marketing-desktop-1440-f68f3d0d40aa-1440x365.webp",
+          "larghezza": 1440,
+          "altezza": 365
         }
       ]
     },
     {
       "dispositivo": "desktopLargo",
-      "media": "(min-width: 1600px) and (max-width: 2199px)",
+      "media": "(min-width: 1441px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/marketing-903de12e1104-2199x425.webp",
-          "larghezza": 2199,
-          "altezza": 425
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktopXL",
-      "media": "(min-width: 2200px) and (max-width: 2999px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/marketing-6bea95e7a222-2999x425.webp",
-          "larghezza": 2999,
-          "altezza": 425
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktopXL",
-      "media": "(min-width: 3000px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/marketing-5809494542dd-3840x425.webp",
-          "larghezza": 3840,
-          "altezza": 425
+          "src": "/media/ritagli/servizio-marketing-desktop-55afdc87c892-1920x459.webp",
+          "larghezza": 1920,
+          "altezza": 459
         }
       ]
     }
@@ -5237,77 +4476,48 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/sales-6c7c87e791b9-899x358.webp",
-          "larghezza": 899,
-          "altezza": 358
+          "src": "/media/ritagli/servizio-sales-tablet-piccolo-61a8dcc040d5-768x284.webp",
+          "larghezza": 768,
+          "altezza": 284
         }
       ]
     },
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/sales-d39303393901-1024x329.webp",
+          "src": "/media/ritagli/servizio-sales-tablet-cbf9d47c0bfa-1024x403.webp",
           "larghezza": 1024,
-          "altezza": 329
+          "altezza": 403
         }
       ]
     },
     {
       "dispositivo": "desktop",
-      "media": "(min-width: 1025px) and (max-width: 1279px)",
+      "media": "(min-width: 1025px) and (max-width: 1440px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/sales-63099eb5bd85-1279x425.webp",
-          "larghezza": 1279,
-          "altezza": 425
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktop",
-      "media": "(min-width: 1280px) and (max-width: 1599px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/sales-235725eb91d5-1599x425.webp",
-          "larghezza": 1599,
-          "altezza": 425
+          "src": "/media/ritagli/servizio-sales-desktop-1440-24a4707afb4a-1440x365.webp",
+          "larghezza": 1440,
+          "altezza": 365
         }
       ]
     },
     {
       "dispositivo": "desktopLargo",
-      "media": "(min-width: 1600px) and (max-width: 2199px)",
+      "media": "(min-width: 1441px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/sales-5287af7cbc9b-2199x425.webp",
-          "larghezza": 2199,
-          "altezza": 425
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktopXL",
-      "media": "(min-width: 2200px) and (max-width: 2999px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/sales-621b746cb660-2999x425.webp",
-          "larghezza": 2999,
-          "altezza": 425
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktopXL",
-      "media": "(min-width: 3000px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/sales-9647c1da5135-3840x425.webp",
-          "larghezza": 3840,
-          "altezza": 425
+          "src": "/media/ritagli/servizio-sales-desktop-eaf195b40ff7-1920x459.webp",
+          "larghezza": 1920,
+          "altezza": 459
         }
       ]
     }
@@ -5395,77 +4605,48 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/procurement-6c0f06de6f5d-899x358.webp",
-          "larghezza": 899,
-          "altezza": 358
+          "src": "/media/ritagli/servizio-procurement-tablet-piccolo-2e7b07c61953-768x284.webp",
+          "larghezza": 768,
+          "altezza": 284
         }
       ]
     },
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/procurement-e976b8f8a3df-1024x358.webp",
+          "src": "/media/ritagli/servizio-procurement-tablet-6ccc8a3452a2-1024x403.webp",
           "larghezza": 1024,
-          "altezza": 358
+          "altezza": 403
         }
       ]
     },
     {
       "dispositivo": "desktop",
-      "media": "(min-width: 1025px) and (max-width: 1279px)",
+      "media": "(min-width: 1025px) and (max-width: 1440px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/procurement-8e40395ea826-1279x457.webp",
-          "larghezza": 1279,
-          "altezza": 457
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktop",
-      "media": "(min-width: 1280px) and (max-width: 1599px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/procurement-e500b703c57a-1599x457.webp",
-          "larghezza": 1599,
-          "altezza": 457
+          "src": "/media/ritagli/servizio-procurement-desktop-1440-032cd3063306-1440x365.webp",
+          "larghezza": 1440,
+          "altezza": 365
         }
       ]
     },
     {
       "dispositivo": "desktopLargo",
-      "media": "(min-width: 1600px) and (max-width: 2199px)",
+      "media": "(min-width: 1441px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/procurement-332b2f6d6a71-2199x457.webp",
-          "larghezza": 2199,
-          "altezza": 457
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktopXL",
-      "media": "(min-width: 2200px) and (max-width: 2999px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/procurement-1c9514cf312c-2999x457.webp",
-          "larghezza": 2999,
-          "altezza": 457
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktopXL",
-      "media": "(min-width: 3000px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/procurement-b3ffabc91f10-3840x457.webp",
-          "larghezza": 3840,
-          "altezza": 457
+          "src": "/media/ritagli/servizio-procurement-desktop-39a9949168a4-1920x459.webp",
+          "larghezza": 1920,
+          "altezza": 459
         }
       ]
     }
@@ -5474,77 +4655,48 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/business-development-93bce3235077-899x329.webp",
-          "larghezza": 899,
-          "altezza": 329
+          "src": "/media/ritagli/servizio-business-development-tablet-piccolo-72f09885b4e7-768x284.webp",
+          "larghezza": 768,
+          "altezza": 284
         }
       ]
     },
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/business-development-eac699062f17-1024x329.webp",
+          "src": "/media/ritagli/servizio-business-development-tablet-01958b9ddb5a-1024x403.webp",
           "larghezza": 1024,
-          "altezza": 329
+          "altezza": 403
         }
       ]
     },
     {
       "dispositivo": "desktop",
-      "media": "(min-width: 1025px) and (max-width: 1279px)",
+      "media": "(min-width: 1025px) and (max-width: 1440px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/business-development-0e103eab5764-1279x425.webp",
-          "larghezza": 1279,
-          "altezza": 425
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktop",
-      "media": "(min-width: 1280px) and (max-width: 1599px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/business-development-5b38edc46ac8-1599x425.webp",
-          "larghezza": 1599,
-          "altezza": 425
+          "src": "/media/ritagli/servizio-business-development-desktop-1440-ea20849ffc1c-1440x365.webp",
+          "larghezza": 1440,
+          "altezza": 365
         }
       ]
     },
     {
       "dispositivo": "desktopLargo",
-      "media": "(min-width: 1600px) and (max-width: 2199px)",
+      "media": "(min-width: 1441px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v3/business-development-6cd277b655dd-2199x425.webp",
-          "larghezza": 2199,
-          "altezza": 425
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktopXL",
-      "media": "(min-width: 2200px) and (max-width: 2999px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/business-development-0053c68e5262-2999x425.webp",
-          "larghezza": 2999,
-          "altezza": 425
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktopXL",
-      "media": "(min-width: 3000px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v3/business-development-06ecb57dbcc0-3840x425.webp",
-          "larghezza": 3840,
-          "altezza": 425
+          "src": "/media/ritagli/servizio-business-development-desktop-76fc69682a3e-1920x459.webp",
+          "larghezza": 1920,
+          "altezza": 459
         }
       ]
     }
@@ -7054,63 +6206,48 @@
     {
       "dispositivo": "mobile",
       "media": "(max-width: 550px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/elaborate/categorie-sistemi-sanificazione-v5-mobile-20a3b63e78ff-400x400.webp",
-          "larghezza": 400,
-          "altezza": 400
-        },
-        {
-          "src": "/media/elaborate/categorie-sistemi-sanificazione-v5-mobile-73b6214f8151-720x720.webp",
-          "larghezza": 720,
-          "altezza": 720
-        },
-        {
-          "src": "/media/elaborate/categorie-sistemi-sanificazione-v5-mobile-0ac3da89acfc-1080x1080.webp",
-          "larghezza": 1080,
-          "altezza": 1080
+          "src": "/media/ritagli/sanificazione-card-mobile-4a0ac6f62e44-348x174.webp",
+          "larghezza": 348,
+          "altezza": 174
         }
       ]
     },
     {
       "dispositivo": "tablet",
-      "media": "(min-width: 551px) and (max-width: 1024px)",
+      "media": "(min-width: 551px) and (max-width: 899px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/elaborate/categorie-sistemi-sanificazione-v5-tablet-20a3b63e78ff-400x400.webp",
-          "larghezza": 400,
-          "altezza": 400
-        },
+          "src": "/media/ritagli/sanificazione-card-tablet-piccolo-e4bfee13ed6f-347x260.webp",
+          "larghezza": 347,
+          "altezza": 260
+        }
+      ]
+    },
+    {
+      "dispositivo": "tablet",
+      "media": "(min-width: 900px) and (max-width: 1024px)",
+      "manuale": true,
+      "immagini": [
         {
-          "src": "/media/elaborate/categorie-sistemi-sanificazione-v5-tablet-73b6214f8151-720x720.webp",
-          "larghezza": 720,
-          "altezza": 720
-        },
-        {
-          "src": "/media/elaborate/categorie-sistemi-sanificazione-v5-tablet-0ac3da89acfc-1080x1080.webp",
-          "larghezza": 1080,
-          "altezza": 1080
+          "src": "/media/ritagli/sanificazione-card-tablet-8075e2980967-475x356.webp",
+          "larghezza": 475,
+          "altezza": 356
         }
       ]
     },
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/elaborate/categorie-sistemi-sanificazione-v5-desktop-20a3b63e78ff-400x400.webp",
-          "larghezza": 400,
-          "altezza": 400
-        },
-        {
-          "src": "/media/elaborate/categorie-sistemi-sanificazione-v5-desktop-73b6214f8151-720x720.webp",
-          "larghezza": 720,
-          "altezza": 720
-        },
-        {
-          "src": "/media/elaborate/categorie-sistemi-sanificazione-v5-desktop-0ac3da89acfc-1080x1080.webp",
-          "larghezza": 1080,
-          "altezza": 1080
+          "src": "/media/ritagli/sanificazione-card-desktop-d00ae14ab724-358x269.webp",
+          "larghezza": 358,
+          "altezza": 269
         }
       ]
     }
@@ -7269,43 +6406,37 @@
     },
     {
       "dispositivo": "tablet",
-      "media": "(min-width: 551px) and (max-width: 1024px)",
+      "media": "(min-width: 551px) and (max-width: 899px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/elaborate/categorie-elettronica-v5-tablet-26d0083ad3a3-400x400.webp",
-          "larghezza": 400,
-          "altezza": 400
-        },
+          "src": "/media/ritagli/elettronica-card-tablet-piccolo-5f736c5404df-347x260.webp",
+          "larghezza": 347,
+          "altezza": 260
+        }
+      ]
+    },
+    {
+      "dispositivo": "tablet",
+      "media": "(min-width: 900px) and (max-width: 1024px)",
+      "manuale": true,
+      "immagini": [
         {
-          "src": "/media/elaborate/categorie-elettronica-v5-tablet-9002f47d37ed-720x720.webp",
-          "larghezza": 720,
-          "altezza": 720
-        },
-        {
-          "src": "/media/elaborate/categorie-elettronica-v5-tablet-39b5b5432917-1080x1080.webp",
-          "larghezza": 1080,
-          "altezza": 1080
+          "src": "/media/ritagli/elettronica-card-tablet-80f1a90586c8-475x356.webp",
+          "larghezza": 475,
+          "altezza": 356
         }
       ]
     },
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/elaborate/categorie-elettronica-v5-desktop-26d0083ad3a3-400x400.webp",
-          "larghezza": 400,
-          "altezza": 400
-        },
-        {
-          "src": "/media/elaborate/categorie-elettronica-v5-desktop-9002f47d37ed-720x720.webp",
-          "larghezza": 720,
-          "altezza": 720
-        },
-        {
-          "src": "/media/elaborate/categorie-elettronica-v5-desktop-39b5b5432917-1080x1080.webp",
-          "larghezza": 1080,
-          "altezza": 1080
+          "src": "/media/ritagli/elettronica-card-desktop-6ac53108a047-358x269.webp",
+          "larghezza": 358,
+          "altezza": 269
         }
       ]
     }
@@ -7378,122 +6509,61 @@
   "home:/media/pagine/home-hero:/": [
     {
       "dispositivo": "mobile",
-      "media": "(min-width: 451px) and (max-width: 550px)",
+      "media": "(max-width: 550px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v2/home-4a1cb8cbc8af-550x550.webp",
-          "larghezza": 550,
-          "altezza": 550
+          "src": "/media/ritagli/home-banner-mobile-f585f6bf0ed3-390x495.webp",
+          "larghezza": 390,
+          "altezza": 495
         }
       ]
     },
     {
       "dispositivo": "mobile",
       "media": "(min-width: 551px) and (max-width: 767px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v2/home-f58ec8d92521-767x550.webp",
-          "larghezza": 767,
-          "altezza": 550
+          "src": "/media/ritagli/home-banner-tablet-piccolo-34f3d83682df-768x495.webp",
+          "larghezza": 768,
+          "altezza": 495
         }
       ]
     },
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v2/home-21e3fd6530ff-899x550.webp",
-          "larghezza": 899,
-          "altezza": 550
+          "src": "/media/ritagli/home-banner-tablet-piccolo-34f3d83682df-768x495.webp",
+          "larghezza": 768,
+          "altezza": 495
         }
       ]
     },
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v2/home-aad464e5b63d-1024x550.webp",
+          "src": "/media/ritagli/home-banner-tablet-24288a497bb1-1024x495.webp",
           "larghezza": 1024,
-          "altezza": 550
+          "altezza": 495
         }
       ]
     },
     {
       "dispositivo": "desktop",
-      "media": "(min-width: 1025px) and (max-width: 1279px)",
+      "media": "(min-width: 1025px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/ritagli/home-banner-desktop-fd924a6b22d7-1918x539.webp",
-          "larghezza": 1918,
-          "altezza": 539
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktop",
-      "media": "(min-width: 1280px) and (max-width: 1599px)",
-      "immagini": [
-        {
-          "src": "/media/ritagli/home-banner-desktop-fd924a6b22d7-1918x539.webp",
-          "larghezza": 1918,
-          "altezza": 539
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktopLargo",
-      "media": "(min-width: 1600px) and (max-width: 2199px)",
-      "immagini": [
-        {
-          "src": "/media/ritagli/home-banner-desktop-fd924a6b22d7-1918x539.webp",
-          "larghezza": 1918,
-          "altezza": 539
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktopXL",
-      "media": "(min-width: 2200px) and (max-width: 2999px)",
-      "immagini": [
-        {
-          "src": "/media/ritagli/home-banner-desktop-fd924a6b22d7-1918x539.webp",
-          "larghezza": 1918,
-          "altezza": 539
-        }
-      ]
-    },
-    {
-      "dispositivo": "desktopXL",
-      "media": "(min-width: 3000px)",
-      "immagini": [
-        {
-          "src": "/media/ritagli/home-banner-desktop-fd924a6b22d7-1918x539.webp",
-          "larghezza": 1918,
-          "altezza": 539
-        }
-      ]
-    },
-    {
-      "dispositivo": "mobile",
-      "media": "(max-width: 350px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v2/home-8ef3743138ab-350x550.webp",
-          "larghezza": 350,
-          "altezza": 550
-        }
-      ]
-    },
-    {
-      "dispositivo": "mobile",
-      "media": "(min-width: 351px) and (max-width: 450px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v2/home-5c8a49f9c6e7-450x550.webp",
-          "larghezza": 450,
-          "altezza": 550
+          "src": "/media/ritagli/home-banner-desktop-f08479764f0d-1920x540.webp",
+          "larghezza": 1920,
+          "altezza": 540
         }
       ]
     }
@@ -7501,122 +6571,139 @@
   "home:/media/pagine/home-hero:/en/": [
     {
       "dispositivo": "mobile",
-      "media": "(min-width: 451px) and (max-width: 550px)",
+      "media": "(max-width: 550px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v2/home-4a1cb8cbc8af-550x550.webp",
-          "larghezza": 550,
-          "altezza": 550
+          "src": "/media/ritagli/home-banner-mobile-f585f6bf0ed3-390x495.webp",
+          "larghezza": 390,
+          "altezza": 495
         }
       ]
     },
     {
       "dispositivo": "mobile",
       "media": "(min-width: 551px) and (max-width: 767px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v2/home-f58ec8d92521-767x550.webp",
-          "larghezza": 767,
-          "altezza": 550
+          "src": "/media/ritagli/home-banner-tablet-piccolo-34f3d83682df-768x495.webp",
+          "larghezza": 768,
+          "altezza": 495
         }
       ]
     },
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v2/home-21e3fd6530ff-899x550.webp",
-          "larghezza": 899,
-          "altezza": 550
+          "src": "/media/ritagli/home-banner-tablet-piccolo-34f3d83682df-768x495.webp",
+          "larghezza": 768,
+          "altezza": 495
         }
       ]
     },
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/banner-v2/home-aad464e5b63d-1024x550.webp",
+          "src": "/media/ritagli/home-banner-tablet-24288a497bb1-1024x495.webp",
           "larghezza": 1024,
-          "altezza": 550
+          "altezza": 495
         }
       ]
     },
     {
       "dispositivo": "desktop",
-      "media": "(min-width: 1025px) and (max-width: 1279px)",
+      "media": "(min-width: 1025px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/ritagli/home-banner-desktop-fd924a6b22d7-1918x539.webp",
-          "larghezza": 1918,
-          "altezza": 539
+          "src": "/media/ritagli/home-banner-desktop-f08479764f0d-1920x540.webp",
+          "larghezza": 1920,
+          "altezza": 540
+        }
+      ]
+    }
+  ],
+  "hero:/media/pagine/legale-hero:": [
+    {
+      "dispositivo": "tablet",
+      "media": "(min-width: 768px) and (max-width: 899px)",
+      "manuale": true,
+      "immagini": [
+        {
+          "src": "/media/ritagli/legale-banner-tablet-piccolo-ca2c8cf27229-768x284.webp",
+          "larghezza": 768,
+          "altezza": 284
+        }
+      ]
+    },
+    {
+      "dispositivo": "tablet",
+      "media": "(min-width: 900px) and (max-width: 1024px)",
+      "manuale": true,
+      "immagini": [
+        {
+          "src": "/media/ritagli/legale-banner-tablet-94b217a4f836-1024x403.webp",
+          "larghezza": 1024,
+          "altezza": 403
         }
       ]
     },
     {
       "dispositivo": "desktop",
-      "media": "(min-width: 1280px) and (max-width: 1599px)",
+      "media": "(min-width: 1025px) and (max-width: 1440px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/ritagli/home-banner-desktop-fd924a6b22d7-1918x539.webp",
-          "larghezza": 1918,
-          "altezza": 539
+          "src": "/media/ritagli/legale-banner-desktop-1440-d1a9c7b44f3a-1440x365.webp",
+          "larghezza": 1440,
+          "altezza": 365
         }
       ]
     },
     {
       "dispositivo": "desktopLargo",
-      "media": "(min-width: 1600px) and (max-width: 2199px)",
+      "media": "(min-width: 1441px)",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/ritagli/home-banner-desktop-fd924a6b22d7-1918x539.webp",
-          "larghezza": 1918,
-          "altezza": 539
+          "src": "/media/ritagli/legale-banner-desktop-9340f828200a-1920x459.webp",
+          "larghezza": 1920,
+          "altezza": 459
         }
       ]
-    },
+    }
+  ],
+  "scheda:/media/prodotti/ventilatori:": [
     {
-      "dispositivo": "desktopXL",
-      "media": "(min-width: 2200px) and (max-width: 2999px)",
+      "dispositivo": "desktop",
+      "media": "all",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/ritagli/home-banner-desktop-fd924a6b22d7-1918x539.webp",
-          "larghezza": 1918,
-          "altezza": 539
+          "src": "/media/ritagli/scheda-ventilatori-46a20da5da0f-442x295.webp",
+          "larghezza": 442,
+          "altezza": 295
         }
       ]
-    },
+    }
+  ],
+  "scheda:/media/prodotti/sanificazione-ambientale:": [
     {
-      "dispositivo": "desktopXL",
-      "media": "(min-width: 3000px)",
+      "dispositivo": "desktop",
+      "media": "all",
+      "manuale": true,
       "immagini": [
         {
-          "src": "/media/ritagli/home-banner-desktop-fd924a6b22d7-1918x539.webp",
-          "larghezza": 1918,
-          "altezza": 539
-        }
-      ]
-    },
-    {
-      "dispositivo": "mobile",
-      "media": "(max-width: 350px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v2/home-8ef3743138ab-350x550.webp",
-          "larghezza": 350,
-          "altezza": 550
-        }
-      ]
-    },
-    {
-      "dispositivo": "mobile",
-      "media": "(min-width: 351px) and (max-width: 450px)",
-      "immagini": [
-        {
-          "src": "/media/banner-v2/home-5c8a49f9c6e7-450x550.webp",
-          "larghezza": 450,
-          "altezza": 550
+          "src": "/media/ritagli/scheda-sanificazione-ambientale-896905c5584d-442x295.webp",
+          "larghezza": 442,
+          "altezza": 295
         }
       ]
     }
