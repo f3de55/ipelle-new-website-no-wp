@@ -1,4 +1,3 @@
-/** «Fiera Città 2026» → «fiera-citta-2026». Usato dalla dashboard (anteprima) e dal salvataggio. */
 export const slugDa = (testo: string) =>
   testo
     .normalize('NFD')

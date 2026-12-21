@@ -10,7 +10,6 @@ interface Props {
   lingua: Lingua;
   voce: Tradotto<Prodotto> | Tradotto<Categoria>;
   tipo: 'prodotto' | 'categoria';
-  /** h2 quando la card sta subito sotto l'h1 della pagina, h3 sotto il titolo di una sezione. */
   livello?: 2 | 3;
 }
 
@@ -36,7 +35,7 @@ const href = percorso(tipo, lingua, voce.slug);
         {voce.nome}
       </a>
     </Titolo>
-    <span class="card-prodotto-freccia" aria-hidden="true">
+    <span class="tondo" aria-hidden="true">
       <Icona nome="angle-right" />
     </span>
   </div>

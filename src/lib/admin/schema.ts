@@ -7,27 +7,19 @@ import type { NomeIcona } from '../icone';
 import type { Immagine } from '../immagini';
 import type { Contenuti, Evento, NomeCollezione } from '../modello';
 
-/**
- * Dove sta un campo nella pagina di modifica, che imita quella del sito:
- * `hero` in alto sulla foto, `card` nel riquadro della card, `google` nella parte facoltativa; gli altri nel corpo.
- */
 type Posto = 'hero' | 'card' | 'google';
 
-/** Campi uguali in tutte le lingue (date, immagini, categoria). */
 export type CampoComune = { nome: string; etichetta: string; posto?: Posto; aiuto?: string } & (
   | {
       tipo: 'immagine';
       forma: 'larga' | 'quadrata';
-      /** Senza, il sito usa un'altra foto (`sfondoDi`). */
       facoltativa?: boolean;
-      /** Come si chiama nell'errore quando manca: «la foto della card». */
       mancante?: string;
     }
   | { tipo: 'data' }
   | { tipo: 'scelta'; opzioni: () => Promise<{ valore: string; etichetta: string }[]> }
 );
 
-/** Campi tradotti: stanno in `voce.it` / `voce.en`. `seo.titolo` è un percorso annidato. */
 export interface CampoTesto {
   nome: string;
   etichetta: string;
@@ -39,7 +31,6 @@ export interface CampoTesto {
 
 type Voce = Contenuti[NomeCollezione][number];
 
-/** Menu della dashboard: le categorie prodotto stanno nella sezione Prodotti. */
 export const sezioni = [
   { id: 'eventi', titolo: 'Eventi', icona: 'calendario' },
   { id: 'servizi', titolo: 'Servizi', icona: 'draw-polygon' },
@@ -48,15 +39,11 @@ export const sezioni = [
 export type Sezione = (typeof sezioni)[number]['id'];
 
 export interface Collezione {
-  /** Sezione del menu in cui si gestisce questa collezione. */
   sezione: Sezione;
   titolo: string;
   nuovo: string;
-  /** Campo dei testi usato come nome della voce negli elenchi e nelle card (e per lo slug). */
   nome: string;
-  /** Il solo campo obbligatorio: se `nome` resta vuoto prende questo testo. */
   principale: string;
-  /** Prefisso degli URL delle voci (per gli eventi dipende dalla data: Next o Archivio). */
   prefisso: keyof typeof prefissi;
   anteprima: string;
   comuni: CampoComune[];
@@ -206,13 +193,11 @@ export const valore = (oggetto: unknown, percorso: string): unknown =>
 export const nomeVoce = (c: Collezione, v: Voce) => String(valore(v.it ?? v.en, c.nome) || v.id);
 export const immagineVoce = (c: Collezione, v: Voce) => valore(v, c.anteprima) as Immagine | undefined;
 
-/** Identificativo della voce nell'elenco: categorie e prodotti stanno nella stessa pagina e possono avere lo stesso id. */
 export const ancora = (nome: NomeCollezione, id: string) => `${nome}-${id}`;
 
 const giorno = new Intl.DateTimeFormat('it', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 const mesi = Array.from({ length: 12 }, (_, i) => new Intl.DateTimeFormat('it', { month: 'long', timeZone: 'UTC' }).format(Date.UTC(2000, i)));
 
-/** «3–6 nov 2026», «Dal 3 nov 2026», «Senza data». */
 export function periodo({ inizio, fine }: Pick<Evento, 'inizio' | 'fine'>) {
   if (inizio && fine) return giorno.formatRange(new Date(inizio), new Date(fine)).replace(/\b0(\d)/g, '$1');
   if (inizio) return `Dal ${giorno.format(new Date(inizio))}`;
@@ -221,7 +206,6 @@ export function periodo({ inizio, fine }: Pick<Evento, 'inizio' | 'fine'>) {
 
 const data = (iso: string | null) => (iso ? `${dataBreve(iso)} ${mesi[Number(iso.slice(5, 7)) - 1]}` : '');
 
-/** Tutto ciò per cui si può cercare una voce: nomi e luogo in ogni lingua, date, Next o Archivio, stato. */
 export function testoRicerca(c: Collezione, v: Voce) {
   const parti = lingue.flatMap((l) => [valore(v[l], c.nome), valore(v[l], c.principale), valore(v[l], 'luogo')]);
   if ('inizio' in v) parti.push(data(v.inizio), data(v.fine), nomiCategoria.it[categoriaEvento(v)!] ?? 'senza data');
@@ -229,7 +213,6 @@ export function testoRicerca(c: Collezione, v: Voce) {
   return parti.filter(Boolean).join(' ');
 }
 
-/** Pagina dell'elenco da cui si arriva alla modifica e a cui si torna. */
 export const elencoDi = (c: Collezione) => `/admin/${c.sezione}/`;
 
 export const nomiLingua: Record<Lingua, string> = { it: 'italiano', en: 'inglese' };

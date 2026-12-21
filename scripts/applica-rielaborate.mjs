@@ -1,5 +1,3 @@
-// Mette in ritagli-immagini.json le foto rielaborate a mano: node scripts/applica-rielaborate.mjs "<cartella delle PNG>"
-// (dalla radice del progetto). Le PNG si chiamano per soggetto e dispositivo: *-desktop, *-desktop-1440, *-tablet, *-tablet-piccolo, *-mobile.
 import sharp from 'sharp';
 import fs from 'node:fs';
 import crypto from 'node:crypto';
@@ -7,12 +5,10 @@ import crypto from 'node:crypto';
 if (!process.argv[2]) throw new Error('Indica la cartella delle PNG rielaborate.');
 const CARTELLA = process.argv[2].replace(/[\\/]*$/, '/');
 const JSON_PATH = 'src/data/ritagli-immagini.json';
-const USCITA = 'public/media/ritagli/';
 const manifest = JSON.parse(fs.readFileSync(JSON_PATH, 'utf8'));
 const registro = [];
 const usati = new Set();
 
-// Se accanto al file c'è la versione «-v2» (rifatta dopo), vale quella.
 function scegli(file) {
   const v2 = file.replace(/\.png$/, '-v2.png');
   return fs.existsSync(CARTELLA + v2) ? v2 : file;
@@ -32,7 +28,6 @@ async function esporta(file, nome) {
 
 const variante = (dispositivo, media, immagine) => ({ dispositivo, media, manuale: true, immagini: [immagine] });
 
-// Banner delle pagine interne: da 768px, mai su mobile (lì resta la grafica nera a diagonali).
 async function bannerInterno(prefisso, nome, chiavi) {
   const [piccolo, tablet, d1440, desktop] = await Promise.all([
     esporta(`${prefisso}-tablet-piccolo.png`, nome + '-tablet-piccolo'),
@@ -99,7 +94,7 @@ await bannerInterno('legale-banner-privacy-termini-cookie-404', 'legale-banner',
   `${H}pagine/legale-hero:/termini-e-condizioni/`,
   `${H}pagine/legale-hero:/en/privacy-policy/`,
   `${H}pagine/legale-hero:/en/terms-and-conditions/`,
-  `${H}pagine/legale-hero:`, // cookie policy, 404 e ogni altra pagina senza percorso proprio
+  `${H}pagine/legale-hero:`,
 ]);
 await bannerInterno('categoria-sistemi-sanificazione-banner', 'categoria-sistemi-sanificazione-banner', [
   `${H}categorie/sistemi-sanificazione-sfondo:/categoria-prodotto/01-sistemi-sanificazione/`,
@@ -115,7 +110,6 @@ for (const [s, it, en] of [
   await bannerInterno(`servizio-${s}`, `servizio-${s}`, [`${H}servizi/${s}:/servizio/${it}/`, `${H}servizi/${s}:/en/service/${en}/`]);
 }
 
-// Home: banner con mobile, tablet piccolo, tablet e desktop; la Home usa l'immagine anche su telefono.
 {
   const [mobile, piccolo, tablet, desktop] = await Promise.all([
     esporta('home-banner-mobile.png', 'home-banner-mobile'),
@@ -175,8 +169,6 @@ await bannerInterno('servizio-prototyping', 'servizio-prototyping', [
 ]);
 await bannerInterno('contatti-banner', 'contatti-banner', [`${H}pagine/mappa:/contatti/`, `${H}pagine/mappa:/en/contacts/`]);
 
-// Eventi: banner della pagina (tutte le chiavi dell'evento, anche in inglese). Le card evento (`evento-*-card-*`) non si usano:
-// sono foto intere con i lati vuoti e la card vuole la foto a tutta larghezza, ritagliata dall'originale.
 const slugEventi = [
   ...new Set(
     fs
@@ -191,7 +183,6 @@ for (const slug of slugEventi) {
   await bannerInterno(`evento-${slug}-banner`, `evento-${slug}-banner`, chiavi);
 }
 
-// Schede prodotto: tre versioni se ci sono (telefono, tablet, desktop), altrimenti la sola desktop per tutte le larghezze.
 for (const [file, nome, src] of [
   ['prodotto-elettronica-scheda', 'scheda-elettronica', 'elettronica'],
   ['prodotto-interruttori-scheda', 'scheda-interruttori', 'interruttori'],

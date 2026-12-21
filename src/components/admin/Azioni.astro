@@ -1,5 +1,4 @@
 ---
-/* Azioni di una voce, tutte in vista: un solo modulo, ogni pulsante ha la sua. Niente conferma per eliminare: si può annullare. */
 import { actions } from 'astro:actions';
 import Icona from '../Icona.astro';
 import { collezioni } from '../../lib/admin/schema';
@@ -12,7 +11,6 @@ interface Props {
   titolo: string;
   qui: string;
   stato: Stato;
-  /** Motivo per cui la voce non si può eliminare. */
   impedito?: string;
 }
 

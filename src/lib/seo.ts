@@ -4,7 +4,6 @@ import { testoSemplice } from './testo';
 
 const MAX_DESCRIZIONE = 160;
 
-/** Descrizione per Google: le frasi intere che stanno in 160 caratteri, altrimenti taglio a parola con «…». */
 export function riassunto(testo: string, max = MAX_DESCRIZIONE) {
   if (testo.length <= max) return testo;
   const frasi = testo.match(/[^.!?]+[.!?]+(\s|$)/g) ?? [];
@@ -20,7 +19,6 @@ export function riassunto(testo: string, max = MAX_DESCRIZIONE) {
     .replace(/[,;:]$/, '')}…`;
 }
 
-/** Titolo con il marchio in coda, se non c'è già. */
 export const conMarchio = (titolo: string) => (/I\.?\s?Pelle/i.test(titolo) ? titolo : `${titolo} | ${marchio}`);
 
 export function seoVoce(

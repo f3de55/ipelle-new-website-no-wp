@@ -69,7 +69,6 @@ export const server = {
         return { collezione, id, visibile: pubblicato === '1' };
       },
     }),
-    /** Frecce senza JavaScript, o quando la voce cambia pagina dell'elenco. */
     sposta: defineAction({
       accept: 'form',
       input: voce.extend({ verso: z.enum(['su', 'giu']) }),
@@ -87,7 +86,6 @@ export const server = {
         return { fatto: true };
       },
     }),
-    /** Trascinamento e frecce: la voce va tra le due vicine che ha adesso nella pagina. */
     ordina: defineAction({
       input: voce.extend({ dopo: z.string().optional(), prima: z.string().optional(), categoria: z.string().optional() }),
       handler: async ({ collezione, id, dopo, prima, categoria }, contesto) => {

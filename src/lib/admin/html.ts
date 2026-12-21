@@ -1,6 +1,3 @@
-// Ripulisce l'HTML dell'editor: restano solo i tag che il sito sa impaginare, senza stili né attributi
-// (tranne l'href dei link). Il testo incollato da Word o da altri siti perde così la formattazione estranea.
-
 const PERMESSI = new Set(['p', 'h2', 'h3', 'strong', 'b', 'em', 'i', 'u', 'ul', 'ol', 'li', 'a', 'br']);
 const RINOMINA: Record<string, string> = { div: 'p', h1: 'h2', h4: 'h3', h5: 'h3', h6: 'h3' };
 const BLOCCO = '<(?:p|h2|h3|ul|ol)\\b';
@@ -23,7 +20,6 @@ export function pulisciHtml(html: string): string {
     })
     .replace(/&nbsp;/g, ' ')
     .trim();
-  // Un editor svuotato lascia tag senza testo; la prima riga scritta può restare fuori da ogni paragrafo.
   if (!pulito.replace(/<[^>]+>/g, '').trim()) return '';
   return pulito.replace(TESTO_SCIOLTO, (testo) => `<p>${testo.trim()}</p>`);
 }

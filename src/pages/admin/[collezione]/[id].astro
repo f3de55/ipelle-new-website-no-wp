@@ -32,7 +32,6 @@ const avviso = esito?.error ? { testo: esito.error.message, errore: true } : avv
 const titolo = voce ? nomeVoce(c, voce) : c.nuovo;
 const link = (l: Lingua) => (voce?.pubblicato ? c.url(voce as never, l) : undefined);
 const prefisso = (l: Lingua) => (voce && c.url(voce as never, l)?.replace(/[^/]*\/$/, '')) || prefissi[c.prefisso][l];
-// Le categorie di prima che esistesse il loro titolo usavano quello per Google anche in cima alla pagina.
 const testo = (l: Lingua, campo: string) =>
   String(valore(voce?.[l], campo) || (nome === 'categorie' && campo === 'titolo' && (valore(voce?.[l], 'seo.titolo') || valore(voce?.[l], 'nome'))) || '');
 const comune = (campo: string) => String(valore(voce, campo) ?? Astro.url.searchParams.get(campo) ?? '');

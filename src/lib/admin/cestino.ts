@@ -3,7 +3,6 @@ import path from 'node:path';
 import type { Contenuti, NomeCollezione } from '../modello';
 import { inSerie, leggiJson, percorsi, scriviJson } from '../storage';
 
-/** Voce eliminata dalla dashboard: resta recuperabile finché non la spingono fuori le eliminazioni successive. */
 export interface Eliminata {
   codice: string;
   collezione: NomeCollezione;
@@ -17,7 +16,6 @@ const file = path.join(percorsi.data, 'cestino.json');
 
 export const leggiCestino = () => leggiJson<Eliminata[]>(file, []);
 
-/** Aggiunge una voce in cima e restituisce il suo codice insieme a quelle uscite dal cestino. */
 export function cestina(eliminata: Omit<Eliminata, 'codice' | 'quando'>) {
   return inSerie(async () => {
     const codice = randomBytes(6).toString('hex');

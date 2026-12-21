@@ -9,7 +9,6 @@ export async function elaboraImmagine(sorgente: Buffer | string, cartella: strin
   await mkdir(cartella, { recursive: true });
   const base = sharp(sorgente, { failOn: 'none' }).rotate();
   const { width = 0, height = 0 } = await base.metadata();
-  // Le misure standard più piccole della foto, più la sua larghezza vera (al massimo l'ultima misura).
   const massima = Math.min(width, LARGHEZZE.at(-1)!);
   const larghezze = [...LARGHEZZE.filter((l) => l < massima), massima];
   await Promise.all([

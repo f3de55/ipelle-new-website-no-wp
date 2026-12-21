@@ -1,4 +1,3 @@
-// Le card sono allineate dal CSS (subgrid): qui solo filtro e «Carica altro».
 document.querySelectorAll<HTMLElement>('[data-elenco-eventi]').forEach((elenco) => {
   const card = [...elenco.querySelectorAll<HTMLElement>('.card-evento')];
   const filtri = [...elenco.querySelectorAll<HTMLButtonElement>('[data-filtro]')];
@@ -9,7 +8,6 @@ document.querySelectorAll<HTMLElement>('[data-elenco-eventi]').forEach((elenco) 
   let visibili = perPagina;
 
   const aggiorna = () => {
-    // Gli eventi senza data (categoria vuota) compaiono con ogni filtro.
     const valide = card.filter((c) => !filtro || !c.dataset.categoria || c.dataset.categoria === filtro);
     card.forEach((c) => (c.hidden = !valide.slice(0, visibili).includes(c)));
     const viste = Math.min(visibili, valide.length);
@@ -22,7 +20,6 @@ document.querySelectorAll<HTMLElement>('[data-elenco-eventi]').forEach((elenco) 
     return valide;
   };
 
-  // Il fuoco va sul primo evento comparso, così con la tastiera si prosegue da lì.
   altro.querySelector('[data-carica]')?.addEventListener('click', () => {
     const primo = visibili;
     visibili += perPagina;

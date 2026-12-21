@@ -7,11 +7,8 @@ interface Props {
   campo: CampoTesto;
   lingua: Lingua;
   valore: string;
-  /** Testo italiano da tradurre, mostrato finché il campo inglese è vuoto. */
   originale?: string;
-  /** Per lo slug: la parte fissa dell'indirizzo. */
   prefisso?: string;
-  /** Il campo senza il quale la voce non esiste in questa lingua. */
   principale?: boolean;
 }
 
@@ -19,7 +16,6 @@ const { campo, lingua, valore, originale, prefisso, principale } = Astro.props;
 const nome = `${lingua}.${campo.nome}`;
 const id = nome.replaceAll('.', '-');
 const obbligatorio = principale && lingua === 'it';
-// Limite di caratteri visibile dove il testo è lungo abbastanza da raggiungerlo.
 const conta = campo.max && (campo.tipo === 'area' || campo.nome.startsWith('seo.')) ? `${id}-conta` : undefined;
 const aiuto = campo.aiuto ? `${id}-aiuto` : undefined;
 const comuni = {

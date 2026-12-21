@@ -10,7 +10,6 @@ interface Props {
   lingua: Lingua;
   eventi: Evento[];
   filtri?: boolean;
-  /** Pagina di una sola categoria (Next o Archivio). */
   categoria?: Categoria;
 }
 
@@ -52,7 +51,7 @@ const categorie: Categoria[] = ['next', 'archivio'];
     </span>
     <button class="elenco-eventi-carica" type="button" data-carica>
       {t.caricaAltro}
-      <span class="elenco-eventi-freccia">
+      <span class="elenco-eventi-freccia tondo">
         <Icona nome="giu" />
       </span>
     </button>

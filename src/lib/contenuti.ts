@@ -31,7 +31,6 @@ export async function leggi<N extends NomeCollezione>(nome: N): Promise<Contenut
   return voci;
 }
 
-/** `cambia` riceve una copia dell'elenco: può aggiungere, togliere, spostare o sostituire le voci, non modificarle sul posto. */
 export function modifica<N extends NomeCollezione>(nome: N, cambia: (voci: Contenuti[N]) => Contenuti[N] | void) {
   return inSerie(async () => {
     const voci = [...(await leggi(nome))] as Contenuti[N];
@@ -59,6 +58,5 @@ export const urlServizio = (s: Servizio, lingua: Lingua) => s[lingua] && percors
 export const urlProdotto = (p: Prodotto, lingua: Lingua) => p[lingua] && percorso('prodotto', lingua, p[lingua]!.slug);
 export const urlCategoria = (c: Categoria, lingua: Lingua) => c[lingua] && percorso('categoria', lingua, c[lingua]!.slug);
 
-/** Indirizzi di una voce nelle lingue in cui esiste. */
 export const percorsiDi = <T>(voce: T, url: (v: T, l: Lingua) => string | undefined): Partial<Record<Lingua, string>> =>
   Object.fromEntries(lingue.flatMap((l) => (url(voce, l) ? [[l, url(voce, l)]] : [])));

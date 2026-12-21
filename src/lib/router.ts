@@ -23,7 +23,6 @@ const voci = [
 
 type ConSlug = { pubblicato: boolean; precedenti?: Partial<Record<Lingua, string[]>> } & Partial<Record<Lingua, { slug: string }>>;
 
-/** Voce con questo indirizzo, oppure quella che lo aveva un tempo: il link vecchio porta a quello di oggi. */
 const trova = <T extends ConSlug>(tutte: T[], lingua: Lingua, slug: string) =>
   tutte.find((v) => v.pubblicato && v[lingua]?.slug === slug) ?? tutte.find((v) => v.pubblicato && v[lingua] && v.precedenti?.[lingua]?.includes(slug));
 

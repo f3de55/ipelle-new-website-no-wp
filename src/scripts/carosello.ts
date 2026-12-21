@@ -1,7 +1,5 @@
 const INTERVALLO = 5000;
-/* Trascinamento minimo (px) per passare alla voce successiva anche senza superare metà voce. */
 const SOGLIA = 40;
-/* Oltre i bordi il binario segue il puntatore con questa resistenza, poi torna indietro. */
 const RESISTENZA = 0.3;
 
 document.querySelectorAll<HTMLElement>('[data-carosello]').forEach((carosello) => {
@@ -19,7 +17,6 @@ document.querySelectorAll<HTMLElement>('[data-carosello]').forEach((carosello) =
   const posizione = (i: number) => -(voci[i]?.offsetLeft ?? 0);
   const passo = () => (voci[1] ? voci[1].offsetLeft - voci[0].offsetLeft : finestra.clientWidth);
   const sposta = (px: number) => (binario.style.transform = `translateX(${px}px)`);
-  /* Si scorre solo se qualche voce resta fuori vista. */
   const scorrevole = () => voci.length > perVista();
 
   const aggiornaFrecce = () => {

@@ -1,10 +1,6 @@
 import type { Lingua } from './lingue';
 import type { Pagina } from './rotte';
 
-/**
- * Meta di una pagina. `ogTitolo` e `ogDescrizione` servono solo se diversi da titolo e descrizione;
- * `robots` solo per le pagine da non indicizzare (il predefinito è in Base.astro).
- */
 export interface Seo {
   titolo: string;
   descrizione?: string;
@@ -16,7 +12,6 @@ export interface Seo {
   ogImmagineAlt?: string;
 }
 
-/** Marchio aggiunto in coda ai titoli delle voci della dashboard. */
 export const marchio = 'I.Pelle²';
 
 const nonIndicizzare = 'follow, noindex, nosnippet';

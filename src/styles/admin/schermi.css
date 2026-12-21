@@ -15,7 +15,6 @@
   }
 }
 
-/* Tablet e telefono: logo e servizio in alto, sezioni in basso vicino al pollice */
 @media (max-width: 900px) {
   .con-menu {
     display: block;
@@ -52,7 +51,6 @@
     font-size: 18px;
   }
 
-  /* Solo icone, ma il nome resta per chi usa un lettore di schermo. */
   .menu-fondo span {
     position: absolute;
     width: 1px;
@@ -102,7 +100,6 @@
     max-width: none;
   }
 
-  /* Nella modifica lo spazio serve ai campi: per cambiare sezione si torna all'elenco. */
   .con-menu:has([data-modulo]) {
     padding-bottom: 0;
   }
@@ -180,7 +177,6 @@
     gap: 16px;
   }
 
-  /* Una card per riga: sotto ci stanno frecce e azioni con bersagli da dito. */
   .griglia--prodotti {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -193,7 +189,6 @@
     min-height: 72px;
   }
 
-  /* Dita: bersagli da 44 px; su card strette le frecce e le azioni vanno su due righe. */
   .voce-comandi,
   .categoria-testa {
     flex-wrap: wrap;
@@ -205,7 +200,6 @@
     height: 44px;
   }
 
-  /* Numero a sinistra; a destra il nome e, sotto, frecce e azioni sulla stessa riga. */
   .categoria-testa {
     display: grid;
     grid-template-columns: auto auto minmax(0, 1fr);
@@ -330,7 +324,6 @@
   }
 }
 
-/* Telefoni stretti: frecce e azioni della categoria su due righe. */
 @media (max-width: 420px) {
   .categoria-testa .numero {
     grid-row: 1 / 4;

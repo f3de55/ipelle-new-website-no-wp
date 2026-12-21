@@ -22,9 +22,7 @@ function unico(proposto: string, usati: Set<string>) {
   return slug;
 }
 
-/** Id libero e indirizzi che nessun'altra voce usa. `altre` non contiene la voce. */
 export function rendiUnica(voce: Voce, altre: Voce[], idProposto?: string) {
-  // «nuovo» è la pagina che crea una voce: non può essere anche il nome di una voce.
   if (idProposto !== undefined) voce.id = unico(idProposto, new Set(['nuovo', ...altre.map((v) => v.id)]));
   for (const lingua of lingue) {
     const testi = voce[lingua];
@@ -32,7 +30,6 @@ export function rendiUnica(voce: Voce, altre: Voce[], idProposto?: string) {
   }
 }
 
-/** Riconosce se una voce è cambiata da quando è stato aperto il modulo. */
 export const impronta = (voce: Voce) => createHash('sha1').update(JSON.stringify(voce)).digest('hex');
 
 function dataValida(v: string) {
@@ -48,13 +45,11 @@ function imposta(oggetto: Oggetto, percorso: string, v: unknown) {
   else fondo[ultima] = v;
 }
 
-// I moduli inviano gli a capo come due caratteri: contandone uno solo il limite è lo stesso che vede chi scrive.
 const testo = (dati: FormData, chiave: string) =>
   String(dati.get(chiave) ?? '')
     .replace(/\r\n/g, '\n')
     .trim();
 
-/** Testi di una lingua, oppure `undefined` se manca il titolo: senza titolo la voce non esiste in quella lingua. */
 function leggiTesti(c: Collezione, dati: FormData, lingua: Lingua, attuali: Oggetto | undefined) {
   const principale = testo(dati, `${lingua}.${c.principale}`) || testo(dati, `${lingua}.${c.nome}`);
   if (!principale) return undefined;
@@ -71,11 +66,9 @@ function leggiTesti(c: Collezione, dati: FormData, lingua: Lingua, attuali: Ogge
   return testi;
 }
 
-/** Testi da tradurre, senza indirizzo e campi per Google: se cambiano in italiano la traduzione va riletta. */
 const daTradurre = (c: Collezione, testi: unknown) =>
   JSON.stringify(c.testi.filter((t) => t.posto !== 'google').map((t) => (testi as Oggetto | undefined)?.[t.nome] ?? ''));
 
-/** I vecchi indirizzi restano validi: il sito li porta su quello nuovo. */
 function ricordaIndirizzi(voce: Voce, prima: Voce) {
   for (const lingua of lingue) {
     const [vecchio, nuovo] = [prima[lingua]?.slug, voce[lingua]?.slug];
@@ -95,7 +88,6 @@ export async function salvaVoce(nome: NomeCollezione, dati: FormData): Promise<s
   const voce = (esistente ? structuredClone(esistente) : { id: '', pubblicato: false }) as Voce & Oggetto;
   voce.pubblicato = dati.get('pubblicato') === '1';
 
-  // L'italiano è obbligatorio, l'inglese c'è solo se ha il titolo (come una traduzione WPML).
   for (const lingua of lingue) {
     const testi = leggiTesti(c, dati, lingua, voce[lingua] as Oggetto | undefined);
     if (testi) voce[lingua] = testi as never;
@@ -131,7 +123,6 @@ export async function salvaVoce(nome: NomeCollezione, dati: FormData): Promise<s
   }
   if (typeof voce.inizio === 'string' && typeof voce.fine === 'string' && voce.inizio > voce.fine) throw errore('La data di inizio è dopo quella di fine.');
 
-  // Le immagini si elaborano solo quando tutto il resto è valido; se qualcosa va storto non ne resta traccia.
   const nuove: Immagine[] = [];
   try {
     for (const { nome: campo, file } of daCaricare) {
@@ -141,7 +132,6 @@ export async function salvaVoce(nome: NomeCollezione, dati: FormData): Promise<s
       sostituite.push(voce[campo] as Immagine | undefined);
       voce[campo] = immagine;
     }
-    // Conflitti, id e indirizzi si controllano qui, dove le scritture avvengono una alla volta.
     await modifica(nome, (tutte: Voce[]) => {
       const i = esistente ? tutte.findIndex((v) => v.id === id) : -1;
       if (esistente && i < 0) throw errore('Questa voce non esiste più: forse è stata eliminata.');
@@ -154,7 +144,6 @@ export async function salvaVoce(nome: NomeCollezione, dati: FormData): Promise<s
         esistente ? undefined : slugDa(voce.it![c.nome as never]),
       );
       if (i < 0 && nome === 'eventi' && aMano(tutte as Evento[])) {
-        // Ordine scelto a mano: il nuovo evento entra dove lo metterebbe la sua data.
         const nuovo = Object.assign(voce, { aMano: true }) as unknown as Evento;
         const prima = (tutte as Evento[]).findIndex((e) => perFine(nuovo, e) < 0);
         tutte.splice(prima < 0 ? tutte.length : prima, 0, voce);

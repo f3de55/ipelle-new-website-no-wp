@@ -9,9 +9,7 @@ interface Props {
 }
 
 const { voci } = Astro.props;
-// Home e la sezione (Prodotti, Eventi…) restano sempre intere: i tre puntini toccano solo i livelli più profondi.
 const fissa = (v: Briciola, i: number) => (i <= 1 && v.nome.length <= 12) || undefined;
-// Livelli intermedi lunghi (la categoria di un prodotto): su mobile diventano «…», il nome resta per gli screen reader.
 const intermedia = (v: Briciola, i: number) => (i >= 2 && v.nome.length > 12) || undefined;
 ---
 

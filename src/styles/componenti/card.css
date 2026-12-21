@@ -33,7 +33,6 @@
   align-self: flex-start;
 }
 
-/* Card cliccabili per intero: il link del titolo copre tutta la card. */
 .card-servizio-nome a::after,
 .card-evento-nome a::after,
 .card-prodotto-nome a::after {
@@ -87,8 +86,6 @@
   object-fit: cover;
 }
 
-/* Nome e freccia sulla stessa riga: la freccia ha una colonna fissa, il nome va a capo
-   nel suo spazio, così distanza e allineamento non cambiano con la lunghezza del testo. */
 .card-prodotto-testo {
   display: grid;
   flex: 1;
@@ -96,7 +93,6 @@
   align-items: center;
   column-gap: 20px;
   padding: 20px 22px;
-  /* Linea tra foto e testo: le foto a fondo bianco (interruttori) non si fondono con la card. */
   border-top: 1px solid var(--bordo-foto);
   transition: border-color var(--durata);
 }
@@ -113,23 +109,6 @@
   color: inherit;
 }
 
-.card-prodotto-freccia {
-  display: grid;
-  width: 40px;
-  height: 40px;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--giallo);
-  color: var(--nero);
-  transition: background-color var(--durata);
-}
-
-.card-prodotto-freccia svg {
-  width: 18px;
-  height: 18px;
-  fill: currentColor;
-}
-
 .card-prodotto:hover {
   border-color: var(--giallo);
   box-shadow: 0 10px 28px rgb(0 0 0 / 0.04);
@@ -139,7 +118,7 @@
   border-top-color: var(--giallo);
 }
 
-.card-prodotto:hover .card-prodotto-freccia {
+.card-prodotto:hover .tondo {
   background: var(--giallo-scuro);
 }
 
@@ -160,8 +139,6 @@
     grid-template-columns: 1fr;
   }
 
-  /* Una card per riga: foto bassa (2:1, due terzi del 4:3), così l’elenco non obbliga a scorrere troppo.
-     Su mobile arriva la foto intera, non il ritaglio quadrato, e si perde meno soggetto. */
   .card-prodotto img {
     aspect-ratio: 2 / 1;
   }

@@ -6,9 +6,6 @@
   background: var(--nero);
 }
 
-/* Tre blocchi (marchio, link utili, informativa) equidistanti: il primo a sinistra, l'ultimo a destra,
-   lo stesso spazio tra l'uno e l'altro. Sotto i 900px il marchio va sopra e i due elenchi sotto,
-   con lo stesso spazio in orizzontale e in verticale; sotto i 550px tutto in colonna. */
 .piede-interno {
   display: flex;
   justify-content: space-between;
@@ -22,7 +19,6 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  /* Il logo ha già margine trasparente in basso: 8px bastano per uno stacco ottico di circa 20px. */
   gap: 8px;
 }
 
@@ -34,7 +30,6 @@
   width: 100%;
 }
 
-/* Stesso corpo e interlinea dei link a fianco. */
 .piede-sede {
   display: flex;
   flex-direction: column;
@@ -73,7 +68,6 @@
   display: flex;
   flex-wrap: wrap;
   gap: 4px 20px;
-  /* Con lo spazio del marchio (8px): 16px tra indirizzo e dati societari. */
   margin: 8px 0 0;
   font-size: 13px;
   line-height: 18px;

@@ -11,9 +11,7 @@ interface Voce<T> {
   pubblicato: boolean;
   it?: T;
   en?: T;
-  /** Vecchi indirizzi della voce: chi li apre viene portato su quello nuovo. */
   precedenti?: Partial<Record<Lingua, string[]>>;
-  /** L'italiano è cambiato dopo la traduzione inglese. */
   daRivedere?: boolean;
 }
 
@@ -70,7 +68,6 @@ export interface Evento extends Voce<TestiEvento> {
   fine: string | null;
   sfondo?: Immagine;
   copertina: Immagine;
-  /** L'ordine degli eventi è stato scelto a mano dalla dashboard: non segue più le date. */
   aMano?: boolean;
 }
 

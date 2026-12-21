@@ -16,6 +16,7 @@ const nome = Astro.params.collezione;
 if (!eCollezione(nome)) return Astro.rewrite('/404/');
 const c = collezioni[nome];
 const qui = elencoDi(c);
+if (c.sezione !== nome) return Astro.redirect(qui);
 const { vai, avviso } = esitoElenco(Astro, qui);
 if (vai) return Astro.redirect(vai);
 
@@ -23,7 +24,6 @@ type Voce = Contenuti[NomeCollezione][number];
 const tutte: Voce[] = await leggi(nome);
 const eventi = nome === 'eventi';
 
-// Gli stessi gruppi del sito; un evento senza date sta in entrambi.
 const filtri = [
   { id: '', titolo: 'Tutti', voci: eventi ? inOrdine(tutte as Evento[]) : tutte },
   ...(eventi
@@ -51,7 +51,6 @@ const stato = sfoglia(
 );
 const perData = conAzione(indirizzo(qui, stato), actions.admin.perData);
 const ordinabile = !stato.cerca && voci.length > 1;
-// Gli eventi seguono le date finché non se ne sposta uno.
 const manuale = eventi && aMano(tutte as Evento[]);
 ---
 

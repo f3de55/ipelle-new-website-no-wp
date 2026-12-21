@@ -1,8 +1,3 @@
-/**
- * Dati strutturati schema.org (JSON-LD): un unico @graph per pagina con azienda, sito, pagina,
- * briciole, il contenuto principale della pagina (servizio, prodotto, evento, elenco: `mainEntity`) ed
- * eventuali altri nodi (FAQ). Li leggono Google e gli assistenti AI.
- */
 import { azienda, contatti } from '../i18n/comuni';
 import { datiLingua, lingue, type Lingua } from '../i18n/lingue';
 import { pagine } from '../i18n/rotte';
@@ -110,7 +105,6 @@ export const nodoBriciole = (url: string, voci: { nome: string; href?: string }[
   })),
 });
 
-/** Domande frequenti: parte della pagina in cui compaiono, con le stesse domande e risposte visibili. */
 export const nodoFaq = (url: string, lingua: Lingua, voci: { domanda: string; risposta: string }[]): Nodo => ({
   '@type': 'FAQPage',
   '@id': `${url}#faq`,
@@ -123,10 +117,9 @@ export const nodoFaq = (url: string, lingua: Lingua, voci: { domanda: string; ri
   })),
 });
 
-/** Elenco delle voci di una pagina (servizi, categorie, prodotti di una categoria), nell'ordine in cui si vedono. */
-export const nodoElenco = (url: string, sito: URL, voci: { nome: string; url: string }[]): Nodo => ({
+export const nodoElenco = (sito: URL, pagina: string, voci: { nome: string; url: string }[]): Nodo => ({
   '@type': 'ItemList',
-  '@id': `${url}#elenco`,
+  '@id': `${new URL(pagina, sito).href}#elenco`,
   numberOfItems: voci.length,
   itemListElement: voci.map((v, i) => ({ '@type': 'ListItem', position: i + 1, name: v.nome, url: new URL(v.url, sito).href })),
 });
@@ -145,7 +138,6 @@ export const nodoServizio = (url: string, sito: URL, lingua: Lingua, s: { nome: 
   inLanguage: datiLingua[lingua].locale,
 });
 
-/** Scheda prodotto. Senza prezzo né disponibilità: I.Pelle² non vende online e non vanno dichiarati. */
 export const nodoProdotto = (url: string, sito: URL, p: { nome: string; descrizione?: string; categoria?: string; immagine: Immagine }): Nodo => ({
   '@type': 'Product',
   '@id': `${url}#prodotto`,
@@ -158,7 +150,6 @@ export const nodoProdotto = (url: string, sito: URL, p: { nome: string; descrizi
   mainEntityOfPage: { '@id': `${url}#pagina` },
 });
 
-/** Fiera a cui partecipa I.Pelle²: l'azienda è tra i partecipanti (`attendee`), non l'organizzatrice. */
 export const nodoEvento = (
   url: string,
   sito: URL,
@@ -178,5 +169,4 @@ export const nodoEvento = (
   url,
 });
 
-/** JSON sicuro dentro <script>: niente `</script>` né caratteri che chiuderebbero il tag. */
 export const jsonLd = (grafo: Nodo[]) => JSON.stringify({ '@context': 'https://schema.org', '@graph': grafo }).replace(/</g, '\\u003c');

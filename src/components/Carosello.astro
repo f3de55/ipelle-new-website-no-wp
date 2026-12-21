@@ -5,8 +5,6 @@ import { comuni } from '../i18n/comuni';
 import ImmagineRitagliata from './ImmagineRitagliata.astro';
 import Icona from './Icona.astro';
 
-/* Scorre (trascinando, con le frecce o con la tastiera) solo se qualche voce resta fuori vista:
-   se si vedono tutte, niente frecce e niente trascinamento. */
 interface Props {
   voci: { immagine: Immagine; didascalia: string }[];
   etichetta: string;

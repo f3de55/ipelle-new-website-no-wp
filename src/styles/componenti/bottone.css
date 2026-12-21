@@ -38,3 +38,20 @@
     letter-spacing: 0.6px;
   }
 }
+
+.tondo {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--giallo);
+  color: var(--nero);
+  transition: background-color var(--durata);
+}
+
+.tondo svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}

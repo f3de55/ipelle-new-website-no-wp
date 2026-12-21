@@ -158,7 +158,6 @@ button {
   color: var(--bianco);
 }
 
-/* La voce accesa è tagliata in diagonale come le fasce del sito. */
 .menu-sezioni a[aria-current] {
   background: var(--giallo);
   color: var(--nero);

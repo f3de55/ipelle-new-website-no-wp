@@ -61,7 +61,6 @@ const rapidi = [
             </li>
           );
         })}
-        {/* Pagina in una sola lingua: niente selettore (né bandiera). */}
         {altre.length > 0 && (
           <li class="menu-lingua">
             <a href={percorsi[lingua] ?? qui} aria-current="true">
@@ -83,7 +82,6 @@ const rapidi = [
             </ul>
           </li>
         )}
-        {/* Solo nel pannello mobile: sotto i 1024px la barra dei recapiti sparisce e i recapiti stanno qui, come icone accanto alle lingue. */}
         <li class="menu-recapiti">
           <ul>
             {rapidi.map(({ href, simbolo, testo }) => (

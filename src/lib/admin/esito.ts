@@ -7,7 +7,6 @@ import { indirizzo, statoDi } from './sfoglia';
 export interface Avviso {
   testo: string;
   errore?: boolean;
-  /** Codice nel cestino: l'avviso propone di annullare l'eliminazione. */
   annulla?: string;
 }
 
@@ -22,13 +21,11 @@ const testi: Record<string, string> = {
   perData: 'Gli eventi sono di nuovo in ordine di data.',
 };
 
-/** Avviso chiesto dall'indirizzo dopo un redirect (`?esito=…`). */
 export function avvisoDa({ searchParams }: URL): Avviso | undefined {
   const testo = testi[searchParams.get('esito') ?? ''];
   return testo ? { testo, annulla: searchParams.get('annulla') ?? undefined } : undefined;
 }
 
-/** Esito di un'azione partita da un elenco: un redirect (così ricaricare non la ripete) oppure l'avviso da mostrare. */
 export function esitoElenco(Astro: AstroGlobal, qui: string): { vai?: string; avviso?: Avviso } {
   const stato = statoDi(Astro.url);
   const su = (collezione: NomeCollezione, id: string, altri: Record<string, string>) => {

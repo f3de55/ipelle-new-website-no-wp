@@ -1,18 +1,14 @@
-// Ordine degli elenchi: trascinamento (con il mouse subito, con il dito tenendo premuto) e frecce.
-// Nella pagina: `[data-ordina]` è un elenco, `[data-voce]` una voce, `[data-presa]` la parte che si può afferrare.
 import { actions } from 'astro:actions';
 import { avvisa, spiegaErrore } from './avvisi';
 
 const SOGLIA = 6;
 const BORDO = 80;
-/** Quanto tenere premuto il dito prima che la voce si stacchi (se si muove prima, sta scorrendo). */
 const ATTESA = 400;
 const fermo = matchMedia('(prefers-reduced-motion: reduce)');
 
 const vociDi = (elenco: Element) => [...elenco.children].filter((v): v is HTMLElement => v instanceof HTMLElement && v.dataset.voce !== undefined);
 const nomeDi = (voce: HTMLElement) => voce.querySelector('h2, h3')!.textContent!.trim();
 
-/** Esegue `cambia` facendo scivolare le voci dal posto di prima a quello nuovo. */
 function anima(elenchi: Set<Element>, cambia: () => void, esclusa?: HTMLElement) {
   const voci = [...elenchi].flatMap((e) => [...e.children]) as HTMLElement[];
   const prima = new Map(voci.map((v) => [v, v.getBoundingClientRect()]));
@@ -26,7 +22,6 @@ function anima(elenchi: Set<Element>, cambia: () => void, esclusa?: HTMLElement)
   }
 }
 
-/** Numeri e frecce dopo uno spostamento: la prima voce non va più indietro, l'ultima non va più avanti (salvo altre pagine). */
 function aggiornaPosti(elenco: HTMLElement) {
   const voci = vociDi(elenco);
   const da = Number(elenco.dataset.da ?? 1);
@@ -41,7 +36,6 @@ function aggiornaPosti(elenco: HTMLElement) {
   });
 }
 
-// Se l'elenco è diviso in pagine lo si capisce dalle frecce ai bordi, che il server lascia attive.
 export function preparaElenchi() {
   document.querySelectorAll<HTMLElement>('[data-ordina]').forEach((elenco) => {
     const voci = vociDi(elenco);
@@ -51,7 +45,6 @@ export function preparaElenchi() {
   });
 }
 
-// Salvataggi in fila: ogni spostamento parte quando il precedente è arrivato. Se uno fallisce si torna all'ordine salvato.
 let coda: Promise<unknown> = Promise.resolve();
 let inAttesa = 0;
 let daAggiornare = false;
@@ -105,13 +98,11 @@ interface Volo {
   casa: { elenco: Element; dopo: Element | null };
 }
 
-/** `ricarica` riscrive l'elenco quando un prodotto cambia categoria (cambiano i conteggi). */
 export function ordinamento(ricarica: () => void) {
   let presa: { voce: HTMLElement; x: number; y: number; puntatore: number; dito: boolean; attesa?: number } | undefined;
   let volo: Volo | undefined;
   let punto = { x: 0, y: 0 };
 
-  // Mai mentre si sta trascinando: la voce afferrata sparirebbe.
   const aggiorna = () => {
     if (presa || volo) return false;
     ricarica();
@@ -125,7 +116,6 @@ export function ordinamento(ricarica: () => void) {
     const rett = (testa ?? voce).getBoundingClientRect();
     const prima = fotografa();
     if (testa) {
-      // Le categorie si chiudono, così si vedono tutte; quella afferrata resta sotto il puntatore.
       document.documentElement.classList.add('ordina-categorie');
       scrollBy({ top: testa.getBoundingClientRect().top - rett.top, behavior: 'instant' });
     }
@@ -197,7 +187,6 @@ export function ordinamento(ricarica: () => void) {
       fantasma.remove();
       voce.classList.remove('in-volo');
     };
-    // Il clic che chiude un trascinamento non deve aprire la voce.
     const ferma = (e: Event) => {
       e.preventDefault();
       e.stopPropagation();
@@ -217,7 +206,6 @@ export function ordinamento(ricarica: () => void) {
     if (volo || e.button !== 0 || !bersaglio.closest('[data-ordina]') || bersaglio.closest('form, .voce-comandi, .aggiungi')) return;
     const voce = bersaglio.closest<HTMLElement>('[data-voce]');
     if (!voce?.hasAttribute('data-presa') || !voce.parentElement?.hasAttribute('data-ordina')) return;
-    // Una categoria si afferra dalla sua testata, non dallo spazio tra i prodotti.
     if (voce.querySelector(':scope > [data-testa-categoria]') && !bersaglio.closest('[data-testa-categoria]')) return;
     clearTimeout(presa?.attesa);
     punto = { x: e.clientX, y: e.clientY };
@@ -232,14 +220,12 @@ export function ordinamento(ricarica: () => void) {
     if (presa?.puntatore !== e.pointerId) return;
     punto = { x: e.clientX, y: e.clientY };
     if (volo || Math.hypot(e.clientX - presa.x, e.clientY - presa.y) <= SOGLIA) return;
-    // Il dito che si muove subito sta scorrendo la pagina.
     if (!presa.dito) return decolla();
     clearTimeout(presa.attesa);
     presa = undefined;
   });
   addEventListener('pointerup', () => atterra());
   addEventListener('pointercancel', () => atterra(true));
-  // Con la voce in mano il dito la sposta, invece di scorrere la pagina o aprire il menu del telefono.
   addEventListener('touchmove', (e) => volo && e.preventDefault(), { passive: false });
   addEventListener('contextmenu', (e) => presa?.dito && e.preventDefault());
   addEventListener('keydown', (e) => {
@@ -247,10 +233,8 @@ export function ordinamento(ricarica: () => void) {
     e.preventDefault();
     atterra(true);
   });
-  // Il trascinamento nativo di link e immagini si metterebbe in mezzo.
   document.addEventListener('dragstart', (e) => (e.target as HTMLElement).closest?.('[data-ordina]') && e.preventDefault());
 
-  // Frecce: la voce si sposta subito. Al bordo di una pagina dell'elenco ci pensa il server, con il modulo normale.
   document.addEventListener('submit', (e) => {
     const modulo = e.target as HTMLFormElement;
     if (!modulo.matches('[data-ordine]')) return;
@@ -264,7 +248,6 @@ export function ordinamento(ricarica: () => void) {
     const prima = fotografa();
     anima(new Set([elenco]), () => vicina[freccia.value === 'su' ? 'before' : 'after'](voce));
     aggiornaPosti(elenco);
-    // Il cursore resta sulla freccia, così si può premere di nuovo.
     (freccia.disabled ? modulo.querySelector<HTMLButtonElement>('button:not(:disabled)') : freccia)?.focus({ preventScroll: true });
     voce.scrollIntoView({ block: 'nearest' });
     salva(voce, prima, aggiorna);

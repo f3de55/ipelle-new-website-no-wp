@@ -21,8 +21,6 @@
   flex-wrap: wrap;
 }
 
-/* Niente gap verticale: con il subgrid entrerebbe anche tra le righe interne delle card.
-   La distanza tra le righe di card è il margine inferiore delle card. */
 .griglia-eventi {
   --spazio-eventi: 20px;
   display: grid;
@@ -31,8 +29,6 @@
   margin-bottom: calc(-1 * var(--spazio-eventi));
 }
 
-/* Ogni card occupa 5 righe della griglia (subgrid): immagine, titolo, date e luogo,
-   estratto e bottone sono allineati tra le card della stessa riga. */
 .card-evento {
   position: relative;
   display: grid;
@@ -61,7 +57,6 @@
   border-radius: var(--raggio-card);
 }
 
-/* Spazi come padding, non come gap: senza date né luogo la riga vuota non lascia buchi. */
 .card-evento-nome,
 .card-evento .info-evento,
 .card-evento-estratto,
@@ -130,7 +125,6 @@
   color: var(--chiaro);
 }
 
-/* «Mostra altri eventi»: conteggio, barra di avanzamento e link, diverso dai pulsanti delle card. */
 .elenco-eventi-altro {
   display: flex;
   flex-direction: column;
@@ -184,12 +178,6 @@
 }
 
 .elenco-eventi-freccia {
-  display: grid;
-  width: 40px;
-  height: 40px;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--giallo);
   transition:
     background-color var(--durata),
     transform var(--durata);
@@ -198,7 +186,6 @@
 .elenco-eventi-freccia svg {
   width: 13px;
   height: 13px;
-  fill: currentColor;
 }
 
 .elenco-eventi-carica:hover .elenco-eventi-freccia,

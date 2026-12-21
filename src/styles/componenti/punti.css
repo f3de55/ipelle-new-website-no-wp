@@ -1,6 +1,5 @@
-/* Tra il testo e il trattino c'è sempre metà di --distanza, a sinistra e a destra: scripts/punti.ts stringe ogni colonna sulla sua riga più lunga. */
 .punti {
-  --distanza: 81px; /* 40px per lato + 1px di trattino */
+  --distanza: 81px;
 }
 
 @media (max-width: 1024px) {
@@ -9,8 +8,6 @@
   }
 }
 
-/* Icona, titolo e testo stanno su tre righe comuni a tutte le colonne (subgrid):
-   se un titolo va a capo, i testi restano comunque allineati. */
 .punti .contenitore {
   display: grid;
   grid-template-rows: repeat(3, auto);
@@ -64,8 +61,6 @@
   transform: translateY(-50%);
 }
 
-/* Tra 551px e 899px tre colonne sarebbero troppo strette: due colonne e il terzo punto centrato sotto, con un trattino
-   orizzontale sopra al posto di quello verticale. Sotto i 551px tutti in colonna. */
 @media (min-width: 551px) and (max-width: 899px) {
   .punti .contenitore {
     grid-template-rows: none;
@@ -127,8 +122,6 @@
   }
 }
 
-/* Fascia chiara (home): titoli e icone neri, testo grigio scuro, separatori gialli come negli altri punti.
-   Il giallo da solo su bianco non è leggibile, quindi resta solo come filo decorativo. */
 .punti--chiara svg {
   fill: var(--nero);
 }
@@ -142,7 +135,6 @@
   opacity: 1;
 }
 
-/* Trattini da 2px: da 1px su bianco l'antialiasing li faceva sembrare grigi a certe posizioni. */
 .punti--chiara li + li::before {
   left: calc(var(--distanza) / -2 - 1px);
   width: 2px;

@@ -11,7 +11,6 @@ interface Props {
 
 const { immagine, alt, etichette } = Astro.props;
 const grande = url(immagine, LARGHEZZE.at(-1));
-// Inquadratura della pagina fatta a mano; la foto a tutto schermo resta l'originale.
 const scheda = sorgentiRitaglio(variantiRitaglio(immagine, 'scheda'));
 ---
 
@@ -31,7 +30,7 @@ const scheda = sorgentiRitaglio(variantiRitaglio(immagine, 'scheda'));
         fetchpriority="high"
       />
     </picture>
-    <span class="galleria-lente" aria-hidden="true">
+    <span class="galleria-lente tondo" aria-hidden="true">
       <Icona nome="lente" />
     </span>
   </a>

@@ -1,4 +1,3 @@
-// Azioni rapide degli elenchi: ordine, visibilità, copia, cestino. `modifica` esegue le scritture una alla volta.
 import { leggi, modifica } from '../contenuti';
 import { aMano, categoria as gruppoEvento, inOrdine, senzaData } from '../eventi';
 import type { Contenuti, Evento, NomeCollezione, Prodotto } from '../modello';
@@ -26,14 +25,12 @@ export async function eliminaVoce(nome: NomeCollezione, id: string) {
   }
   const tutte: Voce[] = await leggi(nome);
   const i = posto(tutte, id);
-  // Prima nel cestino, poi via dall'elenco: se qualcosa si interrompe a metà non si perde niente.
   const { codice, uscite } = await cestina({ collezione: nome, posto: i, voce: tutte[i] });
   await modifica(nome, (attuali: Voce[]) => void attuali.splice(posto(attuali, id), 1));
   await pulisciImmagini(uscite.flatMap((e) => immaginiDi(e.collezione, e.voce)));
   return codice;
 }
 
-/** Rimette una voce eliminata dov'era; se nel frattempo il suo nome o indirizzo è stato preso, ne riceve uno nuovo. */
 export async function ripristinaVoce(codice: string) {
   const eliminata = (await leggiCestino()).find((e) => e.codice === codice);
   if (!eliminata) throw errore('Questa voce non è più nel cestino: forse è già stata ripristinata.');
@@ -46,7 +43,6 @@ export async function ripristinaVoce(codice: string) {
   return { collezione: eliminata.collezione, id: voce.id };
 }
 
-/** Copia nascosta, subito dopo l'originale: utile per le fiere che tornano ogni anno. I campi per Google ripartono vuoti. */
 export async function duplicaVoce(nome: NomeCollezione, id: string) {
   const c = collezioni[nome];
   let copia: Voce;
@@ -80,26 +76,22 @@ export const mostraVoce = (nome: NomeCollezione, id: string, pubblicato: boolean
 
 const gruppo = (v: Voce) => ('categoria' in v ? v.categoria : '');
 
-/** La voce compare nel filtro dell'elenco eventi da cui si sta spostando. */
 function mostrata(v: Voce, filtro: string) {
   if (!filtro) return true;
   const e = v as Evento;
   return filtro === 'nascosti' ? !e.pubblicato : senzaData(e) || gruppoEvento(e) === filtro;
 }
 
-/** Al primo spostamento l'ordine per data diventa quello salvato, da cambiare a mano. */
 function fissaOrdine(nome: NomeCollezione, tutte: Voce[]) {
   if (nome !== 'eventi' || aMano(tutte as Evento[])) return;
   tutte.splice(0, tutte.length, ...inOrdine(tutte as Evento[]).map((e) => ({ ...e, aMano: true })));
 }
 
-/** Gli eventi tornano a seguire le date. */
 export const ordinaPerData = () =>
   modifica('eventi', (tutte) => {
     tutte.splice(0, tutte.length, ...tutte.map(({ aMano: _, ...e }) => e));
   });
 
-/** Sposta una voce di un posto tra quelle che si vedono: stessa categoria per i prodotti, stesso filtro per gli eventi. */
 export const spostaVoce = (nome: NomeCollezione, id: string, verso: 'su' | 'giu', filtro = '') =>
   modifica(nome, (tutte: Voce[]) => {
     fissaOrdine(nome, tutte);
@@ -110,7 +102,6 @@ export const spostaVoce = (nome: NomeCollezione, id: string, verso: 'su' | 'giu'
     if (tutte[j]) tutte.splice(j, 0, ...tutte.splice(i, 1));
   });
 
-/** Mette una voce tra due vicine (quelle che si vedono dopo il trascinamento); un prodotto può cambiare categoria. */
 export async function ordinaVoce(nome: NomeCollezione, id: string, vicine: { dopo?: string; prima?: string }, categoria?: string) {
   if (nome === 'prodotti' && categoria && !(await leggi('categorie')).some((c) => c.id === categoria)) throw errore('Questa categoria non esiste più.');
   await modifica(nome, (tutte: Voce[]) => {

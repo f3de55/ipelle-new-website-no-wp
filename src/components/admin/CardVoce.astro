@@ -13,12 +13,9 @@ import { sfondoDi } from '../../lib/sfondo';
 interface Props {
   collezione: NomeCollezione;
   voce: Contenuti[NomeCollezione][number];
-  /** Pagina dell'elenco, a cui tornano le azioni. */
   qui: string;
   stato: Stato;
-  /** Posto nell'ordine del sito. */
   numero: number;
-  /** Mostra le frecce e permette di trascinare. */
   ordinabile?: boolean;
   primo?: boolean;
   ultimo?: boolean;
@@ -29,7 +26,6 @@ const { collezione, voce, qui, stato, numero, ordinabile, primo, ultimo, quadrat
 const c = collezioni[collezione];
 const titolo = nomeVoce(c, voce);
 const foto = immagineVoce(c, voce) ?? sfondoDi(voce);
-// Nei prodotti sopra alle card c’è già il titolo della categoria.
 const Titolo = collezione === 'prodotti' ? 'h3' : 'h2';
 const id = ancora(collezione, voce.id);
 ---

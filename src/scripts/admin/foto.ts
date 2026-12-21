@@ -1,6 +1,3 @@
-// Foto del modulo: anteprima dal vivo, controlli prima dell'invio, trascinamento, «Togli».
-// Senza sfondo la pagina usa la foto della card, poi una generica: l'anteprima fa lo stesso.
-
 const PESO_MASSIMO = 20 * 1024 * 1024;
 const LARGHEZZA_CONSIGLIATA = { sfondo: 1600, altre: 800 };
 
@@ -54,7 +51,6 @@ class Foto {
     });
   }
 
-  /** La foto propria di questo campo, se c'è. */
   get src() {
     return this.scelta || (this.tolta?.value ? '' : this.salvata);
   }
@@ -79,7 +75,6 @@ class Foto {
     this.cambiata();
   }
 
-  /** `card` è la foto della card, che fa da sfondo quando lo sfondo non c'è. */
   mostra(card: string) {
     const propria = this.src;
     const src = propria || (this.sfondo ? card || this.blocco.dataset.ripiego! : '');
@@ -106,7 +101,6 @@ class Foto {
 }
 
 export function preparaFoto(radice: HTMLElement, modificato: () => void) {
-  // Un file lasciato fuori dal riquadro aprirebbe l'immagine al posto della pagina, perdendo le modifiche.
   (['dragover', 'drop'] as const).forEach((tipo) => window.addEventListener(tipo, (e) => conFile(e) && e.preventDefault()));
   const ridisegna = () => {
     const card = foto.find((f) => !f.sfondo)?.src ?? '';

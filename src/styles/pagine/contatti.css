@@ -207,7 +207,6 @@
   font-style: normal;
 }
 
-/* Tutta la card è il link: al passaggio un'ombra leggera e la scritta, come nelle card dei recapiti. */
 .contatti-sede:hover,
 .contatti-sede:focus-visible {
   box-shadow: 0 10px 28px rgb(0 0 0 / 0.04);
@@ -252,8 +251,6 @@
     gap: 0;
   }
 
-  /* Su mobile i recapiti non sono riquadri ma righe separate da una linea, come le domande frequenti:
-     icona a sinistra, testo a destra, riga da 2px solo tra una voce e l'altra. */
   .contatti-recapiti li + li {
     border-top: 2px solid rgb(13 13 13 / 0.18);
   }

@@ -2,7 +2,6 @@
   --per-vista: 3;
 }
 
-/* Si trascina in orizzontale; lo scorrimento verticale della pagina resta al browser. */
 .carosello-finestra {
   overflow: hidden;
   user-select: none;
@@ -62,7 +61,6 @@
   line-height: 1.4;
 }
 
-/* Frecce sotto il carosello, solo quando scorre. */
 .carosello-frecce {
   display: none;
   justify-content: center;

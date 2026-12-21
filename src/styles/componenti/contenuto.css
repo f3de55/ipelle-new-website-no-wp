@@ -34,7 +34,6 @@
   margin-top: 2.5rem;
 }
 
-/* I margini interni non si sommano allo spazio esterno delle sezioni. */
 .testo > :first-child,
 .contenuto > :first-child {
   margin-top: 0;

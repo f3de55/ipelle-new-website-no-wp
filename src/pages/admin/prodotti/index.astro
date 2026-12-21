@@ -21,11 +21,9 @@ if (vai) return Astro.redirect(vai);
 
 const [categorie, prodotti] = await Promise.all([leggi('categorie'), leggi('prodotti')]);
 const perCategoria = new Map<string, Prodotto[]>(categorie.map((c) => [c.id, []]));
-// Un prodotto rimasto senza la sua categoria deve restare raggiungibile, altrimenti non si potrebbe più correggere.
 const orfani: Prodotto[] = [];
 for (const p of prodotti) (perCategoria.get(p.categoria) ?? orfani).push(p);
 
-// Un'unica sequenza (categoria, i suoi prodotti, categoria successiva…) da dividere in pagine.
 type Riga = { categoria?: Categoria; prodotto?: Prodotto; numero?: number; primo?: boolean; ultimo?: boolean };
 const conPosizione = (categoria: Categoria | undefined, suoi: Prodotto[]) =>
   suoi.map((prodotto, i): Riga => ({ categoria, prodotto, numero: i + 1, primo: i === 0, ultimo: i === suoi.length - 1 }));

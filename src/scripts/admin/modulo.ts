@@ -15,13 +15,11 @@ const modulo = document.querySelector<HTMLFormElement>('[data-modulo]')!;
 const salva = modulo.querySelector<HTMLButtonElement>('[data-salva]')!;
 const statoModulo = modulo.querySelector<HTMLElement>('[data-stato-modulo]')!;
 
-/** Campi di una lingua per nome (`titolo`, `seo.descrizione`…). */
 const campi = Object.fromEntries(
   lingue.map((l) => [l, Object.fromEntries([...modulo.querySelectorAll<Campo>(`[name^="${l}."]`)].map((c) => [c.dataset.campo!, c]))]),
 ) as Record<Lingua, Record<string, Campo>>;
 const principale = (l: Lingua) => Object.values(campi[l]).find((c) => 'principale' in c.dataset)!;
 const testoDi = (l: Lingua, campo: string) => campi[l][campo]?.value.trim() ?? '';
-/** Il nome breve, oppure il titolo se è vuoto: come fa il salvataggio. */
 const nomeDi = (l: Lingua) => testoDi(l, 'nome') || principale(l).value.trim();
 
 let modificato = false;
@@ -30,7 +28,6 @@ function segnaModificato() {
   statoModulo.textContent = 'Modifiche non salvate';
 }
 
-// Lingua: il CSS mostra i campi di quella scelta. Un campo da correggere può essere nell'altra: prima si cambia.
 const vista = (l: Lingua) => (modulo.querySelector<HTMLInputElement>(`[data-vista][value="${l}"]`)!.checked = true);
 const vistaAttuale = () => modulo.querySelector<HTMLInputElement>('[data-vista]:checked')!.value as Lingua;
 let cambiata = false;
@@ -49,14 +46,12 @@ modulo.addEventListener(
 preparaEditor(modulo);
 preparaFoto(modulo, segnaModificato);
 
-// I titoli stanno su una riga logica: Invio non va a capo.
 modulo.querySelectorAll('[data-una-riga]').forEach((campo) =>
   campo.addEventListener('keydown', (e) => {
     if ((e as KeyboardEvent).key === 'Enter') e.preventDefault();
   }),
 );
 
-// Tutto ciò che dipende da quello che si scrive: contatori, indirizzo proposto, nome breve, anteprima di Google, lingua inglese.
 const dateEvento = ['inizio', 'fine'].map((n) => modulo.querySelector<HTMLInputElement>(`input[name="${n}"]`));
 const statoLingua = modulo.querySelector<HTMLElement>('[data-stato-lingua]')!;
 const daRivedere = statoLingua.textContent === 'da rivedere';
@@ -87,7 +82,6 @@ function aggiorna() {
       testoDi(l, 'seo.descrizione') || riassunto(testo) || 'Qui compaiono le prime frasi del testo.';
   }
 
-  // Card dell'evento: titolo, date e luogo, prime parole del testo.
   for (const l of lingue) {
     const card = modulo.querySelector<HTMLElement>(`[data-card="${l}"]`);
     if (!card) continue;
@@ -97,7 +91,6 @@ function aggiorna() {
     card.querySelector('[data-card-estratto]')!.textContent = estratto(testoDi(l, 'contenuto'));
   }
 
-  // Finché un campo inglese è vuoto mostra il testo italiano da tradurre.
   for (const [nome, campo] of Object.entries(campi.en)) {
     if (nome === 'slug' || nome === 'nome' || nome.startsWith('seo.')) continue;
     campo.placeholder = testoDi('it', nome) && `Da tradurre: ${testoDi('it', nome)}`;
@@ -130,7 +123,6 @@ document.addEventListener('keydown', (e) => {
   if (!salva.disabled) modulo.requestSubmit(salva);
 });
 
-/** Senza titolo la versione inglese non si salva: se contiene dei testi si chiede, o andrebbero persi in silenzio. */
 async function confermaInglese() {
   const scritti = Object.values(campi.en).some((c) => testoSemplice(c.value));
   if (nomeDi('en') || !scritti) return true;
@@ -154,7 +146,6 @@ modulo.addEventListener('submit', async (e) => {
   const esito = await actions.admin.salva(new FormData(modulo)).catch(() => undefined);
   if (esito?.data) {
     modificato = false;
-    // Si resta sulla voce, nello stesso punto e nella stessa lingua.
     sessionStorage.setItem(POSIZIONE, String(scrollY));
     return location.replace(`/admin/${modulo.dataset.collezione}/${esito.data.id}/?esito=salvato${vistaAttuale() === 'en' ? '&lingua=en' : ''}`);
   }

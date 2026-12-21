@@ -1,5 +1,4 @@
 ---
-// Solo decorativa: il link a Google Maps è la card che la contiene.
 ---
 
 <div class="mappa-sede">
@@ -29,8 +28,6 @@
   .mappa-sede--marcatore {
     z-index: 2;
   }
-  /* Foto e segnaposto condividono lo stesso piano, mantenendo il punto di Maps
-     anche quando cambiano le proporzioni del riquadro. */
   .mappa-sede-fondo,
   .mappa-sede-piano {
     position: absolute;
@@ -44,7 +41,7 @@
     content: '';
     position: absolute;
     inset: 0;
-    background: url('/media/elaborate/mappa-sede-v8-google.webp') center / 100% 100% no-repeat;
+    background: url('/media/mappa-sede.webp') center / 100% 100% no-repeat;
     filter: grayscale(1) contrast(0.88) brightness(1.08);
     opacity: 0.82;
   }

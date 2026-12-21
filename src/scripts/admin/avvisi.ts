@@ -1,4 +1,3 @@
-// Avvisi in basso: quelli già nella pagina (dopo un redirect) e quelli creati qui.
 const zona = document.querySelector<HTMLElement>('[data-avvisi]')!;
 const DURATA = 5000;
 const DURATA_CON_AZIONE = 12000;
@@ -8,7 +7,6 @@ function programma(avviso: HTMLElement) {
   let timer = 0;
   const chiudi = () => avviso.remove();
   const avvia = () => (timer = window.setTimeout(chiudi, avviso.querySelector('button') ? DURATA_CON_AZIONE : DURATA));
-  // Mentre lo si legge o lo si usa, l'avviso non scappa.
   avviso.addEventListener('pointerenter', () => clearTimeout(timer));
   avviso.addEventListener('pointerleave', avvia);
   avviso.addEventListener('focusin', () => clearTimeout(timer));
@@ -34,7 +32,6 @@ export function avvisa(testo: string) {
 export const avvisaErrore = (testo: string, link?: { href: string; testo: string }) => crea('errore', testo, link);
 export const togliErrore = () => zona.querySelector('[data-avvisi-errore]')!.replaceChildren();
 
-/** Copia gli avvisi da una pagina appena scaricata. */
 export function riprendi(pagina: Document) {
   for (const tipo of ['esito', 'errore']) {
     const nuovi = [...(pagina.querySelector(`[data-avvisi-${tipo}]`)?.children ?? [])] as HTMLElement[];
@@ -43,7 +40,6 @@ export function riprendi(pagina: Document) {
   }
 }
 
-/** Errore di un'azione, detto in modo che si sappia cosa fare. */
 export function spiegaErrore(errore?: { code: string; message: string }) {
   if (!errore) avvisaErrore('Connessione assente: niente è stato salvato. Controlla la rete e riprova.');
   else if (errore.code === 'UNAUTHORIZED')
@@ -58,7 +54,6 @@ zona.addEventListener('click', (e) => {
 });
 zona.querySelectorAll<HTMLElement>('.avviso').forEach(programma);
 
-// L'esito si mostra una volta sola: ricaricando la pagina non deve ricomparire.
 const indirizzo = new URL(location.href);
 if (indirizzo.searchParams.has('esito')) {
   indirizzo.searchParams.delete('esito');

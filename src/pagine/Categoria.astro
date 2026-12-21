@@ -22,8 +22,8 @@ const c = traduci(voce, lingua)!;
 const prodotti = (await pubblicati('prodotti', lingua)).filter((p) => p.categoria === voce.id);
 const briciole = [briciola('home', lingua), briciola('prodotti', lingua), { nome: c.nome }];
 const elenco = nodoElenco(
-  new URL(urlCategoria(voce, lingua)!, Astro.site).href,
   Astro.site!,
+  urlCategoria(voce, lingua)!,
   prodotti.map((p) => ({ nome: p.nome, url: percorso('prodotto', lingua, p.slug) })),
 );
 ---

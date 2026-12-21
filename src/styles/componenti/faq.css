@@ -29,8 +29,6 @@
   outline-offset: 4px;
 }
 
-/* La domanda è un titolo vero (h3 sotto l'h2 della sezione) per Google e gli assistenti AI,
-   ma ha l'aspetto del summary. */
 .faq-domanda {
   font: inherit;
 }
@@ -71,7 +69,6 @@
   font-size: 18px;
 }
 
-/* Apertura morbida dove il browser la supporta; altrove si apre di colpo. */
 .faq-voce::details-content {
   block-size: 0;
   overflow: clip;

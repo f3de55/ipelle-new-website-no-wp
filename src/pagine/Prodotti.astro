@@ -20,8 +20,8 @@ const t = testi[lingua];
 const categorie = await pubblicati('categorie', lingua);
 const briciole = [briciola('home', lingua), { nome: etichetta('prodotti', lingua) }];
 const elenco = nodoElenco(
-  new URL(pagine.prodotti[lingua], Astro.site).href,
   Astro.site!,
+  pagine.prodotti[lingua],
   categorie.map((c) => ({ nome: c.nome, url: percorso('categoria', lingua, c.slug) })),
 );
 ---

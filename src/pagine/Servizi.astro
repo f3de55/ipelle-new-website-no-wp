@@ -23,8 +23,8 @@ const t = testi[lingua];
 const servizi = await pubblicati('servizi', lingua);
 const briciole = [briciola('home', lingua), { nome: etichetta('servizi', lingua) }];
 const elenco = nodoElenco(
-  new URL(pagine.servizi[lingua], Astro.site).href,
   Astro.site!,
+  pagine.servizi[lingua],
   servizi.map((s) => ({ nome: s.nome, url: percorso('servizio', lingua, s.slug) })),
 );
 const immaginiTecnologie = [

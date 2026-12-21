@@ -7,21 +7,16 @@ import { hasRitaglioManuale, sorgentiRitaglio, srcsetRitaglio, variantiRitaglio 
 interface Props {
   sfondo: Immagine;
   briciole: Briciola[];
-  /* H1: poche parole, coerenti con il title SEO della pagina. */
   titolo: string;
-  /* Una frase intera che dice di cosa parla la pagina (circa 90-160 caratteri). */
   sottotitolo?: string;
 }
 
 const { sfondo, briciole, titolo, sottotitolo } = Astro.props;
 const varianti = sorgentiRitaglio(variantiRitaglio(sfondo, 'hero', Astro.url.pathname).filter((variante) => variante.dispositivo !== 'mobile'));
-// Foto rielaborate a mano: velo nero uniforme (come in Home) al posto della sfumatura pensata per le vecchie foto.
 const velata = hasRitaglioManuale(varianti);
 ---
 
 <section class:list={['hero', 'sezione', { 'hero--velo-uniforme': velata }]}>
-  {/* Le composizioni fotografiche sono esportate per dispositivo. Su mobile la foto è nascosta dal CSS e la grafica comune
-       è lo sfondo dell'hero: qui solo un pixel trasparente, così la foto non si scarica e cambia insieme al velo. */}
   <picture>
     <source media="(width < 768px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" />
     {varianti.map((variante) => (

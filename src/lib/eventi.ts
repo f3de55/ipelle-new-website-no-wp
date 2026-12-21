@@ -13,7 +13,6 @@ export const nomiCategoria: Record<Lingua, Record<Categoria, string>> = {
   en: { next: 'Next', archivio: 'Archive' },
 };
 
-/** Senza nessuna data l'evento non è né Next né Archivio: compare in tutti gli elenchi. */
 export const senzaData = (e: Evento) => !e.inizio && !e.fine;
 
 export const categoria = (e: Evento): Categoria | null => (senzaData(e) ? null : e.fine && e.fine < oggi() ? 'archivio' : 'next');
@@ -22,7 +21,6 @@ export const urlEvento = (e: Evento, lingua: Lingua) => e[lingua] && percorso(ca
 
 export const percorsiEvento = (e: Evento) => percorsiDi(e, urlEvento);
 
-/** Prima gli eventi senza data, poi per data di fine (o di inizio, se manca la fine) decrescente. */
 export function perFine(a: Evento, b: Evento) {
   const [dataA, dataB] = [a.fine ?? a.inizio, b.fine ?? b.inizio];
   if (dataA === dataB) return 0;
@@ -30,7 +28,6 @@ export function perFine(a: Evento, b: Evento) {
   return dataA < dataB ? 1 : -1;
 }
 
-/** L'ordine segue le date finché non si sposta un evento a mano: da allora vale quello dell'elenco salvato. */
 export const aMano = (eventi: Evento[]) => eventi.some((e) => e.aMano);
 export const inOrdine = (eventi: Evento[]) => (aMano(eventi) ? eventi : eventi.toSorted(perFine));
 

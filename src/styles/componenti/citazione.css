@@ -1,5 +1,3 @@
-/* Citazione firmata (Azienda): staccata dal testo da una linea sottile, virgolette grandi
-   a sinistra, frase in corpo --h6 e firma con trattino. */
 .citazione {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);

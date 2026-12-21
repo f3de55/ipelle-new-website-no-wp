@@ -10,8 +10,6 @@ const state = JSON.parse((await fs.readFile(statePath, 'utf8')).replace(/^\uFEFF
 const local = `http://127.0.0.1:${state.port}`;
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');
 
-// Cloudflare offusca gli indirizzi email nell'HTML durante il transito.
-// Decodificare solo questa trasformazione prima di confrontare le pagine.
 function email(hex) {
   const bytes = Buffer.from(hex, 'hex');
   return Buffer.from(bytes.subarray(1).map((value) => value ^ bytes[0])).toString('utf8');
@@ -28,15 +26,12 @@ async function get(url) {
   return response;
 }
 
-// Un tunnel appena creato impiega fino a un paio di minuti a comparire nel DNS: si riprova,
-// svuotando la cache DNS di Windows che altrimenti ricorda la risposta «non esiste».
 for (let tentativo = 1; ; tentativo++) {
   try {
     await get(state.url + '/');
     break;
   } catch (errore) {
     if (tentativo >= 18) throw errore;
-    // Senza permessi di amministratore il comando fallisce: non è un motivo per fermarsi.
     if (process.platform === 'win32') {
       try {
         execFileSync('ipconfig', ['/flushdns'], { stdio: 'ignore' });
@@ -65,7 +60,6 @@ for (const pathname of pages) {
   }
 }
 const assets = [...assetGroups.values()];
-// Confrontare i byte pubblici con i file della build, con concorrenza limitata.
 for (let index = 0; index < assets.length; index += 6) {
   await Promise.all(
     assets.slice(index, index + 6).map(async (asset) => {

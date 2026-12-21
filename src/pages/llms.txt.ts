@@ -6,7 +6,6 @@ import { seo } from '../i18n/seo';
 import { pubblicati } from '../lib/contenuti';
 import { seoVoce } from '../lib/seo';
 
-/** /llms.txt (llmstxt.org): chi è I.Pelle² e quali pagine leggere, per gli assistenti AI. Generato dai contenuti. */
 export const GET: APIRoute = async ({ site }) => {
   const assoluto = (p: string) => new URL(p, site).href;
   const voce = (nome: string, url: string, descrizione?: string) => `- [${nome}](${assoluto(url)})${descrizione ? `: ${descrizione}` : ''}`;

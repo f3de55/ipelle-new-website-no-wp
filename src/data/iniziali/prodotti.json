@@ -43,7 +43,7 @@
     "it": {
       "slug": "sanificazione-ambientale",
       "nome": "Sanificazione ambientale",
-      "descrizione": "<p style=\"text-align: left;\">Respira e vivi sicuro. I dispositivi che ti proponiamo sanificano aria e superfici senza utilizzo di sostanze chimiche, proteggendo persone, animali e piante, eliminando agenti patogeni. Utilizzati nell’ambiente alimentare possono aumentare la shelf-life dei prodotti senza alterarne i sapori e le caratteristiche. Nei luoghi di vita comune, invece, diminuiscono il rischio di infezioni virali e garantiscono una migliore qualità di vita.</p>",
+      "descrizione": "<p>Respira e vivi sicuro. I dispositivi che ti proponiamo sanificano aria e superfici senza utilizzo di sostanze chimiche, proteggendo persone, animali e piante, eliminando agenti patogeni. Utilizzati nell’ambiente alimentare possono aumentare la shelf-life dei prodotti senza alterarne i sapori e le caratteristiche. Nei luoghi di vita comune, invece, diminuiscono il rischio di infezioni virali e garantiscono una migliore qualità di vita.</p>",
       "seo": {
         "titolo": "Sanificazione ambientale senza chimica",
         "descrizione": "Dispositivi che sanificano aria e superfici senza sostanze chimiche: eliminano i patogeni e nel settore alimentare allungano la shelf-life dei prodotti."
@@ -52,7 +52,7 @@
     "en": {
       "slug": "environmental-sanitation",
       "nome": "Environmental sanitation",
-      "descrizione": "<p style=\"text-align: left;\">Breathe and live safely. The devices we offer sanitize air and surfaces without using chemicals, protecting people, animals, and plants by eliminating pathogens. When used in food environments, they can extend product shelf life without altering taste or characteristics. In communal living spaces, they reduce the risk of viral infections and ensure a better quality of life.</p>",
+      "descrizione": "<p>Breathe and live safely. The devices we offer sanitize air and surfaces without using chemicals, protecting people, animals, and plants by eliminating pathogens. When used in food environments, they can extend product shelf life without altering taste or characteristics. In communal living spaces, they reduce the risk of viral infections and ensure a better quality of life.</p>",
       "seo": {
         "titolo": "Chemical-free environmental sanitation",
         "descrizione": "Devices that sanitize air and surfaces without chemicals: they eliminate pathogens and, in the food sector, extend product shelf life."

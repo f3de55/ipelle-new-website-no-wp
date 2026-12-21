@@ -1,6 +1,3 @@
-/* La domanda a sinistra, testo e pulsante a destra, centrati in altezza sul titolo. In mezzo, due lineette inclinate
-   gialle (a mo' di strisce) fanno da separatore, con lo stesso spazio da una parte e dall'altra: il titolo si stringe
-   alla sua riga più larga con `scripts/cta.ts`, perché a capo il suo riquadro resterebbe più largo del testo. */
 .cta-corpo {
   display: grid;
   grid-template-columns: auto auto minmax(0, 1fr);
@@ -72,7 +69,6 @@
     gap: 28px;
   }
 
-  /* Impilata: le due lineette stanno in orizzontale, una sopra l'altra, così la sezione non cresce in altezza. */
   .cta-separatore {
     flex-direction: column;
     align-items: flex-start;
@@ -91,7 +87,6 @@
 }
 
 @media (max-width: 550px) {
-  /* Il pulsante resta largo quanto il suo testo, come gli altri del sito. */
   .cta-azione {
     gap: 24px;
   }

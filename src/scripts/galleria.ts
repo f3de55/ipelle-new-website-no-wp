@@ -1,5 +1,3 @@
-// Foto a tutto schermo, come PhotoSwipe: clic per ingrandire dove si clicca, trascinare per spostarsi,
-// chiusura con la X, Esc, clic fuori dalla foto o trascinando in giù (sul telefono).
 const INGRANDIMENTO_FOTO = 2.5;
 const SOGLIA_FOTO = 6;
 
@@ -16,7 +14,6 @@ document.querySelectorAll<HTMLElement>('[data-galleria]').forEach((galleria) => 
     foto.style.transform = `translate(${x}px, ${y}px) scale(${scala})`;
     foto.classList.toggle('ingrandita', scala > 1);
   };
-  // Ingrandita, la foto non si stacca dai bordi dello schermo.
   const limita = () => {
     const r = { w: foto.offsetWidth * scala, h: foto.offsetHeight * scala };
     const mx = Math.max(0, (r.w - innerWidth) / 2);
@@ -36,7 +33,6 @@ document.querySelectorAll<HTMLElement>('[data-galleria]').forEach((galleria) => 
     dialogo.showModal();
   });
   dialogo.addEventListener('close', azzera);
-  // Tutto ciò che non è la foto chiude: lo sfondo, la didascalia, la X.
   dialogo.addEventListener('click', (e) => {
     if (e.target !== foto) dialogo.close();
   });
@@ -63,7 +59,6 @@ document.querySelectorAll<HTMLElement>('[data-galleria]').forEach((galleria) => 
     const { mossa } = presa;
     presa = undefined;
     if (mossa) {
-      // Trascinata in giù (o in su) senza ingrandimento: si chiude.
       if (scala === 1) Math.abs(y) > 90 ? dialogo.close() : azzera();
       return;
     }

@@ -1,7 +1,6 @@
 import { defineMiddleware } from 'astro:middleware';
 import { autenticato } from './lib/admin/accesso';
 
-// Vecchi URL di WordPress (Rank Math, WPML, paginazioni) ancora indicizzati: 301 verso quelli nuovi.
 const spostamenti: [RegExp, string][] = [
   [/^\/(sitemap_index|page-sitemap|post-sitemap|servizio-sitemap|product-sitemap|category-sitemap|product_cat-sitemap)\.xml$/, '/sitemap.xml'],
   [/^\/en\/home\/?$/, '/en/'],

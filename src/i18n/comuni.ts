@@ -10,10 +10,8 @@ export const menu: { pagina: Pagina; etichetta: Record<Lingua, string> }[] = [
   { pagina: 'contatti', etichetta: { it: 'Contatti', en: 'Contacts' } },
 ];
 
-/** Nome di una pagina del menu, lo stesso usato nelle briciole. */
 export const etichetta = (pagina: Pagina, lingua: Lingua) => menu.find((m) => m.pagina === pagina)!.etichetta[lingua];
 
-/** Briciola che porta a una pagina del menu. */
 export const briciola = (pagina: Pagina, lingua: Lingua) => ({ nome: etichetta(pagina, lingua), href: pagine[pagina][lingua] });
 
 export const contatti = {
@@ -28,10 +26,6 @@ export const contatti = {
   credits: 'mailto:fedecpz03@gmail.com',
 };
 
-/**
- * Chi è I.Pelle², in poche frasi fattuali: la usano i dati strutturati (JSON-LD) e /llms.txt,
- * cioè quello che leggono Google e gli assistenti AI. Va tenuta allineata ai testi del sito.
- */
 export const azienda = {
   nome: 'I.Pelle²',
   altriNomi: ['I.Pelle 2', 'IPelle', 'I Pelle 2', 'I.Pelle2'],

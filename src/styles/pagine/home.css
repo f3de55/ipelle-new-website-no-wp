@@ -47,7 +47,6 @@
   background: var(--nero);
 }
 
-/* Le diagonali sopra e sotto hanno il colore delle sezioni vicine. */
 .home-citazione > .sagoma {
   --colore-sagoma: var(--chiaro);
 }
@@ -60,8 +59,6 @@
 
 .home-citazione figure::before {
   content: '“' / '';
-  /* Il segno sta in alto nella riga: si toglie il vuoto sopra (circa 0,17em), così
-     lo spazio visibile sopra le virgolette è uguale a quello sotto il testo. */
   height: 0.45em;
   margin: -0.17em 0 0.22em;
   color: var(--giallo);

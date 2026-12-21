@@ -243,17 +243,17 @@
       "media": "(max-width: 550px)",
       "immagini": [
         {
-          "src": "/media/elaborate/prodotti-elettronica-v5-mobile-c3470dc0892f-400x400.webp",
+          "src": "/media/ritagli/prodotti-elettronica-mobile-c3470dc0892f-400x400.webp",
           "larghezza": 400,
           "altezza": 400
         },
         {
-          "src": "/media/elaborate/prodotti-elettronica-v5-mobile-5b738c671979-720x720.webp",
+          "src": "/media/ritagli/prodotti-elettronica-mobile-5b738c671979-720x720.webp",
           "larghezza": 720,
           "altezza": 720
         },
         {
-          "src": "/media/elaborate/prodotti-elettronica-v5-mobile-632a7e909008-1080x1080.webp",
+          "src": "/media/ritagli/prodotti-elettronica-mobile-632a7e909008-1080x1080.webp",
           "larghezza": 1080,
           "altezza": 1080
         }
@@ -4602,17 +4602,17 @@
       "media": "(max-width: 550px)",
       "immagini": [
         {
-          "src": "/media/elaborate/categorie-elettronica-v5-mobile-26d0083ad3a3-400x400.webp",
+          "src": "/media/ritagli/categorie-elettronica-mobile-26d0083ad3a3-400x400.webp",
           "larghezza": 400,
           "altezza": 400
         },
         {
-          "src": "/media/elaborate/categorie-elettronica-v5-mobile-9002f47d37ed-720x720.webp",
+          "src": "/media/ritagli/categorie-elettronica-mobile-9002f47d37ed-720x720.webp",
           "larghezza": 720,
           "altezza": 720
         },
         {
-          "src": "/media/elaborate/categorie-elettronica-v5-mobile-39b5b5432917-1080x1080.webp",
+          "src": "/media/ritagli/categorie-elettronica-mobile-39b5b5432917-1080x1080.webp",
           "larghezza": 1080,
           "altezza": 1080
         }

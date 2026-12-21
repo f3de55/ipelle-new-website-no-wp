@@ -33,10 +33,6 @@ async function eliminaFile(nome: string) {
 export const immaginiDi = (nome: NomeCollezione, voce: Contenuti[NomeCollezione][number]) =>
   collezioni[nome].comuni.flatMap((c) => (c.tipo === 'immagine' ? [valore(voce, c.nome) as Immagine | undefined] : []));
 
-/**
- * Cancella i file delle immagini caricate dalla dashboard che nessuna voce usa più. Una copia usa le stesse foto
- * dell'originale e una voce nel cestino può tornare: si controllano tutte. Le immagini in public non si toccano mai.
- */
 export async function pulisciImmagini(candidate: (Immagine | undefined)[]) {
   const caricate = candidate.flatMap((i) => (i?.src.startsWith(`${CARTELLA_PUBBLICA}/`) ? [i.src] : []));
   if (!caricate.length) return;

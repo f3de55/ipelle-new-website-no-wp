@@ -3,9 +3,6 @@
   padding-inline: var(--margine);
 }
 
-/* Spazio sopra e sotto uguale per tutte le sezioni. Una diagonale occupa la sua altezza
-   in più, così il respiro tra diagonale e contenuto resta lo stesso di una sezione senza.
-   :where() lascia specificità zero: gli hero tengono le loro misure. */
 :where(.sezione) {
   padding-block: var(--sezione-media);
 }
@@ -26,8 +23,6 @@
   padding-bottom: calc(var(--sezione-media) + var(--altezza-sagoma-ridotta));
 }
 
-/* Sezione scura sotto una diagonale nera (non gialla): la parte piena della diagonale (circa il 35% della sua
-   altezza, misurato) si somma al nero sopra il contenuto. Si toglie, così sopra e sotto il respiro è uguale. */
 :where(.sezione:has(> .sagoma--basso:not(.sagoma--gialla)) + .sezione--scura) {
   padding-top: calc(var(--sezione-media) - 0.35 * var(--altezza-sagoma));
 }
@@ -45,9 +40,6 @@
   background: var(--nero);
 }
 
-/* Linea sottile (la stessa della citazione) tra due sezioni chiare di seguito. Messa come primo elemento del
-   contenitore della seconda: resta nel flusso senza altezza (il margine annulla lo spazio del contenitore) e si sposta
-   in su di un respiro di sezione, così sta a metà del vuoto tra le due, con lo stesso spazio sopra e sotto. */
 .separatore {
   width: 100%;
   height: 0;
@@ -111,8 +103,6 @@
   height: var(--altezza-sagoma-ridotta);
 }
 
-/* Sezione testo + immagine (Chi siamo in home, Network in Azienda): testo a sinistra,
-   immagine a destra con un respiro ampio tra le due; sotto i 1024px si impilano. */
 .contenitore--diviso {
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);

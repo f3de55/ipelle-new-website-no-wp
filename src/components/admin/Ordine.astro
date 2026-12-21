@@ -1,5 +1,4 @@
 ---
-/* Frecce per cambiare l'ordine (si può anche trascinare). Sono un modulo vero: funzionano anche senza JavaScript. */
 import { actions } from 'astro:actions';
 import Icona from '../Icona.astro';
 import { conAzione, indirizzo, type Stato } from '../../lib/admin/sfoglia';
@@ -13,7 +12,6 @@ interface Props {
   stato: Stato;
   primo?: boolean;
   ultimo?: boolean;
-  /** Le categorie sono una sotto l'altra, le card una accanto all'altra. */
   verticale?: boolean;
 }
 

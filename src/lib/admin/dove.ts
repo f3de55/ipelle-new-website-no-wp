@@ -1,6 +1,5 @@
 import { oggi } from '../date';
 
-/** Dove comparirà un evento sul sito, in parole semplici. Usata dal server e, mentre si cambiano le date, dal browser. */
 export function dove(inizio: string, fine: string) {
   if (!inizio && !fine) return 'Senza date compare sia in Next sia in Archivio.';
   if (!fine) return 'Senza la data di fine resta sempre in Next.';

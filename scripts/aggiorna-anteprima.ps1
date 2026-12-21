@@ -23,7 +23,6 @@ function Get-QuickTunnelIpelle($processIpelle) {
 
 Push-Location $workspaceIpelle
 try {
-    # Individuare il tunnel prima del riavvio del server: il suo processo resta attivo.
     $tunnelIpelle = Get-CimInstance Win32_Process -Filter "Name = 'cloudflared.exe'" |
         Where-Object { $_.CommandLine -match '--url\s+http://(?:127\.0\.0\.1|localhost):4321(?:\s|$)' } |
         Select-Object -First 1
@@ -43,8 +42,6 @@ try {
             $devStateIpelle = Get-Content -LiteralPath $devStatePathIpelle -Raw | ConvertFrom-Json
             $ownedIpelle = $originIpelle.Name -eq 'node.exe' -and $devStateIpelle.pid -eq $originIpelle.ProcessId -and $devStateIpelle.port -eq $portIpelle
         }
-        # Riconoscere anche un avvio manuale con il percorso relativo dell'entrypoint.
-        # Prima di arrestarlo, verificare l'identita del sito effettivamente servito.
         if (-not $ownedIpelle -and $originIpelle.Name -eq 'node.exe' -and $originIpelle.CommandLine -match '(?:^|\s)(?:\.\\|\./)?dist[\\/]server[\\/]entry\.mjs(?:\s|$)') {
             $identityIpelle = Invoke-WebRequest -UseBasicParsing -Uri "http://127.0.0.1:$portIpelle/" -TimeoutSec 10
             $ownedIpelle = $identityIpelle.StatusCode -eq 200 -and $identityIpelle.Content.Contains('https://www.ipelle.eu/') -and $identityIpelle.Content.Contains('/media/logo-ipelle.svg')

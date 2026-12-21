@@ -39,7 +39,6 @@
   fill: var(--chiaro);
 }
 
-/* Link nei testi: stesso colore del testo, sottolineati in giallo (niente testo giallo su fondo chiaro). */
 .testo a:not(.bottone),
 .contenuto a:not(.bottone) {
   text-decoration: underline;

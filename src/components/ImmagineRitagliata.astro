@@ -11,13 +11,11 @@ interface Props {
   loading?: 'lazy' | 'eager';
   fetchpriority?: 'high' | 'low' | 'auto';
   quadrata?: boolean;
-  /* Media query in cui usare la foto intera invece del ritaglio (es. card basse su mobile). */
   intera?: string;
 }
 
 const { immagine, uso, alt, sizes, class: classe, loading, fetchpriority, quadrata = false, intera } = Astro.props;
 const varianti = sorgentiRitaglio(variantiRitaglio(immagine, uso, Astro.url.pathname));
-// Se la foto di mobile è già stata fatta a mano, niente foto intera al suo posto.
 const interaSuMobile = intera && !hasRitaglioManuale(varianti, 'mobile');
 const desktop = varianti.find((variante) => variante.dispositivo === 'desktop');
 const fallback = desktop?.immagini.find((foto) => foto.larghezza >= 960) ?? desktop?.immagini.at(-1);
