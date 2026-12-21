@@ -21,7 +21,7 @@ Il lavoro non è concluso con le sole modifiche locali.
 Il comando ripetibile per aggiornare l'anteprima è
 `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/aggiorna-anteprima.ps1`.
 I dettagli del processo e l'URL corrente sono salvati localmente in
-`migrazione/anteprima-cloudflare/stato.json` (cartella esclusa da Git).
+`.anteprima/stato.json` (cartella esclusa da Git).
 
 Per il contesto tecnico del sito, consultare anche `CLAUDE.md`.
 

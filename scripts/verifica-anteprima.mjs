@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 
 const root = path.resolve(import.meta.dirname, '..');
-const statePath = path.join(root, 'migrazione/anteprima-cloudflare/stato.json');
+const statePath = path.join(root, '.anteprima/stato.json');
 const state = JSON.parse((await fs.readFile(statePath, 'utf8')).replace(/^\uFEFF/, ''));
 const local = `http://127.0.0.1:${state.port}`;
 const sha256 = (bytes) => createHash('sha256').update(bytes).digest('hex');

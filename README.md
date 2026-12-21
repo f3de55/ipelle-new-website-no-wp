@@ -52,7 +52,7 @@ src/
   pages/admin/                dashboard
   middleware.ts               redirect dai vecchi URL, accesso admin, header di sicurezza
 public/media/                 immagini del sito (WebP)
-scripts/                      aggiornamento dell'anteprima Cloudflare (uso locale)
+scripts/                      anteprima Cloudflare e applicazione delle foto rielaborate (uso locale)
 ```
 
 Le regole del progetto (aspetto identico al vecchio sito, accessibilità, scelte grafiche dell'utente, funzionamento della dashboard) sono descritte in dettaglio in [`CLAUDE.md`](CLAUDE.md).

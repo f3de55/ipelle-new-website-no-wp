@@ -1,6 +1,6 @@
 $ErrorActionPreference = 'Stop'
 $workspaceIpelle = Split-Path -Parent $PSScriptRoot
-$runtimeIpelle = Join-Path $workspaceIpelle 'migrazione/anteprima-cloudflare'
+$runtimeIpelle = Join-Path $workspaceIpelle '.anteprima'
 $statePathIpelle = Join-Path $runtimeIpelle 'stato.json'
 $entryIpelle = Join-Path $workspaceIpelle 'dist/server/entry.mjs'
 $astroIpelle = Join-Path $workspaceIpelle 'node_modules/astro/bin/astro.mjs'
