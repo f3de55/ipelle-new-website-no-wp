@@ -119,9 +119,10 @@
   overflow: hidden;
   border-radius: var(--raggio-card);
   background: #f3f3ef;
+  border: 2px solid var(--giallo);
   color: var(--nero);
   font-style: normal;
-  border: 2px solid var(--giallo);
+  transition: box-shadow var(--durata);
 }
 
 .contatti-sede-livelli {
@@ -210,13 +211,7 @@
   font-style: normal;
 }
 
-/* Tutta la card è il link: al passaggio cambiano il bordo e la scritta, come nelle card dei recapiti. */
-.contatti-sede {
-  transition:
-    border-color var(--durata),
-    box-shadow var(--durata);
-}
-
+/* Tutta la card è il link: al passaggio un'ombra leggera e la scritta, come nelle card dei recapiti. */
 .contatti-sede:hover,
 .contatti-sede:focus-visible {
   box-shadow: 0 10px 28px rgb(0 0 0 / 0.04);
@@ -355,14 +350,5 @@
   }
   .contatti-sede-livelli::after {
     clip-path: polygon(0 63%, 100% 53%, 100% 53.2%, 0 63.2%);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .recapito,
-  .recapito-icona,
-  .recapito-icona svg,
-  .recapito-azione {
-    transition: none;
   }
 }

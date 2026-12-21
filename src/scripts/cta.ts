@@ -14,10 +14,9 @@ function stringi(titolo: HTMLElement) {
   titolo.style.width = `${Math.ceil(destra - sinistra) + 1}px`;
 }
 
-document.querySelectorAll<HTMLElement>('.cta h2').forEach((titolo) => {
-  const aggiorna = () => stringi(titolo);
-  aggiorna();
-  document.fonts.ready.then(aggiorna);
-  DESKTOP.addEventListener('change', aggiorna);
-  window.addEventListener('resize', aggiorna);
-});
+const titoli = document.querySelectorAll<HTMLElement>('.cta h2');
+const aggiorna = () => titoli.forEach(stringi);
+
+aggiorna();
+document.fonts.ready.then(aggiorna);
+window.addEventListener('resize', aggiorna);

@@ -133,10 +133,3 @@ html:has(.galleria-dialogo[open]) {
   height: 18px;
   fill: var(--bianco);
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .galleria-immagine img,
-  .galleria-dialogo img {
-    transition: none;
-  }
-}

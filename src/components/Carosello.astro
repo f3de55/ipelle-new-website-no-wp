@@ -17,7 +17,7 @@ const { voci, etichetta, lingua } = Astro.props;
 const t = comuni[lingua];
 ---
 
-<div class="carosello" data-carosello style={`--voci: ${voci.length}`}>
+<div class="carosello" data-carosello>
   <div class="carosello-finestra" role="region" aria-roledescription="carousel" aria-label={etichetta}>
     <ul class="carosello-binario">
       {voci.map(({ immagine, didascalia }) => (

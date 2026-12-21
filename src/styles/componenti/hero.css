@@ -19,6 +19,7 @@
   object-fit: cover;
 }
 
+/* Velo nero uniforme: così la Home a ogni larghezza; gli hero interni lo ridefiniscono più sotto per larghezza. */
 .hero::before,
 .home-hero::before {
   content: '';
@@ -28,17 +29,8 @@
   background: rgb(13 14 14 / var(--velo));
 }
 
-/* La Home usa una foto già composta con spazio scuro per il testo. */
-.home-hero::before {
-  background: linear-gradient(90deg, rgb(13 14 14 / 0.6) 0%, rgb(13 14 14 / 0.35) 55%, rgb(13 14 14 / 0.08) 100%);
-}
-
-/* Le foto contengono già l'inquadratura completa: niente zoom o maschere sul soggetto. */
+/* Foto caricate dalla dashboard (non rielaborate): sfumatura scura a sinistra, sotto il testo, che sparisce prima del soggetto. */
 @media (min-width: 768px) {
-  .hero-sfondo {
-    object-position: center;
-  }
-
   .hero::before {
     --inizio-foto: max(var(--margine), calc((100% - var(--contenuto)) / 2));
     --larghezza-foto: min(var(--contenuto), calc(100% - var(--margine) * 2));
@@ -59,6 +51,11 @@
   .hero .hero-sottotitolo {
     max-width: min(52ch, 64%);
   }
+
+  /* Foto rielaborate a mano, già inquadrate per il banner: velo nero uniforme, il testo resta leggibile su qualunque foto. */
+  .hero--velo-uniforme::before {
+    background: rgb(13 14 14 / var(--velo));
+  }
 }
 
 @media (min-width: 768px) and (max-width: 1024px) {
@@ -68,13 +65,6 @@
 
   .hero--velo-uniforme .hero-sfondo {
     object-position: center;
-  }
-}
-
-/* Foto rielaborate a mano, già inquadrate per il banner: velo nero uniforme, il testo resta leggibile su qualunque foto. */
-@media (min-width: 768px) {
-  .hero--velo-uniforme::before {
-    background: rgb(13 14 14 / var(--velo));
   }
 }
 

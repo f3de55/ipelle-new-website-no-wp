@@ -18,11 +18,6 @@
   }
 }
 
-/* Le foto del banner sono già elaborate, non pensate per un hero: un velo nero uniforme tiene leggibili titolo e sottotitolo. */
-.home-hero.sezione::before {
-  background: rgb(13 14 14 / var(--velo));
-}
-
 @media (max-width: 1024px) {
   .home-hero {
     min-height: 55vh;

@@ -4,6 +4,16 @@
   box-sizing: border-box;
 }
 
+/* Chi chiede meno movimento non vede transizioni né animazioni (l'apertura delle FAQ è in faq.css). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
 html {
   line-height: 1.15;
   -webkit-text-size-adjust: 100%;

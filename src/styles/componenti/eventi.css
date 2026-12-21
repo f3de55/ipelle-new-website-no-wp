@@ -212,13 +212,6 @@
   outline-offset: 4px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .elenco-eventi-barra > span,
-  .elenco-eventi-freccia {
-    transition: none;
-  }
-}
-
 .elenco-eventi-vuoto {
   margin: 0;
   color: var(--nero);

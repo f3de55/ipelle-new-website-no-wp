@@ -367,12 +367,6 @@
   }
 }
 
-@media (max-width: 1024px) and (prefers-reduced-motion: reduce) {
-  .menu[data-animato] .menu-voci {
-    transition: none;
-  }
-}
-
 @media (max-width: 550px) {
   .testata-logo img {
     height: 45px;

@@ -35,7 +35,8 @@
 
 /* Card cliccabili per intero: il link del titolo copre tutta la card. */
 .card-servizio-nome a::after,
-.card-evento-nome a::after {
+.card-evento-nome a::after,
+.card-prodotto-nome a::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -43,12 +44,14 @@
 }
 
 .card-servizio-nome a:focus-visible,
-.card-evento-nome a:focus-visible {
+.card-evento-nome a:focus-visible,
+.card-prodotto-nome a:focus-visible {
   outline: none;
 }
 
 .card-servizio:has(.card-servizio-nome a:focus-visible),
-.card-evento:has(.card-evento-nome a:focus-visible) {
+.card-evento:has(.card-evento-nome a:focus-visible),
+.card-prodotto:has(.card-prodotto-nome a:focus-visible) {
   outline: 2px solid var(--viola);
   outline-offset: 3px;
 }
@@ -111,24 +114,8 @@
   color: inherit;
 }
 
-.card-prodotto-nome a::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-}
-
-.card-prodotto-nome a:focus-visible {
-  outline: none;
-}
-
-.card-prodotto:has(.card-prodotto-nome a:focus-visible) {
-  outline: 2px solid var(--viola);
-  outline-offset: 3px;
-}
-
 .card-prodotto-freccia {
   display: grid;
-  flex-shrink: 0;
   width: 40px;
   height: 40px;
   place-items: center;
@@ -183,11 +170,5 @@
   .card-prodotto-testo {
     column-gap: 16px;
     padding: 18px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .card-prodotto img {
-    transition: none;
   }
 }

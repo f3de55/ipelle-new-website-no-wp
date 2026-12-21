@@ -41,9 +41,7 @@ function posto(media: string) {
 
 /* Le varianti nell'ordine giusto per i <source>, ognuna con il suo media senza buchi. */
 export function sorgentiRitaglio(varianti: VarianteRitaglio[]) {
-  return [...varianti]
-    .sort((a, b) => posto(a.media) - posto(b.media))
-    .map((variante) => ({ ...variante, media: mediaContinua(variante.media) }));
+  return [...varianti].sort((a, b) => posto(a.media) - posto(b.media)).map((variante) => ({ ...variante, media: mediaContinua(variante.media) }));
 }
 
 export const srcsetRitaglio = (variante: VarianteRitaglio) => variante.immagini.map((immagine) => `${immagine.src} ${immagine.larghezza}w`).join(', ');
