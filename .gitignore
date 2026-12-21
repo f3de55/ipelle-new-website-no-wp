@@ -9,3 +9,5 @@ migrazione/
 .DS_Store
 Thumbs.db
 .claude/
+
+.vscode/
