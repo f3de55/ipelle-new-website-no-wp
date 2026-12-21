@@ -81,7 +81,7 @@ Astro 7, `output: 'server'` con adapter Node, `trailingSlash: 'always'`. Dipende
 - Domande frequenti (`Faq.astro`, `componenti/faq.css`): elenco leggero con righe da 2px solo tra le voci (nessuna sopra la prima né sotto l'ultima), niente riquadri (l'utente trovava pesanti quelli neri e gialli); «+» in un cerchio che ruota in «×» giallo da aperta, risposta in grigio scuro con apertura morbida (`::details-content`).
 - Contatti, card «Dove siamo»: tutta la card è un unico link a Google Maps (come le card dei recapiti); il segnaposto di `MappaSede.astro` è decorativo.
 - Carosello (`Carosello.astro`): scorre (trascinamento, frecce, tastiera, autoplay) solo se qualche voce resta fuori vista; altrimenti niente frecce né trascinamento.
-- Font self-hosted in `public/fonts`: Lato e Tilt Warp.
+- Font self-hosted in `public/fonts`: DM Sans (al posto di Lato dal 2026-12-22, file variabili di Google Fonts 100–1000 con asse `opsz`, normale e corsivo, latin e latin-ext) e Tilt Warp.
 
 ### SEO e GEO
 

@@ -38,7 +38,7 @@ body {
   background: var(--fondo);
   color: var(--nero);
   font:
-    16px/1.5 'Lato',
+    16px/1.5 'DM Sans',
     system-ui,
     sans-serif;
   -webkit-font-smoothing: antialiased;
@@ -170,7 +170,7 @@ button {
 
 .menu-numero {
   margin-left: auto;
-  font-family: 'Lato', sans-serif;
+  font-family: 'DM Sans', sans-serif;
   font-size: 14px;
   font-variant-numeric: tabular-nums;
 }

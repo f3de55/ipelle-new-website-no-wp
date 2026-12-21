@@ -62,7 +62,7 @@
 
 .filtri-schede span {
   color: var(--tenue);
-  font-family: 'Lato', sans-serif;
+  font-family: 'DM Sans', sans-serif;
   font-size: 14px;
   font-variant-numeric: tabular-nums;
 }
@@ -388,7 +388,7 @@
   background: var(--nero);
   color: var(--bianco);
   font:
-    700 13px/1.3 'Lato',
+    700 13px/1.3 'DM Sans',
     sans-serif;
   text-align: center;
   pointer-events: none;
