@@ -45,6 +45,18 @@
   background: var(--nero);
 }
 
+/* Linea sottile (la stessa della citazione) tra due sezioni chiare di seguito. Messa come primo elemento del
+   contenitore della seconda: resta nel flusso senza altezza (il margine annulla lo spazio del contenitore) e si sposta
+   in su di un respiro di sezione, così sta a metà del vuoto tra le due, con lo stesso spazio sopra e sotto. */
+.separatore {
+  width: 100%;
+  height: 0;
+  margin: 0 0 calc(-1 * var(--spazio));
+  border: 0;
+  border-top: 1px solid #e4e4e4;
+  transform: translateY(calc(-1 * var(--sezione-media)));
+}
+
 .contenitore {
   position: relative;
   display: flex;

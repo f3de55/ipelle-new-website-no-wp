@@ -35,7 +35,12 @@ for (let tentativo = 1; ; tentativo++) {
     break;
   } catch (errore) {
     if (tentativo >= 18) throw errore;
-    if (process.platform === 'win32') execFileSync('ipconfig', ['/flushdns'], { stdio: 'ignore' });
+    // Senza permessi di amministratore il comando fallisce: non è un motivo per fermarsi.
+    if (process.platform === 'win32') {
+      try {
+        execFileSync('ipconfig', ['/flushdns'], { stdio: 'ignore' });
+      } catch {}
+    }
     await new Promise((fatto) => setTimeout(fatto, 10000));
   }
 }

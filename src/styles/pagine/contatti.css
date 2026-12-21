@@ -219,7 +219,7 @@
 
 .contatti-sede:hover,
 .contatti-sede:focus-visible {
-  box-shadow: 0 14px 36px rgb(0 0 0 / 0.1);
+  box-shadow: 0 10px 28px rgb(0 0 0 / 0.04);
 }
 
 .contatti-sede:focus-visible {
@@ -258,16 +258,46 @@
 @media (max-width: 767px) {
   .contatti-recapiti {
     grid-template-columns: 1fr;
-    gap: 15px;
+    gap: 0;
   }
 
-  /* Su mobile ogni recapito è una riga compatta: icona a sinistra, testo a destra. */
+  /* Su mobile i recapiti non sono riquadri ma righe separate da una linea, come le domande frequenti:
+     icona a sinistra, testo a destra, riga da 2px solo tra una voce e l'altra. */
+  .contatti-recapiti li + li {
+    border-top: 2px solid rgb(13 13 13 / 0.18);
+  }
+
   .recapito {
     display: grid;
     grid-template-columns: 48px 1fr;
     align-items: center;
     column-gap: 16px;
-    padding: 18px 20px;
+    padding: 22px 0;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .recapito:hover,
+  .recapito:focus-visible {
+    background: none;
+  }
+
+  .recapito:focus-visible {
+    outline: 2px solid var(--nero);
+    outline-offset: 4px;
+  }
+
+  .recapito:hover .recapito-icona {
+    background: var(--giallo);
+  }
+
+  .recapito:hover .recapito-icona svg {
+    fill: var(--nero);
+  }
+
+  .recapito:hover .recapito-azione {
+    gap: 6px;
+    color: var(--viola);
   }
 
   .recapito-icona {

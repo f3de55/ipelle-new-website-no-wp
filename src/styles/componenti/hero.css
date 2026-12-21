@@ -78,10 +78,20 @@
   }
 }
 
-/* La grafica SVG è la stessa per ogni hero interno e sostituisce la foto anche nel download. */
-@media (max-width: 767px) {
+/* La grafica SVG è la stessa per ogni hero interno e sostituisce la foto anche nel download. È lo sfondo dell'hero e la foto
+   si nasconde nello stesso istante in cui cambia il media: se la grafica fosse l'immagine di un <picture>, passando sotto i
+   768px la foto resterebbe in vista (senza più il velo, quindi chiara) finché non arriva la grafica: il lampo del vecchio sfondo. */
+@media (width < 768px) {
+  .hero:has(> picture) {
+    background: var(--nero) url('/media/hero-mobile.svg') center / cover no-repeat;
+  }
+
   .hero::before {
     background: none;
+  }
+
+  .hero > picture {
+    display: none;
   }
 }
 

@@ -1,7 +1,8 @@
 // Stringe ogni colonna sulla sua riga più lunga: così tra testo e separatore resta sempre
 // la stessa distanza, qualunque sia il contenuto. Il CSS da solo non sa farlo quando il testo va a capo.
 
-const impilati = window.matchMedia('(max-width: 550px)');
+// Sotto i 900px le colonne le decide il CSS (due più una centrata, poi una sola).
+const impilati = window.matchMedia('(max-width: 899px)');
 
 function larghezzaVisibile(elemento: Element): number {
   if (elemento instanceof SVGElement) return elemento.getBoundingClientRect().width;

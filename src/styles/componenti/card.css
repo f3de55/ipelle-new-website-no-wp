@@ -70,7 +70,7 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border: 1px solid #e4e4e4;
+  border: 1px solid var(--bordo-foto);
   border-radius: var(--raggio-card);
   background: #fff;
   transition:
@@ -83,7 +83,6 @@
   width: 100%;
   aspect-ratio: 4 / 3;
   object-fit: cover;
-  transition: transform 0.5s ease;
 }
 
 /* Nome e freccia sulla stessa riga: la freccia ha una colonna fissa, il nome va a capo
@@ -95,6 +94,9 @@
   align-items: center;
   column-gap: 20px;
   padding: 20px 22px;
+  /* Linea tra foto e testo: le foto a fondo bianco (interruttori) non si fondono con la card. */
+  border-top: 1px solid var(--bordo-foto);
+  transition: border-color var(--durata);
 }
 
 .card-prodotto-nome {
@@ -144,11 +146,11 @@
 
 .card-prodotto:hover {
   border-color: var(--giallo);
-  box-shadow: 0 14px 36px rgb(0 0 0 / 0.1);
+  box-shadow: 0 10px 28px rgb(0 0 0 / 0.04);
 }
 
-.card-prodotto:hover img {
-  transform: scale(1.04);
+.card-prodotto:hover .card-prodotto-testo {
+  border-top-color: var(--giallo);
 }
 
 .card-prodotto:hover .card-prodotto-freccia {

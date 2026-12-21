@@ -1,5 +1,6 @@
 :root {
   --giallo: #d9ca27;
+  --bordo-foto: #cfcfcf; /* contorno di card prodotto e foto del prodotto: stacca anche le foto a fondo bianco */
   --giallo-scuro: #c2b31c; /* hover dei pulsanti gialli: il nero sopra resta a 9:1 */
   --nero: #0d0e0e;
   --chiaro: #f8f8f8;

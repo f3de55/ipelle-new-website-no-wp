@@ -1,7 +1,7 @@
 ---
 /* Foto del prodotto: un clic la apre a tutto schermo. Lì un clic la ingrandisce dove si è cliccato,
    si sposta trascinando, e si chiude con la X, con Esc, cliccando fuori dalla foto o trascinandola in giù. */
-import { srcsetRitaglio, variantiRitaglio } from '../lib/ritagli-immagini';
+import { sorgentiRitaglio, srcsetRitaglio, variantiRitaglio } from '../lib/ritagli-immagini';
 import { LARGHEZZE, srcset, url, type Immagine } from '../lib/immagini';
 import Icona from './Icona.astro';
 
@@ -14,7 +14,7 @@ interface Props {
 const { immagine, alt, etichette } = Astro.props;
 const grande = url(immagine, LARGHEZZE.at(-1));
 // Inquadratura della pagina fatta a mano; la foto a tutto schermo resta l'originale.
-const scheda = variantiRitaglio(immagine, 'scheda');
+const scheda = sorgentiRitaglio(variantiRitaglio(immagine, 'scheda'));
 ---
 
 <div class="galleria" data-galleria>

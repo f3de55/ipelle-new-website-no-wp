@@ -2,7 +2,7 @@
 import Briciole, { type Briciola } from './Briciole.astro';
 import Sagoma from './Sagoma.astro';
 import { srcset, url, type Immagine } from '../lib/immagini';
-import { hasRitaglioManuale, srcsetRitaglio, variantiRitaglio } from '../lib/ritagli-immagini';
+import { hasRitaglioManuale, sorgentiRitaglio, srcsetRitaglio, variantiRitaglio } from '../lib/ritagli-immagini';
 
 interface Props {
   sfondo: Immagine;
@@ -14,15 +14,16 @@ interface Props {
 }
 
 const { sfondo, briciole, titolo, sottotitolo } = Astro.props;
-const varianti = variantiRitaglio(sfondo, 'hero', Astro.url.pathname).filter((variante) => variante.dispositivo !== 'mobile');
+const varianti = sorgentiRitaglio(variantiRitaglio(sfondo, 'hero', Astro.url.pathname).filter((variante) => variante.dispositivo !== 'mobile'));
 // Foto rielaborate a mano: velo nero uniforme (come in Home) al posto della sfumatura pensata per le vecchie foto.
 const velata = hasRitaglioManuale(varianti);
 ---
 
 <section class:list={['hero', 'sezione', { 'hero--velo-uniforme': velata }]}>
-  <!-- Le composizioni fotografiche sono esportate per dispositivo; su mobile resta la grafica comune. -->
+  <!-- Le composizioni fotografiche sono esportate per dispositivo. Su mobile la foto è nascosta dal CSS e la grafica comune
+       è lo sfondo dell'hero: qui solo un pixel trasparente, così la foto non si scarica e cambia insieme al velo. -->
   <picture>
-    <source media="(max-width: 767px)" type="image/svg+xml" srcset="/media/hero-mobile.svg" />
+    <source media="(width < 768px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" />
     {varianti.map((variante) => (
       <source media={variante.media} type="image/webp" srcset={srcsetRitaglio(variante)} sizes="100vw" />
     ))}

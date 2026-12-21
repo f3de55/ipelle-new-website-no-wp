@@ -49,6 +49,7 @@ const immaginiTecnologie = [
 
   <section class="sezione sezione--chiara servizi-tecnologie">
     <div class="contenitore">
+      <hr class="separatore" />
       <h2 class="titolo-sezione">{t.tecnologieTitolo}</h2>
       <div class="testo testo--compatto" set:html={t.tecnologieTesto} />
       <Carosello voci={t.tecnologie.map((didascalia, i) => ({ immagine: immaginiTecnologie[i], didascalia }))} etichetta={t.tecnologieTitolo} lingua={lingua} />

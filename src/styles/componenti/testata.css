@@ -289,7 +289,7 @@
     gap: 8px;
     min-height: 44px;
     margin: 0;
-    padding: 8px 16px;
+    padding: 8px 12px;
     border: 2px solid var(--giallo);
     border-radius: var(--raggio-bottone);
     font-size: 16px;
@@ -311,23 +311,43 @@
   .menu-voci > .menu-recapiti,
   .menu-recapiti ul {
     display: flex;
-    gap: 10px;
+    gap: 8px;
   }
 
   .menu-voci .menu-recapiti a {
     justify-content: center;
-    width: 44px;
-    height: 44px;
+    width: 42px;
+    height: 42px;
     margin: 0;
     padding: 0;
     border: 2px solid var(--giallo);
     border-radius: 50%;
   }
 
-  /* Lingue e recapiti sono due cose diverse: una riga sottile li separa. Quando i recapiti vanno a capo (telefoni stretti) la riga non serve. */
-  @media (min-width: 388px) {
+  /* Lingue e recapiti sono due cose diverse e le divide una riga sottile.
+     Se stanno su una riga la riga è verticale, con 36px di aria per lato; appena si avvicinano troppo (sotto i 480px)
+     i recapiti cadono sotto le lingue e la riga diventa orizzontale, con la stessa aria sopra e sotto. */
+  .menu-voci > .menu-recapiti {
+    flex: 0 0 100%;
+    padding-top: 0;
+  }
+
+  .menu-recapiti ul {
+    margin-top: 32px;
+    padding-top: 32px;
+    border-top: 1px solid rgb(248 248 248 / 0.3);
+  }
+
+  @media (min-width: 480px) {
+    .menu-voci > .menu-recapiti {
+      flex: 0 0 auto;
+      padding-top: 28px;
+    }
+
     .menu-recapiti ul {
-      padding-left: 10px;
+      margin: 0 0 0 26px;
+      padding: 0 0 0 36px;
+      border-top: 0;
       border-left: 1px solid rgb(248 248 248 / 0.3);
     }
   }

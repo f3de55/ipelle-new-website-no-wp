@@ -1,6 +1,6 @@
 ---
 import { srcset, url, urlQuadrata, type Immagine } from '../lib/immagini';
-import { hasRitaglioManuale, srcsetRitaglio, variantiRitaglio, type UsoRitaglio } from '../lib/ritagli-immagini';
+import { hasRitaglioManuale, mediaContinua, sorgentiRitaglio, srcsetRitaglio, variantiRitaglio, type UsoRitaglio } from '../lib/ritagli-immagini';
 
 interface Props {
   immagine: Immagine;
@@ -16,7 +16,7 @@ interface Props {
 }
 
 const { immagine, uso, alt, sizes, class: classe, loading, fetchpriority, quadrata = false, intera } = Astro.props;
-const varianti = variantiRitaglio(immagine, uso, Astro.url.pathname);
+const varianti = sorgentiRitaglio(variantiRitaglio(immagine, uso, Astro.url.pathname));
 // Se la foto di mobile è già stata fatta a mano, niente foto intera al suo posto.
 const interaSuMobile = intera && !hasRitaglioManuale(varianti, 'mobile');
 const desktop = varianti.find((variante) => variante.dispositivo === 'desktop');
@@ -24,7 +24,7 @@ const fallback = desktop?.immagini.find((foto) => foto.larghezza >= 960) ?? desk
 ---
 
 <picture class:list={{ ritratto: uso === 'ritratto' }}>
-  {interaSuMobile && <source type="image/webp" media={intera} srcset={srcset(immagine)} sizes={sizes} />}
+  {interaSuMobile && <source type="image/webp" media={mediaContinua(intera)} srcset={srcset(immagine)} sizes={sizes} />}
   {varianti.map((variante) => (
     <source type="image/webp" media={variante.media} srcset={srcsetRitaglio(variante)} sizes={sizes} />
   ))}

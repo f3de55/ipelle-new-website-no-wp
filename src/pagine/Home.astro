@@ -51,11 +51,11 @@ const ritagliHero = variantiRitaglio(hero, 'home', Astro.url.pathname);
     <Sagoma posizione="basso" capovolta ridotta gialla />
   </section>
 
-  <Punti voci={t.punti} />
+  <Punti voci={t.punti} chiara />
 
   <section class="sezione sezione--chiara home-servizi">
-    <Sagoma posizione="alto" ridotta gialla />
     <div class="contenitore">
+      <hr class="separatore" />
       <Etichetta icona="hand-holding-usd" testo={t.serviziEtichetta} />
       <h2 class="titolo-sezione">{t.serviziTitolo}</h2>
       <div class="testo testo--compatto" set:html={t.serviziTesto} />

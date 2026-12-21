@@ -5,13 +5,15 @@ import type { NomeIcona } from '../lib/icone';
 /* Fascia scura con tre punti (icona, titolo, testo) e separatori: la stessa in home e in Azienda. */
 interface Props {
   voci: { titolo: string; testo: string }[];
+  /* Su fondo chiaro (home: l'hero è già nero e nero su nero stanca l'occhio). */
+  chiara?: boolean;
 }
 
-const { voci } = Astro.props;
+const { voci, chiara = false } = Astro.props;
 const icone: NomeIcona[] = ['business-time', 'comment-dollar', 'network-wired'];
 ---
 
-<section class="sezione sezione--scura punti">
+<section class:list={['sezione', chiara ? 'sezione--chiara punti--chiara' : 'sezione--scura', 'punti']}>
   <ul class="contenitore">
     {voci.map((v, i) => (
       <li>

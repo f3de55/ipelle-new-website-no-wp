@@ -16,6 +16,7 @@ const { titolo, testo, bottone } = comuni[lingua].cta;
 <section class="sezione sezione--scura cta">
   <div class="contenitore cta-corpo">
     <h2>{titolo}</h2>
+    <span class="cta-separatore" aria-hidden="true"><span></span><span></span></span>
     <div class="cta-azione">
       <div class="testo" set:html={testo} />
       <a class="bottone cta-bottone" href={pagine.contatti[lingua]}>
@@ -25,3 +26,7 @@ const { titolo, testo, bottone } = comuni[lingua].cta;
     </div>
   </div>
 </section>
+
+<script>
+  import '../scripts/cta';
+</script>

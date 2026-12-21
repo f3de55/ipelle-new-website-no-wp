@@ -1,12 +1,29 @@
-/* Due colonne uguali: la domanda a sinistra, testo e pulsante a destra, centrati in altezza sul titolo. */
+/* La domanda a sinistra, testo e pulsante a destra, centrati in altezza sul titolo. In mezzo, due lineette inclinate
+   gialle (a mo' di strisce) fanno da separatore, con lo stesso spazio da una parte e dall'altra: il titolo si stringe
+   alla sua riga più larga con `scripts/cta.ts`, perché a capo il suo riquadro resterebbe più largo del testo. */
 .cta-corpo {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: auto auto minmax(0, 1fr);
   align-items: center;
-  gap: 32px 80px;
+  gap: 32px 0;
+}
+
+.cta-separatore {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-inline: 64px;
+}
+
+.cta-separatore span {
+  width: 5px;
+  height: 76px;
+  background: var(--giallo);
+  transform: skewX(-24deg);
 }
 
 .cta h2 {
+  max-width: 10.6em;
   color: var(--giallo);
   font-size: var(--h2);
   line-height: 1.1;
@@ -53,6 +70,20 @@
 @media (max-width: 1024px) {
   .cta-corpo {
     grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  /* Impilata: le due lineette stanno in orizzontale, una sopra l'altra, così la sezione non cresce in altezza. */
+  .cta-separatore {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+    padding-inline: 0;
+  }
+
+  .cta-separatore span {
+    width: 64px;
+    height: 4px;
   }
 
   .cta h2 {

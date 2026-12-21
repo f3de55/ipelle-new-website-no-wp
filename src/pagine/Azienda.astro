@@ -12,7 +12,7 @@ import { seo } from '../i18n/seo';
 import { pagine } from '../i18n/rotte';
 import type { Lingua } from '../i18n/lingue';
 import { immaginiPagine } from '../data/immagini-pagine';
-import { srcset, url } from '../lib/immagini';
+import ImmagineRitagliata from '../components/ImmagineRitagliata.astro';
 import '../styles/pagine/azienda.css';
 
 interface Props {
@@ -52,15 +52,7 @@ const briciole = [briciola('home', lingua), { nome: etichetta('azienda', lingua)
         <h2 class="titolo-sezione">{t.networkTitolo}</h2>
         <div class="testo" set:html={t.networkTesto} />
       </div>
-      <img
-        src={url(mappa, 960)}
-        srcset={srcset(mappa)}
-        sizes="(max-width: 550px) calc(100vw - 40px), 480px"
-        alt=""
-        width="800"
-        height={Math.round((800 * mappa.altezza) / mappa.larghezza)}
-        loading="lazy"
-      />
+      <ImmagineRitagliata immagine={mappa} uso="rete" sizes="(max-width: 550px) calc(100vw - 40px), 480px" alt="" loading="lazy" />
     </div>
     <Sagoma posizione="basso" />
   </section>
