@@ -177,8 +177,6 @@ form:has([data-vista][value='en']:checked) [data-lingua='it'] {
   accent-color: var(--viola);
 }
 
-/* Campi */
-
 .campo label,
 .campo-etichetta {
   display: block;
@@ -329,8 +327,6 @@ form:has([data-vista][value='en']:checked) [data-lingua='it'] {
   max-width: 760px;
 }
 
-/* Foto */
-
 .foto-comandi {
   display: flex;
   flex-wrap: wrap;
@@ -419,8 +415,6 @@ form:has([data-vista][value='en']:checked) [data-lingua='it'] {
   pointer-events: none;
 }
 
-/* Corpo della pagina */
-
 .modifica-corpo {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 340px;
@@ -447,8 +441,6 @@ form:has([data-vista][value='en']:checked) [data-lingua='it'] {
 .card-foto + .campo + .campo {
   margin-top: 20px;
 }
-
-/* Card del sito: bordo giallo come quelle vere */
 
 .card {
   padding: 16px;
@@ -550,8 +542,6 @@ form:has([data-vista][value='en']:checked) [data-lingua='it'] {
   border-radius: 14px;
   background: #ececef;
 }
-
-/* Editor */
 
 .editor {
   border: 1px solid var(--bordo);

@@ -26,5 +26,3 @@
   color: var(--nero);
   font-size: var(--h1);
 }
-
-/* Sotto i 1024px la foto va sotto al testo (vedi .contenitore--diviso). */

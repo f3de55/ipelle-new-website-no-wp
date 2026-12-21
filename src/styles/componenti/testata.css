@@ -246,7 +246,6 @@
     display: block;
   }
 
-  /* Voci delle pagine: grandi, a sinistra, separate da una riga. */
   .menu-voci > li:not(.menu-lingua, .menu-recapiti) {
     flex: 0 0 100%;
     border-bottom: 1px solid rgb(248 248 248 / 0.12);

@@ -30,7 +30,6 @@
   margin-top: 30px;
 }
 
-/* Più respiro prima di un nuovo titolo dentro il testo. */
 .contenuto * + h2 {
   margin-top: 2.5rem;
 }

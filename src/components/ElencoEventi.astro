@@ -43,7 +43,6 @@ const categorie: Categoria[] = ['next', 'archivio'];
       <CardEvento lingua={lingua} evento={e} nascosto={i >= PER_PAGINA} />
     ))}
   </div>
-  <!-- Non un pulsante come quelli delle card: quanti eventi si vedono, una barra e un link. -->
   <div class="elenco-eventi-altro" hidden={eventi.length <= PER_PAGINA}>
     <p class="elenco-eventi-conto">
       <span data-visti>{Math.min(PER_PAGINA, eventi.length)}</span> {t.conto.di} <span data-totale>{eventi.length}</span> {t.conto.eventi}

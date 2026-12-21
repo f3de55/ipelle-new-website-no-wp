@@ -10,8 +10,6 @@
   color: var(--testo-citazione);
 }
 
-/* Recapiti: tre card cliccabili nello stile delle card servizio. */
-
 .contatti-recapiti {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -105,8 +103,6 @@
   gap: 10px;
   color: var(--nero);
 }
-
-/* Sede: cartografia fotografata come sfondo, dati su un piano leggibile. */
 
 .contatti-sede {
   position: relative;

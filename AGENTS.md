@@ -21,7 +21,7 @@ Il lavoro non è concluso con le sole modifiche locali.
 Il comando ripetibile per aggiornare l'anteprima è
 `powershell -NoProfile -ExecutionPolicy Bypass -File scripts/aggiorna-anteprima.ps1`.
 I dettagli del processo e l'URL corrente sono salvati localmente in
-`.anteprima/stato.json` (cartella esclusa da Git).
+`%TEMP%\ipelle-anteprima\stato.json`, fuori dal progetto.
 
 Per il contesto tecnico del sito, consultare anche `CLAUDE.md`.
 

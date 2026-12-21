@@ -18,12 +18,11 @@ function scegli(file) {
   return fs.existsSync(CARTELLA + v2) ? v2 : file;
 }
 
-// conAlpha: le card degli eventi sono loghi su fondo trasparente, lì la trasparenza va tenuta.
-async function esporta(file, nome, conAlpha = false) {
+async function esporta(file, nome) {
   usati.add(scegli(file));
   file = scegli(file);
   const base = sharp(CARTELLA + file);
-  const buffer = await (conAlpha ? base : base.removeAlpha()).webp({ quality: 84, alphaQuality: 100, effort: 6 }).toBuffer();
+  const buffer = await base.removeAlpha().webp({ quality: 84, effort: 6 }).toBuffer();
   const { width, height } = await sharp(buffer).metadata();
   const hash = crypto.createHash('sha1').update(buffer).digest('hex').slice(0, 12);
   const src = `/media/ritagli/${nome}-${hash}-${width}x${height}.webp`;
@@ -54,7 +53,6 @@ async function bannerInterno(prefisso, nome, chiavi) {
   }
 }
 
-// Card di prodotti e categorie (+ mobile 2:1 se c'è il file).
 async function card(prefisso, nome, chiavi, { mobile }) {
   const [piccolo, tablet, desktop] = await Promise.all([
     esporta(`${prefisso}-card-tablet-piccolo.png`, nome + '-card-tablet-piccolo'),
@@ -76,7 +74,6 @@ async function card(prefisso, nome, chiavi, { mobile }) {
   }
 }
 
-// Foto nella pagina del prodotto (scheda).
 async function scheda(file, nome, chiavi) {
   const img = await esporta(file, nome);
   for (const k of chiavi) {
@@ -90,12 +87,18 @@ await bannerInterno('azienda-banner', 'azienda-banner', [`${H}pagine/azienda-her
 await bannerInterno('servizi-banner', 'servizi-banner', [`${H}pagine/servizi-hero:/servizi/`, `${H}pagine/servizi-hero:/en/services/`]);
 await bannerInterno('prodotti-banner', 'prodotti-banner', [`${H}pagine/prodotti-hero:/prodotti/`, `${H}pagine/prodotti-hero:/en/products/`]);
 await bannerInterno('eventi-banner', 'eventi-banner', [
-  `${H}pagine/eventi-hero:/eventi/`, `${H}pagine/eventi-hero:/eventi/categoria/next/`, `${H}pagine/eventi-hero:/eventi/categoria/archivio/`,
-  `${H}pagine/eventi-hero:/en/events/`, `${H}pagine/eventi-hero:/en/events/category/next/`, `${H}pagine/eventi-hero:/en/events/category/archive/`,
+  `${H}pagine/eventi-hero:/eventi/`,
+  `${H}pagine/eventi-hero:/eventi/categoria/next/`,
+  `${H}pagine/eventi-hero:/eventi/categoria/archivio/`,
+  `${H}pagine/eventi-hero:/en/events/`,
+  `${H}pagine/eventi-hero:/en/events/category/next/`,
+  `${H}pagine/eventi-hero:/en/events/category/archive/`,
 ]);
 await bannerInterno('legale-banner-privacy-termini-cookie-404', 'legale-banner', [
-  `${H}pagine/legale-hero:/privacy-policy/`, `${H}pagine/legale-hero:/termini-e-condizioni/`,
-  `${H}pagine/legale-hero:/en/privacy-policy/`, `${H}pagine/legale-hero:/en/terms-and-conditions/`,
+  `${H}pagine/legale-hero:/privacy-policy/`,
+  `${H}pagine/legale-hero:/termini-e-condizioni/`,
+  `${H}pagine/legale-hero:/en/privacy-policy/`,
+  `${H}pagine/legale-hero:/en/terms-and-conditions/`,
   `${H}pagine/legale-hero:`, // cookie policy, 404 e ogni altra pagina senza percorso proprio
 ]);
 await bannerInterno('categoria-sistemi-sanificazione-banner', 'categoria-sistemi-sanificazione-banner', [
@@ -103,8 +106,11 @@ await bannerInterno('categoria-sistemi-sanificazione-banner', 'categoria-sistemi
   `${H}categorie/sistemi-sanificazione-sfondo:/en/product-category/01-sanitization-systems/`,
 ]);
 for (const [s, it, en] of [
-  ['engineering', 'engineering', 'engineering'], ['marketing', 'marketing', 'marketing'], ['sales', 'sales', 'sales'],
-  ['procurement', 'procurement', 'procurement'], ['business-development', 'business-development', 'business-development'],
+  ['engineering', 'engineering', 'engineering'],
+  ['marketing', 'marketing', 'marketing'],
+  ['sales', 'sales', 'sales'],
+  ['procurement', 'procurement', 'procurement'],
+  ['business-development', 'business-development', 'business-development'],
 ]) {
   await bannerInterno(`servizio-${s}`, `servizio-${s}`, [`${H}servizi/${s}:/servizio/${it}/`, `${H}servizi/${s}:/en/service/${en}/`]);
 }
@@ -130,14 +136,21 @@ for (const [s, it, en] of [
   }
 }
 
-await card('prodotto-sanificazione-ambientale-e-categoria-sistemi-sanificazione', 'sanificazione', ['prodotto:/media/prodotti/sanificazione-ambientale:', 'prodotto:/media/categorie/sistemi-sanificazione:'], { mobile: true });
-await card('prodotto-e-categoria-elettronica', 'elettronica', ['prodotto:/media/prodotti/elettronica:', 'prodotto:/media/categorie/elettronica:'], { mobile: false });
+await card(
+  'prodotto-sanificazione-ambientale-e-categoria-sistemi-sanificazione',
+  'sanificazione',
+  ['prodotto:/media/prodotti/sanificazione-ambientale:', 'prodotto:/media/categorie/sistemi-sanificazione:'],
+  { mobile: true },
+);
+await card('prodotto-e-categoria-elettronica', 'elettronica', ['prodotto:/media/prodotti/elettronica:', 'prodotto:/media/categorie/elettronica:'], {
+  mobile: false,
+});
 await card('prodotto-ventilatori', 'ventilatori', ['prodotto:/media/prodotti/ventilatori:'], { mobile: true });
 await scheda('prodotto-ventilatori-scheda.png', 'scheda-ventilatori', ['scheda:/media/prodotti/ventilatori:']);
-await scheda('prodotto-sanificazione-ambientale-e-categoria-sistemi-sanificazione-scheda.png', 'scheda-sanificazione-ambientale', ['scheda:/media/prodotti/sanificazione-ambientale:']);
+await scheda('prodotto-sanificazione-ambientale-e-categoria-sistemi-sanificazione-scheda.png', 'scheda-sanificazione-ambientale', [
+  'scheda:/media/prodotti/sanificazione-ambientale:',
+]);
 
-
-// Categorie (banner) con le loro card.
 const categorie = [
   ['meccanica-specializzata', '02-meccanica-specializzata', '02-specialized-mechanics'],
   ['interruttori', '03-interruttori', '03-switches'],
@@ -156,13 +169,22 @@ await card('categoria-meccanica-specializzata', 'categoria-meccanica-specializza
 await card('prodotto-interruttori', 'prodotto-interruttori', ['prodotto:/media/prodotti/interruttori:'], { mobile: true });
 await card('prodotto-meccanica-specializzata', 'prodotto-meccanica-specializzata', ['prodotto:/media/prodotti/meccanica-specializzata:'], { mobile: true });
 
-// Servizio Prototyping e Contatti.
-await bannerInterno('servizio-prototyping', 'servizio-prototyping', [`${H}servizi/prototyping:/servizio/prototyping/`, `${H}servizi/prototyping:/en/service/prototyping/`]);
+await bannerInterno('servizio-prototyping', 'servizio-prototyping', [
+  `${H}servizi/prototyping:/servizio/prototyping/`,
+  `${H}servizi/prototyping:/en/service/prototyping/`,
+]);
 await bannerInterno('contatti-banner', 'contatti-banner', [`${H}pagine/mappa:/contatti/`, `${H}pagine/mappa:/en/contacts/`]);
 
 // Eventi: banner della pagina (tutte le chiavi dell'evento, anche in inglese). Le card evento (`evento-*-card-*`) non si usano:
 // sono foto intere con i lati vuoti e la card vuole la foto a tutta larghezza, ritagliata dall'originale.
-const slugEventi = [...new Set(fs.readdirSync(CARTELLA).map((f) => f.match(/^evento-(.+?)-(?:banner|card)-/)?.[1]).filter(Boolean))];
+const slugEventi = [
+  ...new Set(
+    fs
+      .readdirSync(CARTELLA)
+      .map((f) => f.match(/^evento-(.+?)-(?:banner|card)-/)?.[1])
+      .filter(Boolean),
+  ),
+];
 for (const slug of slugEventi) {
   const chiavi = Object.keys(manifest).filter((k) => k.startsWith(`${H}eventi/${slug}-sfondo:`));
   if (!chiavi.length) throw new Error('evento senza chiavi: ' + slug);
@@ -188,7 +210,6 @@ for (const [file, nome, src] of [
   registro.push(`${file} (3 versioni) -> scheda:/media/prodotti/${src}:`);
 }
 
-// Home «Chi siamo» (3:2 su telefono) e le tre tecnologie di Servizi.
 {
   const [mob, tablet, desktop] = await Promise.all([
     esporta('home-chi-siamo-mobile.png', 'home-chi-siamo-mobile'),
@@ -218,7 +239,6 @@ for (const t of ['sistemi-elettrici', 'stampi-a-passo', 'prototipazione-rapida']
   registro.push(`tecnologia-${t}-* -> tecnologia:/media/pagine/tecnologia-${t}:`);
 }
 
-// Mappa «Network» di Azienda.
 {
   const [mob, tablet, desktop] = await Promise.all([
     esporta('azienda-network-mobile.png', 'azienda-network-mobile'),
@@ -233,7 +253,6 @@ for (const t of ['sistemi-elettrici', 'stampi-a-passo', 'prototipazione-rapida']
   registro.push('azienda-network-* -> rete:/media/pagine/mappa:');
 }
 
-// File della cartella che nessuna regola usa.
 const inutili = fs.readdirSync(CARTELLA).filter((f) => f.endsWith('.png') && !usati.has(f));
 console.log('PNG non usati:', inutili.join(', ') || 'nessuno');
 

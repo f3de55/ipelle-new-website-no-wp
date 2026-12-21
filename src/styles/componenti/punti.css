@@ -1,6 +1,4 @@
-/* Fascia scura con tre punti (home e Azienda).
-   Tra il testo e il trattino c'è sempre metà di --distanza, a sinistra e a destra:
-   scripts/punti.ts stringe ogni colonna sulla sua riga più lunga. */
+/* Tra il testo e il trattino c'è sempre metà di --distanza, a sinistra e a destra: scripts/punti.ts stringe ogni colonna sulla sua riga più lunga. */
 .punti {
   --distanza: 81px; /* 40px per lato + 1px di trattino */
 }
@@ -54,7 +52,6 @@
   opacity: 0.85;
 }
 
-/* Separatori tra i punti: trattini gialli verticali, corti e discreti. */
 .punti li + li::before {
   content: '';
   position: absolute;

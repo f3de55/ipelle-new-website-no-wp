@@ -43,7 +43,6 @@
   margin-inline: auto;
 }
 
-/* Fascia nera tra prodotti e domande frequenti, con le diagonali del sito come passaggio. */
 .home-citazione {
   background: var(--nero);
 }
@@ -80,7 +79,6 @@
   text-wrap: balance;
 }
 
-/* I verbi sono il titoletto della citazione. */
 .home-citazione strong {
   display: block;
   margin-bottom: 0.4em;

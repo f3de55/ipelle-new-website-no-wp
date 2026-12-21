@@ -20,8 +20,8 @@ const velata = hasRitaglioManuale(varianti);
 ---
 
 <section class:list={['hero', 'sezione', { 'hero--velo-uniforme': velata }]}>
-  <!-- Le composizioni fotografiche sono esportate per dispositivo. Su mobile la foto è nascosta dal CSS e la grafica comune
-       è lo sfondo dell'hero: qui solo un pixel trasparente, così la foto non si scarica e cambia insieme al velo. -->
+  {/* Le composizioni fotografiche sono esportate per dispositivo. Su mobile la foto è nascosta dal CSS e la grafica comune
+       è lo sfondo dell'hero: qui solo un pixel trasparente, così la foto non si scarica e cambia insieme al velo. */}
   <picture>
     <source media="(width < 768px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" />
     {varianti.map((variante) => (

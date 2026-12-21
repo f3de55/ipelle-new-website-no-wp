@@ -8,7 +8,6 @@
   max-width: 860px;
 }
 
-/* Titolo e, sotto, i pulsanti per aggiungere: tutto parte da sinistra. */
 .testa {
   display: flex;
   flex-direction: column;
@@ -26,8 +25,6 @@
   flex-wrap: wrap;
   gap: 12px;
 }
-
-/* Filtri e ricerca */
 
 .filtri {
   display: flex;
@@ -149,8 +146,6 @@
   padding: 0 12px;
   color: var(--tenue);
 }
-
-/* Card */
 
 .griglia {
   display: grid;
@@ -420,8 +415,6 @@
   translate: none;
 }
 
-/* Trascinamento */
-
 [data-presa] {
   user-select: none;
   -webkit-touch-callout: none;
@@ -572,8 +565,6 @@
 .ordina-categorie .categoria-testa {
   border-radius: 19px;
 }
-
-/* Cestino */
 
 .cestino {
   margin: 24px 0 0;

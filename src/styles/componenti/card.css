@@ -61,7 +61,6 @@
   background: var(--viola-scuro);
 }
 
-/* Prodotti e categorie: tre per riga; foto, a chi appartiene, nome. Tutta la card è il link. */
 .griglia-prodotti {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

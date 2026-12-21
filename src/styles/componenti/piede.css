@@ -15,7 +15,6 @@
   gap: 64px;
   max-width: var(--contenuto);
   margin-inline: auto;
-  /* Più raccolto delle sezioni: 64px, 56px sotto i 1024px, 48px sotto i 550px. */
   padding-block: var(--spazio-piede);
 }
 

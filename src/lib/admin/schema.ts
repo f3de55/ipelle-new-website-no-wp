@@ -200,7 +200,6 @@ export const collezioni: Record<NomeCollezione, Collezione> = {
 
 export const eCollezione = (nome: string | undefined): nome is NomeCollezione => !!nome && Object.hasOwn(collezioni, nome);
 
-/** Legge `a.b` da un oggetto. */
 export const valore = (oggetto: unknown, percorso: string): unknown =>
   percorso.split('.').reduce<unknown>((o, k) => (o && typeof o === 'object' ? (o as Record<string, unknown>)[k] : undefined), oggetto);
 

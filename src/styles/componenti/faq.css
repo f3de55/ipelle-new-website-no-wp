@@ -1,5 +1,3 @@
-/* Domande frequenti: elenco leggero, righe da 2px solo tra una voce e l'altra (niente sopra la prima né sotto l'ultima), nessun riquadro.
-   Il «+» in un cerchio ruota in «×» (giallo) quando la voce è aperta. */
 .faq {
   interpolate-size: allow-keywords;
 }

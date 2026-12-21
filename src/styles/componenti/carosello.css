@@ -8,7 +8,6 @@
   user-select: none;
 }
 
-/* Trascinamento solo se qualche voce resta fuori vista. */
 .carosello--scorrevole .carosello-finestra {
   touch-action: pan-y;
   cursor: grab;
@@ -45,7 +44,6 @@
   text-align: center;
 }
 
-/* Tutte le immagini con lo stesso formato, qualunque sia il ritaglio di partenza. */
 .carosello img {
   display: block;
   width: 100%;

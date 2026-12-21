@@ -7,7 +7,6 @@
   padding-left: 40px;
 }
 
-/* Ogni punto è un blocco a sé: titolo in grassetto su una riga, testo sotto, spazio pieno tra un punto e l'altro. */
 .legale li {
   padding-left: 8px;
   line-height: 1.6;
