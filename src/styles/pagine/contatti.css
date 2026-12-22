@@ -131,6 +131,7 @@
   position: absolute;
   inset: 0;
   background: #fff;
+  transition: background-color var(--durata);
 }
 .contatti-sede-livelli span:nth-child(1) {
   opacity: 0.4;
@@ -207,20 +208,42 @@
   font-style: normal;
 }
 
-.contatti-sede:hover,
-.contatti-sede:focus-visible {
-  box-shadow: 0 10px 28px rgb(0 0 0 / 0.04);
-}
-
 .contatti-sede:focus-visible {
   outline: 2px solid var(--viola);
   outline-offset: 3px;
 }
 
-.contatti-sede:hover .contatti-sede-indicazioni,
-.contatti-sede:focus-visible .contatti-sede-indicazioni {
-  color: var(--nero);
-  gap: 10px;
+@media (min-width: 768px) {
+  .contatti-sede:hover,
+  .contatti-sede:focus-visible {
+    box-shadow: 0 10px 28px rgb(0 0 0 / 0.04);
+  }
+
+  .contatti-sede:hover .contatti-sede-indicazioni,
+  .contatti-sede:focus-visible .contatti-sede-indicazioni {
+    color: var(--nero);
+    gap: 10px;
+  }
+
+  .contatti-sede:hover .contatti-sede-livelli span,
+  .contatti-sede:focus-visible .contatti-sede-livelli span {
+    background: var(--giallo);
+  }
+
+  .contatti-sede:hover .recapito-icona,
+  .contatti-sede:focus-visible .recapito-icona {
+    background: var(--nero);
+  }
+
+  .contatti-sede:hover .recapito-icona svg,
+  .contatti-sede:focus-visible .recapito-icona svg {
+    fill: var(--giallo);
+  }
+
+  .contatti-sede:hover .contatti-sede-etichetta,
+  .contatti-sede:focus-visible .contatti-sede-etichetta {
+    color: var(--nero);
+  }
 }
 
 @media (max-width: 1024px) {
