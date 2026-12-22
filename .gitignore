@@ -2,10 +2,8 @@ dist/
 .astro/
 node_modules/
 .env.*
-!.env.example
 /data/sessioni/
 .DS_Store
 Thumbs.db
 .claude/
-
 .vscode/

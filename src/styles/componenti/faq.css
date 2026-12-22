@@ -3,7 +3,7 @@
 }
 
 .faq-voce + .faq-voce {
-  border-top: 2px solid rgb(13 13 13 / 0.18);
+  border-top: 2px solid color-mix(in srgb, var(--nero) 18%, transparent);
 }
 
 .faq-voce summary {
@@ -39,7 +39,7 @@
   place-items: center;
   width: 36px;
   height: 36px;
-  border: 1.5px solid rgb(13 13 13 / 0.25);
+  border: 1.5px solid color-mix(in srgb, var(--nero) 25%, transparent);
   border-radius: 50%;
   transition:
     background-color var(--durata),

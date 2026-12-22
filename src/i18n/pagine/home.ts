@@ -32,6 +32,7 @@ export default traduzioni({
     chiSiamoTesto:
       '<p>Fondata a Rho, alle porte di Milano, da <strong>Christian</strong> e <strong>Giada Pellegrino</strong>, I.Pelle² mette oltre 30 anni di esperienza industriale e commerciale al servizio delle aziende, con <strong>passione, impegno e dedizione</strong>.</p>',
     chiSiamoBottone: 'La nostra storia',
+    chiSiamoFoto: 'Il team di I.Pelle²',
     prodottiEtichetta: 'Prodotti',
     prodottiTitolo: 'Componenti e soluzioni per l’industria',
     prodottiTesto:
@@ -102,6 +103,7 @@ export default traduzioni({
     chiSiamoTesto:
       '<p>Founded in Rho, near Milan, by <strong>Christian</strong> and <strong>Giada Pellegrino</strong>, I.Pelle² puts over 30 years of industrial and sales experience at the service of businesses, with <strong>passion, commitment and dedication</strong>.</p>',
     chiSiamoBottone: 'Our story',
+    chiSiamoFoto: 'The I.Pelle² team',
     prodottiEtichetta: 'Products',
     prodottiTitolo: 'Components and solutions for industry',
     prodottiTesto:

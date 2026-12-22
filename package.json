@@ -11,8 +11,8 @@
     "build": "astro build",
     "start": "node --env-file-if-exists=.env ./dist/server/entry.mjs",
     "check": "astro check",
-    "format": "prettier --write src astro.config.mjs",
-    "format:check": "prettier --check src astro.config.mjs"
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "prettier": {
     "printWidth": 160,

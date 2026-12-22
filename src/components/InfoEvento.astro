@@ -16,7 +16,7 @@ const { inizio, fine, luogo } = Astro.props;
     {(inizio || fine) && (
       <p class="info-evento-date">
         <Icona nome="clock" />
-        <span>{inizio && <Fragment set:html={`${dataBreve(inizio)} &nbsp;&nbsp;-&nbsp;&nbsp;`} />}</span>
+        <span>{inizio && `${dataBreve(inizio)} \u00a0\u00a0-\u00a0\u00a0`}</span>
         <span>{dataBreve(fine)}</span>
       </p>
     )}

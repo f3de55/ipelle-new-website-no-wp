@@ -81,13 +81,7 @@ const ritagliHero = variantiRitaglio(hero, 'home', Astro.url.pathname);
           </a>
         </p>
       </div>
-      <ImmagineRitagliata
-        immagine={foto}
-        uso="ritratto"
-        sizes="(max-width: 550px) calc(100vw - 40px), 480px"
-        alt={lingua === 'it' ? 'Il team di I.Pelle²' : 'The I.Pelle² team'}
-        loading="lazy"
-      />
+      <ImmagineRitagliata immagine={foto} uso="ritratto" sizes="(max-width: 550px) calc(100vw - 40px), 480px" alt={t.chiSiamoFoto} loading="lazy" />
     </div>
   </section>
 

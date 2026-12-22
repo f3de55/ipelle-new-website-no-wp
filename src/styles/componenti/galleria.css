@@ -51,7 +51,7 @@
 }
 
 .galleria-dialogo::backdrop {
-  background: rgb(13 14 14 / 0.94);
+  background: color-mix(in srgb, var(--nero) 94%, transparent);
 }
 
 html:has(.galleria-dialogo[open]) {
@@ -107,14 +107,14 @@ html:has(.galleria-dialogo[open]) {
   place-items: center;
   border: 0;
   border-radius: 50%;
-  background: rgb(255 255 255 / 0.12);
+  background: color-mix(in srgb, var(--bianco) 12%, transparent);
   cursor: pointer;
   transition: background-color var(--durata);
 }
 
 .galleria-chiudi:hover,
 .galleria-chiudi:focus-visible {
-  background: rgb(255 255 255 / 0.24);
+  background: color-mix(in srgb, var(--bianco) 24%, transparent);
 }
 
 .galleria-chiudi svg {

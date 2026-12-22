@@ -4,7 +4,7 @@
   column-gap: 28px;
   margin: 24px 0 0;
   padding-top: 48px;
-  border-top: 1px solid #e4e4e4;
+  border-top: 1px solid var(--linea);
 }
 
 .citazione-virgolette {

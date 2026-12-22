@@ -39,7 +39,7 @@ const categorie: Categoria[] = ['next', 'archivio'];
   </p>
   <div class="griglia-eventi">
     {eventi.map((e, i) => (
-      <CardEvento lingua={lingua} evento={e} nascosto={i >= PER_PAGINA} />
+      <CardEvento lingua={lingua} evento={e} nascosto={i >= PER_PAGINA} subito={i === 0} />
     ))}
   </div>
   <div class="elenco-eventi-altro" hidden={eventi.length <= PER_PAGINA}>

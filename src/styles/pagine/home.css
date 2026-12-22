@@ -32,7 +32,7 @@
 .home-hero h1 {
   color: var(--giallo);
   font-size: var(--h1);
-  text-shadow: 0 2px 18px rgb(13 14 14 / 0.5);
+  text-shadow: 0 2px 18px color-mix(in srgb, var(--nero) 50%, transparent);
 }
 
 .home-hero p {

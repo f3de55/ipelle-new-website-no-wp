@@ -73,7 +73,7 @@
   overflow: hidden;
   border: 1px solid var(--bordo-foto);
   border-radius: var(--raggio-card);
-  background: #fff;
+  background: var(--bianco);
   transition:
     border-color var(--durata),
     box-shadow var(--durata);
@@ -111,7 +111,7 @@
 
 .card-prodotto:hover {
   border-color: var(--giallo);
-  box-shadow: 0 10px 28px rgb(0 0 0 / 0.04);
+  box-shadow: var(--ombra-hover);
 }
 
 .card-prodotto:hover .card-prodotto-testo {

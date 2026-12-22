@@ -12,9 +12,10 @@ interface Props {
   lingua: Lingua;
   evento: Evento;
   nascosto?: boolean;
+  subito?: boolean;
 }
 
-const { lingua, evento, nascosto = false } = Astro.props;
+const { lingua, evento, nascosto = false, subito = false } = Astro.props;
 const testi = evento[lingua]!;
 const link = urlEvento(evento, lingua);
 ---
@@ -28,7 +29,7 @@ const link = urlEvento(evento, lingua);
     alt=""
     width={evento.copertina.larghezza}
     height={evento.copertina.altezza}
-    loading="lazy"
+    loading={subito ? 'eager' : 'lazy'}
   />
   <h2 class="card-evento-nome">
     <a href={link}>{testi.titolo}</a>

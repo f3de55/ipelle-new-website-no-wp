@@ -16,7 +16,7 @@ const t = comuni[lingua];
 ---
 
 <div class="carosello" data-carosello>
-  <div class="carosello-finestra" role="region" aria-roledescription="carousel" aria-label={etichetta}>
+  <section class="carosello-finestra" aria-roledescription="carousel" aria-label={etichetta}>
     <ul class="carosello-binario">
       {voci.map(({ immagine, didascalia }) => (
         <li>
@@ -33,7 +33,7 @@ const t = comuni[lingua];
         </li>
       ))}
     </ul>
-  </div>
+  </section>
   <div class="carosello-frecce">
     <button class="carosello-freccia" type="button" aria-label={t.precedente} data-prec>
       <Icona nome="chevron-left" />

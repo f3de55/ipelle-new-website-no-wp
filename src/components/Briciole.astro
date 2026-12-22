@@ -1,4 +1,7 @@
 ---
+import { comuni } from '../i18n/comuni';
+import { linguaDi } from '../i18n/lingue';
+
 export interface Briciola {
   nome: string;
   href?: string;
@@ -13,7 +16,7 @@ const fissa = (v: Briciola, i: number) => (i <= 1 && v.nome.length <= 12) || und
 const intermedia = (v: Briciola, i: number) => (i >= 2 && v.nome.length > 12) || undefined;
 ---
 
-<nav class="briciole" aria-label="breadcrumbs">
+<nav class="briciole" aria-label={comuni[linguaDi(Astro.url.pathname)].briciole}>
   {voci.map((v, i) => (
     <>
       {i > 0 && (

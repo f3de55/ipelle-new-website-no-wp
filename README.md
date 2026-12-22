@@ -8,32 +8,31 @@ Serve Node 22.12 o più recente.
 
 ```bash
 npm ci
-cp .env.example .env   # poi imposta DASHBOARD_PASSWORD
-npm run dev            # http://localhost:4321
+npm run dev   # http://localhost:4321, dashboard su /admin/
 ```
 
-`.env` (senza virgolette):
+`.env` è nel repository con una password di prova (`DASHBOARD_PASSWORD=ipelle-prova`): basta clonare per lavorare. Anche i contenuti attuali (`data/*.json`) sono nel repository; restano fuori solo `node_modules/`, le build e le sessioni (`data/sessioni/`).
 
-```
-DASHBOARD_PASSWORD=una-password-lunga
-DATA_DIR=./data
-```
-
-`DATA_DIR` è facoltativa (`./data` è il valore predefinito). Senza `DASHBOARD_PASSWORD` la dashboard non si apre.
+| Variabile            | Significato                                                             |
+| -------------------- | ----------------------------------------------------------------------- |
+| `DASHBOARD_PASSWORD` | password della dashboard; senza, la dashboard non si apre               |
+| `DATA_DIR`           | cartella dei dati (JSON, foto caricate, sessioni); predefinita `./data` |
 
 ## Comandi
 
-| Comando          | Cosa fa                                      |
-| ---------------- | -------------------------------------------- |
-| `npm run dev`    | server di sviluppo                           |
-| `npm run build`  | build di produzione in `dist/`               |
-| `npm start`      | avvia la build leggendo `.env`               |
-| `npm run check`  | controllo TypeScript (`astro check`)         |
-| `npm run format` | Prettier su `src/` (`format:check` verifica) |
+| Comando          | Cosa fa                                                 |
+| ---------------- | ------------------------------------------------------- |
+| `npm run dev`    | server di sviluppo                                      |
+| `npm run build`  | build di produzione in `dist/`                          |
+| `npm start`      | avvia la build leggendo `.env`                          |
+| `npm run check`  | controllo TypeScript (`astro check`)                    |
+| `npm run format` | Prettier su tutto il progetto (`format:check` verifica) |
 
 ## Produzione
 
-`Dockerfile` pronto: immagine Node 24, porta 8080, dati in `/app/data`. Quella cartella va montata su un **volume persistente**: contiene le modifiche fatte dalla dashboard, le foto caricate e le sessioni. Senza volume, a ogni deploy si perde tutto.
+`Dockerfile` pronto: immagine Node 24, porta 8080, dati in `/app/data` (l'immagine parte con i contenuti di `data/` del repository). Quella cartella va montata su un **volume persistente**: contiene le modifiche fatte dalla dashboard, le foto caricate e le sessioni. Senza volume, a ogni deploy si perde tutto.
+
+In produzione `DASHBOARD_PASSWORD` va impostata come variabile d'ambiente del server, diversa da quella di prova (`.env` non entra nell'immagine). Compressione (gzip/brotli) e HSTS li dà l'hosting o il proxy davanti (per esempio Cloudflare).
 
 Finché `DATA_DIR` non contiene un file (per esempio `eventi.json`), il sito usa i dati iniziali in `src/data/iniziali/`.
 

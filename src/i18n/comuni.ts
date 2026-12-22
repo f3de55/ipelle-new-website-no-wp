@@ -15,8 +15,8 @@ export const etichetta = (pagina: Pagina, lingua: Lingua) => menu.find((m) => m.
 export const briciola = (pagina: Pagina, lingua: Lingua) => ({ nome: etichetta(pagina, lingua), href: pagine[pagina][lingua] });
 
 export const contatti = {
-  telefono: { numero: '+39 376 004 4178', link: 'tel:+393760044178' },
-  cellulare: { numero: '+39 320 8375767', link: 'tel:+393208375767' },
+  telefono: { numero: '+39\u00a0376\u00a0004\u00a04178', link: 'tel:+393760044178' },
+  cellulare: { numero: '+39\u00a0320\u00a08375767', link: 'tel:+393208375767' },
   email: 'contactme@ipelle.eu',
   ragioneSociale: 'I.Pelle² S.R.L.S.',
   indirizzo: ['Via della Vittoria, 37', '20017 Rho (MI)'],
@@ -76,6 +76,7 @@ export const azienda = {
 export const comuni = traduzioni({
   it: {
     saltaAlContenuto: 'Vai al contenuto',
+    briciole: 'Percorso',
     recapiti: 'Recapiti',
     ufficio: 'Ufficio:',
     mobile: 'Mobile',
@@ -93,8 +94,8 @@ export const comuni = traduzioni({
     termini: 'Termini e condizioni',
     credits: 'Credits',
     leggiTutto: 'Leggi tutto',
-    leggiDiPiuSu: (nome: string) => `Leggi di più su "${nome}"`,
-    visitaCategoria: (nome: string) => `Visita categoria del prodotto ${nome}`,
+    leggiDiPiuSu: (nome: string) => `Leggi di più su «${nome}»`,
+    visitaCategoria: (nome: string) => `Vai alla categoria «${nome}»`,
     scopriDiPiu: 'Scopri di più',
     precedente: 'Precedente',
     successiva: 'Successiva',
@@ -109,6 +110,7 @@ export const comuni = traduzioni({
   },
   en: {
     saltaAlContenuto: 'Skip to content',
+    briciole: 'Breadcrumb',
     recapiti: 'Contacts',
     ufficio: 'Office:',
     mobile: 'Mobile',
@@ -127,7 +129,7 @@ export const comuni = traduzioni({
     credits: 'Credits',
     leggiTutto: 'Read more',
     leggiDiPiuSu: (nome: string) => `Read more about “${nome}”`,
-    visitaCategoria: (nome: string) => `Visit product category ${nome}`,
+    visitaCategoria: (nome: string) => `Go to the “${nome}” category`,
     scopriDiPiu: 'Discover more',
     precedente: 'Previous',
     successiva: 'Next',

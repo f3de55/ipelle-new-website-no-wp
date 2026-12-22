@@ -19,7 +19,7 @@ ENV NODE_ENV=production \
 COPY --from=deps /app/node_modules ./node_modules
 COPY --from=build /app/dist ./dist
 COPY package.json ./
-RUN mkdir data && chown node:node data
+COPY --chown=node:node data ./data
 USER node
 
 EXPOSE 8080

@@ -1,7 +1,7 @@
 import sharp from 'sharp';
 import { mkdir } from 'node:fs/promises';
 import path from 'node:path';
-import { LARGHEZZE, LATO_QUADRATA, type Immagine } from './immagini.ts';
+import { LARGHEZZE, LATO_QUADRATA, type Immagine } from './immagini';
 
 const QUALITA = 82;
 

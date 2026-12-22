@@ -25,7 +25,7 @@
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: rgb(13 14 14 / var(--velo));
+  background: color-mix(in srgb, var(--nero) var(--velo), transparent);
 }
 
 @media (min-width: 768px) {
@@ -35,9 +35,9 @@
     background: linear-gradient(
       90deg,
       var(--nero) 0%,
-      rgb(13 14 14 / var(--velo-interno)) calc(var(--inizio-foto) + var(--larghezza-foto) * 0.42),
-      rgb(13 14 14 / 0.8) calc(var(--inizio-foto) + var(--larghezza-foto) * 0.58),
-      rgb(13 14 14 / 0.12) calc(var(--inizio-foto) + var(--larghezza-foto) * 0.68),
+      color-mix(in srgb, var(--nero) var(--velo-interno), transparent) calc(var(--inizio-foto) + var(--larghezza-foto) * 0.42),
+      color-mix(in srgb, var(--nero) 80%, transparent) calc(var(--inizio-foto) + var(--larghezza-foto) * 0.58),
+      color-mix(in srgb, var(--nero) 12%, transparent) calc(var(--inizio-foto) + var(--larghezza-foto) * 0.68),
       transparent calc(var(--inizio-foto) + var(--larghezza-foto) * 0.77)
     );
   }
@@ -51,7 +51,7 @@
   }
 
   .hero--velo-uniforme::before {
-    background: rgb(13 14 14 / var(--velo));
+    background: color-mix(in srgb, var(--nero) var(--velo), transparent);
   }
 }
 

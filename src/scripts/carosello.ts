@@ -94,6 +94,7 @@ document.querySelectorAll<HTMLElement>('[data-carosello]').forEach((carosello) =
 
   carosello.addEventListener('mouseenter', ferma);
   carosello.addEventListener('mouseleave', avvia);
+  carosello.addEventListener('focusin', ferma);
   window.addEventListener('resize', () => {
     aggiornaStato();
     vai(Math.min(indice, ultimo()), false);

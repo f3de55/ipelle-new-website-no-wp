@@ -117,7 +117,6 @@
   background: #f3f3ef;
   border: 2px solid var(--giallo);
   color: var(--nero);
-  font-style: normal;
   transition: box-shadow var(--durata);
 }
 
@@ -130,7 +129,7 @@
 .contatti-sede-livelli span {
   position: absolute;
   inset: 0;
-  background: #fff;
+  background: var(--bianco);
   transition: background-color var(--durata);
 }
 .contatti-sede-livelli span:nth-child(1) {
@@ -204,10 +203,6 @@
   align-self: flex-start;
   margin-top: 0;
 }
-.contatti-sede-indirizzo {
-  font-style: normal;
-}
-
 .contatti-sede:focus-visible {
   outline: 2px solid var(--viola);
   outline-offset: 3px;
@@ -216,7 +211,7 @@
 @media (min-width: 768px) {
   .contatti-sede:hover,
   .contatti-sede:focus-visible {
-    box-shadow: 0 10px 28px rgb(0 0 0 / 0.04);
+    box-shadow: var(--ombra-hover);
   }
 
   .contatti-sede:hover .contatti-sede-indicazioni,
@@ -275,7 +270,7 @@
   }
 
   .contatti-recapiti li + li {
-    border-top: 2px solid rgb(13 13 13 / 0.18);
+    border-top: 2px solid color-mix(in srgb, var(--nero) 18%, transparent);
   }
 
   .recapito {

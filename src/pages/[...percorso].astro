@@ -11,6 +11,7 @@ import Prodotto from '../pagine/Prodotto.astro';
 import Eventi from '../pagine/Eventi.astro';
 import Evento from '../pagine/Evento.astro';
 import NonTrovata from '../pagine/NonTrovata.astro';
+import { linguaDi } from '../i18n/lingue';
 import { risolvi } from '../lib/router';
 
 const vista = await risolvi(Astro.url.pathname);
@@ -18,7 +19,7 @@ if (!vista) Astro.response.status = 404;
 else if (vista.tipo === 'sposta') return Astro.redirect(vista.verso, 301);
 ---
 
-{!vista && <NonTrovata lingua={Astro.url.pathname.startsWith('/en/') ? 'en' : 'it'} />}
+{!vista && <NonTrovata lingua={linguaDi(Astro.url.pathname)} />}
 {vista?.tipo === 'pagina' && vista.pagina === 'home' && <Home lingua={vista.lingua} />}
 {vista?.tipo === 'pagina' && (vista.pagina === 'privacy' || vista.pagina === 'termini') && <Legale lingua={vista.lingua} pagina={vista.pagina} />}
 {vista?.tipo === 'servizio' && <Servizio lingua={vista.lingua} voce={vista.voce} />}

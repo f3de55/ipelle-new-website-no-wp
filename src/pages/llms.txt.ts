@@ -18,7 +18,7 @@ export const GET: APIRoute = async ({ site }) => {
       ...servizi.map((s) => voce(`${s.nome}: ${s.titolo}`, percorso('servizio', lingua, s.slug), seoVoce(s).descrizione)),
       '',
       `## ${it ? 'Prodotti' : 'Products'}`,
-      ...categorie.map((c) => voce(c.nome, percorso('categoria', lingua, c.slug), c.seo.descrizione)),
+      ...categorie.map((c) => voce(c.nome, percorso('categoria', lingua, c.slug), seoVoce(c).descrizione)),
       ...prodotti.map((p) => voce(p.nome, percorso('prodotto', lingua, p.slug), seoVoce(p).descrizione)),
       '',
       `## ${it ? 'Pagine' : 'Pages'}`,

@@ -1,5 +1,5 @@
 ---
-import { srcset, url, urlQuadrata, type Immagine } from '../lib/immagini';
+import { LATO_QUADRATA, srcset, url, urlQuadrata, type Immagine } from '../lib/immagini';
 import { mediaContinua, sorgentiRitaglio, srcsetRitaglio, variantiRitaglio, type UsoRitaglio } from '../lib/ritagli-immagini';
 
 interface Props {
@@ -32,8 +32,8 @@ const fallback = desktop?.immagini.find((foto) => foto.larghezza >= 960) ?? desk
     srcset={desktop ? srcsetRitaglio(desktop) : quadrata ? undefined : srcset(immagine)}
     sizes={sizes}
     alt={alt}
-    width={quadrata ? 600 : immagine.larghezza}
-    height={quadrata ? 600 : immagine.altezza}
+    width={quadrata ? LATO_QUADRATA : immagine.larghezza}
+    height={quadrata ? LATO_QUADRATA : immagine.altezza}
     loading={loading}
     fetchpriority={fetchpriority}
     decoding={fetchpriority === 'high' ? 'auto' : 'async'}
