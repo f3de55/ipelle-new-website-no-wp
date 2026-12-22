@@ -26,7 +26,7 @@ async function esporta(file, nome) {
   return { src, larghezza: width, altezza: height };
 }
 
-const variante = (dispositivo, media, immagine) => ({ dispositivo, media, manuale: true, immagini: [immagine] });
+const variante = (dispositivo, media, immagine) => ({ dispositivo, media, immagini: [immagine] });
 
 async function bannerInterno(prefisso, nome, chiavi) {
   const [piccolo, tablet, d1440, desktop] = await Promise.all([
@@ -56,16 +56,14 @@ async function card(prefisso, nome, chiavi, { mobile }) {
   ]);
   const mob = mobile ? await esporta(`${prefisso}-card-mobile.png`, nome + '-card-mobile') : null;
   for (const k of chiavi) {
-    const vecchie = manifest[k];
-    if (!vecchie) throw new Error('chiave sconosciuta ' + k);
-    const mobileVecchio = vecchie.filter((v) => v.dispositivo === 'mobile' && !v.manuale);
+    if (!manifest[k]) throw new Error('chiave sconosciuta ' + k);
     manifest[k] = [
-      mob ? variante('mobile', '(max-width: 550px)', mob) : mobileVecchio[0],
+      ...(mob ? [variante('mobile', '(max-width: 550px)', mob)] : []),
       variante('tablet', '(min-width: 551px) and (max-width: 899px)', piccolo),
       variante('tablet', '(min-width: 900px) and (max-width: 1024px)', tablet),
       variante('desktop', '(min-width: 1025px)', desktop),
     ];
-    registro.push(`${prefisso}-card -> ${k}${mob ? ' (con mobile)' : ' (mobile invariato)'}`);
+    registro.push(`${prefisso}-card -> ${k}${mob ? ' (con mobile)' : ' (foto intera su mobile)'}`);
   }
 }
 

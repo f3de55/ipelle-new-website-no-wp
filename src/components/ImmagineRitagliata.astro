@@ -1,6 +1,6 @@
 ---
 import { srcset, url, urlQuadrata, type Immagine } from '../lib/immagini';
-import { hasRitaglioManuale, mediaContinua, sorgentiRitaglio, srcsetRitaglio, variantiRitaglio, type UsoRitaglio } from '../lib/ritagli-immagini';
+import { mediaContinua, sorgentiRitaglio, srcsetRitaglio, variantiRitaglio, type UsoRitaglio } from '../lib/ritagli-immagini';
 
 interface Props {
   immagine: Immagine;
@@ -16,7 +16,7 @@ interface Props {
 
 const { immagine, uso, alt, sizes, class: classe, loading, fetchpriority, quadrata = false, intera } = Astro.props;
 const varianti = sorgentiRitaglio(variantiRitaglio(immagine, uso, Astro.url.pathname));
-const interaSuMobile = intera && !hasRitaglioManuale(varianti, 'mobile');
+const interaSuMobile = intera && !varianti.some((variante) => variante.dispositivo === 'mobile');
 const desktop = varianti.find((variante) => variante.dispositivo === 'desktop');
 const fallback = desktop?.immagini.find((foto) => foto.larghezza >= 960) ?? desktop?.immagini.at(-1);
 ---

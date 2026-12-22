@@ -3,7 +3,6 @@
     {
       "dispositivo": "mobile",
       "media": "(max-width: 550px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/home-chi-siamo-mobile-6b27a7cb1a74-350x234.webp",
@@ -15,7 +14,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 551px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/home-chi-siamo-tablet-186a52e99985-480x477.webp",
@@ -27,7 +25,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/home-chi-siamo-desktop-3f57ed8d728f-442x440.webp",
@@ -41,7 +38,6 @@
     {
       "dispositivo": "mobile",
       "media": "(max-width: 550px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/prodotto-interruttori-card-mobile-c361e9d9695f-348x174.webp",
@@ -53,7 +49,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 551px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/prodotto-interruttori-card-tablet-piccolo-ee7a2c3cdc21-347x260.webp",
@@ -65,7 +60,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/prodotto-interruttori-card-tablet-c6f4bc98da59-475x356.webp",
@@ -77,7 +71,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/prodotto-interruttori-card-desktop-b38ed200838a-358x269.webp",
@@ -91,7 +84,6 @@
     {
       "dispositivo": "mobile",
       "media": "(max-width: 550px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/sanificazione-card-mobile-4a0ac6f62e44-348x174.webp",
@@ -103,7 +95,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 551px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/sanificazione-card-tablet-piccolo-e4bfee13ed6f-347x260.webp",
@@ -115,7 +106,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/sanificazione-card-tablet-8075e2980967-475x356.webp",
@@ -127,7 +117,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/sanificazione-card-desktop-d00ae14ab724-358x269.webp",
@@ -141,7 +130,6 @@
     {
       "dispositivo": "mobile",
       "media": "(max-width: 550px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/prodotto-meccanica-specializzata-card-mobile-6ed0b301e8d8-348x174.webp",
@@ -153,7 +141,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 551px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/prodotto-meccanica-specializzata-card-tablet-piccolo-0bf2552c1b90-347x260.webp",
@@ -165,7 +152,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/prodotto-meccanica-specializzata-card-tablet-873fd5a8093a-475x356.webp",
@@ -177,7 +163,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/prodotto-meccanica-specializzata-card-desktop-903009cbd5f7-358x269.webp",
@@ -191,7 +176,6 @@
     {
       "dispositivo": "mobile",
       "media": "(max-width: 550px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/ventilatori-card-mobile-25478edb16db-348x174.webp",
@@ -203,7 +187,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 551px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/ventilatori-card-tablet-piccolo-18c630e5af94-347x260.webp",
@@ -215,7 +198,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/ventilatori-card-tablet-02da8cdc7cd6-475x356.webp",
@@ -227,7 +209,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/ventilatori-card-desktop-5acf569ff580-358x269.webp",
@@ -239,30 +220,8 @@
   ],
   "prodotto:/media/prodotti/elettronica:": [
     {
-      "dispositivo": "mobile",
-      "media": "(max-width: 550px)",
-      "immagini": [
-        {
-          "src": "/media/ritagli/prodotti-elettronica-mobile-c3470dc0892f-400x400.webp",
-          "larghezza": 400,
-          "altezza": 400
-        },
-        {
-          "src": "/media/ritagli/prodotti-elettronica-mobile-5b738c671979-720x720.webp",
-          "larghezza": 720,
-          "altezza": 720
-        },
-        {
-          "src": "/media/ritagli/prodotti-elettronica-mobile-632a7e909008-1080x1080.webp",
-          "larghezza": 1080,
-          "altezza": 1080
-        }
-      ]
-    },
-    {
       "dispositivo": "tablet",
       "media": "(min-width: 551px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/elettronica-card-tablet-piccolo-5f736c5404df-347x260.webp",
@@ -274,7 +233,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/elettronica-card-tablet-80f1a90586c8-475x356.webp",
@@ -286,7 +244,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/elettronica-card-desktop-6ac53108a047-358x269.webp",
@@ -300,7 +257,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/azienda-banner-tablet-piccolo-c72e352ce401-768x284.webp",
@@ -312,7 +268,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/azienda-banner-tablet-4adc127b4fa7-1024x403.webp",
@@ -324,7 +279,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/azienda-banner-desktop-1440-023a4f5ff680-1440x365.webp",
@@ -336,7 +290,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/azienda-banner-desktop-60286bf92c93-1920x459.webp",
@@ -350,7 +303,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/servizi-banner-tablet-piccolo-76cef3513dfe-768x284.webp",
@@ -362,7 +314,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/servizi-banner-tablet-1a607929d6ff-1024x403.webp",
@@ -374,7 +325,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/servizi-banner-desktop-1440-70ed0eeb8d60-1440x365.webp",
@@ -386,7 +336,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/servizi-banner-desktop-610bef9ab4e1-1920x459.webp",
@@ -400,7 +349,6 @@
     {
       "dispositivo": "mobile",
       "media": "(max-width: 550px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/tecnologia-sistemi-elettrici-mobile-735824bb3cb8-350x233.webp",
@@ -412,7 +360,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 551px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/tecnologia-sistemi-elettrici-tablet-piccolo-b0608f304658-354x236.webp",
@@ -424,7 +371,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/tecnologia-sistemi-elettrici-tablet-0588c37f5732-482x321.webp",
@@ -436,7 +382,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/tecnologia-sistemi-elettrici-desktop-7621586d75e5-367x244.webp",
@@ -450,7 +395,6 @@
     {
       "dispositivo": "mobile",
       "media": "(max-width: 550px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/tecnologia-stampi-a-passo-mobile-ccc676809ecf-350x233.webp",
@@ -462,7 +406,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 551px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/tecnologia-stampi-a-passo-tablet-piccolo-c99ced434495-354x236.webp",
@@ -474,7 +417,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/tecnologia-stampi-a-passo-tablet-312a51e6e725-482x321.webp",
@@ -486,7 +428,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/tecnologia-stampi-a-passo-desktop-639a56748767-367x244.webp",
@@ -500,7 +441,6 @@
     {
       "dispositivo": "mobile",
       "media": "(max-width: 550px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/tecnologia-prototipazione-rapida-mobile-c583091da4d2-350x233.webp",
@@ -512,7 +452,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 551px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/tecnologia-prototipazione-rapida-tablet-piccolo-ab955fbd978c-354x236.webp",
@@ -524,7 +463,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/tecnologia-prototipazione-rapida-tablet-5116d7bb5680-482x321.webp",
@@ -536,7 +474,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/tecnologia-prototipazione-rapida-desktop-c87cbb1fa5d6-367x244.webp",
@@ -550,7 +487,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/prodotti-banner-tablet-piccolo-af5f8191c18c-768x284.webp",
@@ -562,7 +498,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/prodotti-banner-tablet-3964b57c017e-1024x403.webp",
@@ -574,7 +509,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/prodotti-banner-desktop-1440-4cadaf610df1-1440x365.webp",
@@ -586,7 +520,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/prodotti-banner-desktop-2b5c6ea7842f-1920x459.webp",
@@ -600,7 +533,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/contatti-banner-tablet-piccolo-dd80bf21ba55-768x358.webp",
@@ -612,7 +544,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/contatti-banner-tablet-a0ec19daf68d-1024x284.webp",
@@ -624,7 +555,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/contatti-banner-desktop-1440-0ff5614396d3-1440x365.webp",
@@ -636,7 +566,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/contatti-banner-desktop-976ddbf7f5b1-1920x365.webp",
@@ -650,7 +579,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/eventi-banner-tablet-piccolo-3f033b8ee58d-768x284.webp",
@@ -662,7 +590,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/eventi-banner-tablet-e0f8995017fd-1024x403.webp",
@@ -674,7 +601,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/eventi-banner-desktop-1440-375302b5337f-1440x365.webp",
@@ -686,7 +612,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/eventi-banner-desktop-bd85bf066c85-1920x459.webp",
@@ -700,7 +625,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/eventi-banner-tablet-piccolo-3f033b8ee58d-768x284.webp",
@@ -712,7 +636,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/eventi-banner-tablet-e0f8995017fd-1024x403.webp",
@@ -724,7 +647,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/eventi-banner-desktop-1440-375302b5337f-1440x365.webp",
@@ -736,7 +658,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/eventi-banner-desktop-bd85bf066c85-1920x459.webp",
@@ -750,7 +671,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/eventi-banner-tablet-piccolo-3f033b8ee58d-768x284.webp",
@@ -762,7 +682,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/eventi-banner-tablet-e0f8995017fd-1024x403.webp",
@@ -774,7 +693,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/eventi-banner-desktop-1440-375302b5337f-1440x365.webp",
@@ -786,7 +704,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/eventi-banner-desktop-bd85bf066c85-1920x459.webp",
@@ -800,7 +717,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/legale-banner-tablet-piccolo-ca2c8cf27229-768x284.webp",
@@ -812,7 +728,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/legale-banner-tablet-94b217a4f836-1024x403.webp",
@@ -824,7 +739,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/legale-banner-desktop-1440-d1a9c7b44f3a-1440x365.webp",
@@ -836,7 +750,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/legale-banner-desktop-9340f828200a-1920x459.webp",
@@ -850,7 +763,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/legale-banner-tablet-piccolo-ca2c8cf27229-768x284.webp",
@@ -862,7 +774,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/legale-banner-tablet-94b217a4f836-1024x403.webp",
@@ -874,7 +785,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/legale-banner-desktop-1440-d1a9c7b44f3a-1440x365.webp",
@@ -886,7 +796,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/legale-banner-desktop-9340f828200a-1920x459.webp",
@@ -900,7 +809,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/categoria-sistemi-sanificazione-banner-tablet-piccolo-bde32d8c3bcc-768x284.webp",
@@ -912,7 +820,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/categoria-sistemi-sanificazione-banner-tablet-88ae7ce19264-1024x403.webp",
@@ -924,7 +831,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/categoria-sistemi-sanificazione-banner-desktop-1440-f82946448cb7-1440x365.webp",
@@ -936,7 +842,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/categoria-sistemi-sanificazione-banner-desktop-82a6fedfe0b2-1920x459.webp",
@@ -950,7 +855,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/categoria-meccanica-specializzata-banner-tablet-piccolo-deca7a368b6c-768x403.webp",
@@ -962,7 +866,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/categoria-meccanica-specializzata-banner-tablet-b09ad17afb48-1024x329.webp",
@@ -974,7 +877,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/categoria-meccanica-specializzata-banner-desktop-1440-76558f5b339c-1440x425.webp",
@@ -986,7 +888,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/categoria-meccanica-specializzata-banner-desktop-2747abb9e39c-1920x425.webp",
@@ -1000,7 +901,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/categoria-interruttori-banner-tablet-piccolo-442634f2c3f7-768x358.webp",
@@ -1012,7 +912,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/categoria-interruttori-banner-tablet-c4488a2e88e7-1024x284.webp",
@@ -1024,7 +923,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/categoria-interruttori-banner-desktop-1440-c41bfaff9f12-1440x365.webp",
@@ -1036,7 +934,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/categoria-interruttori-banner-desktop-7f234b603cdb-1920x365.webp",
@@ -1050,7 +947,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/categoria-elettronica-banner-tablet-piccolo-3b714255a6f7-768x358.webp",
@@ -1062,7 +958,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/categoria-elettronica-banner-tablet-607c72b297f3-1024x358.webp",
@@ -1074,7 +969,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/categoria-elettronica-banner-desktop-1440-4daa57f5e330-1440x457.webp",
@@ -1086,7 +980,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/categoria-elettronica-banner-desktop-59e0986e6f40-1920x457.webp",
@@ -1100,7 +993,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/categoria-apparati-ventilanti-banner-tablet-piccolo-309a604f4977-768x358.webp",
@@ -1112,7 +1004,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/categoria-apparati-ventilanti-banner-tablet-cbd142512e73-1024x329.webp",
@@ -1124,7 +1015,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/categoria-apparati-ventilanti-banner-desktop-1440-b5103c869df1-1440x425.webp",
@@ -1136,7 +1026,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/categoria-apparati-ventilanti-banner-desktop-7f6cf341c3ea-1920x425.webp",
@@ -1150,7 +1039,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/servizio-engineering-tablet-piccolo-e04161532dd9-768x284.webp",
@@ -1162,7 +1050,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/servizio-engineering-tablet-1bf0ce657cd3-1024x403.webp",
@@ -1174,7 +1061,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/servizio-engineering-desktop-1440-832112a559a6-1440x365.webp",
@@ -1186,7 +1072,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/servizio-engineering-desktop-713872813502-1920x459.webp",
@@ -1200,7 +1085,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/servizio-marketing-tablet-piccolo-ac76d2593923-768x284.webp",
@@ -1212,7 +1096,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/servizio-marketing-tablet-d4281dd14056-1024x403.webp",
@@ -1224,7 +1107,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/servizio-marketing-desktop-1440-f68f3d0d40aa-1440x365.webp",
@@ -1236,7 +1118,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/servizio-marketing-desktop-55afdc87c892-1920x459.webp",
@@ -1250,7 +1131,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/servizio-sales-tablet-piccolo-61a8dcc040d5-768x284.webp",
@@ -1262,7 +1142,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/servizio-sales-tablet-cbf9d47c0bfa-1024x403.webp",
@@ -1274,7 +1153,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/servizio-sales-desktop-1440-24a4707afb4a-1440x365.webp",
@@ -1286,7 +1164,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/servizio-sales-desktop-eaf195b40ff7-1920x459.webp",
@@ -1300,7 +1177,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/servizio-prototyping-tablet-piccolo-bb3a2e65cce1-768x358.webp",
@@ -1312,7 +1188,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/servizio-prototyping-tablet-c7c633313a32-1024x329.webp",
@@ -1324,7 +1199,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/servizio-prototyping-desktop-1440-752eaf4be2fd-1440x425.webp",
@@ -1336,7 +1210,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/servizio-prototyping-desktop-483862fd73ed-1920x425.webp",
@@ -1350,7 +1223,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/servizio-procurement-tablet-piccolo-e5f2b46f6c48-768x284.webp",
@@ -1362,7 +1234,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/servizio-procurement-tablet-0f5f7610453d-1024x403.webp",
@@ -1374,7 +1245,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/servizio-procurement-desktop-1440-525ab8bca2f9-1440x365.webp",
@@ -1386,7 +1256,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/servizio-procurement-desktop-28b94f3b91ad-1920x459.webp",
@@ -1400,7 +1269,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/servizio-business-development-tablet-piccolo-72f09885b4e7-768x284.webp",
@@ -1412,7 +1280,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/servizio-business-development-tablet-01958b9ddb5a-1024x403.webp",
@@ -1424,7 +1291,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/servizio-business-development-desktop-1440-ea20849ffc1c-1440x365.webp",
@@ -1436,7 +1302,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/servizio-business-development-desktop-76fc69682a3e-1920x459.webp",
@@ -1450,7 +1315,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-ecomondo-2026-banner-tablet-piccolo-9fec6dacc540-768x315.webp",
@@ -1462,7 +1326,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-ecomondo-2026-banner-tablet-0d7d90cf2121-1024x315.webp",
@@ -1474,7 +1337,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-ecomondo-2026-banner-desktop-1440-4f5bebffd860-1440x399.webp",
@@ -1486,7 +1348,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-ecomondo-2026-banner-desktop-dfe6f9dceb86-1920x399.webp",
@@ -1500,7 +1361,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-b2cheese-banner-tablet-piccolo-a01c5c561e32-768x315.webp",
@@ -1512,7 +1372,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-b2cheese-banner-tablet-aa52774f727d-1024x315.webp",
@@ -1524,7 +1383,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-b2cheese-banner-desktop-1440-543ede6fc392-1440x399.webp",
@@ -1536,7 +1394,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-b2cheese-banner-desktop-94c82b13821c-1920x399.webp",
@@ -1550,7 +1407,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-chillventa-banner-tablet-piccolo-ea3bd1bcbaa1-768x315.webp",
@@ -1562,7 +1418,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-chillventa-banner-tablet-0d0a6b7cee45-1024x315.webp",
@@ -1574,7 +1429,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-chillventa-banner-desktop-1440-4a951469d1d8-1440x399.webp",
@@ -1586,7 +1440,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-chillventa-banner-desktop-3ed1faf84c74-1920x399.webp",
@@ -1600,7 +1453,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-parma-banner-tablet-piccolo-f150a729cf30-768x315.webp",
@@ -1612,7 +1464,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-parma-banner-tablet-e98afc87a4eb-1024x315.webp",
@@ -1624,7 +1475,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-parma-banner-desktop-1440-8a57de8a40fa-1440x399.webp",
@@ -1636,7 +1486,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-parma-banner-desktop-b52e2a173eea-1920x399.webp",
@@ -1650,7 +1499,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-berlino-banner-tablet-piccolo-ce7ed53f1376-768x315.webp",
@@ -1662,7 +1510,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-berlino-banner-tablet-3fe3a552b8a5-1024x315.webp",
@@ -1674,7 +1521,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-berlino-banner-desktop-1440-4f54b5911cdf-1440x399.webp",
@@ -1686,7 +1532,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-berlino-banner-desktop-aa063c93a7e5-1920x399.webp",
@@ -1700,7 +1545,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-ivs-industrial-valve-summit-banner-tablet-piccolo-0b67c376bf50-768x360.webp",
@@ -1712,7 +1556,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-ivs-industrial-valve-summit-banner-tablet-a74187d5edaf-1024x360.webp",
@@ -1724,7 +1567,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-ivs-industrial-valve-summit-banner-desktop-1440-3554d2481c90-1440x459.webp",
@@ -1736,7 +1578,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-ivs-industrial-valve-summit-banner-desktop-dc40ed992394-1920x459.webp",
@@ -1750,7 +1591,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-tuttofood-banner-tablet-piccolo-6c8400e7da92-768x315.webp",
@@ -1762,7 +1602,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-tuttofood-banner-tablet-d10d8f5829e4-1024x315.webp",
@@ -1774,7 +1613,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-tuttofood-banner-desktop-1440-a3a39b9ff6ad-1440x399.webp",
@@ -1786,7 +1624,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-tuttofood-banner-desktop-693bc54e4871-1920x399.webp",
@@ -1800,7 +1637,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-salone-del-mobile-2026-banner-tablet-piccolo-4a1ba8fe22b8-768x315.webp",
@@ -1812,7 +1648,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-salone-del-mobile-2026-banner-tablet-fa33fd6f92a5-1024x315.webp",
@@ -1824,7 +1659,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-salone-del-mobile-2026-banner-desktop-1440-feca58a8e16f-1440x399.webp",
@@ -1836,7 +1670,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-salone-del-mobile-2026-banner-desktop-8643b3021284-1920x399.webp",
@@ -1850,7 +1683,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-save-bergamo-2026-banner-tablet-piccolo-e8e702c712d9-768x315.webp",
@@ -1862,7 +1694,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-save-bergamo-2026-banner-tablet-7a956a5d21e4-1024x315.webp",
@@ -1874,7 +1705,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-save-bergamo-2026-banner-desktop-1440-cb64b114aeff-1440x399.webp",
@@ -1886,7 +1716,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-save-bergamo-2026-banner-desktop-76f2f1b796b5-1920x399.webp",
@@ -1900,7 +1729,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-mce-2026-banner-tablet-piccolo-59ed251f1e4a-768x315.webp",
@@ -1912,7 +1740,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-mce-2026-banner-tablet-ab1f8114bc36-1024x315.webp",
@@ -1924,7 +1751,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-mce-2026-banner-desktop-1440-92fc7b863774-1440x399.webp",
@@ -1936,7 +1762,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-mce-2026-banner-desktop-2c9f46cba6eb-1920x399.webp",
@@ -1950,7 +1775,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-progetto-fuoco-2026-banner-tablet-piccolo-34584804a757-768x315.webp",
@@ -1962,7 +1786,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-progetto-fuoco-2026-banner-tablet-a003e4f75ac8-1024x315.webp",
@@ -1974,7 +1797,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-progetto-fuoco-2026-banner-desktop-1440-cc1d83026d3c-1440x399.webp",
@@ -1986,7 +1808,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-progetto-fuoco-2026-banner-desktop-999617fe4e71-1920x399.webp",
@@ -2000,7 +1821,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-euroshop-2026-banner-tablet-piccolo-74c69ed9eabb-768x315.webp",
@@ -2012,7 +1832,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-euroshop-2026-banner-tablet-e982b2f44e6f-1024x315.webp",
@@ -2024,7 +1843,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-euroshop-2026-banner-desktop-1440-970584f41808-1440x399.webp",
@@ -2036,7 +1854,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-euroshop-2026-banner-desktop-66c1c8f5d91b-1920x399.webp",
@@ -2050,7 +1867,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-sigep-2026-banner-tablet-piccolo-a833f18e943b-768x315.webp",
@@ -2062,7 +1878,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-sigep-2026-banner-tablet-e018619da937-1024x315.webp",
@@ -2074,7 +1889,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-sigep-2026-banner-desktop-1440-06a2c9283bf4-1440x399.webp",
@@ -2086,7 +1900,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-sigep-2026-banner-desktop-0c197bdd41da-1920x399.webp",
@@ -2100,7 +1913,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-smart-building-banner-tablet-piccolo-cbcb95121b47-768x315.webp",
@@ -2112,7 +1924,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-smart-building-banner-tablet-692a347d704c-1024x315.webp",
@@ -2124,7 +1935,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-smart-building-banner-desktop-1440-11b562111772-1440x399.webp",
@@ -2136,7 +1946,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-smart-building-banner-desktop-858c3457c2de-1920x399.webp",
@@ -2150,7 +1959,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-isk-sodex-2025-banner-tablet-piccolo-fa50f78faea9-768x315.webp",
@@ -2162,7 +1970,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-isk-sodex-2025-banner-tablet-cbf47be826b3-1024x315.webp",
@@ -2174,7 +1981,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-isk-sodex-2025-banner-desktop-1440-1cce6360b2f4-1440x399.webp",
@@ -2186,7 +1992,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-isk-sodex-2025-banner-desktop-fdc925fc2029-1920x399.webp",
@@ -2200,7 +2005,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-host-2025-banner-tablet-piccolo-54cad0ffdee9-768x315.webp",
@@ -2212,7 +2016,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-host-2025-banner-tablet-369ba6f0e5ee-1024x315.webp",
@@ -2224,7 +2027,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-host-2025-banner-desktop-1440-6fc26af923b8-1440x399.webp",
@@ -2236,7 +2038,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-host-2025-banner-desktop-0a7f2de00e38-1920x399.webp",
@@ -2250,7 +2051,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-expobiomasa-2025-banner-tablet-piccolo-38411dc6f7d4-768x315.webp",
@@ -2262,7 +2062,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-expobiomasa-2025-banner-tablet-45afccadc76c-1024x315.webp",
@@ -2274,7 +2073,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-expobiomasa-2025-banner-desktop-1440-d07128316bb1-1440x399.webp",
@@ -2286,7 +2084,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-expobiomasa-2025-banner-desktop-a7fd77c631c4-1920x399.webp",
@@ -2300,7 +2097,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-ish-2025-banner-tablet-piccolo-36216eb58e43-768x315.webp",
@@ -2312,7 +2108,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-ish-2025-banner-tablet-d0e4a69f9144-1024x315.webp",
@@ -2324,7 +2119,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-ish-2025-banner-desktop-1440-128abaa43521-1440x399.webp",
@@ -2336,7 +2130,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-ish-2025-banner-desktop-c738ce0ed5ce-1920x399.webp",
@@ -2350,7 +2143,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-klimahouse-2025-banner-tablet-piccolo-a823f9b02879-768x315.webp",
@@ -2362,7 +2154,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-klimahouse-2025-banner-tablet-ec13c071d6a9-1024x315.webp",
@@ -2374,7 +2165,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-klimahouse-2025-banner-desktop-1440-02763ff5840d-1440x399.webp",
@@ -2386,7 +2176,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-klimahouse-2025-banner-desktop-00f9574c78d7-1920x399.webp",
@@ -2400,7 +2189,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-sigep-2025-banner-tablet-piccolo-6fbfe17d1b57-768x315.webp",
@@ -2412,7 +2200,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-sigep-2025-banner-tablet-fc1d418dfab5-1024x315.webp",
@@ -2424,7 +2211,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-sigep-2025-banner-desktop-1440-a1b0e427580a-1440x399.webp",
@@ -2436,7 +2222,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-sigep-2025-banner-desktop-dd63571d0609-1920x399.webp",
@@ -2450,7 +2235,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-prossimamente-banner-tablet-piccolo-de09d5a444b7-768x225.webp",
@@ -2462,7 +2246,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-prossimamente-banner-tablet-3d96e48fec42-1024x225.webp",
@@ -2474,7 +2257,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-prossimamente-banner-desktop-1440-e1176daf83a0-1440x303.webp",
@@ -2486,7 +2268,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-prossimamente-banner-desktop-718a2b542e02-1920x303.webp",
@@ -2500,7 +2281,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/azienda-banner-tablet-piccolo-c72e352ce401-768x284.webp",
@@ -2512,7 +2292,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/azienda-banner-tablet-4adc127b4fa7-1024x403.webp",
@@ -2524,7 +2303,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/azienda-banner-desktop-1440-023a4f5ff680-1440x365.webp",
@@ -2536,7 +2314,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/azienda-banner-desktop-60286bf92c93-1920x459.webp",
@@ -2550,7 +2327,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/servizi-banner-tablet-piccolo-76cef3513dfe-768x284.webp",
@@ -2562,7 +2338,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/servizi-banner-tablet-1a607929d6ff-1024x403.webp",
@@ -2574,7 +2349,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/servizi-banner-desktop-1440-70ed0eeb8d60-1440x365.webp",
@@ -2586,7 +2360,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/servizi-banner-desktop-610bef9ab4e1-1920x459.webp",
@@ -2600,7 +2373,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/prodotti-banner-tablet-piccolo-af5f8191c18c-768x284.webp",
@@ -2612,7 +2384,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/prodotti-banner-tablet-3964b57c017e-1024x403.webp",
@@ -2624,7 +2395,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/prodotti-banner-desktop-1440-4cadaf610df1-1440x365.webp",
@@ -2636,7 +2406,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/prodotti-banner-desktop-2b5c6ea7842f-1920x459.webp",
@@ -2650,7 +2419,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/contatti-banner-tablet-piccolo-dd80bf21ba55-768x358.webp",
@@ -2662,7 +2430,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/contatti-banner-tablet-a0ec19daf68d-1024x284.webp",
@@ -2674,7 +2441,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/contatti-banner-desktop-1440-0ff5614396d3-1440x365.webp",
@@ -2686,7 +2452,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/contatti-banner-desktop-976ddbf7f5b1-1920x365.webp",
@@ -2700,7 +2465,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/eventi-banner-tablet-piccolo-3f033b8ee58d-768x284.webp",
@@ -2712,7 +2476,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/eventi-banner-tablet-e0f8995017fd-1024x403.webp",
@@ -2724,7 +2487,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/eventi-banner-desktop-1440-375302b5337f-1440x365.webp",
@@ -2736,7 +2498,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/eventi-banner-desktop-bd85bf066c85-1920x459.webp",
@@ -2750,7 +2511,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/eventi-banner-tablet-piccolo-3f033b8ee58d-768x284.webp",
@@ -2762,7 +2522,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/eventi-banner-tablet-e0f8995017fd-1024x403.webp",
@@ -2774,7 +2533,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/eventi-banner-desktop-1440-375302b5337f-1440x365.webp",
@@ -2786,7 +2544,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/eventi-banner-desktop-bd85bf066c85-1920x459.webp",
@@ -2800,7 +2557,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/eventi-banner-tablet-piccolo-3f033b8ee58d-768x284.webp",
@@ -2812,7 +2568,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/eventi-banner-tablet-e0f8995017fd-1024x403.webp",
@@ -2824,7 +2579,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/eventi-banner-desktop-1440-375302b5337f-1440x365.webp",
@@ -2836,7 +2590,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/eventi-banner-desktop-bd85bf066c85-1920x459.webp",
@@ -2850,7 +2603,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/legale-banner-tablet-piccolo-ca2c8cf27229-768x284.webp",
@@ -2862,7 +2614,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/legale-banner-tablet-94b217a4f836-1024x403.webp",
@@ -2874,7 +2625,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/legale-banner-desktop-1440-d1a9c7b44f3a-1440x365.webp",
@@ -2886,7 +2636,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/legale-banner-desktop-9340f828200a-1920x459.webp",
@@ -2900,7 +2649,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/legale-banner-tablet-piccolo-ca2c8cf27229-768x284.webp",
@@ -2912,7 +2660,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/legale-banner-tablet-94b217a4f836-1024x403.webp",
@@ -2924,7 +2671,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/legale-banner-desktop-1440-d1a9c7b44f3a-1440x365.webp",
@@ -2936,7 +2682,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/legale-banner-desktop-9340f828200a-1920x459.webp",
@@ -2950,7 +2695,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/categoria-sistemi-sanificazione-banner-tablet-piccolo-bde32d8c3bcc-768x284.webp",
@@ -2962,7 +2706,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/categoria-sistemi-sanificazione-banner-tablet-88ae7ce19264-1024x403.webp",
@@ -2974,7 +2717,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/categoria-sistemi-sanificazione-banner-desktop-1440-f82946448cb7-1440x365.webp",
@@ -2986,7 +2728,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/categoria-sistemi-sanificazione-banner-desktop-82a6fedfe0b2-1920x459.webp",
@@ -3000,7 +2741,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/categoria-meccanica-specializzata-banner-tablet-piccolo-deca7a368b6c-768x403.webp",
@@ -3012,7 +2752,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/categoria-meccanica-specializzata-banner-tablet-b09ad17afb48-1024x329.webp",
@@ -3024,7 +2763,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/categoria-meccanica-specializzata-banner-desktop-1440-76558f5b339c-1440x425.webp",
@@ -3036,7 +2774,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/categoria-meccanica-specializzata-banner-desktop-2747abb9e39c-1920x425.webp",
@@ -3050,7 +2787,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/categoria-interruttori-banner-tablet-piccolo-442634f2c3f7-768x358.webp",
@@ -3062,7 +2798,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/categoria-interruttori-banner-tablet-c4488a2e88e7-1024x284.webp",
@@ -3074,7 +2809,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/categoria-interruttori-banner-desktop-1440-c41bfaff9f12-1440x365.webp",
@@ -3086,7 +2820,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/categoria-interruttori-banner-desktop-7f234b603cdb-1920x365.webp",
@@ -3100,7 +2833,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/categoria-elettronica-banner-tablet-piccolo-3b714255a6f7-768x358.webp",
@@ -3112,7 +2844,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/categoria-elettronica-banner-tablet-607c72b297f3-1024x358.webp",
@@ -3124,7 +2855,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/categoria-elettronica-banner-desktop-1440-4daa57f5e330-1440x457.webp",
@@ -3136,7 +2866,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/categoria-elettronica-banner-desktop-59e0986e6f40-1920x457.webp",
@@ -3150,7 +2879,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/categoria-apparati-ventilanti-banner-tablet-piccolo-309a604f4977-768x358.webp",
@@ -3162,7 +2890,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/categoria-apparati-ventilanti-banner-tablet-cbd142512e73-1024x329.webp",
@@ -3174,7 +2901,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/categoria-apparati-ventilanti-banner-desktop-1440-b5103c869df1-1440x425.webp",
@@ -3186,7 +2912,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/categoria-apparati-ventilanti-banner-desktop-7f6cf341c3ea-1920x425.webp",
@@ -3200,7 +2925,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/servizio-engineering-tablet-piccolo-e04161532dd9-768x284.webp",
@@ -3212,7 +2936,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/servizio-engineering-tablet-1bf0ce657cd3-1024x403.webp",
@@ -3224,7 +2947,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/servizio-engineering-desktop-1440-832112a559a6-1440x365.webp",
@@ -3236,7 +2958,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/servizio-engineering-desktop-713872813502-1920x459.webp",
@@ -3250,7 +2971,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/servizio-marketing-tablet-piccolo-ac76d2593923-768x284.webp",
@@ -3262,7 +2982,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/servizio-marketing-tablet-d4281dd14056-1024x403.webp",
@@ -3274,7 +2993,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/servizio-marketing-desktop-1440-f68f3d0d40aa-1440x365.webp",
@@ -3286,7 +3004,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/servizio-marketing-desktop-55afdc87c892-1920x459.webp",
@@ -3300,7 +3017,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/servizio-sales-tablet-piccolo-61a8dcc040d5-768x284.webp",
@@ -3312,7 +3028,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/servizio-sales-tablet-cbf9d47c0bfa-1024x403.webp",
@@ -3324,7 +3039,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/servizio-sales-desktop-1440-24a4707afb4a-1440x365.webp",
@@ -3336,7 +3050,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/servizio-sales-desktop-eaf195b40ff7-1920x459.webp",
@@ -3350,7 +3063,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/servizio-prototyping-tablet-piccolo-bb3a2e65cce1-768x358.webp",
@@ -3362,7 +3074,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/servizio-prototyping-tablet-c7c633313a32-1024x329.webp",
@@ -3374,7 +3085,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/servizio-prototyping-desktop-1440-752eaf4be2fd-1440x425.webp",
@@ -3386,7 +3096,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/servizio-prototyping-desktop-483862fd73ed-1920x425.webp",
@@ -3400,7 +3109,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/servizio-procurement-tablet-piccolo-e5f2b46f6c48-768x284.webp",
@@ -3412,7 +3120,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/servizio-procurement-tablet-0f5f7610453d-1024x403.webp",
@@ -3424,7 +3131,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/servizio-procurement-desktop-1440-525ab8bca2f9-1440x365.webp",
@@ -3436,7 +3142,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/servizio-procurement-desktop-28b94f3b91ad-1920x459.webp",
@@ -3450,7 +3155,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/servizio-business-development-tablet-piccolo-72f09885b4e7-768x284.webp",
@@ -3462,7 +3166,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/servizio-business-development-tablet-01958b9ddb5a-1024x403.webp",
@@ -3474,7 +3177,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/servizio-business-development-desktop-1440-ea20849ffc1c-1440x365.webp",
@@ -3486,7 +3188,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/servizio-business-development-desktop-76fc69682a3e-1920x459.webp",
@@ -3500,7 +3201,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-b2cheese-banner-tablet-piccolo-a01c5c561e32-768x315.webp",
@@ -3512,7 +3212,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-b2cheese-banner-tablet-aa52774f727d-1024x315.webp",
@@ -3524,7 +3223,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-b2cheese-banner-desktop-1440-543ede6fc392-1440x399.webp",
@@ -3536,7 +3234,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-b2cheese-banner-desktop-94c82b13821c-1920x399.webp",
@@ -3550,7 +3247,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-parma-banner-tablet-piccolo-f150a729cf30-768x315.webp",
@@ -3562,7 +3258,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-parma-banner-tablet-e98afc87a4eb-1024x315.webp",
@@ -3574,7 +3269,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-parma-banner-desktop-1440-8a57de8a40fa-1440x399.webp",
@@ -3586,7 +3280,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-parma-banner-desktop-b52e2a173eea-1920x399.webp",
@@ -3600,7 +3293,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-berlino-banner-tablet-piccolo-ce7ed53f1376-768x315.webp",
@@ -3612,7 +3304,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-berlino-banner-tablet-3fe3a552b8a5-1024x315.webp",
@@ -3624,7 +3315,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-berlino-banner-desktop-1440-4f54b5911cdf-1440x399.webp",
@@ -3636,7 +3326,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-berlino-banner-desktop-aa063c93a7e5-1920x399.webp",
@@ -3650,7 +3339,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-ivs-industrial-valve-summit-banner-tablet-piccolo-0b67c376bf50-768x360.webp",
@@ -3662,7 +3350,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-ivs-industrial-valve-summit-banner-tablet-a74187d5edaf-1024x360.webp",
@@ -3674,7 +3361,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-ivs-industrial-valve-summit-banner-desktop-1440-3554d2481c90-1440x459.webp",
@@ -3686,7 +3372,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-ivs-industrial-valve-summit-banner-desktop-dc40ed992394-1920x459.webp",
@@ -3700,7 +3385,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-tuttofood-banner-tablet-piccolo-6c8400e7da92-768x315.webp",
@@ -3712,7 +3396,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-tuttofood-banner-tablet-d10d8f5829e4-1024x315.webp",
@@ -3724,7 +3407,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-tuttofood-banner-desktop-1440-a3a39b9ff6ad-1440x399.webp",
@@ -3736,7 +3418,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-tuttofood-banner-desktop-693bc54e4871-1920x399.webp",
@@ -3750,7 +3431,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-salone-del-mobile-2026-banner-tablet-piccolo-4a1ba8fe22b8-768x315.webp",
@@ -3762,7 +3442,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-salone-del-mobile-2026-banner-tablet-fa33fd6f92a5-1024x315.webp",
@@ -3774,7 +3453,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-salone-del-mobile-2026-banner-desktop-1440-feca58a8e16f-1440x399.webp",
@@ -3786,7 +3464,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-salone-del-mobile-2026-banner-desktop-8643b3021284-1920x399.webp",
@@ -3800,7 +3477,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-save-bergamo-2026-banner-tablet-piccolo-e8e702c712d9-768x315.webp",
@@ -3812,7 +3488,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-save-bergamo-2026-banner-tablet-7a956a5d21e4-1024x315.webp",
@@ -3824,7 +3499,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-save-bergamo-2026-banner-desktop-1440-cb64b114aeff-1440x399.webp",
@@ -3836,7 +3510,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-save-bergamo-2026-banner-desktop-76f2f1b796b5-1920x399.webp",
@@ -3850,7 +3523,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-mce-2026-banner-tablet-piccolo-59ed251f1e4a-768x315.webp",
@@ -3862,7 +3534,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-mce-2026-banner-tablet-ab1f8114bc36-1024x315.webp",
@@ -3874,7 +3545,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-mce-2026-banner-desktop-1440-92fc7b863774-1440x399.webp",
@@ -3886,7 +3556,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-mce-2026-banner-desktop-2c9f46cba6eb-1920x399.webp",
@@ -3900,7 +3569,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-progetto-fuoco-2026-banner-tablet-piccolo-34584804a757-768x315.webp",
@@ -3912,7 +3580,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-progetto-fuoco-2026-banner-tablet-a003e4f75ac8-1024x315.webp",
@@ -3924,7 +3591,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-progetto-fuoco-2026-banner-desktop-1440-cc1d83026d3c-1440x399.webp",
@@ -3936,7 +3602,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-progetto-fuoco-2026-banner-desktop-999617fe4e71-1920x399.webp",
@@ -3950,7 +3615,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-euroshop-2026-banner-tablet-piccolo-74c69ed9eabb-768x315.webp",
@@ -3962,7 +3626,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-euroshop-2026-banner-tablet-e982b2f44e6f-1024x315.webp",
@@ -3974,7 +3637,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-euroshop-2026-banner-desktop-1440-970584f41808-1440x399.webp",
@@ -3986,7 +3648,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-euroshop-2026-banner-desktop-66c1c8f5d91b-1920x399.webp",
@@ -4000,7 +3661,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-sigep-2026-banner-tablet-piccolo-a833f18e943b-768x315.webp",
@@ -4012,7 +3672,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-sigep-2026-banner-tablet-e018619da937-1024x315.webp",
@@ -4024,7 +3683,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-sigep-2026-banner-desktop-1440-06a2c9283bf4-1440x399.webp",
@@ -4036,7 +3694,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-sigep-2026-banner-desktop-0c197bdd41da-1920x399.webp",
@@ -4050,7 +3707,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-smart-building-banner-tablet-piccolo-cbcb95121b47-768x315.webp",
@@ -4062,7 +3718,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-smart-building-banner-tablet-692a347d704c-1024x315.webp",
@@ -4074,7 +3729,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-smart-building-banner-desktop-1440-11b562111772-1440x399.webp",
@@ -4086,7 +3740,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-smart-building-banner-desktop-858c3457c2de-1920x399.webp",
@@ -4100,7 +3753,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-isk-sodex-2025-banner-tablet-piccolo-fa50f78faea9-768x315.webp",
@@ -4112,7 +3764,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-isk-sodex-2025-banner-tablet-cbf47be826b3-1024x315.webp",
@@ -4124,7 +3775,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-isk-sodex-2025-banner-desktop-1440-1cce6360b2f4-1440x399.webp",
@@ -4136,7 +3786,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-isk-sodex-2025-banner-desktop-fdc925fc2029-1920x399.webp",
@@ -4150,7 +3799,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-host-2025-banner-tablet-piccolo-54cad0ffdee9-768x315.webp",
@@ -4162,7 +3810,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-host-2025-banner-tablet-369ba6f0e5ee-1024x315.webp",
@@ -4174,7 +3821,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-host-2025-banner-desktop-1440-6fc26af923b8-1440x399.webp",
@@ -4186,7 +3832,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-host-2025-banner-desktop-0a7f2de00e38-1920x399.webp",
@@ -4200,7 +3845,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-expobiomasa-2025-banner-tablet-piccolo-38411dc6f7d4-768x315.webp",
@@ -4212,7 +3856,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-expobiomasa-2025-banner-tablet-45afccadc76c-1024x315.webp",
@@ -4224,7 +3867,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-expobiomasa-2025-banner-desktop-1440-d07128316bb1-1440x399.webp",
@@ -4236,7 +3878,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-expobiomasa-2025-banner-desktop-a7fd77c631c4-1920x399.webp",
@@ -4250,7 +3891,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-ish-2025-banner-tablet-piccolo-36216eb58e43-768x315.webp",
@@ -4262,7 +3902,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-ish-2025-banner-tablet-d0e4a69f9144-1024x315.webp",
@@ -4274,7 +3913,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-ish-2025-banner-desktop-1440-128abaa43521-1440x399.webp",
@@ -4286,7 +3924,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-ish-2025-banner-desktop-c738ce0ed5ce-1920x399.webp",
@@ -4300,7 +3937,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-klimahouse-2025-banner-tablet-piccolo-a823f9b02879-768x315.webp",
@@ -4312,7 +3948,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-klimahouse-2025-banner-tablet-ec13c071d6a9-1024x315.webp",
@@ -4324,7 +3959,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-klimahouse-2025-banner-desktop-1440-02763ff5840d-1440x399.webp",
@@ -4336,7 +3970,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-klimahouse-2025-banner-desktop-00f9574c78d7-1920x399.webp",
@@ -4350,7 +3983,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-sigep-2025-banner-tablet-piccolo-6fbfe17d1b57-768x315.webp",
@@ -4362,7 +3994,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-sigep-2025-banner-tablet-fc1d418dfab5-1024x315.webp",
@@ -4374,7 +4005,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-sigep-2025-banner-desktop-1440-a1b0e427580a-1440x399.webp",
@@ -4386,7 +4016,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-sigep-2025-banner-desktop-dd63571d0609-1920x399.webp",
@@ -4400,7 +4029,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-prossimamente-banner-tablet-piccolo-de09d5a444b7-768x225.webp",
@@ -4412,7 +4040,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-prossimamente-banner-tablet-3d96e48fec42-1024x225.webp",
@@ -4424,7 +4051,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-prossimamente-banner-desktop-1440-e1176daf83a0-1440x303.webp",
@@ -4436,7 +4062,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/evento-prossimamente-banner-desktop-718a2b542e02-1920x303.webp",
@@ -4450,7 +4075,6 @@
     {
       "dispositivo": "mobile",
       "media": "(max-width: 550px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/sanificazione-card-mobile-4a0ac6f62e44-348x174.webp",
@@ -4462,7 +4086,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 551px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/sanificazione-card-tablet-piccolo-e4bfee13ed6f-347x260.webp",
@@ -4474,7 +4097,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/sanificazione-card-tablet-8075e2980967-475x356.webp",
@@ -4486,7 +4108,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/sanificazione-card-desktop-d00ae14ab724-358x269.webp",
@@ -4500,7 +4121,6 @@
     {
       "dispositivo": "mobile",
       "media": "(max-width: 550px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/categoria-meccanica-specializzata-card-mobile-6ed0b301e8d8-348x174.webp",
@@ -4512,7 +4132,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 551px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/categoria-meccanica-specializzata-card-tablet-piccolo-0bf2552c1b90-347x260.webp",
@@ -4524,7 +4143,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/categoria-meccanica-specializzata-card-tablet-873fd5a8093a-475x356.webp",
@@ -4536,7 +4154,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/categoria-meccanica-specializzata-card-desktop-903009cbd5f7-358x269.webp",
@@ -4550,7 +4167,6 @@
     {
       "dispositivo": "mobile",
       "media": "(max-width: 550px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/categoria-interruttori-card-mobile-c361e9d9695f-348x174.webp",
@@ -4562,7 +4178,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 551px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/categoria-interruttori-card-tablet-piccolo-ee7a2c3cdc21-347x260.webp",
@@ -4574,7 +4189,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/categoria-interruttori-card-tablet-c6f4bc98da59-475x356.webp",
@@ -4586,7 +4200,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/categoria-interruttori-card-desktop-b38ed200838a-358x269.webp",
@@ -4598,30 +4211,8 @@
   ],
   "prodotto:/media/categorie/elettronica:": [
     {
-      "dispositivo": "mobile",
-      "media": "(max-width: 550px)",
-      "immagini": [
-        {
-          "src": "/media/ritagli/categorie-elettronica-mobile-26d0083ad3a3-400x400.webp",
-          "larghezza": 400,
-          "altezza": 400
-        },
-        {
-          "src": "/media/ritagli/categorie-elettronica-mobile-9002f47d37ed-720x720.webp",
-          "larghezza": 720,
-          "altezza": 720
-        },
-        {
-          "src": "/media/ritagli/categorie-elettronica-mobile-39b5b5432917-1080x1080.webp",
-          "larghezza": 1080,
-          "altezza": 1080
-        }
-      ]
-    },
-    {
       "dispositivo": "tablet",
       "media": "(min-width: 551px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/elettronica-card-tablet-piccolo-5f736c5404df-347x260.webp",
@@ -4633,7 +4224,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/elettronica-card-tablet-80f1a90586c8-475x356.webp",
@@ -4645,7 +4235,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/elettronica-card-desktop-6ac53108a047-358x269.webp",
@@ -4659,7 +4248,6 @@
     {
       "dispositivo": "mobile",
       "media": "(max-width: 550px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/categoria-apparati-ventilanti-card-mobile-b45bf3714cc6-348x174.webp",
@@ -4671,7 +4259,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 551px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/categoria-apparati-ventilanti-card-tablet-piccolo-9884357f968d-347x260.webp",
@@ -4683,7 +4270,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/categoria-apparati-ventilanti-card-tablet-a93b6eaaadb9-475x356.webp",
@@ -4695,7 +4281,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/categoria-apparati-ventilanti-card-desktop-353766b5458c-358x269.webp",
@@ -4709,7 +4294,6 @@
     {
       "dispositivo": "mobile",
       "media": "(max-width: 550px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/home-banner-mobile-f585f6bf0ed3-390x495.webp",
@@ -4721,7 +4305,6 @@
     {
       "dispositivo": "mobile",
       "media": "(min-width: 551px) and (max-width: 767px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/home-banner-tablet-piccolo-34f3d83682df-768x495.webp",
@@ -4733,7 +4316,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/home-banner-tablet-piccolo-34f3d83682df-768x495.webp",
@@ -4745,7 +4327,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/home-banner-tablet-24288a497bb1-1024x495.webp",
@@ -4757,7 +4338,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/home-banner-desktop-f08479764f0d-1920x540.webp",
@@ -4771,7 +4351,6 @@
     {
       "dispositivo": "mobile",
       "media": "(max-width: 550px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/home-banner-mobile-f585f6bf0ed3-390x495.webp",
@@ -4783,7 +4362,6 @@
     {
       "dispositivo": "mobile",
       "media": "(min-width: 551px) and (max-width: 767px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/home-banner-tablet-piccolo-34f3d83682df-768x495.webp",
@@ -4795,7 +4373,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/home-banner-tablet-piccolo-34f3d83682df-768x495.webp",
@@ -4807,7 +4384,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/home-banner-tablet-24288a497bb1-1024x495.webp",
@@ -4819,7 +4395,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/home-banner-desktop-f08479764f0d-1920x540.webp",
@@ -4833,7 +4408,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 768px) and (max-width: 899px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/legale-banner-tablet-piccolo-ca2c8cf27229-768x284.webp",
@@ -4845,7 +4419,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 900px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/legale-banner-tablet-94b217a4f836-1024x403.webp",
@@ -4857,7 +4430,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px) and (max-width: 1440px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/legale-banner-desktop-1440-d1a9c7b44f3a-1440x365.webp",
@@ -4869,7 +4441,6 @@
     {
       "dispositivo": "desktopLargo",
       "media": "(min-width: 1441px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/legale-banner-desktop-9340f828200a-1920x459.webp",
@@ -4883,7 +4454,6 @@
     {
       "dispositivo": "desktop",
       "media": "all",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/scheda-ventilatori-46a20da5da0f-442x295.webp",
@@ -4897,7 +4467,6 @@
     {
       "dispositivo": "desktop",
       "media": "all",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/scheda-sanificazione-ambientale-896905c5584d-442x295.webp",
@@ -4911,7 +4480,6 @@
     {
       "dispositivo": "mobile",
       "media": "(max-width: 550px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/scheda-elettronica-mobile-e130d59a32f1-350x233.webp",
@@ -4923,7 +4491,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 551px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/scheda-elettronica-tablet-c71285a6d72d-480x320.webp",
@@ -4935,7 +4502,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/scheda-elettronica-407362d2237c-442x295.webp",
@@ -4949,7 +4515,6 @@
     {
       "dispositivo": "mobile",
       "media": "(max-width: 550px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/scheda-interruttori-mobile-38b134bd593b-350x350.webp",
@@ -4961,7 +4526,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 551px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/scheda-interruttori-tablet-97f051561372-480x480.webp",
@@ -4973,7 +4537,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/scheda-interruttori-3db64c6530c2-442x442.webp",
@@ -4987,7 +4550,6 @@
     {
       "dispositivo": "mobile",
       "media": "(max-width: 550px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/scheda-meccanica-specializzata-mobile-1f19ea51b648-350x233.webp",
@@ -4999,7 +4561,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 551px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/scheda-meccanica-specializzata-tablet-be904d15154b-480x320.webp",
@@ -5011,7 +4572,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/scheda-meccanica-specializzata-7e24013e1ca1-442x295.webp",
@@ -5025,7 +4585,6 @@
     {
       "dispositivo": "mobile",
       "media": "(max-width: 550px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/azienda-network-mobile-d6aa4ee36d83-350x168.webp",
@@ -5037,7 +4596,6 @@
     {
       "dispositivo": "tablet",
       "media": "(min-width: 551px) and (max-width: 1024px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/azienda-network-tablet-2f1794da8361-480x231.webp",
@@ -5049,7 +4607,6 @@
     {
       "dispositivo": "desktop",
       "media": "(min-width: 1025px)",
-      "manuale": true,
       "immagini": [
         {
           "src": "/media/ritagli/azienda-network-desktop-0d054e16f255-442x213.webp",
