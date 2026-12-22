@@ -2,8 +2,8 @@
 import { comuni } from '../i18n/comuni';
 import type { Lingua } from '../i18n/lingue';
 import { percorso } from '../i18n/rotte';
+import { srcset, url } from '../lib/immagini';
 import Icona from './Icona.astro';
-import ImmagineRitagliata from './ImmagineRitagliata.astro';
 import type { Categoria, Prodotto, Tradotto } from '../lib/modello';
 
 interface Props {
@@ -20,14 +20,14 @@ const href = percorso(tipo, lingua, voce.slug);
 ---
 
 <li class="card-prodotto">
-  <ImmagineRitagliata
-    immagine={voce.immagine}
-    uso="prodotto"
+  <img
+    src={url(voce.immagine, 960)}
+    srcset={srcset(voce.immagine)}
+    sizes="(max-width: 550px) calc(100vw - 40px), (max-width: 1024px) calc((100vw - 80px) / 2), 370px"
+    width={voce.immagine.larghezza}
+    height={voce.immagine.altezza}
     alt=""
-    sizes="auto, (max-width: 550px) calc(100vw - 40px), (max-width: 1024px) calc((100vw - 80px) / 2), 370px"
     loading="lazy"
-    quadrata
-    intera="(max-width: 550px)"
   />
   <div class="card-prodotto-testo">
     <Titolo class="card-prodotto-nome">

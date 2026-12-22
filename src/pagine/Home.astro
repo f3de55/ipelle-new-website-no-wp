@@ -7,13 +7,12 @@ import CardServizio from '../components/CardServizio.astro';
 import CardProdotto from '../components/CardProdotto.astro';
 import Punti from '../components/Punti.astro';
 import Faq from '../components/Faq.astro';
-import ImmagineRitagliata from '../components/ImmagineRitagliata.astro';
 import testi from '../i18n/pagine/home';
 import { seo } from '../i18n/seo';
 import { pagine } from '../i18n/rotte';
 import type { Lingua } from '../i18n/lingue';
 import { immaginiPagine } from '../data/immagini-pagine';
-import { srcsetRitaglio, variantiRitaglio } from '../lib/ritagli-immagini';
+import { srcset, url } from '../lib/immagini';
 import { pubblicati } from '../lib/contenuti';
 import { nodoFaq } from '../lib/dati-strutturati';
 import '../styles/pagine/home.css';
@@ -27,17 +26,23 @@ const t = testi[lingua];
 const servizi = await pubblicati('servizi', lingua);
 const prodotti = await pubblicati('prodotti', lingua);
 const { 'home-hero': hero, 'home-chi-siamo': foto } = immaginiPagine;
-const ritagliHero = variantiRitaglio(hero, 'home', Astro.url.pathname);
 ---
 
 <Base lingua={lingua} seo={seo.home[lingua]} percorsi={pagine.home} schema={[nodoFaq(new URL(pagine.home[lingua], Astro.site).href, lingua, t.faq)]}>
   <Fragment slot="head">
-    {ritagliHero.map((variante) => (
-      <link rel="preload" as="image" type="image/webp" media={variante.media} imagesrcset={srcsetRitaglio(variante)} imagesizes="100vw" fetchpriority="high" />
-    ))}
+    <link rel="preload" as="image" type="image/webp" imagesrcset={srcset(hero)} imagesizes="100vw" fetchpriority="high" />
   </Fragment>
   <section class="home-hero sezione">
-    <ImmagineRitagliata immagine={hero} uso="home" class="home-hero-sfondo" sizes="100vw" alt="" fetchpriority="high" />
+    <img
+      class="home-hero-sfondo"
+      src={url(hero)}
+      srcset={srcset(hero)}
+      sizes="100vw"
+      width={hero.larghezza}
+      height={hero.altezza}
+      alt=""
+      fetchpriority="high"
+    />
     <div class="contenitore">
       <h1>{t.heroTitolo}</h1>
       <p class="hero-sottotitolo">{t.heroSottotitolo}</p>
@@ -81,7 +86,16 @@ const ritagliHero = variantiRitaglio(hero, 'home', Astro.url.pathname);
           </a>
         </p>
       </div>
-      <ImmagineRitagliata immagine={foto} uso="ritratto" sizes="(max-width: 550px) calc(100vw - 40px), 480px" alt={t.chiSiamoFoto} loading="lazy" />
+      <img
+        class="home-chi-siamo-foto"
+        src={url(foto, 960)}
+        srcset={srcset(foto)}
+        sizes="(max-width: 550px) calc(100vw - 40px), 480px"
+        width={foto.larghezza}
+        height={foto.altezza}
+        alt={t.chiSiamoFoto}
+        loading="lazy"
+      />
     </div>
   </section>
 

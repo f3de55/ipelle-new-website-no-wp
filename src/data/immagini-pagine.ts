@@ -3,9 +3,9 @@ import type { Immagine } from '../lib/immagini';
 export const immaginiPagine = {
   'home-hero': {
     src: '/media/pagine/home-hero',
-    larghezza: 2206,
-    altezza: 1647,
-    larghezze: [480, 960, 1440, 1920, 2206],
+    larghezza: 1920,
+    altezza: 540,
+    larghezze: [480, 960, 1440, 1920],
   },
   'home-chi-siamo': {
     src: '/media/pagine/home-chi-siamo',
@@ -16,7 +16,13 @@ export const immaginiPagine = {
   'azienda-hero': {
     src: '/media/pagine/azienda-hero',
     larghezza: 1920,
-    altezza: 926,
+    altezza: 459,
+    larghezze: [480, 960, 1440, 1920],
+  },
+  'contatti-hero': {
+    src: '/media/pagine/contatti-hero',
+    larghezza: 1920,
+    altezza: 365,
     larghezze: [480, 960, 1440, 1920],
   },
   mappa: {
@@ -27,9 +33,9 @@ export const immaginiPagine = {
   },
   'servizi-hero': {
     src: '/media/pagine/servizi-hero',
-    larghezza: 2560,
-    altezza: 1474,
-    larghezze: [480, 960, 1440, 1920, 2560],
+    larghezza: 1920,
+    altezza: 459,
+    larghezze: [480, 960, 1440, 1920],
   },
   'tecnologia-sistemi-elettrici': {
     src: '/media/pagine/tecnologia-sistemi-elettrici',
@@ -51,20 +57,20 @@ export const immaginiPagine = {
   },
   'prodotti-hero': {
     src: '/media/pagine/prodotti-hero',
-    larghezza: 2560,
-    altezza: 1280,
-    larghezze: [480, 960, 1440, 1920, 2560],
+    larghezza: 1920,
+    altezza: 459,
+    larghezze: [480, 960, 1440, 1920],
   },
   'legale-hero': {
     src: '/media/pagine/legale-hero',
     larghezza: 1920,
-    altezza: 1080,
+    altezza: 459,
     larghezze: [480, 960, 1440, 1920],
   },
   'eventi-hero': {
     src: '/media/pagine/eventi-hero',
-    larghezza: 2560,
-    altezza: 1090,
-    larghezze: [480, 960, 1440, 1920, 2560],
+    larghezza: 1920,
+    altezza: 459,
+    larghezze: [480, 960, 1440, 1920],
   },
 } satisfies Record<string, Immagine>;
