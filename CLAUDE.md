@@ -116,6 +116,8 @@ Nessun modulo di contatto: la pagina Contatti mostra i recapiti (card cliccabili
 
 ## Variabili d'ambiente (`.env`, senza virgolette)
 
+Per scelta dell'utente `.env` (password di prova) e i contenuti di `data/` stanno su Git, così chi prende il progetto ha tutto; restano fuori solo `node_modules/`, le build e `data/sessioni/` (token delle sessioni aperte). In produzione va messa una password diversa.
+
 | Variabile            | Significato                                                                               |
 | -------------------- | ----------------------------------------------------------------------------------------- |
 | `DATA_DIR`           | cartella dati runtime (default `./data`): JSON dei contenuti, immagini caricate, sessioni |

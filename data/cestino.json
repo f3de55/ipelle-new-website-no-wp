@@ -1,0 +1,100 @@
+[
+  {
+    "collezione": "eventi",
+    "posto": 21,
+    "voce": {
+      "id": "prossimamente-2",
+      "pubblicato": true,
+      "creato": "2026-12-19",
+      "inizio": null,
+      "fine": null,
+      "sfondo": {
+        "src": "/media/eventi/prossimamente-sfondo",
+        "larghezza": 1670,
+        "altezza": 941,
+        "larghezze": [
+          480,
+          960,
+          1440,
+          1670
+        ]
+      },
+      "copertina": {
+        "src": "/media/eventi/prossimamente",
+        "larghezza": 1670,
+        "altezza": 941,
+        "larghezze": [
+          480,
+          960,
+          1440,
+          1670
+        ]
+      },
+      "it": {
+        "slug": "prossimamente-2",
+        "titolo": "PATENTED (copia)",
+        "luogo": "",
+        "contenuto": "<p>Non la vedi. Ma farà la differenza.</p> <p></p>",
+        "seo": {}
+      },
+      "en": {
+        "slug": "coming-soon-2",
+        "titolo": "COMING SOON (copy)",
+        "luogo": "🗺",
+        "contenuto": "<p>Our journey never stops: will you be able to find us next time?<br>We’ll give you just a few hints…<br><strong>Verona, Milan, Istanbul, Madrid</strong>.</p> <p>Stay connected — tomorrow is built today!</p> <p></p>",
+        "seo": {}
+      }
+    },
+    "codice": "d2d0ee7e2bc7",
+    "quando": "2026-12-19T01:45:42.230Z"
+  },
+  {
+    "collezione": "eventi",
+    "posto": 21,
+    "voce": {
+      "id": "prossimamente-2",
+      "pubblicato": false,
+      "creato": "2026-12-19",
+      "inizio": null,
+      "fine": null,
+      "sfondo": {
+        "src": "/media/eventi/prossimamente-sfondo",
+        "larghezza": 1670,
+        "altezza": 941,
+        "larghezze": [
+          480,
+          960,
+          1440,
+          1670
+        ]
+      },
+      "copertina": {
+        "src": "/media/eventi/prossimamente",
+        "larghezza": 1670,
+        "altezza": 941,
+        "larghezze": [
+          480,
+          960,
+          1440,
+          1670
+        ]
+      },
+      "it": {
+        "slug": "prossimamente-2",
+        "titolo": "PATENTED (copia)",
+        "luogo": "",
+        "contenuto": "<p>Non la vedi. Ma farà la differenza.</p> <p></p>",
+        "seo": {}
+      },
+      "en": {
+        "slug": "coming-soon-2",
+        "titolo": "COMING SOON (copy)",
+        "luogo": "🗺",
+        "contenuto": "<p>Our journey never stops: will you be able to find us next time?<br>We’ll give you just a few hints…<br><strong>Verona, Milan, Istanbul, Madrid</strong>.</p> <p>Stay connected — tomorrow is built today!</p> <p></p>",
+        "seo": {}
+      }
+    },
+    "codice": "cab19132b4b3",
+    "quando": "2026-12-19T01:44:38.501Z"
+  }
+]

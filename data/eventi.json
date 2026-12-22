@@ -1,0 +1,866 @@
+[
+  {
+    "id": "ecomondo-2026",
+    "pubblicato": true,
+    "creato": "2026-10-16T09:59:58+00:00",
+    "inizio": "2026-11-03",
+    "fine": "2026-11-06",
+    "sfondo": {
+      "src": "/media/eventi/ecomondo-2026-sfondo",
+      "larghezza": 1024,
+      "altezza": 1024,
+      "larghezze": [
+        480,
+        960,
+        1024
+      ]
+    },
+    "copertina": {
+      "src": "/media/eventi/ecomondo-2026",
+      "larghezza": 1024,
+      "altezza": 1024,
+      "larghezze": [
+        480,
+        960,
+        1024
+      ]
+    },
+    "it": {
+      "slug": "ecomondo-2026",
+      "titolo": "ECOMONDO 2026",
+      "luogo": "Quartiere Fieristico di Rimini",
+      "contenuto": "<p><strong>Ecomondo 2026</strong> rappresenta uno degli appuntamenti di riferimento a livello internazionale dedicati alla <em>green, blue and circular economy</em>. La manifestazione riunirà aziende leader, startup, buyer e professionisti provenienti da diversi Paesi per presentare le tecnologie industriali più avanzate, i servizi e le soluzioni per la transizione ecologica, con un forte focus su gestione dei rifiuti, economia circolare, bioenergie, risorsa idrica e rigenerazione urbana.</p> <p></p>",
+      "seo": {}
+    }
+  },
+  {
+    "id": "b2cheese",
+    "pubblicato": true,
+    "creato": "2026-04-28T14:21:47+00:00",
+    "inizio": "2026-10-27",
+    "fine": "2026-10-30",
+    "sfondo": {
+      "src": "/media/eventi/b2cheese-sfondo",
+      "larghezza": 1024,
+      "altezza": 1024,
+      "larghezze": [
+        480,
+        960,
+        1024
+      ]
+    },
+    "copertina": {
+      "src": "/media/eventi/b2cheese",
+      "larghezza": 1024,
+      "altezza": 1024,
+      "larghezze": [
+        480,
+        960,
+        1024
+      ]
+    },
+    "it": {
+      "slug": "b2cheese",
+      "titolo": "CIBUSTEC 2026",
+      "luogo": "Fiere di Parma",
+      "contenuto": "<p><strong>Cibus Tec 2026</strong> rappresenta uno degli appuntamenti di riferimento a livello internazionale dedicati al settore delle tecnologie per <strong>l’industria alimentare e delle bevande</strong>. La manifestazione riunirà aziende leader, produttori, buyer e professionisti provenienti da diversi Paesi per presentare le più avanzate tecnologie di lavorazione e confezionamento, macchinari e soluzioni all’avanguardia per l’intera filiera Food &amp; Beverage, con un forte focus su automazione, digitalizzazione, sostenibilità ed efficienza energetica.</p> <p></p>",
+      "seo": {}
+    },
+    "en": {
+      "slug": "b2cheese",
+      "titolo": "B2CHEESE",
+      "luogo": "Bergamo Exhibition Centre",
+      "contenuto": "<p><strong>B2Cheese 2026</strong> will take place on September 23 and 24 at Bergamo Exhibition Centre and represents a key event dedicated to the <strong>dairy sector</strong>. The exhibition will bring together companies, producers, buyers, and professionals from various countries to showcase dairy excellence, production technologies, and supply chain solutions, with a strong focus on quality, traceability, sustainability, and innovation. The event will also provide valuable networking and professional development opportunities through B2B meetings, guided tastings, workshops, and discussions on emerging trends and market developments.</p> <p></p>",
+      "seo": {}
+    },
+    "daRivedere": true
+  },
+  {
+    "id": "chillventa",
+    "pubblicato": true,
+    "creato": "2026-10-07T15:27:51+00:00",
+    "inizio": "2026-10-13",
+    "fine": "2026-10-15",
+    "sfondo": {
+      "src": "/media/eventi/chillventa-sfondo",
+      "larghezza": 1844,
+      "altezza": 1240,
+      "larghezze": [
+        480,
+        960,
+        1440,
+        1844
+      ]
+    },
+    "copertina": {
+      "src": "/media/eventi/chillventa",
+      "larghezza": 1844,
+      "altezza": 1240,
+      "larghezze": [
+        480,
+        960,
+        1440,
+        1844
+      ]
+    },
+    "it": {
+      "slug": "chillventa",
+      "titolo": "CHILLVENTA 2026",
+      "luogo": "NürnbergMesse di Norimberga",
+      "contenuto": "<p><strong>Chillventa 2026</strong> è una delle principali manifestazioni internazionali dedicate ai settori della refrigerazione, climatizzazione, ventilazione e pompe di calore. L’evento riunirà aziende, produttori, professionisti e operatori da tutto il mondo per presentare <strong>tecnologie innovative, soluzioni ad alta efficienza energetica e nuovi sistemi per la gestione del freddo e del calore</strong>.</p> <p></p>",
+      "seo": {}
+    }
+  },
+  {
+    "id": "parma",
+    "pubblicato": true,
+    "creato": "2026-05-04T10:16:42+00:00",
+    "inizio": "2026-05-26",
+    "fine": "2026-05-28",
+    "sfondo": {
+      "src": "/media/eventi/parma-sfondo",
+      "larghezza": 1335,
+      "altezza": 1178,
+      "larghezze": [
+        480,
+        960,
+        1335
+      ]
+    },
+    "copertina": {
+      "src": "/media/eventi/parma",
+      "larghezza": 1335,
+      "altezza": 1178,
+      "larghezze": [
+        480,
+        960,
+        1335
+      ]
+    },
+    "it": {
+      "slug": "parma",
+      "titolo": "SPS ITALIA 2026",
+      "luogo": "Fiere di Parma",
+      "contenuto": "<p><strong>SPS Italia – Smart Production Solutions</strong> si è svolta dal 26 al 28 maggio 2026 a Parma e rappresenta uno degli appuntamenti più importanti in Italia dedicati <strong>all’automazione industriale, alla digitalizzazione dei processi produttivi e alle tecnologie per la smart manufacturing</strong>. La manifestazione riunirà aziende leader, system integrator, ingegneri e professionisti del settore per presentare le più recenti innovazioni in ambito Industry 4.0 e 5.0, robotica, intelligenza artificiale, sensoristica, software industriali ed efficienza energetica. L’evento sarà inoltre un’importante occasione di networking e aggiornamento professionale grazie a conferenze, workshop e momenti di confronto dedicati ai temi della sostenibilità, della trasformazione digitale e del futuro dell’industria manifatturiera.</p> <p></p>",
+      "seo": {}
+    },
+    "en": {
+      "slug": "parma",
+      "titolo": "SPS ITALIA",
+      "luogo": "Parma Exhibition Centre",
+      "contenuto": "<p><strong>SPS Italia – Smart Production Solutions</strong> will take place from May 26 to 28, 2026, in Parma and is considered one of Italy’s leading events dedicated to <strong>industrial automation, digital manufacturing, and smart production technologies</strong>. The exhibition will bring together leading companies, system integrators, engineers, and industry professionals to showcase the latest innovations in Industry 4.0 and 5.0, robotics, artificial intelligence, sensors, industrial software, and energy efficiency. The event will also provide an important opportunity for networking and professional development through conferences, workshops, and discussions focused on sustainability, digital transformation, and the future of the manufacturing industry.<br></p>",
+      "seo": {}
+    }
+  },
+  {
+    "id": "berlino",
+    "pubblicato": true,
+    "creato": "2026-05-05T14:51:13+00:00",
+    "inizio": "2026-05-19",
+    "fine": "2026-05-21",
+    "sfondo": {
+      "src": "/media/eventi/berlino-sfondo",
+      "larghezza": 1086,
+      "altezza": 1238,
+      "larghezze": [
+        480,
+        960,
+        1086
+      ]
+    },
+    "copertina": {
+      "src": "/media/eventi/berlino",
+      "larghezza": 1086,
+      "altezza": 1238,
+      "larghezze": [
+        480,
+        960,
+        1086
+      ]
+    },
+    "it": {
+      "slug": "berlino",
+      "titolo": "CWIEME BERLINO 2026",
+      "luogo": "Berlin ExpoCenter City",
+      "contenuto": "<p>La <strong>CWIEME Berlino</strong> si è svolta dal 19 al 21 maggio 2026 a Berlino e rappresenta uno degli eventi internazionali di riferimento per il <strong>settore dell’elettrotecnica, degli avvolgimenti elettrici, dei trasformatori, dei motori elettrici e delle tecnologie per la mobilità elettrica</strong>. La manifestazione riunirà aziende leader, ingegneri, produttori e professionisti provenienti da tutto il mondo per presentare le più recenti innovazioni in ambito componentistica elettrica, automazione industriale, materiali avanzati ed efficienza energetica. L’evento offrirà inoltre un’importante occasione di networking, aggiornamento professionale e confronto sulle evoluzioni del settore, grazie a conferenze, workshop e incontri dedicati ai temi della sostenibilità, della digitalizzazione e delle nuove tecnologie per l’industria elettrica del futuro.</p> <p></p>",
+      "seo": {}
+    },
+    "en": {
+      "slug": "berlino",
+      "titolo": "CWIEME BERLIN",
+      "luogo": "Berlin ExpoCenter City",
+      "contenuto": "<p><strong>CWIEME Berlin</strong> took place from May 19 to 21, 2026, in Berlin and is considered one of the leading international events dedicated to <strong>electrical engineering, coil winding, transformers, electric motors, and e-mobility technologies</strong>. The exhibition will bring together leading companies, engineers, manufacturers, and industry professionals from around the world to showcase the latest innovations in electrical components, industrial automation, advanced materials, and energy efficiency. The event will also provide an important opportunity for networking, professional development, and discussion on the future of the industry through conferences, workshops, and dedicated sessions focused on sustainability, digitalization, and emerging technologies shaping the electrical industry of tomorrow.</p> <p></p>",
+      "seo": {}
+    }
+  },
+  {
+    "id": "ivs-industrial-valve-summit",
+    "pubblicato": true,
+    "creato": "2026-04-28T13:41:30+00:00",
+    "inizio": "2026-05-19",
+    "fine": "2026-05-21",
+    "sfondo": {
+      "src": "/media/eventi/ivs-industrial-valve-summit-sfondo",
+      "larghezza": 530,
+      "altezza": 397,
+      "larghezze": [
+        480,
+        530
+      ]
+    },
+    "copertina": {
+      "src": "/media/eventi/ivs-industrial-valve-summit",
+      "larghezza": 530,
+      "altezza": 397,
+      "larghezze": [
+        480,
+        530
+      ]
+    },
+    "it": {
+      "slug": "ivs-industrial-valve-summit",
+      "titolo": "IVS – INDUSTRIAL VALVE SUMMIT 2026",
+      "luogo": "Bergamo Fiera",
+      "contenuto": "<p>L’<strong>IVS Valve Summit</strong> si è svolta dal 19 al 21 maggio 2026 a Bergamo e rappresenta uno degli appuntamenti internazionali più rilevanti dedicati alle <strong>tecnologie delle valvole industriali</strong> e alle <strong>soluzioni per il</strong> <strong>controllo dei fluidi</strong>. La manifestazione riunirà centinaia di aziende, ingegneri e professionisti provenienti da tutto il mondo per presentare le più recenti innovazioni nel campo delle valvole, degli attuatori e dei sistemi di regolazione, con un forte focus su sicurezza, efficienza energetica, sostenibilità e digitalizzazione dei processi industriali. L’evento sarà anche un’importante occasione di networking e aggiornamento, grazie a conferenze, workshop e momenti di confronto sulle sfide e le evoluzioni del settore.</p> <p></p>",
+      "seo": {}
+    },
+    "en": {
+      "slug": "ivs-industrial-valve-summit",
+      "titolo": "IVS – INDUSTRIAL VALVE SUMMIT",
+      "luogo": "Bergamo Exhibition Centre",
+      "contenuto": "<p>The<strong> IVS Valve Summit</strong> will take place from May 19 to 21 in Bergamo and represents one of the most important international events dedicated to<strong> industrial valve technologies and fluid control solutions</strong>. The exhibition will bring together hundreds of companies, engineers, and professionals from around the world to showcase the latest innovations in valves, actuators, and control systems, with a strong focus on safety, energy efficiency, sustainability, and the digitalization of industrial processes. The event will also be an important opportunity for networking and professional development, thanks to conferences, workshops, and discussions on the challenges and future developments of the sector.</p> <p></p>",
+      "seo": {}
+    }
+  },
+  {
+    "id": "tuttofood",
+    "pubblicato": true,
+    "creato": "2026-04-28T14:03:35+00:00",
+    "inizio": "2026-05-11",
+    "fine": "2026-05-14",
+    "sfondo": {
+      "src": "/media/eventi/tuttofood-sfondo",
+      "larghezza": 1024,
+      "altezza": 683,
+      "larghezze": [
+        480,
+        960,
+        1024
+      ]
+    },
+    "copertina": {
+      "src": "/media/eventi/tuttofood",
+      "larghezza": 1024,
+      "altezza": 683,
+      "larghezze": [
+        480,
+        960,
+        1024
+      ]
+    },
+    "it": {
+      "slug": "tuttofood",
+      "titolo": "TUTTOFOOD 2026",
+      "luogo": "Rho Fiera Milano",
+      "contenuto": "<p><strong>TuttoFood</strong> si è svolta dall’11 al 14 maggio 2026 presso Fiera Milano Rho e rappresenta uno degli appuntamenti internazionali più importanti dedicati al <strong>settore agroalimentare</strong>. La manifestazione riunirà centinaia di aziende, produttori e professionisti provenienti da tutto il mondo per presentare le ultime novità in fatto di prodotti alimentari, bevande e soluzioni per la distribuzione e il retail, con un forte focus su qualità, innovazione, sostenibilità e internazionalizzazione. L’evento offrirà inoltre importanti opportunità di networking e aggiornamento professionale, grazie a incontri B2B, workshop e momenti di confronto sulle tendenze emergenti e sulle evoluzioni del mercato globale.</p>",
+      "seo": {}
+    },
+    "en": {
+      "slug": "tuttofood",
+      "titolo": "TUTTOFOOD",
+      "luogo": "Rho Fiera Milano",
+      "contenuto": "<p><strong>TuttoFood</strong> will take place from May 11 to 14 at Fiera Milano Rho and represents one of the most important international events dedicated to the <strong>agri-food sector</strong>. The exhibition will bring together hundreds of companies, producers, and professionals from around the world to showcase the latest innovations in food products, beverages, and solutions for distribution and retail, with a strong focus on quality, innovation, sustainability, and internationalization. The event will also offer valuable networking and professional development opportunities through B2B meetings, workshops, and discussions on emerging trends and the evolution of the global market.</p>",
+      "seo": {}
+    }
+  },
+  {
+    "id": "salone-del-mobile-2026",
+    "pubblicato": true,
+    "creato": "2026-04-07T09:45:18+00:00",
+    "inizio": "2026-04-21",
+    "fine": "2026-04-26",
+    "sfondo": {
+      "src": "/media/eventi/salone-del-mobile-2026-sfondo",
+      "larghezza": 1200,
+      "altezza": 800,
+      "larghezze": [
+        480,
+        960,
+        1200
+      ]
+    },
+    "copertina": {
+      "src": "/media/eventi/salone-del-mobile-2026",
+      "larghezza": 1200,
+      "altezza": 800,
+      "larghezze": [
+        480,
+        960,
+        1200
+      ]
+    },
+    "it": {
+      "slug": "salone-del-mobile-2026",
+      "titolo": "SALONE DEL MOBILE 2026",
+      "luogo": "Rho Fiera Milano",
+      "contenuto": "<p>Il <strong>Salone del Mobile 2026</strong> si è svolto dal 21 al 26 aprile a Milano, in Italia, ed è uno degli eventi internazionali più importanti dedicati al <strong>design, all’arredamento e all’innovazione nel settore della casa e degli spazi interni</strong>. La manifestazione ha riunito centinaia di aziende, designer e professionisti provenienti da tutto il mondo per presentare le ultime tendenze in fatto di mobili, illuminazione e soluzioni per gli spazi domestici e contract, con un forte focus su sostenibilità, tecnologia e qualità dei materiali.</p> <p></p>",
+      "seo": {}
+    },
+    "en": {
+      "slug": "salone-del-mobile-2026",
+      "titolo": "SALONE DEL MOBILE 2026",
+      "luogo": "Rho Fiera Milano",
+      "contenuto": "<p><strong>Salone del Mobile 2026</strong> took place from April 21 to 26 in Milan, Italy, and is one of the most important international events dedicated to <strong>design, furniture, and innovation in the home and interior spaces sector</strong>. The exhibition brings together hundreds of companies, designers, and professionals from around the world to showcase the latest trends in furniture, lighting, and solutions for both residential and contract spaces, with a strong focus on sustainability, technology, and material quality.</p> <p></p>",
+      "seo": {}
+    }
+  },
+  {
+    "id": "save-bergamo-2026",
+    "pubblicato": true,
+    "creato": "2026-04-07T10:17:11+00:00",
+    "inizio": null,
+    "fine": "2026-04-14",
+    "sfondo": {
+      "src": "/media/eventi/save-bergamo-2026-sfondo",
+      "larghezza": 800,
+      "altezza": 618,
+      "larghezze": [
+        480,
+        800
+      ]
+    },
+    "copertina": {
+      "src": "/media/eventi/save-bergamo-2026",
+      "larghezza": 800,
+      "altezza": 618,
+      "larghezze": [
+        480,
+        800
+      ]
+    },
+    "it": {
+      "slug": "save-bergamo-2026",
+      "titolo": "SAVE BERGAMO 2026",
+      "luogo": "Fiera di Bergamo",
+      "contenuto": "<p><strong>SAVE Bergamo 2026</strong> si è svolta il 14 aprile 2026 presso Fiera Bergamo, in Italia, ed è un evento di riferimento dedicato all’automazione, alla strumentazione, alla sensoristica e alle tecnologie legate all’<strong>Industria 4.0.</strong><br>La manifestazione riunisce aziende leader, ingegneri e professionisti del settore per presentare le più recenti innovazioni nei processi industriali, nella digitalizzazione e nella produzione intelligente, con un forte focus su efficienza, sicurezza e integrazione tecnologica.</p> <p></p>",
+      "seo": {}
+    },
+    "en": {
+      "slug": "save-bergamo-2026",
+      "titolo": "SAVE BERGAMO 2026",
+      "luogo": "Fiera di Bergamo",
+      "contenuto": "<p><strong>SAVE Bergamo 2026</strong> took place on April 14 at Fiera Bergamo, Italy, and is a key event dedicated to automation, instrumentation, sensors, and <strong>Industry 4.0</strong> technologies. The exhibition brings together leading companies, engineers, and industry professionals to present the latest innovations in industrial processes, digitalization, and smart manufacturing, with a strong focus on efficiency, safety, and technological integration.</p> <p></p>",
+      "seo": {}
+    }
+  },
+  {
+    "id": "mce-2026",
+    "pubblicato": true,
+    "creato": "2026-04-02T10:37:46+00:00",
+    "inizio": "2026-03-24",
+    "fine": "2026-03-27",
+    "sfondo": {
+      "src": "/media/eventi/mce-2026-sfondo",
+      "larghezza": 1600,
+      "altezza": 1200,
+      "larghezze": [
+        480,
+        960,
+        1440,
+        1600
+      ]
+    },
+    "copertina": {
+      "src": "/media/eventi/mce-2026",
+      "larghezza": 1600,
+      "altezza": 1200,
+      "larghezze": [
+        480,
+        960,
+        1440,
+        1600
+      ]
+    },
+    "it": {
+      "slug": "mce-2026",
+      "titolo": "MCE 2026",
+      "luogo": "Fiera Milano, Milano, Italia",
+      "contenuto": "<p><strong>MCE 2026</strong> si è svolta dal 24 al 27 marzo a Milano, in Italia, ed è una delle principali fiere internazionali dedicate al settore <strong>HVAC</strong>, dell’efficienza energetica e delle soluzioni per il comfort abitativo. L’evento ha riunito centinaia di aziende del settore per presentare soluzioni innovative in ambito riscaldamento, climatizzazione, energie rinnovabili e impiantistica.</p> <p></p>",
+      "seo": {}
+    },
+    "en": {
+      "slug": "mce-2026",
+      "titolo": "MCE 2026",
+      "luogo": "Fiera Milano, Milano, Italia",
+      "contenuto": "<p><strong>MCE 2026</strong>&nbsp;took place from March 24 to 27 in Milan, Italy, and is one of the leading international trade fairs dedicated to the&nbsp;<strong>HVAC</strong>&nbsp;sector, energy efficiency, and home comfort solutions. The event brought together hundreds of companies in the industry to showcase innovative solutions in heating, air conditioning, renewable energy, and building systems.</p>",
+      "seo": {}
+    }
+  },
+  {
+    "id": "progetto-fuoco-2026",
+    "pubblicato": true,
+    "creato": "2026-04-02T14:59:53+00:00",
+    "inizio": "2026-02-25",
+    "fine": "2026-02-28",
+    "sfondo": {
+      "src": "/media/eventi/progetto-fuoco-2026-sfondo",
+      "larghezza": 1533,
+      "altezza": 1088,
+      "larghezze": [
+        480,
+        960,
+        1440,
+        1533
+      ]
+    },
+    "copertina": {
+      "src": "/media/eventi/progetto-fuoco-2026",
+      "larghezza": 1533,
+      "altezza": 1088,
+      "larghezze": [
+        480,
+        960,
+        1440,
+        1533
+      ]
+    },
+    "it": {
+      "slug": "progetto-fuoco-2026",
+      "titolo": "PROGETTO FUOCO 2026",
+      "luogo": "Veronafiere, Verona, Italia",
+      "contenuto": "<p><strong>Progetto Fuoco 2026</strong> si è svolta dal 25 al 28 febbraio 2026 presso Veronafiere, ed è uno degli eventi internazionali di riferimento dedicati al settore del <strong>riscaldamento a biomassa.</strong> La manifestazione ha riunito numerose aziende specializzate per presentare soluzioni innovative nel campo delle stufe, dei caminetti, delle caldaie e delle tecnologie per l’energia da fonti rinnovabili, con un forte focus su efficienza energetica e sostenibilità.</p> <p></p>",
+      "seo": {}
+    },
+    "en": {
+      "slug": "progetto-fuoco-2026",
+      "titolo": "PROGETTO FUOCO 2026",
+      "luogo": "Veronafiere, Verona, Italia",
+      "contenuto": "<p><strong>Progetto Fuoco 2026</strong> took place from February 25 to 28, 2026, at Veronafiere, and is one of the leading international events dedicated to the <strong>biomass heating sector.</strong> The exhibition brought together numerous specialized companies to showcase innovative solutions in the field of stoves, fireplaces, boilers, and renewable energy technologies, with a strong focus on energy efficiency and sustainability.</p> <p></p>",
+      "seo": {}
+    }
+  },
+  {
+    "id": "euroshop-2026",
+    "pubblicato": true,
+    "creato": "2026-04-02T10:48:00+00:00",
+    "inizio": "2026-02-22",
+    "fine": "2026-02-26",
+    "sfondo": {
+      "src": "/media/eventi/euroshop-2026-sfondo",
+      "larghezza": 1960,
+      "altezza": 1338,
+      "larghezze": [
+        480,
+        960,
+        1440,
+        1920,
+        1960
+      ]
+    },
+    "copertina": {
+      "src": "/media/eventi/euroshop-2026",
+      "larghezza": 1960,
+      "altezza": 1338,
+      "larghezze": [
+        480,
+        960,
+        1440,
+        1920,
+        1960
+      ]
+    },
+    "it": {
+      "slug": "euroshop-2026",
+      "titolo": "EUROSHOP 2026",
+      "luogo": "Messe Düsseldorf, Düsseldorf, Germania",
+      "contenuto": "<p><br><strong>EuroShop 2026</strong> si è svolta dal 22 al 26 febbraio a Düsseldorf, in Germania, ed è una delle principali fiere mondiali dedicate al <strong>settore retail.</strong> L’evento ha riunito migliaia di aziende del settore per presentare soluzioni innovative in ambito allestimento punti vendita, tecnologie digitali, illuminazione e customer experience.</p> <p></p>",
+      "seo": {}
+    },
+    "en": {
+      "slug": "euroshop-2026",
+      "titolo": "EUROSHOP 2026",
+      "luogo": "Messe Düsseldorf, Düsseldorf, Germania",
+      "contenuto": "<p><br><strong>EuroShop 2026</strong> took place from February 22 to 26 in Düsseldorf, Germany, and is one of the world’s leading trade fairs dedicated to the <strong>retail sector</strong>. The event brought together thousands of companies in the industry to showcase innovative solutions in store design, digital technologies, lighting, and customer experience.</p> <p></p>",
+      "seo": {}
+    }
+  },
+  {
+    "id": "sigep-2026",
+    "pubblicato": true,
+    "creato": "2026-04-01T15:01:46+00:00",
+    "inizio": "2026-01-17",
+    "fine": "2026-01-21",
+    "sfondo": {
+      "src": "/media/eventi/sigep-2026-sfondo",
+      "larghezza": 1540,
+      "altezza": 760,
+      "larghezze": [
+        480,
+        960,
+        1440,
+        1540
+      ]
+    },
+    "copertina": {
+      "src": "/media/eventi/sigep-2026",
+      "larghezza": 1540,
+      "altezza": 760,
+      "larghezze": [
+        480,
+        960,
+        1440,
+        1540
+      ]
+    },
+    "it": {
+      "slug": "sigep-2026",
+      "titolo": "SIGEP 2026",
+      "luogo": "Rimini Fiera, Rimini, Italia",
+      "contenuto": "<p><strong>SIGEP 2026</strong> si è svolta dal 17 al 21 gennaio a Rimini, ed è una delle principali fiere europee dedicate al settore del <strong>food-service</strong> dolce. L’evento ha riunito centinaia di aziende del comparto per presentare soluzioni innovative nei settori della gelateria, pasticceria, panificazione artigianale e caffè.<br><br></p> <p></p>",
+      "seo": {}
+    },
+    "en": {
+      "slug": "sigep-2026",
+      "titolo": "SIGEP 2026",
+      "luogo": "Rimini Fiera, Rimini, Italia",
+      "contenuto": "<p><strong>SIGEP 2026</strong> took place from January 17 to 21 in Rimini and is one of the leading European trade fairs dedicated to the sweet <strong>food-service sector</strong>. The event brought together hundreds of companies from the industry to showcase innovative solutions in the fields of gelato, pastry, artisanal baking, and coffee.<br></p> <p></p>",
+      "seo": {}
+    }
+  },
+  {
+    "id": "smart-building",
+    "pubblicato": true,
+    "creato": "2026-03-31T08:51:24+00:00",
+    "inizio": "2025-11-19",
+    "fine": "2025-11-21",
+    "sfondo": {
+      "src": "/media/eventi/smart-building-sfondo",
+      "larghezza": 1156,
+      "altezza": 964,
+      "larghezze": [
+        480,
+        960,
+        1156
+      ]
+    },
+    "copertina": {
+      "src": "/media/eventi/smart-building",
+      "larghezza": 1156,
+      "altezza": 964,
+      "larghezze": [
+        480,
+        960,
+        1156
+      ]
+    },
+    "it": {
+      "slug": "smart-building",
+      "titolo": "SMART BUILDING 2025",
+      "luogo": "Fiera Milano Rho",
+      "contenuto": "<p><strong>Smart Building Expo 2025</strong> si è svolta dal 19 al 21 novembre a Milano, presso Fiera Milano Rho, ed è uno dei principali eventi europei dedicati alla <strong>digitalizzazione e all’efficienza energetica degli edifici.</strong> La manifestazione ha riunito aziende e professionisti del settore per presentare soluzioni innovative in ambito building automation, smart city e integrazione tecnologica.</p> <p></p>",
+      "seo": {}
+    },
+    "en": {
+      "slug": "smart-building",
+      "titolo": "SMART BUILDING 2025",
+      "luogo": "Fiera Milano Rho",
+      "contenuto": "<p><strong>Smart Building 2025</strong> took place from November 19 to 21 in Milan, at Fiera Milano Rho, and is one of the leading European events dedicated to the <strong>digitalization and energy efficiency of buildings</strong>. The exhibition brought together companies and industry professionals to showcase innovative solutions in building automation, smart cities, and technological integration.</p> <p></p>",
+      "seo": {}
+    }
+  },
+  {
+    "id": "isk-sodex-2025",
+    "pubblicato": true,
+    "creato": "2026-04-02T14:03:48+00:00",
+    "inizio": "2025-10-22",
+    "fine": "2025-10-25",
+    "sfondo": {
+      "src": "/media/eventi/isk-sodex-2025-sfondo",
+      "larghezza": 2560,
+      "altezza": 1300,
+      "larghezze": [
+        480,
+        960,
+        1440,
+        1920,
+        2560
+      ]
+    },
+    "copertina": {
+      "src": "/media/eventi/isk-sodex-2025",
+      "larghezza": 2560,
+      "altezza": 1300,
+      "larghezze": [
+        480,
+        960,
+        1440,
+        1920,
+        2560
+      ]
+    },
+    "it": {
+      "slug": "isk-sodex-2025",
+      "titolo": "ISK SODEX 2025",
+      "luogo": "Atatürk Cad. No: 5/5, 34149 Yeşilköy, Bakırköy – Istanbul, Turchia",
+      "contenuto": "<p><strong>ISK-SODEX 2025</strong> si è svolta a Istanbul ed è una delle principali fiere internazionali dedicate ai settori <strong>HVAC-R </strong>(riscaldamento, ventilazione, condizionamento e refrigerazione). L’evento ha riunito centinaia di aziende del settore per presentare soluzioni innovative in ambito climatizzazione, efficienza energetica, sistemi idronici e tecnologie per il comfort ambientale</p> <p></p>",
+      "seo": {}
+    },
+    "en": {
+      "slug": "isk-sodex-2025",
+      "titolo": "ISK SODEX 2025",
+      "luogo": "Atatürk Cad. No: 5/5, 34149 Yeşilköy, Bakırköy – Istanbul, Turchia",
+      "contenuto": "<p><strong>ISK-SODEX 2025</strong> took place in Istanbul and is one of the leading international trade fairs dedicated to the <strong>HVAC-R sectors</strong> (heating, ventilation, air conditioning, and refrigeration). The event brought together hundreds of companies in the industry to showcase innovative solutions in air conditioning, energy efficiency, hydronic systems, and environmental comfort technologies.</p> <p></p>",
+      "seo": {}
+    }
+  },
+  {
+    "id": "host-2025",
+    "pubblicato": true,
+    "creato": "2026-04-02T13:40:46+00:00",
+    "inizio": "2025-10-17",
+    "fine": "2025-10-21",
+    "sfondo": {
+      "src": "/media/eventi/host-2025-sfondo",
+      "larghezza": 1200,
+      "altezza": 1599,
+      "larghezze": [
+        480,
+        960,
+        1200
+      ]
+    },
+    "copertina": {
+      "src": "/media/eventi/host-2025",
+      "larghezza": 1200,
+      "altezza": 1599,
+      "larghezze": [
+        480,
+        960,
+        1200
+      ]
+    },
+    "it": {
+      "slug": "host-2025",
+      "titolo": "HOST 2025",
+      "luogo": "Fiera Milano, Milano, Italia",
+      "contenuto": "<p><strong>HOST 2025</strong> si è svolta dal 17 al 21 ottobre 2025 ed è uno degli appuntamenti di riferimento nel panorama internazionale dedicato al settore <strong>dell’ospitalità e della ristorazione professionale.</strong> L’evento ha riunito numerosi operatori e aziende del settore per presentare soluzioni innovative, attrezzature e servizi destinati al mondo Ho.Re.Ca., favorendo l’incontro tra domanda e offerta e lo sviluppo di nuove opportunità di business.</p> <p></p>",
+      "seo": {}
+    },
+    "en": {
+      "slug": "host-2025",
+      "titolo": "HOST 2025",
+      "luogo": "Fiera Milano, Milano, Italia",
+      "contenuto": "<p><strong>Host Milano 2025</strong> took place from October 17 to 21, 2025, and is one of the leading international events dedicated to the <strong>hospitality and professional foodservice sector</strong>. The event brought together numerous operators and companies to showcase innovative solutions, equipment, and services for the Ho.Re.Ca. industry, fostering connections between supply and demand and creating new business opportunities.</p> <p></p>",
+      "seo": {}
+    }
+  },
+  {
+    "id": "expobiomasa-2025",
+    "pubblicato": true,
+    "creato": "2025-09-08T14:45:17+00:00",
+    "inizio": "2025-05-06",
+    "fine": "2025-05-08",
+    "sfondo": {
+      "src": "/media/eventi/expobiomasa-2025-sfondo",
+      "larghezza": 1440,
+      "altezza": 1920,
+      "larghezze": [
+        480,
+        960,
+        1440
+      ]
+    },
+    "copertina": {
+      "src": "/media/eventi/expobiomasa-2025",
+      "larghezza": 1440,
+      "altezza": 1920,
+      "larghezze": [
+        480,
+        960,
+        1440
+      ]
+    },
+    "it": {
+      "slug": "expobiomasa-2025",
+      "titolo": "EXPOBIOMASA 2025",
+      "luogo": "Feria de Valladolid, Valladolid, Spagna",
+      "contenuto": "<p><strong>Expobiomasa </strong>2025 si è svolta dal 6 all’8 maggio a Valladolid, in Spagna, ed è una delle principali fiere europee dedicate alla <strong>bioenergia</strong>. L’evento ha riunito oltre 400 aziende del settore per presentare <strong>soluzioni innovative</strong> in ambito riscaldamento, cogenerazione e gestione forestale.</p>",
+      "seo": {}
+    },
+    "en": {
+      "slug": "expobiomasa-2025",
+      "titolo": "EXPOBIOMASA 2025",
+      "luogo": "Feria de Valladolid, Valladolid, Spagna",
+      "contenuto": "<p><strong>Expobiomasa </strong>2025 took place from May 6 to 8 in Valladolid, Spain, and is one of the leading European trade fairs dedicated to <strong>bioenergy</strong>. The event brought together over 400 companies from the sector to showcase <strong>innovative solutions</strong> in heating, cogeneration, and forest management.</p> <p></p>",
+      "seo": {}
+    }
+  },
+  {
+    "id": "ish-2025",
+    "pubblicato": true,
+    "creato": "2025-07-25T10:22:00+00:00",
+    "inizio": "2025-03-17",
+    "fine": "2025-03-21",
+    "sfondo": {
+      "src": "/media/eventi/ish-2025-sfondo",
+      "larghezza": 1200,
+      "altezza": 1600,
+      "larghezze": [
+        480,
+        960,
+        1200
+      ]
+    },
+    "copertina": {
+      "src": "/media/eventi/ish-2025",
+      "larghezza": 1200,
+      "altezza": 1600,
+      "larghezze": [
+        480,
+        960,
+        1200
+      ]
+    },
+    "it": {
+      "slug": "ish-2025",
+      "titolo": "ISH 2025",
+      "luogo": "Messe Frankfurt, Frankfurt am Main, Germany",
+      "contenuto": "<p><strong>ISH 2025</strong> si è svolta dal 17 al 21 marzo 2025 a Francoforte sul Meno, in Germania, confermandosi come la fiera leader mondiale per HVAC e tecnologie legate all’acqua. L’evento, incentrato sul tema <strong>“Solutions for a Sustainable Future”</strong>, ha presentato tecnologie innovative per la sostenibilità, riscaldamento, ventilazione, qualità dell’aria e soluzioni bagno.</p>",
+      "seo": {}
+    },
+    "en": {
+      "slug": "ish-2025",
+      "titolo": "ISH 2025",
+      "luogo": "Messe Frankfurt, Frankfurt am Main, Germany",
+      "contenuto": "<p><strong>ISH 2025</strong> took place from March 17 to 21, 2025, in Frankfurt am Main, Germany, reaffirming its position as the world’s leading trade fair for HVAC and water-related technologies. Centered on the theme “<strong>Solutions for a Sustainable Future</strong>”, the event showcased innovative technologies for sustainability, heating, ventilation, air quality, and bathroom solutions.</p> <p></p>",
+      "seo": {}
+    }
+  },
+  {
+    "id": "klimahouse-2025",
+    "pubblicato": true,
+    "creato": "2025-07-25T09:17:13+00:00",
+    "inizio": "2025-01-29",
+    "fine": "2025-02-01",
+    "sfondo": {
+      "src": "/media/eventi/klimahouse-2025-sfondo",
+      "larghezza": 757,
+      "altezza": 555,
+      "larghezze": [
+        480,
+        757
+      ]
+    },
+    "copertina": {
+      "src": "/media/eventi/klimahouse-2025",
+      "larghezza": 757,
+      "altezza": 555,
+      "larghezze": [
+        480,
+        757
+      ]
+    },
+    "it": {
+      "slug": "klimahouse-2025",
+      "titolo": "KLIMAHOUSE 2025",
+      "luogo": "Piazza Fiera, 1, 39100 Bolzano (BZ)",
+      "contenuto": "<p><strong>Klimahouse</strong> 2025 si è svolta dal 29 gennaio al 1º febbraio 2025 a Bolzano, segnando la sua 20ª edizione come fiera di riferimento per l’edilizia. I temi chiave includevano la <strong>rigenerazione urbana, la sostenibilità, le start‑up</strong> (tramite il “Future Hub”) e il premio “Wood Architecture Prize” per progetti innovativi in legno.</p>",
+      "seo": {}
+    },
+    "en": {
+      "slug": "klimahouse-2025",
+      "titolo": "KLIMAHOUSE 2025",
+      "luogo": "Piazza Fiera, 1, 39100 Bolzano (BZ)",
+      "contenuto": "<p><strong>Klimahouse </strong>2025 took place from January 29 to February 1, 2025, in Bolzano, marking its 20th edition as a leading trade fair for the building sector. Key themes included <strong>urban regeneration, sustainability, start-ups </strong>(through the “Future Hub”), and the “Wood Architecture Prize,” which recognized innovative wood-based projects.</p>",
+      "seo": {}
+    }
+  },
+  {
+    "id": "sigep-2025",
+    "pubblicato": true,
+    "creato": "2025-05-14T21:22:37+00:00",
+    "inizio": "2025-01-18",
+    "fine": "2025-01-22",
+    "sfondo": {
+      "src": "/media/eventi/sigep-2025-sfondo",
+      "larghezza": 1024,
+      "altezza": 709,
+      "larghezze": [
+        480,
+        960,
+        1024
+      ]
+    },
+    "copertina": {
+      "src": "/media/eventi/sigep-2025",
+      "larghezza": 1024,
+      "altezza": 709,
+      "larghezze": [
+        480,
+        960,
+        1024
+      ]
+    },
+    "it": {
+      "slug": "sigep-2025",
+      "titolo": "SIGEP 2025",
+      "luogo": "Quartiere Fieristico di Rimini, Via Emilia 155, Rimini (RN)",
+      "contenuto": "<p><strong>SIGEP </strong>2025 si è svolto dal 18 al 22 gennaio 2025 alla Fiera di Rimini ed è la 46ª edizione di riferimento mondiale per <strong>gelato, pasticceria, cioccolato, caffè, panificazione e pizza</strong>.<br>L’evento ha registrato una crescita marcata di <strong>visitatori internazionali</strong> provenienti da oltre 160 Paesi.</p>",
+      "seo": {}
+    },
+    "en": {
+      "slug": "sigep-2025",
+      "titolo": "SIGEP 2025",
+      "luogo": "Quartiere Fieristico di Rimini, Via Emilia 155, Rimini (RN)",
+      "contenuto": "<p><strong>SIGEP </strong>2025 took place from January 18 to 22, 2025, at the Rimini Exhibition Centre and marked the 46th edition of the world’s leading trade show for <strong>ice-cream, pastry, chocolate, coffee, baking, and pizza</strong>.<br>The event recorded a significant increase in <strong>international visitors,</strong> with attendees from over 160 countries.</p>",
+      "seo": {}
+    }
+  },
+  {
+    "id": "prossimamente",
+    "pubblicato": true,
+    "creato": "2025-09-15T23:36:02+00:00",
+    "inizio": null,
+    "fine": null,
+    "sfondo": {
+      "src": "/media/eventi/prossimamente-sfondo",
+      "larghezza": 1670,
+      "altezza": 941,
+      "larghezze": [
+        480,
+        960,
+        1440,
+        1670
+      ]
+    },
+    "copertina": {
+      "src": "/media/eventi/prossimamente",
+      "larghezza": 1670,
+      "altezza": 941,
+      "larghezze": [
+        480,
+        960,
+        1440,
+        1670
+      ]
+    },
+    "it": {
+      "slug": "prossimamente",
+      "titolo": "PATENTED",
+      "luogo": "",
+      "contenuto": "<p>Non la vedi. Ma farà la differenza.</p> <p></p>",
+      "seo": {
+        "descrizione": "Non la vedi. Ma farà la differenza."
+      }
+    },
+    "en": {
+      "slug": "coming-soon",
+      "titolo": "COMING SOON",
+      "luogo": "🗺",
+      "contenuto": "<p>Our journey never stops: will you be able to find us next time?<br>We’ll give you just a few hints…<br><strong>Verona, Milan, Istanbul, Madrid</strong>.</p> <p>Stay connected — tomorrow is built today!</p> <p></p>",
+      "seo": {
+        "descrizione": "Our journey never stops: will you be able to find us next time?We’ll give you just a few hints…Verona, Milan, Istanbul, Madrid."
+      }
+    }
+  }
+]
