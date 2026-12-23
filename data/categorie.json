@@ -4,14 +4,13 @@
     "pubblicato": true,
     "sfondo": {
       "src": "/media/categorie/sistemi-sanificazione-sfondo",
-      "larghezza": 2560,
-      "altezza": 1440,
+      "larghezza": 1920,
+      "altezza": 459,
       "larghezze": [
         480,
         960,
         1440,
-        1920,
-        2560
+        1920
       ]
     },
     "immagine": {
@@ -51,14 +50,13 @@
     "pubblicato": true,
     "sfondo": {
       "src": "/media/categorie/meccanica-specializzata-sfondo",
-      "larghezza": 2560,
-      "altezza": 1706,
+      "larghezza": 1920,
+      "altezza": 425,
       "larghezze": [
         480,
         960,
         1440,
-        1920,
-        2560
+        1920
       ]
     },
     "immagine": {
@@ -98,14 +96,13 @@
     "pubblicato": true,
     "sfondo": {
       "src": "/media/categorie/interruttori-sfondo",
-      "larghezza": 2560,
-      "altezza": 2560,
+      "larghezza": 1920,
+      "altezza": 365,
       "larghezze": [
         480,
         960,
         1440,
-        1920,
-        2560
+        1920
       ]
     },
     "immagine": {
@@ -145,14 +142,13 @@
     "pubblicato": true,
     "sfondo": {
       "src": "/media/categorie/elettronica-sfondo",
-      "larghezza": 2560,
-      "altezza": 1709,
+      "larghezza": 1920,
+      "altezza": 457,
       "larghezze": [
         480,
         960,
         1440,
-        1920,
-        2560
+        1920
       ]
     },
     "immagine": {
@@ -192,14 +188,13 @@
     "pubblicato": true,
     "sfondo": {
       "src": "/media/categorie/apparati-ventilanti-sfondo",
-      "larghezza": 2560,
-      "altezza": 1709,
+      "larghezza": 1920,
+      "altezza": 425,
       "larghezze": [
         480,
         960,
         1440,
-        1920,
-        2560
+        1920
       ]
     },
     "immagine": {

@@ -30,16 +30,11 @@
 
 @media (min-width: 768px) {
   .hero::before {
-    --inizio-foto: max(var(--margine), calc((100% - var(--contenuto)) / 2));
-    --larghezza-foto: min(var(--contenuto), calc(100% - var(--margine) * 2));
-    background: linear-gradient(
-      90deg,
-      var(--nero) 0%,
-      color-mix(in srgb, var(--nero) var(--velo-interno), transparent) calc(var(--inizio-foto) + var(--larghezza-foto) * 0.42),
-      color-mix(in srgb, var(--nero) 80%, transparent) calc(var(--inizio-foto) + var(--larghezza-foto) * 0.58),
-      color-mix(in srgb, var(--nero) 12%, transparent) calc(var(--inizio-foto) + var(--larghezza-foto) * 0.68),
-      transparent calc(var(--inizio-foto) + var(--larghezza-foto) * 0.77)
-    );
+    background: color-mix(in srgb, var(--nero) var(--velo), transparent);
+  }
+
+  .hero-sfondo {
+    object-position: right center;
   }
 
   .hero h1 {
@@ -48,20 +43,6 @@
 
   .hero .hero-sottotitolo {
     max-width: min(52ch, 64%);
-  }
-
-  .hero--velo-uniforme::before {
-    background: color-mix(in srgb, var(--nero) var(--velo), transparent);
-  }
-}
-
-@media (min-width: 768px) and (max-width: 1024px) {
-  .hero-sfondo {
-    object-position: 83% center;
-  }
-
-  .hero--velo-uniforme .hero-sfondo {
-    object-position: center;
   }
 }
 

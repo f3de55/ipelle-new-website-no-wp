@@ -4,14 +4,13 @@
     "pubblicato": true,
     "sfondo": {
       "src": "/media/servizi/engineering",
-      "larghezza": 2560,
-      "altezza": 961,
+      "larghezza": 1920,
+      "altezza": 459,
       "larghezze": [
         480,
         960,
         1440,
-        1920,
-        2560
+        1920
       ]
     },
     "it": {
@@ -45,14 +44,13 @@
     "pubblicato": true,
     "sfondo": {
       "src": "/media/servizi/marketing",
-      "larghezza": 2560,
-      "altezza": 1440,
+      "larghezza": 1920,
+      "altezza": 459,
       "larghezze": [
         480,
         960,
         1440,
-        1920,
-        2560
+        1920
       ]
     },
     "it": {
@@ -85,14 +83,13 @@
     "pubblicato": true,
     "sfondo": {
       "src": "/media/servizi/sales",
-      "larghezza": 2560,
-      "altezza": 1707,
+      "larghezza": 1920,
+      "altezza": 459,
       "larghezze": [
         480,
         960,
         1440,
-        1920,
-        2560
+        1920
       ]
     },
     "it": {
@@ -125,14 +122,13 @@
     "pubblicato": true,
     "sfondo": {
       "src": "/media/servizi/prototyping",
-      "larghezza": 2560,
-      "altezza": 1707,
+      "larghezza": 1920,
+      "altezza": 425,
       "larghezze": [
         480,
         960,
         1440,
-        1920,
-        2560
+        1920
       ]
     },
     "it": {
@@ -166,7 +162,7 @@
     "sfondo": {
       "src": "/media/servizi/procurement",
       "larghezza": 1920,
-      "altezza": 1080,
+      "altezza": 459,
       "larghezze": [
         480,
         960,
@@ -205,14 +201,13 @@
     "pubblicato": true,
     "sfondo": {
       "src": "/media/servizi/business-development",
-      "larghezza": 2560,
-      "altezza": 1449,
+      "larghezza": 1920,
+      "altezza": 459,
       "larghezze": [
         480,
         960,
         1440,
-        1920,
-        2560
+        1920
       ]
     },
     "it": {

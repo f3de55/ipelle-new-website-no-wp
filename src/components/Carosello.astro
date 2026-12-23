@@ -1,8 +1,7 @@
 ---
-import type { Immagine } from '../lib/immagini';
+import { srcset, url, type Immagine } from '../lib/immagini';
 import type { Lingua } from '../i18n/lingue';
 import { comuni } from '../i18n/comuni';
-import ImmagineRitagliata from './ImmagineRitagliata.astro';
 import Icona from './Icona.astro';
 
 interface Props {
@@ -21,10 +20,12 @@ const t = comuni[lingua];
       {voci.map(({ immagine, didascalia }) => (
         <li>
           <figure>
-            <ImmagineRitagliata
-              immagine={immagine}
-              uso="tecnologia"
+            <img
+              src={url(immagine, 960)}
+              srcset={srcset(immagine)}
               sizes="(max-width: 550px) calc(100vw - 40px), (max-width: 1024px) calc((100vw - 60px) / 2), (max-width: 1180px) calc((100vw - 80px) / 3), 367px"
+              width={immagine.larghezza}
+              height={immagine.altezza}
               alt=""
               loading="lazy"
             />

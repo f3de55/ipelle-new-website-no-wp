@@ -7,12 +7,13 @@
     "fine": "2026-11-06",
     "sfondo": {
       "src": "/media/eventi/ecomondo-2026-sfondo",
-      "larghezza": 1024,
-      "altezza": 1024,
+      "larghezza": 1920,
+      "altezza": 399,
       "larghezze": [
         480,
         960,
-        1024
+        1440,
+        1920
       ]
     },
     "copertina": {
@@ -41,12 +42,13 @@
     "fine": "2026-10-30",
     "sfondo": {
       "src": "/media/eventi/b2cheese-sfondo",
-      "larghezza": 1024,
-      "altezza": 1024,
+      "larghezza": 1920,
+      "altezza": 399,
       "larghezze": [
         480,
         960,
-        1024
+        1440,
+        1920
       ]
     },
     "copertina": {
@@ -83,13 +85,13 @@
     "fine": "2026-10-15",
     "sfondo": {
       "src": "/media/eventi/chillventa-sfondo",
-      "larghezza": 1844,
-      "altezza": 1240,
+      "larghezza": 1920,
+      "altezza": 399,
       "larghezze": [
         480,
         960,
         1440,
-        1844
+        1920
       ]
     },
     "copertina": {
@@ -119,12 +121,13 @@
     "fine": "2026-05-28",
     "sfondo": {
       "src": "/media/eventi/parma-sfondo",
-      "larghezza": 1335,
-      "altezza": 1178,
+      "larghezza": 1920,
+      "altezza": 399,
       "larghezze": [
         480,
         960,
-        1335
+        1440,
+        1920
       ]
     },
     "copertina": {
@@ -160,12 +163,13 @@
     "fine": "2026-05-21",
     "sfondo": {
       "src": "/media/eventi/berlino-sfondo",
-      "larghezza": 1086,
-      "altezza": 1238,
+      "larghezza": 1920,
+      "altezza": 399,
       "larghezze": [
         480,
         960,
-        1086
+        1440,
+        1920
       ]
     },
     "copertina": {
@@ -201,11 +205,13 @@
     "fine": "2026-05-21",
     "sfondo": {
       "src": "/media/eventi/ivs-industrial-valve-summit-sfondo",
-      "larghezza": 530,
-      "altezza": 397,
+      "larghezza": 1920,
+      "altezza": 459,
       "larghezze": [
         480,
-        530
+        960,
+        1440,
+        1920
       ]
     },
     "copertina": {
@@ -240,12 +246,13 @@
     "fine": "2026-05-14",
     "sfondo": {
       "src": "/media/eventi/tuttofood-sfondo",
-      "larghezza": 1024,
-      "altezza": 683,
+      "larghezza": 1920,
+      "altezza": 399,
       "larghezze": [
         480,
         960,
-        1024
+        1440,
+        1920
       ]
     },
     "copertina": {
@@ -281,12 +288,13 @@
     "fine": "2026-04-26",
     "sfondo": {
       "src": "/media/eventi/salone-del-mobile-2026-sfondo",
-      "larghezza": 1200,
-      "altezza": 800,
+      "larghezza": 1920,
+      "altezza": 399,
       "larghezze": [
         480,
         960,
-        1200
+        1440,
+        1920
       ]
     },
     "copertina": {
@@ -322,11 +330,13 @@
     "fine": "2026-04-14",
     "sfondo": {
       "src": "/media/eventi/save-bergamo-2026-sfondo",
-      "larghezza": 800,
-      "altezza": 618,
+      "larghezza": 1920,
+      "altezza": 399,
       "larghezze": [
         480,
-        800
+        960,
+        1440,
+        1920
       ]
     },
     "copertina": {
@@ -361,13 +371,13 @@
     "fine": "2026-03-27",
     "sfondo": {
       "src": "/media/eventi/mce-2026-sfondo",
-      "larghezza": 1600,
-      "altezza": 1200,
+      "larghezza": 1920,
+      "altezza": 399,
       "larghezze": [
         480,
         960,
         1440,
-        1600
+        1920
       ]
     },
     "copertina": {
@@ -404,13 +414,13 @@
     "fine": "2026-02-28",
     "sfondo": {
       "src": "/media/eventi/progetto-fuoco-2026-sfondo",
-      "larghezza": 1533,
-      "altezza": 1088,
+      "larghezza": 1920,
+      "altezza": 399,
       "larghezze": [
         480,
         960,
         1440,
-        1533
+        1920
       ]
     },
     "copertina": {
@@ -447,14 +457,13 @@
     "fine": "2026-02-26",
     "sfondo": {
       "src": "/media/eventi/euroshop-2026-sfondo",
-      "larghezza": 1960,
-      "altezza": 1338,
+      "larghezza": 1920,
+      "altezza": 399,
       "larghezze": [
         480,
         960,
         1440,
-        1920,
-        1960
+        1920
       ]
     },
     "copertina": {
@@ -492,13 +501,13 @@
     "fine": "2026-01-21",
     "sfondo": {
       "src": "/media/eventi/sigep-2026-sfondo",
-      "larghezza": 1540,
-      "altezza": 760,
+      "larghezza": 1920,
+      "altezza": 399,
       "larghezze": [
         480,
         960,
         1440,
-        1540
+        1920
       ]
     },
     "copertina": {
@@ -535,12 +544,13 @@
     "fine": "2025-11-21",
     "sfondo": {
       "src": "/media/eventi/smart-building-sfondo",
-      "larghezza": 1156,
-      "altezza": 964,
+      "larghezza": 1920,
+      "altezza": 399,
       "larghezze": [
         480,
         960,
-        1156
+        1440,
+        1920
       ]
     },
     "copertina": {
@@ -576,14 +586,13 @@
     "fine": "2025-10-25",
     "sfondo": {
       "src": "/media/eventi/isk-sodex-2025-sfondo",
-      "larghezza": 2560,
-      "altezza": 1300,
+      "larghezza": 1920,
+      "altezza": 399,
       "larghezze": [
         480,
         960,
         1440,
-        1920,
-        2560
+        1920
       ]
     },
     "copertina": {
@@ -621,12 +630,13 @@
     "fine": "2025-10-21",
     "sfondo": {
       "src": "/media/eventi/host-2025-sfondo",
-      "larghezza": 1200,
-      "altezza": 1599,
+      "larghezza": 1920,
+      "altezza": 399,
       "larghezze": [
         480,
         960,
-        1200
+        1440,
+        1920
       ]
     },
     "copertina": {
@@ -662,12 +672,13 @@
     "fine": "2025-05-08",
     "sfondo": {
       "src": "/media/eventi/expobiomasa-2025-sfondo",
-      "larghezza": 1440,
-      "altezza": 1920,
+      "larghezza": 1920,
+      "altezza": 399,
       "larghezze": [
         480,
         960,
-        1440
+        1440,
+        1920
       ]
     },
     "copertina": {
@@ -703,12 +714,13 @@
     "fine": "2025-03-21",
     "sfondo": {
       "src": "/media/eventi/ish-2025-sfondo",
-      "larghezza": 1200,
-      "altezza": 1600,
+      "larghezza": 1920,
+      "altezza": 399,
       "larghezze": [
         480,
         960,
-        1200
+        1440,
+        1920
       ]
     },
     "copertina": {
@@ -744,11 +756,13 @@
     "fine": "2025-02-01",
     "sfondo": {
       "src": "/media/eventi/klimahouse-2025-sfondo",
-      "larghezza": 757,
-      "altezza": 555,
+      "larghezza": 1920,
+      "altezza": 399,
       "larghezze": [
         480,
-        757
+        960,
+        1440,
+        1920
       ]
     },
     "copertina": {
@@ -783,12 +797,13 @@
     "fine": "2025-01-22",
     "sfondo": {
       "src": "/media/eventi/sigep-2025-sfondo",
-      "larghezza": 1024,
-      "altezza": 709,
+      "larghezza": 1920,
+      "altezza": 399,
       "larghezze": [
         480,
         960,
-        1024
+        1440,
+        1920
       ]
     },
     "copertina": {
@@ -824,13 +839,13 @@
     "fine": null,
     "sfondo": {
       "src": "/media/eventi/prossimamente-sfondo",
-      "larghezza": 1670,
-      "altezza": 941,
+      "larghezza": 1920,
+      "altezza": 303,
       "larghezze": [
         480,
         960,
         1440,
-        1670
+        1920
       ]
     },
     "copertina": {

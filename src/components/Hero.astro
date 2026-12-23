@@ -2,7 +2,6 @@
 import Briciole, { type Briciola } from './Briciole.astro';
 import Sagoma from './Sagoma.astro';
 import { srcset, url, type Immagine } from '../lib/immagini';
-import { sorgentiRitaglio, srcsetRitaglio, variantiRitaglio } from '../lib/ritagli-immagini';
 
 interface Props {
   sfondo: Immagine;
@@ -12,16 +11,11 @@ interface Props {
 }
 
 const { sfondo, briciole, titolo, sottotitolo } = Astro.props;
-const varianti = sorgentiRitaglio(variantiRitaglio(sfondo, 'hero', Astro.url.pathname));
-const velata = varianti.length > 0;
 ---
 
-<section class:list={['hero', 'sezione', { 'hero--velo-uniforme': velata }]}>
+<section class="hero sezione">
   <picture>
     <source media="(width < 768px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" />
-    {varianti.map((variante) => (
-      <source media={variante.media} type="image/webp" srcset={srcsetRitaglio(variante)} sizes="100vw" />
-    ))}
     <img
       class="hero-sfondo"
       src={url(sfondo)}

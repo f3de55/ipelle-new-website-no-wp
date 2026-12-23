@@ -4,15 +4,27 @@
     "pubblicato": true,
     "sfondo": {
       "src": "/media/categorie/sistemi-sanificazione-sfondo",
-      "larghezza": 2560,
-      "altezza": 1440,
-      "larghezze": [480, 960, 1440, 1920, 2560]
+      "larghezza": 1920,
+      "altezza": 459,
+      "larghezze": [
+        480,
+        960,
+        1440,
+        1920
+      ]
     },
     "immagine": {
       "src": "/media/categorie/sistemi-sanificazione",
       "larghezza": 2560,
       "altezza": 1707,
-      "larghezze": [480, 960, 1440, 1920, 2560, 2560]
+      "larghezze": [
+        480,
+        960,
+        1440,
+        1920,
+        2560,
+        2560
+      ]
     },
     "it": {
       "slug": "01-sistemi-sanificazione",
@@ -38,15 +50,27 @@
     "pubblicato": true,
     "sfondo": {
       "src": "/media/categorie/meccanica-specializzata-sfondo",
-      "larghezza": 2560,
-      "altezza": 1706,
-      "larghezze": [480, 960, 1440, 1920, 2560]
+      "larghezza": 1920,
+      "altezza": 425,
+      "larghezze": [
+        480,
+        960,
+        1440,
+        1920
+      ]
     },
     "immagine": {
       "src": "/media/categorie/meccanica-specializzata",
       "larghezza": 2560,
       "altezza": 1706,
-      "larghezze": [480, 960, 1440, 1920, 2560, 2560]
+      "larghezze": [
+        480,
+        960,
+        1440,
+        1920,
+        2560,
+        2560
+      ]
     },
     "it": {
       "slug": "02-meccanica-specializzata",
@@ -72,15 +96,27 @@
     "pubblicato": true,
     "sfondo": {
       "src": "/media/categorie/interruttori-sfondo",
-      "larghezza": 2560,
-      "altezza": 2560,
-      "larghezze": [480, 960, 1440, 1920, 2560]
+      "larghezza": 1920,
+      "altezza": 365,
+      "larghezze": [
+        480,
+        960,
+        1440,
+        1920
+      ]
     },
     "immagine": {
       "src": "/media/categorie/interruttori",
       "larghezza": 2560,
       "altezza": 2560,
-      "larghezze": [480, 960, 1440, 1920, 2560, 2560]
+      "larghezze": [
+        480,
+        960,
+        1440,
+        1920,
+        2560,
+        2560
+      ]
     },
     "it": {
       "slug": "03-interruttori",
@@ -106,15 +142,27 @@
     "pubblicato": true,
     "sfondo": {
       "src": "/media/categorie/elettronica-sfondo",
-      "larghezza": 2560,
-      "altezza": 1709,
-      "larghezze": [480, 960, 1440, 1920, 2560]
+      "larghezza": 1920,
+      "altezza": 457,
+      "larghezze": [
+        480,
+        960,
+        1440,
+        1920
+      ]
     },
     "immagine": {
       "src": "/media/categorie/elettronica",
       "larghezza": 2560,
       "altezza": 1709,
-      "larghezze": [480, 960, 1440, 1920, 2560, 2560]
+      "larghezze": [
+        480,
+        960,
+        1440,
+        1920,
+        2560,
+        2560
+      ]
     },
     "it": {
       "slug": "04-elettronica",
@@ -140,15 +188,27 @@
     "pubblicato": true,
     "sfondo": {
       "src": "/media/categorie/apparati-ventilanti-sfondo",
-      "larghezza": 2560,
-      "altezza": 1709,
-      "larghezze": [480, 960, 1440, 1920, 2560]
+      "larghezza": 1920,
+      "altezza": 425,
+      "larghezze": [
+        480,
+        960,
+        1440,
+        1920
+      ]
     },
     "immagine": {
       "src": "/media/categorie/apparati-ventilanti",
       "larghezza": 2560,
       "altezza": 1709,
-      "larghezze": [480, 960, 1440, 1920, 2560, 2560]
+      "larghezze": [
+        480,
+        960,
+        1440,
+        1920,
+        2560,
+        2560
+      ]
     },
     "it": {
       "slug": "05-apparati-ventilanti",
