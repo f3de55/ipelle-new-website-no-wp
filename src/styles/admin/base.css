@@ -1,19 +1,16 @@
 :root {
-  --nero: #0d0e0e;
-  --grafite: #201f1f;
-  --giallo: #d9ca27;
-  --viola: #5627d9;
-  --viola-scuro: #38198c;
   --viola-tenue: #eeeafb;
-  --fondo: #f8f8f8;
-  --bianco: #fff;
+  --fondo: var(--chiaro);
   --linea: #e2e2e4;
+  --grigio: #ececef;
   --bordo: #8b8b93;
   --tenue: #5f5f67;
   --rosso: #b3261e;
+  --rosso-tenue: #fdecec;
   --nota: #fbf3b4;
-  --titoli: 'Tilt Warp', sans-serif;
-  --anello: 0 0 0 3px rgb(86 39 217 / 0.35);
+  --nota-testo: #4a4300;
+  --anello: 0 0 0 3px color-mix(in srgb, var(--viola) 35%, transparent);
+  --anello-giallo: 0 0 0 3px color-mix(in srgb, var(--giallo) 45%, transparent);
   --curva: cubic-bezier(0.2, 0, 0, 1);
 }
 
@@ -26,21 +23,12 @@
   animation-timing-function: var(--curva);
 }
 
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
 body {
   min-height: 100vh;
   margin: 0;
   background: var(--fondo);
   color: var(--nero);
-  font:
-    16px/1.5 'DM Sans',
-    system-ui,
-    sans-serif;
+  font: 16px/1.5 var(--font-testo);
   -webkit-font-smoothing: antialiased;
 }
 
@@ -96,15 +84,6 @@ button {
   opacity: 1;
 }
 
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-
 .con-menu {
   display: grid;
   grid-template-columns: 232px minmax(0, 1fr);
@@ -150,7 +129,7 @@ button {
   margin-right: 14px;
   padding: 0 28px 0 24px;
   color: #d6d6da;
-  font-family: var(--titoli);
+  font-family: var(--font-titoli);
   font-size: 18px;
 }
 
@@ -170,7 +149,7 @@ button {
 
 .menu-numero {
   margin-left: auto;
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-testo);
   font-size: 14px;
   font-variant-numeric: tabular-nums;
 }
@@ -242,6 +221,18 @@ button {
   background: var(--bianco);
 }
 
+.btn--pericolo {
+  border-color: var(--rosso);
+  background: var(--bianco);
+  color: var(--rosso);
+}
+
+.btn--pericolo:hover {
+  border-color: var(--rosso);
+  background: var(--rosso);
+  color: var(--bianco);
+}
+
 .cerca input[type='search'],
 .campo :is(input, select, textarea),
 .accesso input {
@@ -266,7 +257,7 @@ button {
   padding: 1px 10px;
   border-radius: 10px;
   background: var(--nota);
-  color: #4a4300;
+  color: var(--nota-testo);
   font-size: 13px;
   font-weight: 700;
 }
@@ -364,12 +355,12 @@ button {
 }
 
 .finestra::backdrop {
-  background: rgb(13 14 14 / 0.6);
+  background: color-mix(in srgb, var(--nero) 60%, transparent);
 }
 
 .finestra h2 {
   margin-bottom: 14px;
-  font: 400 24px/1.2 var(--titoli);
+  font: 400 24px/1.2 var(--font-titoli);
 }
 
 .finestra-azioni {
@@ -401,7 +392,7 @@ button {
 .accesso h1 {
   margin-bottom: 28px;
   color: var(--giallo);
-  font: 400 40px/1.1 var(--titoli);
+  font: 400 40px/1.1 var(--font-titoli);
 }
 
 .accesso label {
@@ -416,7 +407,7 @@ button {
 
 .accesso input:focus {
   border-color: var(--giallo);
-  box-shadow: 0 0 0 3px rgb(217 202 39 / 0.45);
+  box-shadow: var(--anello-giallo);
 }
 
 .accesso .btn {

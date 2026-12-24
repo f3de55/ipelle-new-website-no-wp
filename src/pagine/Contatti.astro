@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import Icona from '../components/Icona.astro';
 import testi from '../i18n/pagine/contatti';
-import { briciola, contatti, etichetta } from '../i18n/comuni';
+import { briciola, contatti, etichetta, indirizzo } from '../i18n/comuni';
 import { seo } from '../i18n/seo';
 import { pagine } from '../i18n/rotte';
 import type { Lingua } from '../i18n/lingue';
@@ -28,7 +28,7 @@ const recapiti: { icona: NomeIcona; etichetta: string; valore: string; href: str
 
 <Base lingua={lingua} seo={seo.contatti[lingua]} percorsi={pagine.contatti} tipo="ContactPage" briciole={briciole}>
   <Hero sfondo={immaginiPagine['contatti-hero']} briciole={briciole} titolo={t.titolo} sottotitolo={t.sottotitolo} />
-  <section class="sezione contatti">
+  <section class="sezione">
     <div class="contenitore">
       <ul class="contatti-recapiti">
         {recapiti.map((r) => (
@@ -65,9 +65,9 @@ const recapiti: { icona: NomeIcona; etichetta: string; valore: string; href: str
             <p class="contatti-sede-nome recapito-valore">{contatti.ragioneSociale}</p>
             <p>
               <span class="contatti-sede-etichetta">{t.sede}</span>
-              {contatti.indirizzo[0]}
+              {indirizzo[0]}
               <br />
-              {contatti.indirizzo[1]}
+              {indirizzo[1]}
             </p>
             <span class="recapito-azione contatti-sede-indicazioni">
               {t.indicazioni}

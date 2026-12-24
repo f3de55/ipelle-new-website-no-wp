@@ -12,7 +12,9 @@ export interface Avviso {
 
 const testi: Record<string, string> = {
   salvato: 'Salvato.',
-  eliminato: 'Eliminato.',
+  eliminato: 'Spostato nel cestino: sul sito non si vede più.',
+  distrutto: 'Eliminato per sempre.',
+  svuotato: 'Il cestino è vuoto.',
   ripristinato: 'Ripristinato.',
   mostrato: 'Ora è visibile sul sito.',
   nascosto: 'Nascosto: sul sito non si vede più.',
@@ -50,6 +52,11 @@ export function esitoElenco(Astro: AstroGlobal, qui: string): { vai?: string; av
     return { vai: `${elencoDi(collezioni[collezione])}?voce=${voce}&esito=ripristinato#${voce}` };
   }
 
-  const errore = [eliminata, mostrata, spostata, perData, duplicata, ripristinata].find((r) => r?.error)?.error;
+  const distrutta = Astro.getActionResult(actions.admin.eliminaPerSempre);
+  if (distrutta?.data) return { vai: indirizzo(qui, stato, { esito: 'distrutto' }) };
+  const svuotato = Astro.getActionResult(actions.admin.svuotaCestino);
+  if (svuotato?.data) return { vai: indirizzo(qui, stato, { esito: 'svuotato' }) };
+
+  const errore = [eliminata, mostrata, spostata, perData, duplicata, ripristinata, distrutta, svuotato].find((r) => r?.error)?.error;
   return { avviso: errore ? { testo: errore.message, errore: true } : avvisoDa(Astro.url) };
 }

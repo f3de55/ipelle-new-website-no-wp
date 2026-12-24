@@ -1,7 +1,7 @@
 import { leggi, modifica } from '../contenuti';
-import { compareIn, inOrdine, type Categoria } from '../eventi';
+import { aMano, compareIn, inOrdine, type Categoria } from '../eventi';
 import type { Contenuti, Evento, NomeCollezione, Prodotto } from '../modello';
-import { cestina, leggiCestino, togliDalCestino } from './cestino';
+import { cestina, prendiDalCestino } from './cestino';
 import { errore } from './errore';
 import { immaginiDi, pulisciImmagini } from './file-immagini';
 import { rendiUnica } from './salva';
@@ -10,6 +10,7 @@ import { collezioni } from './schema';
 type Voce = Contenuti[NomeCollezione][number];
 
 const SPARITA = 'Questa voce non esiste più: forse è stata eliminata.';
+const NON_NEL_CESTINO = 'Questa voce non è più nel cestino.';
 
 function posto(tutte: Voce[], id: string) {
   const i = tutte.findIndex((v) => v.id === id);
@@ -23,24 +24,42 @@ export async function eliminaVoce(nome: NomeCollezione, id: string) {
     if (usata)
       throw errore(`Questa categoria ha ${usata === 1 ? 'un prodotto: spostalo' : `${usata} prodotti: spostali`} in un’altra categoria prima di eliminarla.`);
   }
-  const tutte: Voce[] = await leggi(nome);
-  const i = posto(tutte, id);
-  const { codice, uscite } = await cestina({ collezione: nome, posto: i, voce: tutte[i] });
-  await modifica(nome, (attuali: Voce[]) => void attuali.splice(posto(attuali, id), 1));
+  let i = -1;
+  let voce: Voce;
+  await modifica(nome, (tutte: Voce[]) => {
+    i = posto(tutte, id);
+    [voce] = tutte.splice(i, 1);
+  });
+  const { codice, uscite } = await cestina({ collezione: nome, posto: i, voce: voce! });
   await pulisciImmagini(uscite.flatMap((e) => immaginiDi(e.collezione, e.voce)));
   return codice;
 }
 
 export async function ripristinaVoce(codice: string) {
-  const eliminata = (await leggiCestino()).find((e) => e.codice === codice);
-  if (!eliminata) throw errore('Questa voce non è più nel cestino: forse è già stata ripristinata.');
-  const voce = structuredClone(eliminata.voce);
-  await modifica(eliminata.collezione, (tutte: Voce[]) => {
+  const [eliminata] = await prendiDalCestino((e) => e.codice === codice);
+  if (!eliminata) throw errore(NON_NEL_CESTINO);
+  const { collezione, voce } = eliminata;
+  await modifica(collezione, (tutte: Voce[]) => {
     rendiUnica(voce, tutte, voce.id);
+    if (collezione === 'eventi') {
+      const evento = voce as Evento;
+      if (aMano(tutte as Evento[])) evento.aMano = true;
+      else delete evento.aMano;
+    }
     tutte.splice(eliminata.posto, 0, voce);
   });
-  await togliDalCestino(codice);
-  return { collezione: eliminata.collezione, id: voce.id };
+  return { collezione, id: voce.id };
+}
+
+export async function eliminaPerSempre(codice: string) {
+  const [eliminata] = await prendiDalCestino((e) => e.codice === codice);
+  if (!eliminata) throw errore(NON_NEL_CESTINO);
+  await pulisciImmagini(immaginiDi(eliminata.collezione, eliminata.voce));
+}
+
+export async function svuotaCestino() {
+  const eliminate = await prendiDalCestino(() => true);
+  await pulisciImmagini(eliminate.flatMap((e) => immaginiDi(e.collezione, e.voce)));
 }
 
 export async function duplicaVoce(nome: NomeCollezione, id: string) {

@@ -21,7 +21,7 @@ export const contatti = {
   cellulare: { numero: '+39\u00a0320\u00a08375767', link: 'tel:+393208375767' },
   email: 'contactme@ipelle.eu',
   ragioneSociale: 'I.Pelle² S.R.L.S.',
-  indirizzo: ['Via della Vittoria, 37', '20017 Rho (MI)'],
+  indirizzo: { via: 'Via della Vittoria, 37', cap: '20017', citta: 'Rho', provincia: 'MI' },
   mappa: 'https://maps.app.goo.gl/3EuwJXdeFYSnHN7aA',
   profiloGoogle:
     'https://www.google.com/maps/place/I.Pelle%5E2+SRLS/@45.5156061,9.0263257,17z/data=!3m1!4b1!4m6!3m5!1s0x4786eb6e4ba6749d:0x62d8514557fae33d!8m2!3d45.5156061!4d9.0263257!16s%2Fg%2F11w_dyzzt1',
@@ -29,6 +29,9 @@ export const contatti = {
   codiceFiscale: '13880860963',
   credits: 'mailto:fedecpz03@gmail.com',
 };
+
+const { via, cap, citta, provincia } = contatti.indirizzo;
+export const indirizzo = [via, `${cap} ${citta} (${provincia})`];
 
 export const azienda = {
   nome: 'I.Pelle²',

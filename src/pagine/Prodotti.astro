@@ -36,9 +36,9 @@ const elenco = nodoElenco(
 
 <Base lingua={lingua} seo={seo.prodotti[lingua]} percorsi={pagine.prodotti} tipo="CollectionPage" briciole={briciole} principale={elenco}>
   <Hero sfondo={immaginiPagine['prodotti-hero']} briciole={briciole} titolo={t.titolo} sottotitolo={t.sottotitolo} />
-  <section class="sezione prodotti-categorie">
+  <section class="sezione">
     <div class="contenitore">
-      <ul class="griglia-prodotti griglia-prodotti--categorie">
+      <ul class="griglia-prodotti">
         {voci.map(({ tipo, voce }) => (
           <CardProdotto lingua={lingua} voce={voce} tipo={tipo} livello={2} />
         ))}

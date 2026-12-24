@@ -37,9 +37,9 @@ const elenco = nodoElenco(
   principale={elenco}
 >
   <Hero {sfondo} briciole={briciole} titolo={c.titolo || c.seo?.titolo || c.nome} sottotitolo={c.sottotitolo} />
-  <section class="sezione sezione--chiara categoria-prodotti">
+  <section class="sezione sezione--chiara">
     <div class="contenitore">
-      <ul class="griglia-prodotti griglia-prodotti--categoria">
+      <ul class="griglia-prodotti">
         {prodotti.map((p) => (
           <CardProdotto lingua={lingua} voce={p} tipo="prodotto" livello={2} />
         ))}

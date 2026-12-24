@@ -5,9 +5,7 @@
   margin: 0 4px;
   padding: 8px 14px;
   color: var(--giallo);
-  font:
-    400 16px/1.15 'Tilt Warp',
-    sans-serif;
+  font: 400 16px/1.15 var(--font-titoli);
 }
 
 .in-arrivo::before,
@@ -20,7 +18,7 @@
 }
 
 .in-arrivo::before {
-  border: 2px solid color-mix(in srgb, var(--giallo) 60%, transparent);
+  border: 2px solid var(--giallo-tenue);
   border-radius: 9px;
   background: var(--nero);
 }

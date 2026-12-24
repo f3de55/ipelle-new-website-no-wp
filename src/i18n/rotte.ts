@@ -24,6 +24,6 @@ export const prefissi = {
   archivio: { it: '/archivio/', en: '/en/archive/' },
 } as const satisfies Record<string, Record<Lingua, string>>;
 
-export type TipoPercorso = keyof typeof prefissi;
+type TipoPercorso = keyof typeof prefissi;
 
 export const percorso = (tipo: TipoPercorso, lingua: Lingua, slug: string) => `${prefissi[tipo][lingua]}${slug}/`;

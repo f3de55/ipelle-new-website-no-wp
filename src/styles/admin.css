@@ -1,4 +1,6 @@
 @import './base/font.css';
+@import './base/variabili.css';
+@import './base/comune.css';
 @import './componenti/in-arrivo.css';
 @import './admin/base.css';
 @import './admin/elenchi.css';

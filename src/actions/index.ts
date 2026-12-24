@@ -1,13 +1,24 @@
 import { ActionError, defineAction, type ActionAPIContext } from 'astro:actions';
 import { z } from 'astro/zod';
 import { autenticato, entra, esci, verificaPassword } from '../lib/admin/accesso';
-import { duplicaVoce, eliminaVoce, mostraVoce, ordinaPerData, ordinaVoce, ripristinaVoce, spostaVoce } from '../lib/admin/azioni';
+import {
+  duplicaVoce,
+  eliminaPerSempre,
+  eliminaVoce,
+  mostraVoce,
+  ordinaPerData,
+  ordinaVoce,
+  ripristinaVoce,
+  spostaVoce,
+  svuotaCestino,
+} from '../lib/admin/azioni';
 import { collezioni } from '../lib/admin/schema';
 import { salvaVoce } from '../lib/admin/salva';
 
 const nomi = Object.keys(collezioni) as [keyof typeof collezioni, ...(keyof typeof collezioni)[]];
 const collezione = z.enum(nomi);
 const voce = z.object({ collezione, id: z.string() });
+const nelCestino = z.object({ codice: z.string() });
 
 async function richiediAccesso(contesto: ActionAPIContext) {
   if (!(await autenticato(contesto.session))) throw new ActionError({ code: 'UNAUTHORIZED', message: 'Sessione scaduta: accedi di nuovo.' });
@@ -19,7 +30,7 @@ export const server = {
       accept: 'form',
       input: z.object({ password: z.string().max(200) }),
       handler: async ({ password }, contesto) => {
-        const esito = verificaPassword(password, contesto.clientAddress);
+        const esito = verificaPassword(password, contesto);
         if (esito === 'bloccato') throw new ActionError({ code: 'TOO_MANY_REQUESTS', message: 'Troppi tentativi: riprova tra 15 minuti.' });
         if (esito === 'errata') throw new ActionError({ code: 'UNAUTHORIZED', message: 'Password errata.' });
         await entra(contesto.session);
@@ -46,10 +57,27 @@ export const server = {
     }),
     ripristina: defineAction({
       accept: 'form',
-      input: z.object({ codice: z.string() }),
+      input: nelCestino,
       handler: async ({ codice }, contesto) => {
         await richiediAccesso(contesto);
         return ripristinaVoce(codice);
+      },
+    }),
+    eliminaPerSempre: defineAction({
+      accept: 'form',
+      input: nelCestino,
+      handler: async ({ codice }, contesto) => {
+        await richiediAccesso(contesto);
+        await eliminaPerSempre(codice);
+        return { fatto: true };
+      },
+    }),
+    svuotaCestino: defineAction({
+      accept: 'form',
+      handler: async (_, contesto) => {
+        await richiediAccesso(contesto);
+        await svuotaCestino();
+        return { fatto: true };
       },
     }),
     duplica: defineAction({

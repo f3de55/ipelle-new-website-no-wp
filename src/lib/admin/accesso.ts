@@ -1,6 +1,8 @@
 import { createHash, timingSafeEqual } from 'node:crypto';
-import type { AstroSession } from 'astro';
+import type { APIContext, AstroSession } from 'astro';
 import { DASHBOARD_PASSWORD } from 'astro:env/server';
+
+type Contesto = Pick<APIContext, 'request' | 'clientAddress'>;
 
 const TENTATIVI = 10;
 const FINESTRA = 15 * 60 * 1000;
@@ -9,7 +11,10 @@ const errori = new Map<string, { n: number; da: number }>();
 
 const impronta = (testo: string) => createHash('sha256').update(testo).digest();
 
-export function verificaPassword(password: string, ip: string): 'ok' | 'errata' | 'bloccato' {
+const mittente = ({ request, clientAddress }: Contesto) => request.headers.get('x-forwarded-for')?.split(',').at(-1)?.trim() || clientAddress;
+
+export function verificaPassword(password: string, contesto: Contesto): 'ok' | 'errata' | 'bloccato' {
+  const ip = mittente(contesto);
   const ora = Date.now();
   for (const [chiave, e] of errori) if (ora - e.da > FINESTRA) errori.delete(chiave);
   const e = errori.get(ip) ?? { n: 0, da: ora };

@@ -1,6 +1,5 @@
 :root {
   --giallo: #d9ca27;
-  --bordo-foto: #cfcfcf;
   --giallo-scuro: #c2b31c;
   --giallo-tenue: color-mix(in srgb, var(--giallo) 60%, transparent);
   --nero: #0d0e0e;
@@ -13,10 +12,10 @@
   --viola: #5627d9;
   --viola-scuro: #38198c;
   --grafite: #201f1f;
-  --testo-citazione: #3f444b;
+  --grigio-scuro: #3f444b;
   --linea: #e4e4e4;
+  --bordo-foto: #cfcfcf;
   --velo: 75%;
-  --velo-interno: 96%;
   --velo-falchi: 80%;
 
   --font-testo: 'DM Sans', sans-serif;

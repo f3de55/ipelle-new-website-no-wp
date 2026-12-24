@@ -1,6 +1,6 @@
 ---
 import Icona from './Icona.astro';
-import { comuni, contatti, vociMenu } from '../i18n/comuni';
+import { comuni, contatti, indirizzo, vociMenu } from '../i18n/comuni';
 import type { Lingua } from '../i18n/lingue';
 import { pagine } from '../i18n/rotte';
 
@@ -27,9 +27,9 @@ const informativa = [
       </div>
       <address class="piede-sede">
         <strong class="piede-ragione">{contatti.ragioneSociale}</strong>
-        <a href={contatti.mappa} target="_blank" rel="noopener" title={t.sede} aria-label={`${t.sede}: ${contatti.indirizzo.join(', ')}. ${t.apriMappa}`}>
+        <a href={contatti.mappa} target="_blank" rel="noopener" title={t.sede} aria-label={`${t.sede}: ${indirizzo.join(', ')}. ${t.apriMappa}`}>
           <Icona nome="sede" />
-          {contatti.indirizzo.join(', ')}
+          {indirizzo.join(', ')}
         </a>
       </address>
       <dl class="piede-dati">

@@ -35,7 +35,7 @@ const link = urlEvento(evento, lingua);
   <Titolo class="card-evento-nome">
     <a href={link}>{testi.titolo}</a>
   </Titolo>
-  <div class="card-evento-info">
+  <div>
     <InfoEvento evento={evento} luogo={testi.luogo} />
   </div>
   {!ridotta && <p class="card-evento-estratto">{estratto(testi.breve || testi.contenuto)}</p>}

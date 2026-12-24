@@ -2,6 +2,8 @@
 import '../styles/globale.css';
 import Testata from '../components/Testata.astro';
 import Piede from '../components/Piede.astro';
+import fontTesto from '../fonts/dm-sans-latin.woff2?url';
+import fontTitoli from '../fonts/tilt-warp-400-latin.woff2?url';
 import { comuni } from '../i18n/comuni';
 import { datiLingua, linguaPredefinita, lingue, type Lingua } from '../i18n/lingue';
 import { marchio, type Seo } from '../i18n/seo';
@@ -24,7 +26,8 @@ const { lingua, seo, percorsi, tipo = 'WebPage', briciole, principale, schema = 
 const sito = Astro.site!;
 const assoluto = (p: string) => new URL(p, sito).href;
 const canonico = assoluto(percorsi[lingua] ?? Astro.url.pathname);
-const immagine = seo.ogImmagine ? assoluto(seo.ogImmagine) : undefined;
+const immagine = assoluto(seo.ogImmagine ?? '/media/condivisione/ipelle.jpg');
+const descrizioneOg = seo.ogDescrizione ?? seo.descrizione;
 const alternativi = lingue.filter((l) => percorsi[l]);
 const indicizzabile = !seo.robots?.includes('noindex');
 const servizi = (await pubblicati('servizi', lingua)).map((s) => ({ nome: s.nome, url: percorso('servizio', lingua, s.slug) }));
@@ -75,18 +78,18 @@ const grafo: Nodo[] = [
       ))}
     <meta property="og:type" content={seo.ogTipo ?? 'website'} />
     <meta property="og:title" content={seo.ogTitolo ?? seo.titolo} />
-    {(seo.ogDescrizione ?? seo.descrizione) && <meta property="og:description" content={seo.ogDescrizione ?? seo.descrizione} />}
+    {descrizioneOg && <meta property="og:description" content={descrizioneOg} />}
     <meta property="og:url" content={canonico} />
     <meta property="og:site_name" content={marchio} />
-    {immagine && <meta property="og:image" content={immagine} />}
-    {immagine && seo.ogImmagineAlt && <meta property="og:image:alt" content={seo.ogImmagineAlt} />}
+    <meta property="og:image" content={immagine} />
+    {seo.ogImmagineAlt && <meta property="og:image:alt" content={seo.ogImmagineAlt} />}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="google-site-verification" content="7Qzzahw5C3P5J6jX0Nm6CChTTKd5cUTpBdM-AIg7Ago" />
     <link rel="icon" href="/media/favicon-32.png" sizes="32x32" />
     <link rel="icon" href="/media/favicon-192.png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/media/favicon-192.png" />
-    <link rel="preload" href="/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/tilt-warp-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={fontTesto} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={fontTitoli} as="font" type="font/woff2" crossorigin />
     {indicizzabile && <script is:inline type="application/ld+json" set:html={jsonLd(grafo)} />}
     <slot name="head" />
   </head>

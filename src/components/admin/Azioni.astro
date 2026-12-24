@@ -44,8 +44,8 @@ const link = voce.pubblicato ? collezioni[collezione].url(voce as never, 'it') :
     class="azioni-elimina"
     formaction={azione(actions.admin.elimina)}
     disabled={!!impedito}
-    data-nome={impedito ?? 'Elimina'}
-    aria-label={`Elimina «${titolo}»${impedito ? `: ${impedito}` : ''}`}
+    data-nome={impedito ?? 'Sposta nel cestino'}
+    aria-label={`Sposta nel cestino «${titolo}»${impedito ? `: ${impedito}` : ''}`}
   >
     <Icona nome="cestino" />
   </button>

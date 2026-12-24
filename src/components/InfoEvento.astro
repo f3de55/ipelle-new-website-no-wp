@@ -10,7 +10,8 @@ interface Props {
 }
 
 const { evento, luogo } = Astro.props;
-const { inizio, fine, inArrivo } = evento;
+const { inArrivo } = evento;
+const [prima, seconda] = [...new Set([evento.inizio, evento.fine])].filter(Boolean).map((d) => dataBreve(d!));
 ---
 
 {inArrivo && (
@@ -18,13 +19,13 @@ const { inizio, fine, inArrivo } = evento;
     <InArrivo />
   </div>
 )}
-{!inArrivo && (inizio || fine || luogo) && (
+{!inArrivo && (prima || luogo) && (
   <div class="info-evento">
-    {(inizio || fine) && (
+    {prima && (
       <p class="info-evento-date">
         <Icona nome="calendario" />
-        <span>{inizio && `${dataBreve(inizio)} \u00a0\u00a0-\u00a0\u00a0`}</span>
-        <span>{dataBreve(fine)}</span>
+        <span>{seconda ? `${prima} \u00a0\u00a0-\u00a0\u00a0` : prima}</span>
+        {seconda && <span>{seconda}</span>}
       </p>
     )}
     {luogo && (

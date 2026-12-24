@@ -29,11 +29,11 @@ Il titolo della Home torna a «Il tuo partner affidabile per servizi tecnici, ma
 - Attribuiti gli oltre 30 anni al percorso professionale di Christian Pellegrino; non sono descritti come anzianità dell’attuale società.
 - Sostituite le promesse generali della sanificazione, quali eliminazione di patogeni, riduzione delle infezioni e incremento della shelf-life, con descrizioni dell’ambito applicativo e una valutazione sul dispositivo concreto. Le fonti fornite non includono documentazione prestazionale dei singoli modelli.
 - Corretti i tempi verbali degli eventi passati, aggiunti metadati descrittivi e allineata la scheda inglese Cibus Tec all’italiano. Il vecchio slug b2cheese è conservato per continuità degli URL e dei ritagli fotografici.
-- PATENTED: nel vecchio sito italiano e inglese erano due annunci diversi (27 ottobre 2026 con la sola frase «Non la vedi. Ma farà la differenza.»; 11–12 marzo 2027 con quattro città come indizi). Su indicazione dell’utente vale il testo [inglese](https://www.ipelle.eu/en/next/coming-soon/), tradotto in italiano, con la frase italiana conservata. Nessuna caratteristica o sede inventata. L’immagine accanto al testo è generata con l’IA di Canva (24 dicembre 2026), quindi non ha crediti da citare.
+- PATENTED: nel vecchio sito italiano e inglese erano due annunci diversi (27 ottobre 2026 con la sola frase «Non la vedi. Ma farà la differenza.»; 11–12 marzo 2027 con quattro città come indizi). Su indicazione dell’utente vale il testo [inglese](https://www.ipelle.eu/en/next/coming-soon/), tradotto in italiano, con la frase italiana conservata. Nessuna caratteristica o sede inventata. L’immagine accanto al testo è generata con l’IA di Canva (24 dicembre 2026) e porta il logo dell’azienda, quindi non ha crediti da citare.
 - Citazione in Azienda: tradotta in italiano e in inglese; l’attribuzione a Gustavo Adolfo Bécquer del sito originale è mantenuta su richiesta dell’utente, anche se la verifica non ne ha trovato una fonte attendibile.
 - Rimosso BusinessAudience applicato indistintamente a tutti i prodotti. Il nodo aziendale mantiene l’identità ProfessionalService e collega la scheda Google verificata con sameAs.
 - Aggiornata la presentazione condivisa usata da JSON-LD e /llms.txt. llms.txt resta una risorsa descrittiva aggiuntiva, senza attribuirgli garanzie di indicizzazione.
-- Allineati italiano e inglese, file iniziali e JSON runtime della dashboard, conservando identità, slug, immagini, ordine e stato di pubblicazione.
+- Allineati italiano e inglese, poi riuniti in un’unica copia in `data/`, conservando identità, slug, immagini, ordine e stato di pubblicazione.
 
 ## Informazioni trattate con prudenza
 

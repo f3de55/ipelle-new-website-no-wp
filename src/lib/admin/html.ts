@@ -1,5 +1,6 @@
 const PERMESSI = new Set(['p', 'h2', 'h3', 'strong', 'b', 'em', 'i', 'u', 'ul', 'ol', 'li', 'a', 'br']);
 const RINOMINA: Record<string, string> = { div: 'p', h1: 'h2', h4: 'h3', h5: 'h3', h6: 'h3' };
+const APERTA_SCIOLTA = /<(?!\/?(?:p|h2|h3|strong|b|em|i|u|ul|ol|li|a|br)>|a href="[^"<>]*"(?: target="_blank" rel="noopener")?>)/g;
 const BLOCCO = '<(?:p|h2|h3|ul|ol)\\b';
 const TESTO_SCIOLTO = new RegExp(`^(?!${BLOCCO})[\\s\\S]+?(?=${BLOCCO}|$)`);
 export const LINK_SICURO = /^(https?:|mailto:|tel:|\/|#)/i;
@@ -18,6 +19,7 @@ export function pulisciHtml(html: string): string {
       const esterno = /^https?:/i.test(url) && !/^https?:\/\/(www\.)?ipelle\.eu/i.test(url);
       return `<a href="${url.replace(/"/g, '&quot;')}"${esterno ? ' target="_blank" rel="noopener"' : ''}>`;
     })
+    .replace(APERTA_SCIOLTA, '&lt;')
     .replace(/&nbsp;/g, ' ')
     .trim();
   if (!pulito.replace(/<[^>]+>/g, '').trim()) return '';

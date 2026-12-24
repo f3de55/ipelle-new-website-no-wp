@@ -3,7 +3,7 @@ import path from 'node:path';
 import type { Contenuti, NomeCollezione } from '../modello';
 import { inSerie, leggiJson, percorsi, scriviJson } from '../storage';
 
-export interface Eliminata {
+interface Eliminata {
   codice: string;
   collezione: NomeCollezione;
   posto: number;
@@ -25,10 +25,15 @@ export function cestina(eliminata: Omit<Eliminata, 'codice' | 'quando'>) {
   });
 }
 
-export const togliDalCestino = (codice: string) =>
-  inSerie(async () =>
-    scriviJson(
-      file,
-      (await leggiCestino()).filter((e) => e.codice !== codice),
-    ),
-  );
+export function prendiDalCestino(scelta: (e: Eliminata) => boolean) {
+  return inSerie(async () => {
+    const tutte = await leggiCestino();
+    const prese = tutte.filter(scelta);
+    if (prese.length)
+      await scriviJson(
+        file,
+        tutte.filter((e) => !prese.includes(e)),
+      );
+    return prese;
+  });
+}

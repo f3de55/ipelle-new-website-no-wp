@@ -200,7 +200,7 @@
   padding: 30px 36px;
   overflow: hidden;
   border-radius: var(--raggio-card);
-  background: #f3f3ef;
+  background: var(--fondo);
   border: 2px solid var(--giallo);
   color: var(--nero);
   transition: box-shadow var(--durata);
@@ -278,7 +278,7 @@
 .contatti-sede-etichetta {
   display: block;
   margin-bottom: 4px;
-  color: #51555a;
+  color: var(--grigio-scuro);
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -447,5 +447,118 @@
   }
   .contatti-sede-livelli::after {
     clip-path: polygon(0 63%, 100% 53%, 100% 53.2%, 0 63.2%);
+  }
+}
+
+.mappa-sede {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  pointer-events: none;
+}
+
+.mappa-sede--marcatore {
+  z-index: 2;
+}
+
+.mappa-sede-fondo,
+.mappa-sede-piano {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: max(100cqw, 207.2727cqh);
+  height: max(100cqh, 48.2456cqw);
+  transform: translate(-50%, -50%);
+}
+
+.mappa-sede-fondo::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('/media/mappa-sede.webp') center / 100% 100% no-repeat;
+  filter: grayscale(1) contrast(0.88) brightness(1.08);
+  opacity: 0.82;
+}
+
+.mappa-sede-segnaposto {
+  position: absolute;
+  top: 50%;
+  left: 73.09%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  transform: translate(-50%, calc(-100% + 2px));
+}
+
+.mappa-sede-targhetta {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  border: 1px solid color-mix(in srgb, var(--giallo) 35%, transparent);
+  border-radius: 12px;
+  background: var(--nero);
+  box-shadow: 0 8px 26px color-mix(in srgb, var(--nero) 12%, transparent);
+}
+
+.mappa-sede-targhetta img {
+  display: block;
+  width: 150px;
+  height: auto;
+}
+
+.mappa-sede-segnaposto::after {
+  content: '';
+  position: absolute;
+  bottom: -15px;
+  left: 50%;
+  z-index: -1;
+  width: 82px;
+  height: 32px;
+  border: 1px solid color-mix(in srgb, var(--giallo) 60%, transparent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--giallo) 16%, transparent);
+  box-shadow: 0 0 0 8px color-mix(in srgb, var(--giallo) 8%, transparent);
+  transform: translateX(-50%);
+}
+
+.mappa-sede-segnaposto svg {
+  display: block;
+  flex-shrink: 0;
+  width: 40px;
+  height: 48px;
+  filter: drop-shadow(0 3px 4px color-mix(in srgb, var(--nero) 18%, transparent));
+}
+
+.mappa-sede-segnaposto path {
+  fill: var(--giallo);
+  stroke: var(--nero);
+}
+
+.mappa-sede-segnaposto circle {
+  fill: var(--nero);
+}
+
+@media (max-width: 767px) {
+  .mappa-sede-fondo,
+  .mappa-sede-piano {
+    top: calc(100% - 35px);
+    left: 50%;
+    width: max(900px, 160cqw);
+    height: max(434.21px, 77.193cqw);
+    transform: translate(-73.09%, -50%);
+  }
+
+  .mappa-sede-targhetta {
+    padding: 7px 10px;
+  }
+
+  .mappa-sede-targhetta img {
+    width: 128px;
+  }
+
+  .mappa-sede-segnaposto svg {
+    width: 32px;
+    height: 39px;
   }
 }

@@ -7,8 +7,8 @@ const QUALITA = 82;
 
 export async function elaboraImmagine(sorgente: Buffer | string, cartella: string, nome: string, pubblico: string): Promise<Immagine> {
   await mkdir(cartella, { recursive: true });
-  const base = sharp(sorgente, { failOn: 'none' }).rotate();
-  const { width = 0, height = 0 } = await base.metadata();
+  const base = sharp(sorgente, { failOn: 'none' }).autoOrient();
+  const { width, height } = (await base.metadata()).autoOrient;
   const massima = Math.min(width, LARGHEZZE.at(-1)!);
   const larghezze = [...LARGHEZZE.filter((l) => l < massima), massima];
   await Promise.all([

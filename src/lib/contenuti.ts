@@ -1,9 +1,9 @@
 import { stat } from 'node:fs/promises';
 import path from 'node:path';
-import servizi from '../data/iniziali/servizi.json';
-import categorie from '../data/iniziali/categorie.json';
-import prodotti from '../data/iniziali/prodotti.json';
-import eventi from '../data/iniziali/eventi.json';
+import servizi from '../../data/servizi.json';
+import categorie from '../../data/categorie.json';
+import prodotti from '../../data/prodotti.json';
+import eventi from '../../data/eventi.json';
 import { lingue, type Lingua } from '../i18n/lingue';
 import { percorso } from '../i18n/rotte';
 import type { Categoria, Contenuti, Evento, NomeCollezione, Prodotto, Servizio, Tradotto } from './modello';

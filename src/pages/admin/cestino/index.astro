@@ -14,14 +14,33 @@ if (vai) return Astro.redirect(vai);
 const tipi = { servizi: 'Servizio', categorie: 'Categoria', prodotti: 'Prodotto', eventi: 'Evento' };
 const quando = new Intl.DateTimeFormat('it', { dateStyle: 'long', timeStyle: 'short', timeZone: 'Europe/Rome' });
 const eliminate = await leggiCestino();
+const quante = eliminate.length === 1 ? 'la voce' : `le ${eliminate.length} voci`;
 ---
 
 <Admin titolo="Cestino" attiva="cestino" avviso={avviso}>
-  <main class="principale principale--stretta">
+  <main class="principale principale--stretta" data-risultati data-cestino>
     <div class="testa">
       <h1>Cestino</h1>
+      {eliminate.length > 0 && (
+        <>
+          <p>
+            Queste voci non sono più sul sito. Puoi ripristinarle, oppure eliminarle per sempre. Restano qui le ultime {MASSIMO_CESTINO}: le più vecchie si
+            eliminano da sole.
+          </p>
+          <form
+            method="POST"
+            action={actions.admin.svuotaCestino}
+            data-azione
+            data-conferma={`Eliminare per sempre ${quante} nel cestino, foto comprese? Non si può annullare.`}
+          >
+            <button type="submit" class="btn btn--pericolo">
+              <Icona nome="cestino" />
+              Svuota il cestino
+            </button>
+          </form>
+        </>
+      )}
     </div>
-    <p class="filtri-nota">Le ultime {MASSIMO_CESTINO} voci eliminate. Sul sito non si vedono.</p>
     {eliminate.length ? (
       <ul class="cestino">
         {eliminate.map((e) => {
@@ -29,32 +48,46 @@ const eliminate = await leggiCestino();
           const titolo = nomeVoce(c, e.voce);
           return (
             <li>
-              <img src={urlQuadrata(immagineVoce(c, e.voce) ?? sfondoDi(e.voce))} alt="" width="56" height="56" loading="lazy" />
+              <img src={urlQuadrata(immagineVoce(c, e.voce) ?? sfondoDi(e.voce))} alt="" width="64" height="64" loading="lazy" />
               <div>
                 <h2>{titolo}</h2>
                 <p>
-                  {tipi[e.collezione]}, eliminato il {quando.format(new Date(e.quando))}
+                  {tipi[e.collezione]}, nel cestino dal {quando.format(new Date(e.quando))}
                 </p>
               </div>
-              <form method="POST" action={actions.admin.ripristina}>
-                <input type="hidden" name="codice" value={e.codice} />
-                <button class="btn btn--secondario" type="submit" aria-label={`Ripristina «${titolo}»`}>
-                  <Icona nome="history" />
-                  Ripristina
-                </button>
-              </form>
+              <div class="cestino-azioni">
+                <form method="POST" action={actions.admin.ripristina} data-azione>
+                  <input type="hidden" name="codice" value={e.codice} />
+                  <button class="btn btn--secondario" type="submit" aria-label={`Ripristina «${titolo}»`}>
+                    <Icona nome="history" />
+                    Ripristina
+                  </button>
+                </form>
+                <form
+                  method="POST"
+                  action={actions.admin.eliminaPerSempre}
+                  data-azione
+                  data-conferma={`Eliminare per sempre «${titolo}», foto comprese? Non si può annullare.`}
+                >
+                  <input type="hidden" name="codice" value={e.codice} />
+                  <button class="btn btn--pericolo" type="submit" aria-label={`Elimina per sempre «${titolo}»`}>
+                    <Icona nome="cestino" />
+                    Elimina per sempre
+                  </button>
+                </form>
+              </div>
             </li>
           );
         })}
       </ul>
     ) : (
       <div class="vuoto">
-        <p>Il cestino è vuoto.</p>
+        <p>Il cestino è vuoto. Quello che elimini passa prima da qui.</p>
       </div>
     )}
   </main>
 </Admin>
 
 <script>
-  import '../../../scripts/admin/avvisi';
+  import '../../../scripts/admin/elenco';
 </script>

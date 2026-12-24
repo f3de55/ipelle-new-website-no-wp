@@ -86,7 +86,7 @@ function aggiorna() {
   for (const l of lingue) {
     const card = modulo.querySelector<HTMLElement>(`[data-card="${l}"]`);
     if (!card) continue;
-    const date = dateEvento.map((d) => dataBreve(d!.value)).filter(Boolean);
+    const date = [...new Set(dateEvento.map((d) => dataBreve(d!.value)))].filter(Boolean);
     card.querySelector('[data-card-titolo]')!.textContent = nomeDi(l) || 'Titolo';
     card.querySelector('[data-card-date]')!.textContent = [date.join(' - '), testoDi(l, 'luogo')].filter(Boolean).join(', ');
     card.querySelector('[data-card-estratto]')!.textContent = estratto(testoDi(l, 'breve') || testoDi(l, 'contenuto'));

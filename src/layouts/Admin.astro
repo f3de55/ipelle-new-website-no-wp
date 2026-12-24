@@ -3,6 +3,8 @@ import Avvisi from '../components/admin/Avvisi.astro';
 import Menu from '../components/admin/Menu.astro';
 import type { Avviso } from '../lib/admin/esito';
 import type { Sezione } from '../lib/admin/schema';
+import fontTesto from '../fonts/dm-sans-latin.woff2?url';
+import fontTitoli from '../fonts/tilt-warp-400-latin.woff2?url';
 import '../styles/admin.css';
 
 interface Props {
@@ -23,8 +25,8 @@ const { titolo, attiva, avviso } = Astro.props;
     <meta name="theme-color" content="#0d0e0e" />
     <title>{titolo} · Dashboard I.Pelle²</title>
     <link rel="icon" href="/media/favicon-32.png" sizes="32x32" />
-    <link rel="preload" href="/fonts/dm-sans-latin.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/tilt-warp-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={fontTesto} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={fontTitoli} as="font" type="font/woff2" crossorigin />
   </head>
   <body class:list={{ 'con-menu': attiva }}>
     {attiva && <Menu attiva={attiva} />}

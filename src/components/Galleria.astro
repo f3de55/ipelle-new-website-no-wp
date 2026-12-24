@@ -12,7 +12,7 @@ const { immagine, alt, etichette } = Astro.props;
 const grande = url(immagine, LARGHEZZE.at(-1));
 ---
 
-<div class="galleria" data-galleria>
+<div data-galleria>
   <a class="galleria-immagine" href={grande} aria-label={etichette.apri} aria-haspopup="dialog" data-apri>
     <img
       src={url(immagine, 960)}

@@ -1,5 +1,12 @@
-node_modules
-dist
-/data/sessioni
+.astro
+.claude
 .env
 .git
+.vscode
+assets
+data/sessioni
+dist
+docs
+node_modules
+scripts
+*.md

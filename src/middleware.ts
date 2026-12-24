@@ -1,3 +1,5 @@
+import { subscribe } from 'node:diagnostics_channel';
+import type { IncomingMessage, ServerResponse } from 'node:http';
 import { defineMiddleware } from 'astro:middleware';
 import { autenticato } from './lib/admin/accesso';
 
@@ -12,6 +14,29 @@ const spostamenti: [RegExp, string][] = [
 const ADMIN = /^\/admin(\/|$)/;
 const ACCESSO = '/admin/accedi/';
 
+const INTESTAZIONI = {
+  'X-Content-Type-Options': 'nosniff',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+  'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+};
+const POLITICA = "base-uri 'self'; form-action 'self'; object-src 'none'; frame-ancestors";
+
+if (import.meta.env.PROD)
+  subscribe('http.server.request.start', (messaggio) => {
+    const { request, response } = messaggio as { request: IncomingMessage; response: ServerResponse };
+    if (request.url?.startsWith('/media/')) response.setHeader('Cache-Control', 'public, max-age=604800, stale-while-revalidate=86400');
+  });
+
+function comprimi(risposta: Response, accettate: string | null) {
+  const comprimibile = /^(text\/|application\/(json|xml))/.test(risposta.headers.get('Content-Type') ?? '');
+  if (!risposta.body || !comprimibile || risposta.headers.has('Content-Encoding')) return risposta;
+  risposta.headers.append('Vary', 'Accept-Encoding');
+  if (!accettate?.includes('gzip')) return risposta;
+  risposta.headers.set('Content-Encoding', 'gzip');
+  risposta.headers.delete('Content-Length');
+  return new Response(risposta.body.pipeThrough(new CompressionStream('gzip')), risposta);
+}
+
 export const onRequest = defineMiddleware(async (contesto, prossimo) => {
   const { url, request } = contesto;
   const percorso = url.pathname;
@@ -25,12 +50,12 @@ export const onRequest = defineMiddleware(async (contesto, prossimo) => {
     return contesto.redirect(`${ACCESSO}?da=${encodeURIComponent(percorso + url.search)}`);
 
   const risposta = await prossimo();
-  risposta.headers.set('X-Content-Type-Options', 'nosniff');
-  risposta.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+  for (const [nome, valore] of Object.entries(INTESTAZIONI)) risposta.headers.set(nome, valore);
+  risposta.headers.set('Content-Security-Policy', `${POLITICA} ${admin ? "'none'" : "'self'"}`);
+  if (url.protocol === 'https:') risposta.headers.set('Strict-Transport-Security', 'max-age=31536000');
   if (admin) {
     risposta.headers.set('Cache-Control', 'no-store');
     risposta.headers.set('X-Robots-Tag', 'noindex');
-    risposta.headers.set('X-Frame-Options', 'DENY');
   }
-  return risposta;
+  return import.meta.env.PROD ? comprimi(risposta, request.headers.get('accept-encoding')) : risposta;
 });

@@ -9,7 +9,8 @@ export default defineConfig({
   adapter: node({ mode: 'standalone' }),
 
   trailingSlash: 'always',
-  build: { format: 'directory' },
+  build: { inlineStylesheets: 'always' },
+  vite: { server: { watch: { ignored: ['**/data/**'] } } },
 
   devToolbar: { enabled: false },
 
@@ -29,9 +30,9 @@ export default defineConfig({
     allowedDomains: [
       { hostname: 'ipelle.eu', protocol: 'https' },
       { hostname: 'www.ipelle.eu', protocol: 'https' },
-      { hostname: '**.trycloudflare.com', protocol: 'https' },
       { hostname: 'localhost' },
       { hostname: '127.0.0.1' },
+      ...(process.env.ANTEPRIMA ? [{ hostname: '**.trycloudflare.com', protocol: 'https' }] : []),
     ],
   },
 

@@ -5,7 +5,7 @@ import { url as urlImmagine, type Immagine } from './immagini';
 import { testoSemplice } from './testo';
 
 export type Nodo = Record<string, unknown>;
-export type TipoPagina = 'WebPage' | 'AboutPage' | 'ContactPage' | 'CollectionPage' | 'ItemPage' | 'FAQPage';
+export type TipoPagina = 'WebPage' | 'AboutPage' | 'ContactPage' | 'CollectionPage' | 'ItemPage';
 
 const idAzienda = (sito: URL) => new URL('/#azienda', sito).href;
 const idSito = (sito: URL) => new URL('/#sito', sito).href;
@@ -31,10 +31,10 @@ export function nodoAzienda(sito: URL, lingua: Lingua, servizi: { nome: string; 
     identifier: { '@type': 'PropertyValue', propertyID: 'REA', value: `MI-${contatti.rea}` },
     address: {
       '@type': 'PostalAddress',
-      streetAddress: 'Via della Vittoria, 37',
-      postalCode: '20017',
-      addressLocality: 'Rho',
-      addressRegion: 'MI',
+      streetAddress: contatti.indirizzo.via,
+      postalCode: contatti.indirizzo.cap,
+      addressLocality: contatti.indirizzo.citta,
+      addressRegion: contatti.indirizzo.provincia,
       addressCountry: 'IT',
     },
     hasMap: contatti.mappa,

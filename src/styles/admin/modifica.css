@@ -34,7 +34,7 @@
   gap: 4px;
   padding: 4px;
   border-radius: 15px;
-  background: #ececef;
+  background: var(--grigio);
 }
 
 .lingue label {
@@ -78,7 +78,7 @@
   padding: 0 8px;
   border-radius: 9px;
   background: var(--nota);
-  color: #4a4300;
+  color: var(--nota-testo);
   font-size: 13px;
   font-weight: 700;
 }
@@ -156,7 +156,7 @@ form:has([data-vista][value='en']:checked) [data-lingua='it'] {
 .nota-lingua > * {
   padding: 14px 44px;
   background: var(--nota);
-  color: #3b3500;
+  color: var(--nota-testo);
 }
 
 .spunta {
@@ -188,7 +188,7 @@ form:has([data-vista][value='en']:checked) [data-lingua='it'] {
 
 .campo--principale textarea {
   overflow: hidden;
-  font: 400 30px/1.2 var(--titoli);
+  font: 400 30px/1.2 var(--font-titoli);
   resize: none;
 }
 
@@ -223,7 +223,7 @@ form:has([data-vista][value='en']:checked) [data-lingua='it'] {
   border: 1px solid var(--bordo);
   border-right: 0;
   border-radius: 12px 0 0 12px;
-  background: #ececef;
+  background: var(--grigio);
   color: var(--tenue);
   font-size: 14px;
   white-space: nowrap;
@@ -260,7 +260,12 @@ form:has([data-vista][value='en']:checked) [data-lingua='it'] {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(90deg, rgb(13 14 14 / 0.8), rgb(13 14 14 / 0.75) 65%, rgb(13 14 14 / 0.6));
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--nero) 80%, transparent),
+    color-mix(in srgb, var(--nero) 75%, transparent) 65%,
+    color-mix(in srgb, var(--nero) 60%, transparent)
+  );
 }
 
 .hero-testi {
@@ -280,14 +285,14 @@ form:has([data-vista][value='en']:checked) [data-lingua='it'] {
 }
 
 .hero .campo :is(input, textarea) {
-  border-color: rgb(255 255 255 / 0.5);
-  background: rgb(13 14 14 / 0.45);
+  border-color: color-mix(in srgb, var(--bianco) 50%, transparent);
+  background: color-mix(in srgb, var(--nero) 45%, transparent);
   color: var(--bianco);
 }
 
 .hero .campo :is(input, textarea):focus {
   border-color: var(--giallo);
-  box-shadow: 0 0 0 3px rgb(217 202 39 / 0.35);
+  box-shadow: var(--anello-giallo);
 }
 
 .hero ::placeholder {
@@ -422,9 +427,9 @@ form:not(:has([data-spunta]:checked)) .card-testi .in-arrivo {
   place-items: center;
   border: 3px dashed var(--giallo);
   border-radius: 16px;
-  background: rgb(13 14 14 / 0.85);
+  background: color-mix(in srgb, var(--nero) 85%, transparent);
   color: var(--giallo);
-  font: 400 24px var(--titoli);
+  font: 400 24px var(--font-titoli);
   pointer-events: none;
 }
 
@@ -445,7 +450,7 @@ form:not(:has([data-spunta]:checked)) .card-testi .in-arrivo {
 
 .scheda h2 {
   margin-bottom: 16px;
-  font: 400 22px/1.2 var(--titoli);
+  font: 400 22px/1.2 var(--font-titoli);
 }
 
 .scheda .campo + .campo,
@@ -472,7 +477,7 @@ form:not(:has([data-spunta]:checked)) .card-testi .in-arrivo {
   overflow: hidden;
   place-items: center;
   border-radius: 14px;
-  background: #ececef;
+  background: var(--grigio);
   color: var(--bordo);
   font-size: 34px;
   aspect-ratio: 16 / 11;
@@ -502,7 +507,7 @@ form:not(:has([data-spunta]:checked)) .card-testi .in-arrivo {
 }
 
 .card-titolo {
-  font: 400 21px/1.2 var(--titoli);
+  font: 400 21px/1.2 var(--font-titoli);
 }
 
 .google {
@@ -551,7 +556,7 @@ form:not(:has([data-spunta]:checked)) .card-testi .in-arrivo {
 .originale > div {
   padding: 18px 20px;
   border-radius: 14px;
-  background: #ececef;
+  background: var(--grigio);
 }
 
 .editor {
@@ -591,7 +596,7 @@ form:not(:has([data-spunta]:checked)) .card-testi .in-arrivo {
 }
 
 .editor-strumenti button:hover {
-  background: #ececef;
+  background: var(--grigio);
 }
 
 .editor-strumenti button[aria-pressed='true'] {
@@ -616,11 +621,11 @@ form:not(:has([data-spunta]:checked)) .card-testi .in-arrivo {
 }
 
 :is(.editor-testo, .originale) h2 {
-  font: 400 28px/1.2 var(--titoli);
+  font: 400 28px/1.2 var(--font-titoli);
 }
 
 :is(.editor-testo, .originale) h3 {
-  font: 400 22px/1.2 var(--titoli);
+  font: 400 22px/1.2 var(--font-titoli);
 }
 
 :is(.editor-testo, .originale) a {

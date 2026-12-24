@@ -23,7 +23,6 @@ export const seo: Record<Pagina, Record<Lingua, Seo>> = {
       descrizione:
         'I.Pelle² a Rho: engineering, prototipazione, procurement, marketing e vendite per le imprese. Componenti e soluzioni anche per privati. Scopri cosa facciamo.',
       ogTitolo: 'I.Pelle²: servizi tecnici, marketing e commerciali',
-      ogImmagine: '/media/condivisione/ipelle.jpg',
       ogImmagineAlt: 'I.Pelle², servizi tecnici, marketing e commerciali a Rho (Milano)',
     },
     en: {
@@ -31,7 +30,6 @@ export const seo: Record<Pagina, Record<Lingua, Seo>> = {
       descrizione:
         'I.Pelle² in Rho, Italy: engineering, prototyping, procurement, marketing and sales for businesses. Components and solutions for individual customers too.',
       ogTitolo: 'I.Pelle²: technical, marketing and sales services',
-      ogImmagine: '/media/condivisione/ipelle.jpg',
       ogImmagineAlt: 'I.Pelle², technical, marketing and sales services in Rho (Milan, Italy)',
     },
   },
@@ -56,13 +54,11 @@ export const seo: Record<Pagina, Record<Lingua, Seo>> = {
       titolo: 'Componenti tecnici e sistemi di sanificazione | I.Pelle²',
       descrizione:
         'Interruttori, ventilatori, elettronica, meccanica specializzata e sistemi di sanificazione: I.Pelle² li progetta, reperisce e commercializza su commissione.',
-      ogImmagine: '/media/condivisione/ipelle.jpg',
       ogImmagineAlt: 'I prodotti di I.Pelle²',
     },
     en: {
       titolo: 'Technical components and sanitization systems | I.Pelle²',
       descrizione: 'Switches, fans, electronics, specialized mechanics and sanitization systems that I.Pelle² designs, sources and markets on your behalf.',
-      ogImmagine: '/media/condivisione/ipelle.jpg',
       ogImmagineAlt: 'I.Pelle² products',
     },
   },
@@ -88,13 +84,11 @@ export const seo: Record<Pagina, Record<Lingua, Seo>> = {
       descrizione:
         'Fiere e appuntamenti seguiti da I.Pelle²: componentistica, riscaldamento, agroalimentare e nuove tecnologie. Consulta date, luoghi e archivio degli eventi.',
       ogTipo: 'website',
-      ogImmagine: '/media/condivisione/ipelle.jpg',
     },
     en: {
       titolo: 'Trade fairs and industry events | I.Pelle²',
       descrizione: 'Trade fairs and events followed by I.Pelle²: components, heating, food and new technologies. Browse dates, venues and past events.',
       ogTipo: 'website',
-      ogImmagine: '/media/condivisione/ipelle.jpg',
     },
   },
   eventiNext: {
@@ -102,13 +96,11 @@ export const seo: Record<Pagina, Record<Lingua, Seo>> = {
       titolo: 'Prossime fiere ed eventi | I.Pelle²',
       descrizione: 'Le prossime fiere di settore a cui partecipa I.Pelle²: date e luoghi per fissare un incontro con il nostro team.',
       ogTipo: 'website',
-      ogImmagine: '/media/condivisione/ipelle.jpg',
     },
     en: {
       titolo: 'Upcoming trade fairs and events | I.Pelle²',
       descrizione: 'The upcoming industry trade fairs I.Pelle² will attend: dates and venues to arrange a meeting with our team.',
       ogTipo: 'website',
-      ogImmagine: '/media/condivisione/ipelle.jpg',
     },
   },
   eventiArchivio: {
@@ -117,14 +109,12 @@ export const seo: Record<Pagina, Record<Lingua, Seo>> = {
       descrizione:
         'Consulta l’archivio I.Pelle² delle fiere e degli eventi: date, luoghi e temi degli appuntamenti dedicati a prodotti, tecnologie e relazioni commerciali.',
       ogTipo: 'website',
-      ogImmagine: '/media/condivisione/ipelle.jpg',
     },
     en: {
       titolo: 'Past trade fairs and events | I.Pelle²',
       descrizione:
         'Browse the I.Pelle² archive of trade fairs and events: dates, venues and topics covering products, technologies and business relationships.',
       ogTipo: 'website',
-      ogImmagine: '/media/condivisione/ipelle.jpg',
     },
   },
   contatti: {
@@ -132,14 +122,12 @@ export const seo: Record<Pagina, Record<Lingua, Seo>> = {
       titolo: 'Contatti: richiedi una consulenza | I.Pelle²',
       descrizione:
         'Contatta I.Pelle² per servizi tecnici, marketing, supporto commerciale e prodotti per aziende e privati. Telefono, e-mail e sede in Via della Vittoria 37, Rho.',
-      ogImmagine: '/media/condivisione/ipelle.jpg',
       ogImmagineAlt: 'Contatti I.Pelle²',
     },
     en: {
       titolo: 'Contact us: request a consultation | I.Pelle²',
       descrizione:
         'Contact I.Pelle² for technical services, marketing, sales support and products for businesses and individuals. Phone, email and office in Rho, near Milan.',
-      ogImmagine: '/media/condivisione/ipelle.jpg',
       ogImmagineAlt: 'Contact I.Pelle²',
     },
   },
@@ -148,13 +136,11 @@ export const seo: Record<Pagina, Record<Lingua, Seo>> = {
       titolo: 'Privacy Policy | I.Pelle²',
       descrizione: 'Informativa sul trattamento dei dati personali degli utenti del sito ipelle.eu.',
       robots: nonIndicizzare,
-      ogImmagine: '/media/condivisione/ipelle.jpg',
     },
     en: {
       titolo: 'Privacy Policy | I.Pelle²',
       descrizione: 'How the ipelle.eu website processes its users’ personal data.',
       robots: nonIndicizzare,
-      ogImmagine: '/media/condivisione/ipelle.jpg',
     },
   },
   termini: {
@@ -162,13 +148,11 @@ export const seo: Record<Pagina, Record<Lingua, Seo>> = {
       titolo: 'Termini e condizioni | I.Pelle²',
       descrizione: 'Termini e condizioni d’uso del sito ipelle.eu.',
       robots: nonIndicizzare,
-      ogImmagine: '/media/condivisione/ipelle.jpg',
     },
     en: {
       titolo: 'Terms and Conditions | I.Pelle²',
       descrizione: 'Terms and conditions of use of the ipelle.eu website.',
       robots: nonIndicizzare,
-      ogImmagine: '/media/condivisione/ipelle.jpg',
     },
   },
 };

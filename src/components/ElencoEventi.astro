@@ -18,13 +18,7 @@ const t = testi[lingua];
 const categorie: Categoria[] = ['next', 'archivio'];
 ---
 
-<div
-  class:list={['elenco-eventi', { 'elenco-eventi--categoria': !filtri }]}
-  data-elenco-eventi
-  data-per-pagina={PER_PAGINA}
-  data-vuoto-next={t.vuoto.next}
-  data-vuoto-archivio={t.vuoto.archivio}
->
+<div class="elenco-eventi" data-elenco-eventi data-per-pagina={PER_PAGINA} data-vuoto-next={t.vuoto.next} data-vuoto-archivio={t.vuoto.archivio}>
   {filtri && (
     <div class="elenco-eventi-filtri" role="group" aria-label={t.filtri}>
       {categorie.map((c) => (

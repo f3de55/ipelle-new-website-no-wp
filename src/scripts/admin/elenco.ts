@@ -42,7 +42,8 @@ document.addEventListener('submit', async (e) => {
     const arrivo = new URL(risposta.url);
     if (arrivo.pathname !== location.pathname || !(await mostra(risposta))) return location.assign(risposta.url);
     const voce = document.getElementById(arrivo.searchParams.get('voce') ?? scheda ?? '');
-    const fuoco = voce?.querySelector<HTMLElement>('[data-azioni] button') ?? document.querySelector<HTMLElement>('[data-avvisi-esito] button');
+    const fuoco =
+      voce?.querySelector<HTMLElement>('[data-azioni] button') ?? document.querySelector<HTMLElement>('[data-avvisi-esito] button, [data-cestino] li button');
     fuoco?.focus({ preventScroll: true });
     if (arrivo.searchParams.get('esito') === 'ripristinato') voce?.scrollIntoView({ block: 'center' });
   } catch {

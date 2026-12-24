@@ -4,7 +4,7 @@ import { leggi, prodottoUnico, urlCategoria, urlProdotto, urlServizio } from './
 import { urlEvento, type Categoria as CategoriaEvento } from './eventi';
 import type { Categoria, Evento, Prodotto, Servizio } from './modello';
 
-export type Vista =
+type Vista =
   | { tipo: 'pagina'; pagina: Exclude<Pagina, 'eventi' | 'eventiNext' | 'eventiArchivio'>; lingua: Lingua }
   | { tipo: 'eventi'; lingua: Lingua; filtro?: CategoriaEvento }
   | { tipo: 'servizio'; voce: Servizio; lingua: Lingua }

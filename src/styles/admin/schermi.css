@@ -153,6 +153,25 @@
   }
 }
 
+@media (max-width: 760px) {
+  .cestino li {
+    grid-template-columns: 64px minmax(0, 1fr);
+  }
+
+  .cestino-azioni {
+    grid-column: 1 / -1;
+  }
+
+  .cestino-azioni form {
+    flex: 1;
+  }
+
+  .cestino-azioni .btn {
+    width: 100%;
+    padding-inline: 14px;
+  }
+}
+
 @media (max-width: 640px) {
   .principale {
     padding-inline: 16px;
@@ -309,18 +328,6 @@
 
   .campo .campo-indirizzo input {
     border-radius: 0 0 12px 12px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after,
-  ::view-transition-group(*),
-  ::view-transition-old(*),
-  ::view-transition-new(*) {
-    animation: none !important;
-    transition: none !important;
   }
 }
 

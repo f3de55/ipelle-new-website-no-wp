@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { azienda, contatti, menu } from '../i18n/comuni';
+import { azienda, contatti, indirizzo, menu } from '../i18n/comuni';
 import type { Lingua } from '../i18n/lingue';
 import home from '../i18n/pagine/home';
 import { pagine, percorso } from '../i18n/rotte';
@@ -53,7 +53,7 @@ ${azienda.presentazione.en}
 - ${azienda.slogan}
 - Anno di nascita / Founded: ${azienda.fondazione}
 ${[azienda.fondatore, azienda.socia].map(({ nome, ruolo }) => `- ${ruolo.it} / ${ruolo.en}: ${nome}`).join('\n')}
-- Sede / Headquarters: ${contatti.indirizzo.join(', ')}, Italia
+- Sede / Headquarters: ${indirizzo.join(', ')}, Italia
 - Telefono / Phone: ${contatti.telefono.numero} · Mobile: ${contatti.cellulare.numero}
 - E-mail: ${contatti.email}
 - REA MI ${contatti.rea} · C.F. ${contatti.codiceFiscale}

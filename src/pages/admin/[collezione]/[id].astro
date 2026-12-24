@@ -217,7 +217,7 @@ const statoInglese = voce?.daRivedere ? 'da rivedere' : voce && !voce.en ? 'manc
 
         <aside class="scheda" aria-labelledby="card">
           <h2 id="card">{nome === 'prodotti' ? 'Foto e categoria' : 'La card nel sito'}</h2>
-          <div class:list={['card', { 'card--prodotto': nome === 'prodotti' }]}>
+          <div class="card">
             {fotoCard && <RiquadroFoto campo={fotoCard} foto={foto(fotoCard.nome)} />}
             {nome === 'eventi' &&
               lingue.map((l) => (

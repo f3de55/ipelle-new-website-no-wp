@@ -33,7 +33,7 @@ const briciole = [briciola('home', lingua), briciola('servizi', lingua), { nome:
   principale={nodoServizio(url, Astro.site!, lingua, { nome: s.nome, titolo: s.titolo, descrizione: meta.descrizione })}
 >
   <Hero {sfondo} briciole={briciole} titolo={s.titolo} sottotitolo={s.sottotitolo} />
-  <section class="sezione sezione--chiara servizio-corpo">
+  <section class="sezione sezione--chiara">
     <div class="contenitore">
       <div class="contenuto" set:html={s.contenuto} />
     </div>
