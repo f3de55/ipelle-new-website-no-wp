@@ -17,6 +17,7 @@ export type CampoComune = { nome: string; etichetta: string; posto?: Posto; aiut
       mancante?: string;
     }
   | { tipo: 'data' }
+  | { tipo: 'spunta' }
   | { tipo: 'scelta'; opzioni: () => Promise<{ valore: string; etichetta: string }[]> }
 );
 
@@ -33,8 +34,8 @@ type Voce = Contenuti[NomeCollezione][number];
 
 export const sezioni = [
   { id: 'eventi', titolo: 'Eventi', icona: 'calendario' },
-  { id: 'servizi', titolo: 'Servizi', icona: 'draw-polygon' },
-  { id: 'prodotti', titolo: 'Prodotti', icona: 'cubo' },
+  { id: 'servizi', titolo: 'Servizi', icona: 'servizi' },
+  { id: 'prodotti', titolo: 'Prodotti', icona: 'prodotti' },
 ] as const satisfies { id: string; titolo: string; icona: NomeIcona }[];
 export type Sezione = (typeof sezioni)[number]['id'];
 
@@ -155,7 +156,15 @@ export const collezioni: Record<NomeCollezione, Collezione> = {
       },
     ],
     testi: [
+      { nome: 'titolo', etichetta: 'Titolo in alto', tipo: 'riga', max: 60, aiuto: 'Una frase breve in cima alla pagina. Se vuoto c’è il nome del prodotto.' },
       { nome: 'nome', etichetta: 'Nome del prodotto', tipo: 'riga', max: 120 },
+      {
+        nome: 'sottotitolo',
+        etichetta: 'Titolo del testo',
+        tipo: 'riga',
+        max: 80,
+        aiuto: 'Una frase sopra la descrizione. Se vuoto c’è il nome del prodotto.',
+      },
       { nome: 'descrizione', etichetta: 'Descrizione', tipo: 'ricco' },
       ...google,
     ],
@@ -170,15 +179,50 @@ export const collezioni: Record<NomeCollezione, Collezione> = {
     principale: 'titolo',
     anteprima: 'copertina',
     comuni: [
+      { nome: 'inArrivo', etichetta: 'Coming soon', tipo: 'spunta', posto: 'hero' },
       { nome: 'inizio', etichetta: 'Dal', tipo: 'data', posto: 'hero' },
       { nome: 'fine', etichetta: 'Al', tipo: 'data', posto: 'hero' },
       sfondo,
       { nome: 'copertina', etichetta: 'Foto della card', tipo: 'immagine', forma: 'larga', posto: 'card', mancante: 'la foto della card' },
+      {
+        nome: 'foto',
+        etichetta: 'Foto nella pagina',
+        tipo: 'immagine',
+        forma: 'larga',
+        facoltativa: true,
+        aiuto: 'Accanto al primo testo. Se manca si usa la foto della card.',
+      },
     ],
     testi: [
       titolo,
       { nome: 'luogo', etichetta: 'Luogo', tipo: 'riga', posto: 'hero', max: 150 },
-      { nome: 'contenuto', etichetta: 'Testo della pagina', tipo: 'ricco', aiuto: 'Le prime 13 parole compaiono anche nella card.' },
+      {
+        nome: 'breve',
+        etichetta: 'In breve',
+        tipo: 'area',
+        max: 240,
+        aiuto: 'Che cos’è, dove, quando e il dato più importante. Apre la pagina, accanto alla foto; le prime 13 parole compaiono nella card.',
+      },
+      {
+        nome: 'partecipazione',
+        etichetta: 'I.Pelle² alla fiera',
+        tipo: 'ricco',
+        aiuto: 'Perché ci siamo andati e che cosa abbiamo fatto.',
+      },
+      {
+        nome: 'contenuto',
+        etichetta: 'Testo della pagina',
+        tipo: 'ricco',
+        aiuto:
+          'Un titolo e sotto due o tre frasi per ogni argomento. Il primo va accanto alla foto, il secondo nella fascia nera, gli altri diventano domande da aprire.',
+      },
+      {
+        nome: 'dati',
+        etichetta: 'Tabella dei dati',
+        tipo: 'area',
+        max: 400,
+        aiuto: 'Una riga per ogni dato, con i due punti. Esempio: Espositori: 350 da 24 Paesi.',
+      },
       ...google,
     ],
     url: urlEvento,
@@ -208,7 +252,7 @@ const data = (iso: string | null) => (iso ? `${dataBreve(iso)} ${mesi[Number(iso
 
 export function testoRicerca(c: Collezione, v: Voce) {
   const parti = lingue.flatMap((l) => [valore(v[l], c.nome), valore(v[l], c.principale), valore(v[l], 'luogo')]);
-  if ('inizio' in v) parti.push(data(v.inizio), data(v.fine), nomiCategoria.it[categoriaEvento(v)!] ?? 'senza data');
+  if ('inizio' in v) parti.push(data(v.inizio), data(v.fine), v.inArrivo ? 'coming soon' : (nomiCategoria.it[categoriaEvento(v)!] ?? 'senza data'));
   if (!v.pubblicato) parti.push('nascosto');
   return parti.filter(Boolean).join(' ');
 }

@@ -23,6 +23,7 @@ function unico(proposto: string, usati: Set<string>) {
 }
 
 export function rendiUnica(voce: Voce, altre: Voce[], idProposto?: string) {
+  if ('inArrivo' in voce && altre.some((v) => 'inArrivo' in v)) delete voce.inArrivo;
   if (idProposto !== undefined) voce.id = unico(idProposto, new Set(['nuovo', ...altre.map((v) => v.id)]));
   for (const lingua of lingue) {
     const testi = voce[lingua];
@@ -66,6 +67,14 @@ function leggiTesti(c: Collezione, dati: FormData, lingua: Lingua, attuali: Ogge
   return testi;
 }
 
+function lasciaInArrivo(tutte: Voce[], id: string) {
+  tutte.forEach((v, i) => {
+    if (!('inArrivo' in v) || v.id === id) return;
+    const { inArrivo: _, ...resto } = v;
+    tutte[i] = resto;
+  });
+}
+
 const daTradurre = (c: Collezione, testi: unknown) =>
   JSON.stringify(c.testi.filter((t) => t.posto !== 'google').map((t) => (testi as Oggetto | undefined)?.[t.nome] ?? ''));
 
@@ -107,6 +116,9 @@ export async function salvaVoce(nome: NomeCollezione, dati: FormData): Promise<s
       const v = testo(dati, campo.nome);
       if (v && !dataValida(v)) throw errore(`«${campo.etichetta}» non è una data valida.`);
       voce[campo.nome] = v || null;
+    } else if (campo.tipo === 'spunta') {
+      if (dati.get(campo.nome) === '1') voce[campo.nome] = true;
+      else delete voce[campo.nome];
     } else if (campo.tipo === 'scelta') {
       const v = testo(dati, campo.nome);
       if (!(await campo.opzioni()).some((o) => o.valore === v)) throw errore(`Scegli «${campo.etichetta}».`);
@@ -138,6 +150,7 @@ export async function salvaVoce(nome: NomeCollezione, dati: FormData): Promise<s
       const aperta = testo(dati, 'impronta');
       if (esistente && aperta && aperta !== impronta(tutte[i]))
         throw errore('Nel frattempo questa voce è stata modificata altrove. Aprila di nuovo in un’altra scheda e riporta lì le tue modifiche.');
+      if ('inArrivo' in voce) lasciaInArrivo(tutte, id);
       rendiUnica(
         voce,
         tutte.filter((_, n) => n !== i),

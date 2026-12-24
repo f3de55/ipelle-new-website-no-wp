@@ -2,7 +2,7 @@
 import type { CampoComune } from '../../lib/admin/schema';
 
 interface Props {
-  campo: Exclude<CampoComune, { tipo: 'immagine' }>;
+  campo: Exclude<CampoComune, { tipo: 'immagine' | 'spunta' }>;
   valore: string;
   opzioni?: { valore: string; etichetta: string }[];
 }

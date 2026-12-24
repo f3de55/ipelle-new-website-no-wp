@@ -1,0 +1,17 @@
+.barrette {
+  flex-shrink: 0;
+  width: 16px;
+  height: 54px;
+  border: solid var(--giallo-tenue);
+  border-width: 0 3px;
+  transform: skewX(-24deg);
+}
+
+@media (max-width: 1024px) {
+  .barrette {
+    width: 44px;
+    height: 11px;
+    margin-inline: 3px;
+    border-width: 3px 0;
+  }
+}

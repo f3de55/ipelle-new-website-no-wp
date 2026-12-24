@@ -1,6 +1,11 @@
 const menu = document.querySelector<HTMLElement>('[data-menu]');
 const pulsante = menu?.querySelector<HTMLButtonElement>('.menu-pulsante');
 const testata = menu?.closest<HTMLElement>('.testata');
+const lingua = menu?.querySelector<HTMLElement>('[data-lingua]');
+
+document.addEventListener('pointerdown', (e) => {
+  lingua?.toggleAttribute('data-aperta', e.pointerType !== 'mouse' && lingua.contains(e.target as Node));
+});
 
 if (menu && pulsante && testata) {
   const mobile = matchMedia('(max-width: 1024px)');

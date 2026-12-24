@@ -2,11 +2,11 @@ import { traduzioni } from '../lingue';
 
 export default traduzioni({
   it: {
-    titolo: 'Prodotti per l’industria',
-    sottotitolo: 'Qualità, funzionalità, precisione: componenti e sistemi per l’industria.',
+    titolo: 'Prodotti e soluzioni',
+    sottotitolo: 'Qualità, funzionalità, precisione: progettati e commercializzati su vostra commissione.',
   },
   en: {
-    titolo: 'Products for industry',
-    sottotitolo: 'Quality, functionality, precision: components and systems for industry.',
+    titolo: 'Products and solutions',
+    sottotitolo: 'Quality, functionality, precision: designed and marketed on your behalf.',
   },
 });

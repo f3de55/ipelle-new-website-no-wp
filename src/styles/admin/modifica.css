@@ -310,6 +310,24 @@ form:has([data-vista][value='en']:checked) [data-lingua='it'] {
   gap: 14px;
 }
 
+.hero .spunta {
+  width: max-content;
+  font-weight: 700;
+}
+
+.hero .spunta input {
+  accent-color: var(--giallo);
+}
+
+.hero-spunta .hero-dove {
+  margin-top: 6px;
+}
+
+form:has([data-spunta]:checked) :is(.hero-date, .campo:has([data-campo='luogo']), [data-card-date]),
+form:not(:has([data-spunta]:checked)) .card-testi .in-arrivo {
+  display: none;
+}
+
 .hero-dove {
   margin-top: -8px;
   font-size: 15px;

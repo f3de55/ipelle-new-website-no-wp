@@ -19,24 +19,22 @@ const t = comuni[lingua];
 const href = percorso(tipo, lingua, voce.slug);
 ---
 
-<li class="card-prodotto">
-  <img
-    src={url(voce.immagine, 960)}
-    srcset={srcset(voce.immagine)}
-    sizes="(max-width: 550px) calc(100vw - 40px), (max-width: 1024px) calc((100vw - 80px) / 2), 370px"
-    width={voce.immagine.larghezza}
-    height={voce.immagine.altezza}
-    alt=""
-    loading="lazy"
-  />
-  <div class="card-prodotto-testo">
-    <Titolo class="card-prodotto-nome">
-      <a href={href} aria-label={tipo === 'categoria' ? t.visitaCategoria(voce.nome) : t.leggiDiPiuSu(voce.nome)}>
-        {voce.nome}
-      </a>
-    </Titolo>
-    <span class="tondo" aria-hidden="true">
-      <Icona nome="angle-right" />
-    </span>
-  </div>
+<li>
+  <a class="card-prodotto" href={href} aria-label={tipo === 'categoria' ? t.visitaCategoria(voce.nome) : t.leggiDiPiuSu(voce.nome)}>
+    <img
+      src={url(voce.immagine, 960)}
+      srcset={srcset(voce.immagine)}
+      sizes="(max-width: 550px) calc(100vw - 40px), (max-width: 1024px) calc((100vw - 80px) / 2), 370px"
+      width={voce.immagine.larghezza}
+      height={voce.immagine.altezza}
+      alt=""
+      loading="lazy"
+    />
+    <div class="card-prodotto-testo">
+      <Titolo class="card-prodotto-nome">{voce.nome}</Titolo>
+      <span class="tondo" aria-hidden="true">
+        <Icona nome="freccia" />
+      </span>
+    </div>
+  </a>
 </li>

@@ -40,11 +40,10 @@ Le foto attuali sono approvate. Se vanno rifatte:
   né enormi né tagliati; mani, teste, braccia e oggetti principali interi.
 - Non aggiungere volti o persone ai busti anonimi; non scontornare la spalla
   della Home. Eventi: scena di fiera industriale; Azienda: le persone di
-  I.Pelle in fiera; Contatti: immagine digitale attuale (niente telefono fisso
+  I.Pelle in fiera; Contatti: mani e smartphone (niente telefono fisso
   o blocco note), nessun edificio estraneo o sede inventata.
 - "Dove siamo": cartografia reale della sede (Via della Vittoria 37) come
   sfondo statico in grigio, con segnaposto ancorato al punto vero anche nei
   ritagli responsive; recapiti a sinistra, testo sempre leggibile.
 
-I ritagli per dispositivo sono descritti in `src/data/ritagli-immagini.json`
-(vedi `CLAUDE.md`).
+Ogni banner ha una sola immagine, descritta in `src/data/immagini-pagine.ts` (vedi `CLAUDE.md`).

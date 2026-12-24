@@ -1,5 +1,5 @@
 import { leggi, modifica } from '../contenuti';
-import { aMano, categoria as gruppoEvento, inOrdine, senzaData } from '../eventi';
+import { compareIn, inOrdine, type Categoria } from '../eventi';
 import type { Contenuti, Evento, NomeCollezione, Prodotto } from '../modello';
 import { cestina, leggiCestino, togliDalCestino } from './cestino';
 import { errore } from './errore';
@@ -76,14 +76,15 @@ export const mostraVoce = (nome: NomeCollezione, id: string, pubblicato: boolean
 
 const gruppo = (v: Voce) => ('categoria' in v ? v.categoria : '');
 
-function mostrata(v: Voce, filtro: string) {
-  if (!filtro) return true;
+function scavalcabile(v: Voce, filtro: string) {
   const e = v as Evento;
-  return filtro === 'nascosti' ? !e.pubblicato : senzaData(e) || gruppoEvento(e) === filtro;
+  if (e.inArrivo) return false;
+  if (!filtro) return true;
+  return filtro === 'nascosti' ? !e.pubblicato : compareIn(e, filtro as Categoria);
 }
 
 function fissaOrdine(nome: NomeCollezione, tutte: Voce[]) {
-  if (nome !== 'eventi' || aMano(tutte as Evento[])) return;
+  if (nome !== 'eventi') return;
   tutte.splice(0, tutte.length, ...inOrdine(tutte as Evento[]).map((e) => ({ ...e, aMano: true })));
 }
 
@@ -98,7 +99,7 @@ export const spostaVoce = (nome: NomeCollezione, id: string, verso: 'su' | 'giu'
     const i = posto(tutte, id);
     const passo = verso === 'su' ? -1 : 1;
     let j = i + passo;
-    while (tutte[j] && (gruppo(tutte[j]) !== gruppo(tutte[i]) || !mostrata(tutte[j], filtro))) j += passo;
+    while (tutte[j] && (gruppo(tutte[j]) !== gruppo(tutte[i]) || !scavalcabile(tutte[j], filtro))) j += passo;
     if (tutte[j]) tutte.splice(j, 0, ...tutte.splice(i, 1));
   });
 

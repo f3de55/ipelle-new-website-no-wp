@@ -25,7 +25,7 @@ const briciole = [briciola('home', lingua), { nome: etichetta('servizi', lingua)
 const elenco = nodoElenco(
   Astro.site!,
   pagine.servizi[lingua],
-  servizi.map((s) => ({ nome: s.nome, url: percorso('servizio', lingua, s.slug) })),
+  servizi.map((s) => ({ tipo: 'Service', nome: s.nome, url: percorso('servizio', lingua, s.slug) })),
 );
 const immaginiTecnologie = [
   immaginiPagine['tecnologia-sistemi-elettrici'],
@@ -37,18 +37,13 @@ const immaginiTecnologie = [
 <Base lingua={lingua} seo={seo.servizi[lingua]} percorsi={pagine.servizi} tipo="CollectionPage" briciole={briciole} principale={elenco}>
   <Hero sfondo={immaginiPagine['servizi-hero']} briciole={briciole} titolo={t.titolo} sottotitolo={t.sottotitolo} />
 
-  <section class="sezione sezione--chiara servizi-elenco">
+  <section class="sezione sezione--chiara">
     <div class="contenitore">
       <div class="griglia-servizi">
         {servizi.map((s) => (
           <CardServizio lingua={lingua} servizio={s} livello={2} />
         ))}
       </div>
-    </div>
-  </section>
-
-  <section class="sezione sezione--chiara servizi-tecnologie">
-    <div class="contenitore">
       <hr class="separatore" />
       <h2 class="titolo-sezione">{t.tecnologieTitolo}</h2>
       <div class="testo testo--compatto" set:html={t.tecnologieTesto} />

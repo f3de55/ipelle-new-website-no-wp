@@ -17,13 +17,15 @@ interface Props {
   stato: Stato;
   numero: number;
   ordinabile?: boolean;
+  fissa?: boolean;
   primo?: boolean;
   ultimo?: boolean;
   quadrata?: boolean;
 }
 
-const { collezione, voce, qui, stato, numero, ordinabile, primo, ultimo, quadrata } = Astro.props;
+const { collezione, voce, qui, stato, numero, ordinabile, fissa, primo, ultimo, quadrata } = Astro.props;
 const c = collezioni[collezione];
+const spostabile = ordinabile && !fissa;
 const titolo = nomeVoce(c, voce);
 const foto = immagineVoce(c, voce) ?? sfondoDi(voce);
 const Titolo = collezione === 'prodotti' ? 'h3' : 'h2';
@@ -35,7 +37,8 @@ const id = ancora(collezione, voce.id);
   id={id}
   style={`view-transition-name:${id}`}
   data-voce={voce.id}
-  data-presa={ordinabile ? '' : undefined}
+  data-presa={spostabile ? '' : undefined}
+  data-fissa={fissa ? '' : undefined}
 >
   <div class="voce-foto">
     <img src={quadrata ? urlQuadrata(foto) : url(foto, 480)} alt="" loading="lazy" draggable="false" />
@@ -57,7 +60,7 @@ const id = ancora(collezione, voce.id);
     <Segnali voce={voce} />
   </div>
   <div class="voce-comandi">
-    {ordinabile && <Ordine collezione={collezione} id={voce.id} titolo={titolo} qui={qui} stato={stato} primo={primo} ultimo={ultimo} />}
+    {spostabile && <Ordine collezione={collezione} id={voce.id} titolo={titolo} qui={qui} stato={stato} primo={primo} ultimo={ultimo} />}
     <Azioni collezione={collezione} voce={voce} titolo={titolo} qui={qui} stato={stato} />
   </div>
 </li>

@@ -20,9 +20,9 @@ const { lingua } = Astro.props;
 const t = testi[lingua];
 const briciole = [briciola('home', lingua), { nome: etichetta('contatti', lingua) }];
 const recapiti: { icona: NomeIcona; etichetta: string; valore: string; href: string; azione: string }[] = [
-  { icona: 'phone-alt', etichetta: t.ufficio, valore: contatti.telefono.numero, href: contatti.telefono.link, azione: t.chiama },
-  { icona: 'mobile-alt', etichetta: t.mobile, valore: contatti.cellulare.numero, href: contatti.cellulare.link, azione: t.chiama },
-  { icona: 'envelope', etichetta: t.email, valore: contatti.email, href: `mailto:${contatti.email}`, azione: t.scrivi },
+  { icona: 'telefono', etichetta: t.ufficio, valore: contatti.telefono.numero, href: contatti.telefono.link, azione: t.chiama },
+  { icona: 'cellulare', etichetta: t.mobile, valore: contatti.cellulare.numero, href: contatti.cellulare.link, azione: t.chiama },
+  { icona: 'email', etichetta: t.email, valore: contatti.email, href: `mailto:${contatti.email}`, azione: t.scrivi },
 ];
 ---
 
@@ -30,15 +30,10 @@ const recapiti: { icona: NomeIcona; etichetta: string; valore: string; href: str
   <Hero sfondo={immaginiPagine['contatti-hero']} briciole={briciole} titolo={t.titolo} sottotitolo={t.sottotitolo} />
   <section class="sezione contatti">
     <div class="contenitore">
-      <header class="contatti-intestazione">
-        <h2 class="titolo-sezione">{t.intestazione}</h2>
-        <p>{t.introduzione}</p>
-      </header>
-
       <ul class="contatti-recapiti">
         {recapiti.map((r) => (
           <li>
-            <a class="recapito" href={r.href}>
+            <a class="recapito" href={r.href} data-anima={r.icona}>
               <span class="recapito-icona">
                 <Icona nome={r.icona} />
               </span>
@@ -46,7 +41,7 @@ const recapiti: { icona: NomeIcona; etichetta: string; valore: string; href: str
               <span class="recapito-valore">{r.valore}</span>
               <span class="recapito-azione">
                 {r.azione}
-                <Icona nome="angle-right" />
+                <Icona nome="freccia" />
               </span>
             </a>
           </li>
@@ -54,7 +49,7 @@ const recapiti: { icona: NomeIcona; etichetta: string; valore: string; href: str
       </ul>
 
       <div>
-        <a class="contatti-sede" href={contatti.mappa} target="_blank" rel="noopener">
+        <a class="contatti-sede" href={contatti.mappa} target="_blank" rel="noopener" data-anima="sede">
           <div class="contatti-sede-livelli" aria-hidden="true">
             <span></span>
             <span></span>
@@ -63,7 +58,7 @@ const recapiti: { icona: NomeIcona; etichetta: string; valore: string; href: str
           <div class="contatti-sede-testo">
             <h2>
               <span class="recapito-icona">
-                <Icona nome="map-pin" />
+                <Icona nome="sede" />
               </span>
               <span class="recapito-etichetta">{t.doveSiamo}</span>
             </h2>
@@ -76,7 +71,7 @@ const recapiti: { icona: NomeIcona; etichetta: string; valore: string; href: str
             </p>
             <span class="recapito-azione contatti-sede-indicazioni">
               {t.indicazioni}
-              <Icona nome="angle-right" />
+              <Icona nome="freccia" />
               <span class="sr-only">{t.nuovaFinestra}</span>
             </span>
           </div>
@@ -86,3 +81,7 @@ const recapiti: { icona: NomeIcona; etichetta: string; valore: string; href: str
     </div>
   </section>
 </Base>
+
+<script>
+  import '../scripts/anima';
+</script>

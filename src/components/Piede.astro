@@ -1,6 +1,6 @@
 ---
 import Icona from './Icona.astro';
-import { comuni, contatti, menu } from '../i18n/comuni';
+import { comuni, contatti, vociMenu } from '../i18n/comuni';
 import type { Lingua } from '../i18n/lingue';
 import { pagine } from '../i18n/rotte';
 
@@ -28,7 +28,7 @@ const informativa = [
       <address class="piede-sede">
         <strong class="piede-ragione">{contatti.ragioneSociale}</strong>
         <a href={contatti.mappa} target="_blank" rel="noopener" title={t.sede} aria-label={`${t.sede}: ${contatti.indirizzo.join(', ')}. ${t.apriMappa}`}>
-          <Icona nome="map-pin" />
+          <Icona nome="sede" />
           {contatti.indirizzo.join(', ')}
         </a>
       </address>
@@ -45,8 +45,8 @@ const informativa = [
     </div>
     <nav class="piede-colonna" aria-labelledby="piede-link">
       <h2 id="piede-link">{t.linkUtili}</h2>
-      <ul class="piede-griglia">
-        {menu.map(({ pagina, etichetta }) => (
+      <ul class="piede-voci">
+        {vociMenu.map(({ pagina, etichetta }) => (
           <li>
             <a href={pagine[pagina][lingua]} aria-current={corrente(pagine[pagina][lingua])}>
               {etichetta[lingua]}
@@ -57,7 +57,7 @@ const informativa = [
     </nav>
     <nav class="piede-colonna" aria-labelledby="piede-informativa">
       <h2 id="piede-informativa">{t.informativa}</h2>
-      <ul class="piede-elenco">
+      <ul class="piede-voci piede-voci--colonna">
         {informativa.map(({ testo, href }) => (
           <li>
             <a href={href} aria-current={corrente(href)}>

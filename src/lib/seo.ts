@@ -22,12 +22,20 @@ export function riassunto(testo: string, max = MAX_DESCRIZIONE) {
 export const conMarchio = (titolo: string) => (/I\.?\s?Pelle/i.test(titolo) ? titolo : `${titolo} | ${marchio}`);
 
 export function seoVoce(
-  voce: { seo: { titolo?: string; descrizione?: string }; nome?: string; titolo?: string; contenuto?: string; descrizione?: string; sottotitolo?: string },
+  voce: {
+    seo: { titolo?: string; descrizione?: string };
+    nome?: string;
+    titolo?: string;
+    breve?: string;
+    contenuto?: string;
+    descrizione?: string;
+    sottotitolo?: string;
+  },
   immagine?: Immagine,
 ): Seo {
   const nome = voce.nome ?? voce.titolo ?? '';
   const titolo = conMarchio(voce.seo.titolo || nome);
-  const descrizione = voce.seo.descrizione || riassunto(testoSemplice(voce.contenuto || voce.descrizione || voce.sottotitolo || '')) || undefined;
+  const descrizione = voce.seo.descrizione || riassunto(testoSemplice(voce.breve || voce.contenuto || voce.descrizione || voce.sottotitolo || '')) || undefined;
   return {
     titolo,
     descrizione,

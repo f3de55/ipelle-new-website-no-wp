@@ -1,5 +1,6 @@
 .sezione {
   position: relative;
+  overflow-x: clip;
   padding-inline: var(--margine);
 }
 
@@ -32,21 +33,22 @@
 }
 
 .sezione--chiara {
-  background: var(--chiaro);
+  background: var(--fondo);
   color: var(--nero);
 }
 
 .sezione--scura {
-  background: var(--nero);
+  background: var(--sfondo-scuro);
 }
 
 .separatore {
-  width: 100%;
-  height: 0;
-  margin: 0 0 calc(-1 * var(--spazio));
+  align-self: stretch;
+  height: 14px;
+  margin: calc(var(--sezione-media) * 2 / 3 - var(--spazio)) 0 calc(var(--sezione-media) * 2 / 3 - var(--spazio)) 4px;
   border: 0;
-  border-top: 1px solid var(--linea);
-  transform: translateY(calc(-1 * var(--sezione-media)));
+  background: repeating-linear-gradient(90deg, var(--giallo-tenue) 0 3px, transparent 3px 10px);
+  mask: linear-gradient(90deg, #000, transparent);
+  transform: skewX(-24deg);
 }
 
 .contenitore {

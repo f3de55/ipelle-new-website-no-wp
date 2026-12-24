@@ -45,6 +45,8 @@ export interface Categoria extends Voce<TestiCategoria> {
 interface TestiProdotto {
   slug: string;
   nome: string;
+  titolo?: string;
+  sottotitolo?: string;
   descrizione: string;
   seo: Seo;
 }
@@ -58,6 +60,9 @@ interface TestiEvento {
   slug: string;
   titolo: string;
   luogo: string;
+  breve?: string;
+  partecipazione?: string;
+  dati?: string;
   contenuto: string;
   seo: Seo;
 }
@@ -68,7 +73,9 @@ export interface Evento extends Voce<TestiEvento> {
   fine: string | null;
   sfondo?: Immagine;
   copertina: Immagine;
+  foto?: Immagine;
   aMano?: boolean;
+  inArrivo?: true;
 }
 
 export interface Contenuti {

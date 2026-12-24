@@ -3,7 +3,7 @@ import CardEvento from './CardEvento.astro';
 import Icona from './Icona.astro';
 import testi from '../i18n/pagine/eventi';
 import type { Lingua } from '../i18n/lingue';
-import { nomiCategoria, PER_PAGINA, type Categoria } from '../lib/eventi';
+import { compareIn, nomiCategoria, PER_PAGINA, type Categoria } from '../lib/eventi';
 import type { Evento } from '../lib/modello';
 
 interface Props {
@@ -28,8 +28,8 @@ const categorie: Categoria[] = ['next', 'archivio'];
   {filtri && (
     <div class="elenco-eventi-filtri" role="group" aria-label={t.filtri}>
       {categorie.map((c) => (
-        <button type="button" aria-pressed="false" data-filtro={c}>
-          {nomiCategoria[lingua][c]}
+        <button class="filtro" type="button" aria-pressed="false" data-filtro={c}>
+          {nomiCategoria[lingua][c]} <span class="filtro-quanti">{eventi.filter((e) => compareIn(e, c)).length}</span>
         </button>
       ))}
     </div>
@@ -52,7 +52,7 @@ const categorie: Categoria[] = ['next', 'archivio'];
     <button class="elenco-eventi-carica" type="button" data-carica>
       {t.caricaAltro}
       <span class="elenco-eventi-freccia tondo">
-        <Icona nome="giu" />
+        <Icona nome="freccia" class="verso-giu" />
       </span>
     </button>
   </div>

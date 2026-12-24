@@ -2,7 +2,6 @@
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import Sagoma from '../components/Sagoma.astro';
-import Etichetta from '../components/Etichetta.astro';
 import Citazione from '../components/Citazione.astro';
 import Punti from '../components/Punti.astro';
 import Cta from '../components/Cta.astro';
@@ -12,7 +11,6 @@ import { seo } from '../i18n/seo';
 import { pagine } from '../i18n/rotte';
 import type { Lingua } from '../i18n/lingue';
 import { immaginiPagine } from '../data/immagini-pagine';
-import { srcset, url } from '../lib/immagini';
 import '../styles/pagine/azienda.css';
 
 interface Props {
@@ -21,7 +19,6 @@ interface Props {
 
 const { lingua } = Astro.props;
 const t = testi[lingua];
-const mappa = immaginiPagine.mappa;
 const briciole = [briciola('home', lingua), { nome: etichetta('azienda', lingua) }];
 ---
 
@@ -30,37 +27,25 @@ const briciole = [briciola('home', lingua), { nome: etichetta('azienda', lingua)
 
   <section class="sezione sezione--chiara azienda-storia">
     <div class="contenitore">
-      <Etichetta icona="history" testo={t.storiaEtichetta} />
       <h2 class="titolo-sezione">{t.storiaTitolo}</h2>
       <div class="testo" set:html={t.storiaTesto} />
-      <Citazione
-        testo="La riqueza d’un país no se mide en sus riquezas materiales, sino en su capacidad para construir puentes entre sus gentes."
-        autore="Gustavo Adolfo Bécquer"
-        lang="es"
-      />
+      <Citazione {...t.citazione} />
     </div>
     <Sagoma posizione="basso" />
   </section>
 
-  <Punti voci={t.punti} />
+  <Punti voci={t.punti} icone={['vision', 'mission', 'goal']} />
 
   <section class="sezione azienda-network">
     <Sagoma posizione="alto" />
     <div class="contenitore contenitore--diviso">
       <div class="azienda-network-testo">
-        <Etichetta icona="draw-polygon" testo={t.networkEtichetta} />
         <h2 class="titolo-sezione">{t.networkTitolo}</h2>
         <div class="testo" set:html={t.networkTesto} />
       </div>
-      <img
-        src={url(mappa, 960)}
-        srcset={srcset(mappa)}
-        sizes="(max-width: 550px) calc(100vw - 40px), 480px"
-        width={mappa.larghezza}
-        height={mappa.altezza}
-        alt=""
-        loading="lazy"
-      />
+      <div class="cornice cornice--nera">
+        <img src="/media/pagine/mappa-network.svg" width="1000" height="1100" alt="" loading="lazy" />
+      </div>
     </div>
     <Sagoma posizione="basso" />
   </section>

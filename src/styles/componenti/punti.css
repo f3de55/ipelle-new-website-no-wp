@@ -34,6 +34,10 @@
   fill: var(--giallo);
 }
 
+.punti .accento {
+  fill: var(--chiaro);
+}
+
 .punti h2 {
   align-self: center;
   margin-top: 8px;
@@ -119,40 +123,5 @@
     width: 40px;
     height: 1px;
     transform: none;
-  }
-}
-
-.punti--chiara svg {
-  fill: var(--nero);
-}
-
-.punti--chiara h2 {
-  color: var(--nero);
-}
-
-.punti--chiara p {
-  color: #3a3a3a;
-  opacity: 1;
-}
-
-.punti--chiara li + li::before {
-  left: calc(var(--distanza) / -2 - 1px);
-  width: 2px;
-  opacity: 1;
-}
-
-@media (min-width: 551px) and (max-width: 899px) {
-  .punti--chiara li:nth-child(3)::before {
-    left: 50%;
-    width: 40px;
-    height: 2px;
-  }
-}
-
-@media (max-width: 550px) {
-  .punti--chiara li + li::before {
-    left: 0;
-    width: 40px;
-    height: 2px;
   }
 }

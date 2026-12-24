@@ -1,28 +1,8 @@
-.prodotto {
-  color: var(--nero);
-}
-
-.prodotto-briciole {
-  margin-bottom: var(--spazio);
-}
-
 .prodotto-testo {
-  display: flex;
-  flex-direction: column;
-  gap: var(--spazio);
+  display: grid;
+  gap: 20px;
 }
 
-.prodotto .briciole,
-.prodotto .briciole a {
-  color: var(--nero);
-}
-
-.prodotto .briciole [aria-current] {
-  color: var(--nero);
-  font-weight: 700;
-}
-
-.prodotto h1 {
-  color: var(--nero);
-  font-size: var(--h1);
+.prodotto-testo h2 {
+  text-wrap: balance;
 }

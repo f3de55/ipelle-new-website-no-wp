@@ -1,0 +1,20 @@
+---
+interface Props {
+  titolo: string;
+  dati: { nome: string; valore: string }[];
+}
+
+const { titolo, dati } = Astro.props;
+---
+
+<table class="tabella-dati">
+  <caption class="sr-only">{titolo}</caption>
+  <tbody>
+    {dati.map(({ nome, valore }) => (
+      <tr>
+        <th scope="row">{nome}</th>
+        <td>{valore}</td>
+      </tr>
+    ))}
+  </tbody>
+</table>

@@ -8,7 +8,7 @@ import { seo } from '../i18n/seo';
 import { pagine, percorso } from '../i18n/rotte';
 import type { Lingua } from '../i18n/lingue';
 import { immaginiPagine } from '../data/immagini-pagine';
-import { pubblicati } from '../lib/contenuti';
+import { leggi, prodottoUnico, pubblicati, traduci } from '../lib/contenuti';
 import { nodoElenco } from '../lib/dati-strutturati';
 
 interface Props {
@@ -17,12 +17,20 @@ interface Props {
 
 const { lingua } = Astro.props;
 const t = testi[lingua];
-const categorie = await pubblicati('categorie', lingua);
+const prodotti = await leggi('prodotti');
+const voci = (await pubblicati('categorie', lingua)).map((c) => {
+  const unico = prodottoUnico(prodotti, c.id, lingua);
+  return unico ? { tipo: 'prodotto' as const, voce: traduci(unico, lingua)! } : { tipo: 'categoria' as const, voce: c };
+});
 const briciole = [briciola('home', lingua), { nome: etichetta('prodotti', lingua) }];
 const elenco = nodoElenco(
   Astro.site!,
   pagine.prodotti[lingua],
-  categorie.map((c) => ({ nome: c.nome, url: percorso('categoria', lingua, c.slug) })),
+  voci.map(({ tipo, voce }) => ({
+    tipo: tipo === 'prodotto' ? 'Product' : 'CollectionPage',
+    nome: voce.nome,
+    url: percorso(tipo, lingua, voce.slug),
+  })),
 );
 ---
 
@@ -31,8 +39,8 @@ const elenco = nodoElenco(
   <section class="sezione prodotti-categorie">
     <div class="contenitore">
       <ul class="griglia-prodotti griglia-prodotti--categorie">
-        {categorie.map((c) => (
-          <CardProdotto lingua={lingua} voce={c} tipo="categoria" livello={2} />
+        {voci.map(({ tipo, voce }) => (
+          <CardProdotto lingua={lingua} voce={voce} tipo={tipo} livello={2} />
         ))}
       </ul>
     </div>

@@ -10,7 +10,20 @@ export const testoSemplice = (html: string) =>
     .replace(/\s([.,;:!?»”])/g, '$1')
     .trim();
 
+export const sezioniDi = (html: string) =>
+  html
+    .split(/(?=<h2>)/)
+    .map((parte) => ({ titolo: testoSemplice(parte.match(/^<h2>(.*?)<\/h2>/s)?.[1] ?? ''), testo: parte.replace(/^<h2>.*?<\/h2>/s, '').trim() }))
+    .filter((s) => s.titolo || s.testo);
+
+export const datiDi = (righe = '') =>
+  righe.split('\n').flatMap((riga) => {
+    const [nome, ...valore] = riga.split(':');
+    return valore.length ? [{ nome: nome.trim(), valore: valore.join(':').trim() }] : [];
+  });
+
 export function estratto(html: string, parole = 13) {
   const testo = testoSemplice(html);
-  return testo && testo.split(' ').slice(0, parole).join(' ') + '...';
+  const lista = testo.split(' ');
+  return lista.length > parole ? lista.slice(0, parole).join(' ') + '...' : testo;
 }

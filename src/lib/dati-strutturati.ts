@@ -38,7 +38,9 @@ export function nodoAzienda(sito: URL, lingua: Lingua, servizi: { nome: string; 
       addressCountry: 'IT',
     },
     hasMap: contatti.mappa,
+    sameAs: [contatti.profiloGoogle],
     areaServed: [{ '@type': 'Place', name: 'Europe' }, ...azienda.paesi.map((p) => ({ '@type': 'Country', name: p }))],
+    foundingDate: azienda.fondazione,
     founder: fondatore,
     member: [fondatore, { '@type': 'Person', name: azienda.socia.nome, jobTitle: azienda.socia.ruolo[lingua] }],
     knowsAbout: azienda.competenze[lingua],
@@ -117,11 +119,16 @@ export const nodoFaq = (url: string, lingua: Lingua, voci: { domanda: string; ri
   })),
 });
 
-export const nodoElenco = (sito: URL, pagina: string, voci: { nome: string; url: string }[]): Nodo => ({
+const ancore = { Service: 'servizio', Product: 'prodotto', CollectionPage: 'pagina' };
+
+export const nodoElenco = (sito: URL, pagina: string, voci: { tipo: keyof typeof ancore; nome: string; url: string }[]): Nodo => ({
   '@type': 'ItemList',
   '@id': `${new URL(pagina, sito).href}#elenco`,
   numberOfItems: voci.length,
-  itemListElement: voci.map((v, i) => ({ '@type': 'ListItem', position: i + 1, name: v.nome, url: new URL(v.url, sito).href })),
+  itemListElement: voci.map((v, i) => {
+    const url = new URL(v.url, sito).href;
+    return { '@type': 'ListItem', position: i + 1, item: { '@type': v.tipo, '@id': `${url}#${ancore[v.tipo]}`, name: v.nome, url } };
+  }),
 });
 
 export const nodoServizio = (url: string, sito: URL, lingua: Lingua, s: { nome: string; titolo: string; descrizione?: string }): Nodo => ({
@@ -146,7 +153,6 @@ export const nodoProdotto = (url: string, sito: URL, p: { nome: string; descrizi
   category: p.categoria,
   image: new URL(urlImmagine(p.immagine, 1440), sito).href,
   url,
-  audience: { '@type': 'BusinessAudience' },
   mainEntityOfPage: { '@id': `${url}#pagina` },
 });
 

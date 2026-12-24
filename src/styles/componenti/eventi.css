@@ -1,4 +1,4 @@
-.info-evento p {
+.info-evento :is(.info-evento-date, .info-evento-luogo) {
   display: flex;
   align-items: center;
   margin: 0;
@@ -21,25 +21,62 @@
   flex-wrap: wrap;
 }
 
+.card-evento .info-evento-date + .info-evento-luogo {
+  margin-top: 6px;
+}
+
 .griglia-eventi {
-  --spazio-eventi: 20px;
+  --spazio-eventi: 28px;
+  --spazio-card: 22px;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  column-gap: var(--spazio-eventi);
+  column-gap: 20px;
   margin-bottom: calc(-1 * var(--spazio-eventi));
 }
 
 .card-evento {
   position: relative;
+  isolation: isolate;
   display: grid;
   grid-row: span 5;
   grid-template-rows: subgrid;
   row-gap: 0;
   margin-bottom: var(--spazio-eventi);
-  padding: 16px;
+  padding: 16px 16px var(--spazio-card);
   border: 2px solid var(--giallo);
   border-radius: var(--raggio-card);
+  background: var(--bianco);
   color: var(--nero);
+}
+
+.card-evento::before,
+.card-evento::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  z-index: -1;
+  height: 54px;
+  border-radius: 0 0 calc(var(--raggio-card) - 2px) calc(var(--raggio-card) - 2px);
+  background: color-mix(in srgb, var(--giallo) 26%, transparent);
+  clip-path: polygon(52% 100%, 100% 0, 100% 100%);
+  transition: clip-path calc(var(--durata) * 2);
+}
+
+.card-evento::after {
+  background: color-mix(in srgb, var(--giallo) 55%, transparent);
+  clip-path: polygon(66% 100%, 100% 48%, 100% 100%);
+}
+
+@media (min-width: 1025px) and (hover: hover) {
+  .card-evento:hover::before,
+  .card-evento:has(.card-evento-nome a:focus-visible)::before {
+    clip-path: polygon(0 100%, 100% 0, 100% 100%);
+  }
+
+  .card-evento:hover::after,
+  .card-evento:has(.card-evento-nome a:focus-visible)::after {
+    clip-path: polygon(20% 100%, 100% 48%, 100% 100%);
+  }
 }
 
 .card-evento[hidden] {
@@ -61,7 +98,7 @@
 .card-evento .info-evento,
 .card-evento-estratto,
 .card-evento-azione {
-  padding-top: 14px;
+  padding-top: var(--spazio-card);
 }
 
 .card-evento-nome {
@@ -93,36 +130,79 @@
 }
 
 .elenco-eventi-filtri {
+  --passo-filtri: 48px;
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  gap: 20px;
+  gap: 8px var(--passo-filtri);
 }
 
-.elenco-eventi-filtri button {
-  padding: 10px 20px;
-  border: 2px solid var(--giallo);
-  border-radius: 20px;
-  background: transparent;
-  color: var(--nero);
+.filtro {
+  position: relative;
+  display: flex;
+  gap: 6px;
+  padding: 8px 0 16px;
+  border: 0;
+  background: none;
+  color: color-mix(in srgb, var(--nero) 64%, var(--fondo));
   font-family: var(--font-titoli);
-  font-size: 16px;
-  line-height: normal;
-  letter-spacing: normal;
-  text-transform: uppercase;
+  font-size: var(--h6);
+  line-height: 1.2;
   cursor: pointer;
-  transition: 0.3s;
+  transition: color var(--durata);
 }
 
-.elenco-eventi-filtri button:hover,
-.elenco-eventi-filtri button:focus {
-  background: transparent;
+.filtro + .filtro::before {
+  content: '';
+  position: absolute;
+  top: calc(8px + 0.1em);
+  left: calc(var(--passo-filtri) / -2 - 4px);
+  width: 8px;
+  height: 1em;
+  border: solid var(--giallo-tenue);
+  border-width: 0 2px;
+  transform: skewX(-24deg);
 }
 
-.elenco-eventi-filtri button[aria-pressed='true'] {
-  border-style: none;
-  background: var(--viola);
-  color: var(--chiaro);
+.filtro::after {
+  content: '';
+  position: absolute;
+  inset: auto 2px 6px;
+  height: 5px;
+  background: var(--giallo);
+  transform: skewX(-24deg) scaleX(0);
+  transform-origin: left;
+  transition: transform 0.45s ease;
+}
+
+.filtro[aria-pressed='true'] {
+  color: var(--nero);
+}
+
+.filtro[aria-pressed='true']::after {
+  transform: skewX(-24deg);
+}
+
+.filtro:focus-visible {
+  outline: 2px solid var(--viola);
+  outline-offset: 4px;
+}
+
+.filtro-quanti {
+  font-family: var(--font-testo);
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (hover: hover) {
+  .filtro:hover {
+    color: var(--nero);
+  }
+
+  .filtro[aria-pressed='false']:hover::after {
+    background: var(--giallo-tenue);
+    transform: skewX(-24deg) scaleX(0.4);
+  }
 }
 
 .elenco-eventi-altro {
@@ -147,20 +227,20 @@
 .elenco-eventi-barra {
   display: block;
   width: min(240px, 100%);
-  height: 3px;
-  overflow: hidden;
-  border-radius: 3px;
-  background: #dcdcdc;
+  height: 14px;
+  background: color-mix(in srgb, var(--nero) 14%, transparent);
+  mask: repeating-linear-gradient(90deg, #000 0 5px, transparent 5px 10px);
+  transform: skewX(-24deg);
 }
 
 .elenco-eventi-barra > span {
   display: block;
   width: 100%;
   height: 100%;
-  background: var(--nero);
+  background: var(--giallo);
   transform: scaleX(var(--quota, 0));
   transform-origin: left;
-  transition: transform 0.4s ease;
+  transition: transform 0.6s ease;
 }
 
 .elenco-eventi-carica {
@@ -209,30 +289,16 @@
   .griglia-eventi {
     grid-template-columns: repeat(2, 1fr);
   }
-
-  .elenco-eventi-filtri button {
-    letter-spacing: 0.6px;
-  }
 }
 
 @media (max-width: 550px) {
   .griglia-eventi {
-    --spazio-eventi: 16px;
+    --spazio-eventi: 24px;
+    --spazio-card: 18px;
     grid-template-columns: 1fr;
-  }
-
-  .card-evento {
-    padding: 14px;
   }
 
   .card-evento-immagine {
     max-height: 180px;
-  }
-
-  .card-evento-nome,
-  .card-evento .info-evento,
-  .card-evento-estratto,
-  .card-evento-azione {
-    padding-top: 12px;
   }
 }

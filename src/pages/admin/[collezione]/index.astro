@@ -5,6 +5,7 @@ import CardVoce from '../../../components/admin/CardVoce.astro';
 import Cerca from '../../../components/admin/Cerca.astro';
 import Pagine from '../../../components/admin/Pagine.astro';
 import Icona from '../../../components/Icona.astro';
+import InArrivo from '../../../components/InArrivo.astro';
 import { esitoElenco } from '../../../lib/admin/esito';
 import { ancora, collezioni, eCollezione, elencoDi, periodo, testoRicerca } from '../../../lib/admin/schema';
 import { conAzione, indirizzo, MINIMO_RICERCA, PER_PAGINA, sfoglia } from '../../../lib/admin/sfoglia';
@@ -50,7 +51,8 @@ const stato = sfoglia(
   (v) => ancora(nome, v.id),
 );
 const perData = conAzione(indirizzo(qui, stato), actions.admin.perData);
-const ordinabile = !stato.cerca && voci.length > 1;
+const mobili = voci.filter((v) => !('inArrivo' in v));
+const ordinabile = !stato.cerca && mobili.length > 1;
 const manuale = eventi && aMano(tutte as Evento[]);
 ---
 
@@ -108,10 +110,11 @@ const manuale = eventi && aMano(tutte as Evento[]);
               stato={stato}
               numero={voci.indexOf(v) + 1}
               ordinabile={ordinabile}
-              primo={v === voci[0]}
-              ultimo={v === voci.at(-1)}
+              fissa={'inArrivo' in v}
+              primo={v === mobili[0]}
+              ultimo={v === mobili.at(-1)}
             >
-              {'inizio' in v && <p>{[periodo(v), v.it?.luogo].filter(Boolean).join(', ')}</p>}
+              {'inizio' in v && (v.inArrivo ? <InArrivo /> : <p>{[periodo(v), v.it?.luogo].filter(Boolean).join(', ')}</p>)}
             </CardVoce>
           ))}
         </ul>

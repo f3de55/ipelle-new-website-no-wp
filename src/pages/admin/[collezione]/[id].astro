@@ -3,9 +3,11 @@ import { actions } from 'astro:actions';
 import Admin from '../../../layouts/Admin.astro';
 import CampoComune from '../../../components/admin/CampoComune.astro';
 import CampoImmagine from '../../../components/admin/CampoImmagine.astro';
+import RiquadroFoto from '../../../components/admin/RiquadroFoto.astro';
 import CampoTesto from '../../../components/admin/CampoTesto.astro';
 import Diagonale from '../../../components/Diagonale.astro';
 import Icona from '../../../components/Icona.astro';
+import InArrivo from '../../../components/InArrivo.astro';
 import { datiLingua, lingue, type Lingua } from '../../../i18n/lingue';
 import { prefissi } from '../../../i18n/rotte';
 import { dove } from '../../../lib/admin/dove';
@@ -39,10 +41,14 @@ const foto = (campo: string) => valore(voce, campo) as Immagine | undefined;
 
 const testi = (posto?: 'hero' | 'card' | 'google') => c.testi.filter((t) => t.posto === posto);
 const immagini = c.comuni.filter((k): k is Extract<Comune, { tipo: 'immagine' }> => k.tipo === 'immagine');
-const altri = c.comuni.filter((k): k is Exclude<Comune, { tipo: 'immagine' }> => k.tipo !== 'immagine');
+const altri = c.comuni.filter((k): k is Exclude<Comune, { tipo: 'immagine' | 'spunta' }> => k.tipo !== 'immagine' && k.tipo !== 'spunta');
+const spunta = c.comuni.find((k) => k.tipo === 'spunta');
+const spuntata = !!spunta && valore(voce, spunta.nome) === true;
+const giaInArrivo = spunta && (await leggi('eventi')).find((e) => e.inArrivo && e.id !== voce?.id);
 const opzioni = Object.fromEntries(await Promise.all(altri.flatMap((k) => (k.tipo === 'scelta' ? [k.opzioni().then((o) => [k.nome, o] as const)] : []))));
 const sfondo = immagini.find((i) => i.posto === 'hero');
 const fotoCard = immagini.find((i) => i.posto === 'card');
+const fotoPagina = immagini.find((i) => !i.posto);
 const dateHero = altri.filter((k) => k.tipo === 'data');
 const statoInglese = voce?.daRivedere ? 'da rivedere' : voce && !voce.en ? 'manca' : '';
 ---
@@ -132,13 +138,22 @@ const statoInglese = voce?.daRivedere ? 'da rivedere' : voce && !voce.en ? 'manc
                 ))}
                 {i === 0 && dateHero.length > 0 && (
                   <>
+                    {spunta && (
+                      <div class="hero-spunta">
+                        <label class="spunta">
+                          <input type="checkbox" name={spunta.nome} value="1" checked={spuntata} data-spunta />
+                          {spunta.etichetta}
+                        </label>
+                        {giaInArrivo && <p class="hero-dove">Ce n’è uno solo: ora è «{nomeVoce(c, giaInArrivo)}». Se lo attivi qui, passa a questo evento.</p>}
+                      </div>
+                    )}
                     <div class="hero-date">
                       {dateHero.map((campo) => (
                         <CampoComune campo={campo} valore={comune(campo.nome)} />
                       ))}
                     </div>
                     <p class="hero-dove" data-dove>
-                      {dove(comune('inizio'), comune('fine'))}
+                      {dove(comune('inizio'), comune('fine'), spuntata)}
                     </p>
                   </>
                 )}
@@ -170,6 +185,13 @@ const statoInglese = voce?.daRivedere ? 'da rivedere' : voce && !voce.en ? 'manc
             </section>
           )}
 
+          {fotoPagina && (
+            <section class="scheda" aria-labelledby="foto-pagina">
+              <h2 id="foto-pagina">{fotoPagina.etichetta}</h2>
+              <RiquadroFoto campo={fotoPagina} foto={foto(fotoPagina.nome)} />
+            </section>
+          )}
+
           <section class="scheda" aria-labelledby="google">
             <h2 id="google">Su Google</h2>
             {lingue.map((l) => (
@@ -196,27 +218,13 @@ const statoInglese = voce?.daRivedere ? 'da rivedere' : voce && !voce.en ? 'manc
         <aside class="scheda" aria-labelledby="card">
           <h2 id="card">{nome === 'prodotti' ? 'Foto e categoria' : 'La card nel sito'}</h2>
           <div class:list={['card', { 'card--prodotto': nome === 'prodotti' }]}>
-            {fotoCard && (
-              <div class="card-foto" data-immagine={fotoCard.nome}>
-                <div class:list={['card-riquadro', { 'card-riquadro--quadrato': fotoCard.forma === 'quadrata' }]}>
-                  <img
-                    src={foto(fotoCard.nome) ? url(foto(fotoCard.nome)!, 960) : 'data:,'}
-                    alt=""
-                    hidden={!foto(fotoCard.nome)}
-                    data-foto
-                    data-propria={foto(fotoCard.nome) && ''}
-                  />
-                  <Icona nome="carica" />
-                </div>
-                <CampoImmagine campo={fotoCard} presente={!!foto(fotoCard.nome)} />
-                {fotoCard.aiuto && <p class="foto-nota">{fotoCard.aiuto}</p>}
-              </div>
-            )}
+            {fotoCard && <RiquadroFoto campo={fotoCard} foto={foto(fotoCard.nome)} />}
             {nome === 'eventi' &&
               lingue.map((l) => (
                 <div class="card-testi" data-lingua={l} data-card={l}>
                   <p class="card-titolo" data-card-titolo></p>
                   <p data-card-date></p>
+                  <InArrivo />
                   <p data-card-estratto></p>
                 </div>
               ))}

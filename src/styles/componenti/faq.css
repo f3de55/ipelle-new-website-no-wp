@@ -13,7 +13,6 @@
   gap: 24px;
   padding: 24px 0;
   color: var(--nero);
-  font-size: 20px;
   font-weight: 700;
   line-height: 1.4;
   list-style: none;
@@ -60,13 +59,50 @@
 }
 
 .faq-voce[open] .faq-segno svg {
-  transform: rotate(45deg);
+  transform: rotate(135deg);
+}
+
+@media (min-width: 1025px) and (hover: hover) {
+  .faq-voce summary {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .faq-voce summary::before {
+    content: '';
+    position: absolute;
+    inset: 18px auto 18px 12px;
+    z-index: -1;
+    width: 128px;
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--giallo) 9%, transparent) 36px,
+      transparent 36px 46px,
+      color-mix(in srgb, var(--giallo) 18%, transparent) 46px 82px,
+      transparent 82px 92px,
+      color-mix(in srgb, var(--giallo) 30%, transparent) 92px
+    );
+    opacity: 0;
+    transform: translateX(-48px) skewX(-23deg);
+    transition:
+      opacity calc(var(--durata) * 1.5),
+      transform calc(var(--durata) * 1.5);
+  }
+
+  .faq-voce[open] summary::before,
+  .faq-voce summary:is(:hover, :focus-visible)::before {
+    opacity: 1;
+    transform: skewX(-23deg);
+  }
+
+  .faq-voce:not([open]) summary:hover .faq-segno svg {
+    transform: rotate(90deg);
+  }
 }
 
 .faq-risposta {
   padding: 0 60px 28px 0;
   color: var(--testo-citazione);
-  font-size: 18px;
 }
 
 .faq-voce::details-content {
@@ -91,7 +127,6 @@
   .faq-voce summary {
     gap: 16px;
     padding: 20px 0;
-    font-size: 18px;
   }
 
   .faq-segno {
@@ -101,6 +136,5 @@
 
   .faq-risposta {
     padding-right: 0;
-    font-size: 16px;
   }
 }

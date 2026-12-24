@@ -31,7 +31,7 @@ function aggiornaPosti(elenco: HTMLElement) {
     const modulo = voce.querySelector<HTMLFormElement>('[data-ordine]');
     if (!modulo) return;
     const [su, giu] = modulo.querySelectorAll('button');
-    su.disabled = i === 0 && !elenco.hasAttribute('data-altre-prima');
+    su.disabled = voci[i - 1] ? voci[i - 1].hasAttribute('data-fissa') : !elenco.hasAttribute('data-altre-prima');
     giu.disabled = i === voci.length - 1 && !elenco.hasAttribute('data-altre-dopo');
   });
 }
@@ -151,7 +151,7 @@ export function ordinamento(ricarica: () => void) {
     };
     const elenco = [...document.querySelectorAll(`[data-ordina="${tipo}"]`)].find(dentro);
     if (elenco) {
-      const sotto = vociDi(elenco).find((v) => v !== voce && !v.getAnimations().length && dentro(v));
+      const sotto = vociDi(elenco).find((v) => v !== voce && !v.hasAttribute('data-fissa') && !v.getAnimations().length && dentro(v));
       const casa = voce.parentElement!;
       const toccati = new Set([casa, elenco]);
       if (sotto) {

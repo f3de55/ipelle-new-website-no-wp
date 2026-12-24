@@ -1,3 +1,8 @@
+h1,
+.titolo-sezione {
+  line-height: var(--interlinea-titoli-grandi);
+}
+
 .titolo-sezione {
   font-size: var(--h2);
   color: var(--nero);
@@ -13,30 +18,6 @@
 
 .testo strong {
   font-weight: 700;
-}
-
-.etichetta {
-  margin: 0;
-  display: flex;
-  align-items: center;
-  color: var(--nero);
-}
-
-.etichetta svg {
-  width: 20px;
-  height: 20px;
-  margin-right: 5px;
-  fill: var(--nero);
-}
-
-.etichetta span {
-  padding-left: 5px;
-}
-
-.sezione--scura .etichetta,
-.sezione--scura .etichetta svg {
-  color: var(--chiaro);
-  fill: var(--chiaro);
 }
 
 .testo a:not(.bottone),

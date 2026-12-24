@@ -2,7 +2,7 @@
   isolation: isolate;
   padding-block: 60px 120px;
   overflow: hidden;
-  background: var(--nero);
+  background: var(--nero) url('/media/hero-mobile.svg') center / cover no-repeat;
 }
 
 .hero > picture {
@@ -19,7 +19,7 @@
   object-fit: cover;
 }
 
-.hero::before,
+.hero:has(> picture)::before,
 .home-hero::before {
   content: '';
   position: absolute;
@@ -29,8 +29,8 @@
 }
 
 @media (min-width: 768px) {
-  .hero::before {
-    background: color-mix(in srgb, var(--nero) var(--velo), transparent);
+  .hero:has(> picture) {
+    background: var(--nero);
   }
 
   .hero-sfondo {
@@ -47,11 +47,7 @@
 }
 
 @media (width < 768px) {
-  .hero:has(> picture) {
-    background: var(--nero) url('/media/hero-mobile.svg') center / cover no-repeat;
-  }
-
-  .hero::before {
+  .hero:has(> picture)::before {
     background: none;
   }
 

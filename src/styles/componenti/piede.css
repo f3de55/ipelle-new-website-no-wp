@@ -3,7 +3,8 @@
 
   padding-inline: var(--margine);
   border-top: 2px solid var(--giallo);
-  background: var(--nero);
+  background: var(--sfondo-scuro);
+  color: var(--chiaro);
 }
 
 .piede-interno {
@@ -40,7 +41,6 @@
 }
 
 .piede-ragione {
-  color: var(--giallo);
   font-weight: 700;
 }
 
@@ -61,30 +61,38 @@
   flex-shrink: 0;
   width: 14px;
   height: 14px;
-  fill: var(--giallo);
+  fill: currentColor;
 }
 
 .piede-dati {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 20px;
+  gap: 4px 25px;
   margin: 8px 0 0;
+  overflow-x: clip;
   font-size: 13px;
   line-height: 18px;
 }
 
 .piede-dati div {
+  position: relative;
   display: flex;
   gap: 6px;
 }
 
-.piede-dati dt {
-  color: var(--grigio);
+.piede-dati div + div::before,
+.piede-voci li::before {
+  content: '';
+  position: absolute;
+  inset-block: 3px;
+  left: -13px;
+  width: 2px;
+  background: var(--giallo-tenue);
+  transform: skewX(-24deg);
 }
 
 .piede-dati dd {
   margin: 0;
-  color: var(--chiaro);
   font-variant-numeric: tabular-nums;
 }
 
@@ -92,6 +100,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--spazio);
+  max-width: 100%;
 }
 
 .piede-colonna h2 {
@@ -110,21 +119,36 @@
 
 .piede-colonna a:hover,
 .piede-colonna a:focus,
-.piede-griglia a[aria-current='page'] {
+.piede-voci a[aria-current='page'] {
   color: var(--giallo);
 }
 
-.piede-griglia {
+.piede-voci {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  grid-template-columns: repeat(2, auto);
+  gap: 20px 25px;
   width: max-content;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
-.piede-elenco {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
+.piede-voci--colonna {
+  grid-template-columns: auto;
+}
+
+.piede-voci li {
+  position: relative;
+}
+
+.piede-voci--colonna li + li::before {
+  inset: -11px auto auto 0;
+  width: 14px;
+  height: 2px;
+  transform: skewY(24deg);
+}
+
+.piede-voci--colonna li:first-child::before {
+  content: none;
 }
 
 @media (max-width: 1024px) {
@@ -135,14 +159,13 @@
 
 @media (max-width: 900px) {
   .piede-interno {
-    display: grid;
-    grid-template-columns: repeat(2, max-content);
-    justify-content: start;
-    gap: 56px;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 48px 72px;
   }
 
   .piede-marchio {
-    grid-column: 1 / -1;
+    flex-basis: 100%;
   }
 }
 
@@ -152,7 +175,6 @@
   }
 
   .piede-interno {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 48px;
+    gap: 40px;
   }
 }

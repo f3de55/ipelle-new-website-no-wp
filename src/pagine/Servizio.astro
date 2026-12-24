@@ -1,6 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
+import Sagoma from '../components/Sagoma.astro';
+import Cta from '../components/Cta.astro';
+import testi from '../i18n/pagine/servizi';
 import { briciola } from '../i18n/comuni';
 import type { Lingua } from '../i18n/lingue';
 import { percorsiDi, traduci, urlServizio } from '../lib/contenuti';
@@ -34,5 +37,8 @@ const briciole = [briciola('home', lingua), briciola('servizi', lingua), { nome:
     <div class="contenitore">
       <div class="contenuto" set:html={s.contenuto} />
     </div>
+    <Sagoma posizione="basso" ridotta />
   </section>
+
+  <Cta lingua={lingua} testi={testi[lingua].cta} />
 </Base>

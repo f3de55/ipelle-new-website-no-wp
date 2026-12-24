@@ -13,7 +13,7 @@ function Get-QuickTunnelIpelle($processIpelle) {
     foreach ($connectionIpelle in $connectionsIpelle) {
         try {
             $quickIpelle = Invoke-RestMethod -Uri "http://127.0.0.1:$($connectionIpelle.LocalPort)/quicktunnel" -TimeoutSec 3
-            if ($quickIpelle.hostname -match '^[a-z0-9-]+\.trycloudflare\.com$') {
+            if ($quickIpelle.hostname -match '^(?:[a-z0-9-]+\.)+trycloudflare\.com$') {
                 return "https://$($quickIpelle.hostname)"
             }
         } catch { }

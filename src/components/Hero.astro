@@ -4,7 +4,7 @@ import Sagoma from './Sagoma.astro';
 import { srcset, url, type Immagine } from '../lib/immagini';
 
 interface Props {
-  sfondo: Immagine;
+  sfondo?: Immagine;
   briciole: Briciola[];
   titolo: string;
   sottotitolo?: string;
@@ -14,19 +14,21 @@ const { sfondo, briciole, titolo, sottotitolo } = Astro.props;
 ---
 
 <section class="hero sezione">
-  <picture>
-    <source media="(width < 768px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" />
-    <img
-      class="hero-sfondo"
-      src={url(sfondo)}
-      srcset={srcset(sfondo)}
-      sizes="100vw"
-      width={sfondo.larghezza}
-      height={sfondo.altezza}
-      alt=""
-      fetchpriority="high"
-    />
-  </picture>
+  {sfondo && (
+    <picture>
+      <source media="(width < 768px)" srcset="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" />
+      <img
+        class="hero-sfondo"
+        src={url(sfondo)}
+        srcset={srcset(sfondo)}
+        sizes="100vw"
+        width={sfondo.larghezza}
+        height={sfondo.altezza}
+        alt=""
+        fetchpriority="high"
+      />
+    </picture>
+  )}
   <div class="contenitore">
     <Briciole voci={briciole} />
     <h1>{titolo}</h1>

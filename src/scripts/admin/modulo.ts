@@ -53,6 +53,7 @@ modulo.querySelectorAll('[data-una-riga]').forEach((campo) =>
 );
 
 const dateEvento = ['inizio', 'fine'].map((n) => modulo.querySelector<HTMLInputElement>(`input[name="${n}"]`));
+const spunta = modulo.querySelector<HTMLInputElement>('[data-spunta]');
 const statoLingua = modulo.querySelector<HTMLElement>('[data-stato-lingua]')!;
 const daRivedere = statoLingua.textContent === 'da rivedere';
 
@@ -70,7 +71,7 @@ function aggiorna() {
 
     const google = modulo.querySelector<HTMLElement>(`[data-google="${l}"]`)!;
     const parti = `${indirizzo.parentElement!.querySelector('[data-prefisso]')!.textContent}${slugDa(indirizzo.value) || indirizzo.placeholder}`;
-    const testo = testoSemplice(testoDi(l, 'contenuto') || testoDi(l, 'descrizione') || testoDi(l, 'sottotitolo'));
+    const testo = testoSemplice(testoDi(l, 'breve') || testoDi(l, 'contenuto') || testoDi(l, 'descrizione') || testoDi(l, 'sottotitolo'));
     google.classList.toggle('google--vuoto', !nomeDi(l));
     google.querySelector('[data-google-indirizzo]')!.textContent = parti
       .split('/')
@@ -88,7 +89,7 @@ function aggiorna() {
     const date = dateEvento.map((d) => dataBreve(d!.value)).filter(Boolean);
     card.querySelector('[data-card-titolo]')!.textContent = nomeDi(l) || 'Titolo';
     card.querySelector('[data-card-date]')!.textContent = [date.join(' - '), testoDi(l, 'luogo')].filter(Boolean).join(', ');
-    card.querySelector('[data-card-estratto]')!.textContent = estratto(testoDi(l, 'contenuto'));
+    card.querySelector('[data-card-estratto]')!.textContent = estratto(testoDi(l, 'breve') || testoDi(l, 'contenuto'));
   }
 
   for (const [nome, campo] of Object.entries(campi.en)) {
@@ -102,8 +103,9 @@ function aggiorna() {
 
   const [inizio, fine] = dateEvento;
   if (inizio && fine) {
-    fine.setCustomValidity(inizio.value && fine.value && fine.value < inizio.value ? 'La data di fine è prima di quella di inizio.' : '');
-    modulo.querySelector('[data-dove]')!.textContent = dove(inizio.value, fine.value);
+    const inArrivo = !!spunta?.checked;
+    fine.setCustomValidity(!inArrivo && inizio.value && fine.value && fine.value < inizio.value ? 'La data di fine è prima di quella di inizio.' : '');
+    modulo.querySelector('[data-dove]')!.textContent = dove(inizio.value, fine.value, inArrivo);
   }
 }
 aggiorna();

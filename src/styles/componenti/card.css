@@ -1,3 +1,33 @@
+@property --fascia-inizio {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+
+@property --fascia-1 {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+
+@property --fascia-2 {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+
+@property --fascia-3 {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+
+@property --velo-nome {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: 0%;
+}
+
 .griglia-servizi {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -7,6 +37,7 @@
 
 .card-servizio {
   position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -14,6 +45,7 @@
   padding: 20px;
   border: 2px solid var(--giallo);
   border-radius: var(--raggio-card);
+  background: var(--bianco);
   color: var(--nero);
 }
 
@@ -34,8 +66,7 @@
 }
 
 .card-servizio-nome a::after,
-.card-evento-nome a::after,
-.card-prodotto-nome a::after {
+.card-evento-nome a::after {
   content: '';
   position: absolute;
   inset: 0;
@@ -43,21 +74,49 @@
 }
 
 .card-servizio-nome a:focus-visible,
-.card-evento-nome a:focus-visible,
-.card-prodotto-nome a:focus-visible {
+.card-evento-nome a:focus-visible {
   outline: none;
 }
 
 .card-servizio:has(.card-servizio-nome a:focus-visible),
 .card-evento:has(.card-evento-nome a:focus-visible),
-.card-prodotto:has(.card-prodotto-nome a:focus-visible) {
+.card-prodotto:focus-visible {
   outline: 2px solid var(--viola);
   outline-offset: 3px;
 }
 
-.card-servizio:hover .bottone,
-.card-evento:hover .bottone {
-  background: var(--viola-scuro);
+.card-servizio::after {
+  --fascia-inizio: 71%;
+  --fascia-1: 9%;
+  --fascia-2: 18%;
+  --fascia-3: 32%;
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: calc(var(--raggio-card) - 2px);
+  background: linear-gradient(
+    113deg,
+    transparent var(--fascia-inizio),
+    color-mix(in srgb, var(--giallo) var(--fascia-1), transparent) calc(var(--fascia-inizio) + 1px) 75.5%,
+    transparent calc(75.5% + 1px) 78.5%,
+    color-mix(in srgb, var(--giallo) var(--fascia-2), transparent) calc(78.5% + 1px) 83%,
+    transparent calc(83% + 1px) 86%,
+    color-mix(in srgb, var(--giallo) var(--fascia-3), transparent) calc(86% + 1px) 90.5%,
+    transparent calc(90.5% + 1px)
+  );
+  transition-duration: calc(var(--durata) * 2);
+  transition-property: --fascia-inizio, --fascia-1, --fascia-2, --fascia-3;
+}
+
+@media (min-width: 1025px) and (hover: hover) {
+  .card-servizio:hover::after,
+  .card-servizio:has(.card-servizio-nome a:focus-visible)::after {
+    --fascia-inizio: -1%;
+    --fascia-1: 16%;
+    --fascia-2: 30%;
+    --fascia-3: 55%;
+  }
 }
 
 .griglia-prodotti {
@@ -67,9 +126,9 @@
 }
 
 .card-prodotto {
-  position: relative;
   display: flex;
   flex-direction: column;
+  height: 100%;
   overflow: hidden;
   border: 1px solid var(--bordo-foto);
   border-radius: var(--raggio-card);
@@ -94,7 +153,14 @@
   column-gap: 20px;
   padding: 20px 22px;
   border-top: 1px solid var(--bordo-foto);
-  transition: border-color var(--durata);
+  background: radial-gradient(
+    circle at calc(100% - 42px) 50%,
+    color-mix(in srgb, var(--giallo) 24%, transparent) var(--velo-nome),
+    transparent calc(var(--velo-nome) + 1px)
+  );
+  transition:
+    border-color var(--durata),
+    --velo-nome calc(var(--durata) * 1.5);
 }
 
 .card-prodotto-nome {
@@ -105,21 +171,24 @@
   text-wrap: balance;
 }
 
-.card-prodotto-nome a {
-  color: inherit;
+.card-prodotto .tondo svg {
+  transition: transform var(--durata);
 }
 
-.card-prodotto:hover {
-  border-color: var(--giallo);
-  box-shadow: var(--ombra-hover);
-}
+@media (min-width: 1025px) and (hover: hover) {
+  .card-prodotto:is(:hover, :focus-visible) {
+    border-color: var(--giallo);
+    box-shadow: var(--ombra-hover);
 
-.card-prodotto:hover .card-prodotto-testo {
-  border-top-color: var(--giallo);
-}
+    .card-prodotto-testo {
+      --velo-nome: 100%;
+      border-top-color: var(--giallo);
+    }
 
-.card-prodotto:hover .tondo {
-  background: var(--giallo-scuro);
+    .tondo svg {
+      transform: translateX(4px);
+    }
+  }
 }
 
 @media (max-width: 1024px) {

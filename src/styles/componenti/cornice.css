@@ -1,0 +1,25 @@
+.cornice {
+  position: relative;
+  isolation: isolate;
+}
+
+.cornice--nera {
+  --colore-cornice: color-mix(in srgb, var(--nero) 42%, transparent);
+}
+
+.cornice::before,
+.cornice::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: var(--raggio-card);
+  background: var(--colore-cornice, var(--giallo));
+  opacity: 0.55;
+  transform: rotate(-3deg);
+}
+
+.cornice::before {
+  opacity: 0.22;
+  transform: rotate(-6deg);
+}

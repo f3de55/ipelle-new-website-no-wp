@@ -1,4 +1,5 @@
 @import './base/font.css';
+@import './componenti/in-arrivo.css';
 @import './admin/base.css';
 @import './admin/elenchi.css';
 @import './admin/modifica.css';

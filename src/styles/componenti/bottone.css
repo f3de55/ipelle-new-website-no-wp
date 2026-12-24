@@ -1,36 +1,46 @@
+@property --taglio {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: -12%;
+}
+
 .bottone {
+  background: linear-gradient(
+    113deg,
+    var(--tinta-hover) var(--taglio),
+    var(--filo) calc(var(--taglio) + 1px) calc(var(--taglio) + 4px),
+    var(--tinta) calc(var(--taglio) + 5px)
+  );
+  transition: --taglio 0.45s ease;
+}
+
+.bottone:focus-visible {
+  --taglio: 100%;
+}
+
+.bottone {
+  --tinta: var(--viola);
+  --tinta-hover: var(--viola-scuro);
+  --filo: var(--giallo);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 5px;
   padding: 12px 24px;
   border: 0;
   border-radius: var(--raggio-bottone);
-  background: var(--viola);
   color: var(--chiaro);
   font-family: var(--font-titoli);
   font-size: var(--bottone);
   line-height: 1;
   text-transform: uppercase;
   cursor: pointer;
-  transition: all var(--durata);
 }
 
-.bottone:hover,
-.bottone:focus {
-  background: var(--viola-scuro);
-}
-
-.bottone svg {
-  width: 1em;
-  height: 1em;
-  fill: currentColor;
-}
-
-.bottone--chiaro:hover,
-.bottone--chiaro:focus {
-  background: var(--chiaro);
-  color: var(--nero);
+@media (hover: hover) {
+  .bottone:hover,
+  :is(.card-servizio, .card-evento):hover .bottone {
+    --taglio: 100%;
+  }
 }
 
 @media (max-width: 1024px) {
@@ -51,7 +61,15 @@
 }
 
 .tondo svg {
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
   fill: currentColor;
+}
+
+.verso-sinistra {
+  rotate: 180deg;
+}
+
+.verso-giu {
+  rotate: 90deg;
 }

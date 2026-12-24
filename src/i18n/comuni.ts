@@ -10,6 +10,8 @@ export const menu: { pagina: Pagina; etichetta: Record<Lingua, string> }[] = [
   { pagina: 'contatti', etichetta: { it: 'Contatti', en: 'Contacts' } },
 ];
 
+export const vociMenu = menu.filter(({ pagina }) => pagina !== 'home' && pagina !== 'servizi');
+
 export const etichetta = (pagina: Pagina, lingua: Lingua) => menu.find((m) => m.pagina === pagina)!.etichetta[lingua];
 
 export const briciola = (pagina: Pagina, lingua: Lingua) => ({ nome: etichetta(pagina, lingua), href: pagine[pagina][lingua] });
@@ -21,6 +23,8 @@ export const contatti = {
   ragioneSociale: 'I.Pelle² S.R.L.S.',
   indirizzo: ['Via della Vittoria, 37', '20017 Rho (MI)'],
   mappa: 'https://maps.app.goo.gl/3EuwJXdeFYSnHN7aA',
+  profiloGoogle:
+    'https://www.google.com/maps/place/I.Pelle%5E2+SRLS/@45.5156061,9.0263257,17z/data=!3m1!4b1!4m6!3m5!1s0x4786eb6e4ba6749d:0x62d8514557fae33d!8m2!3d45.5156061!4d9.0263257!16s%2Fg%2F11w_dyzzt1',
   rea: '2749559',
   codiceFiscale: '13880860963',
   credits: 'mailto:fedecpz03@gmail.com',
@@ -29,13 +33,14 @@ export const contatti = {
 export const azienda = {
   nome: 'I.Pelle²',
   altriNomi: ['I.Pelle 2', 'IPelle', 'I Pelle 2', 'I.Pelle2'],
+  fondazione: '2023',
   slogan: 'Engineering, Marketing & Sales Company',
-  fondatore: { nome: 'Christian Pellegrino', ruolo: { it: 'CEO e fondatore', en: 'CEO and founder' } },
+  fondatore: { nome: 'Christian Pellegrino', ruolo: { it: 'Fondatore', en: 'Founder' } },
   socia: { nome: 'Giada Pellegrino', ruolo: { it: 'Socia', en: 'Partner' } },
   paesi: ['IT', 'FR', 'ES'],
   presentazione: {
-    it: 'I.Pelle² è un partner tecnico-commerciale B2B con sede a Rho (Milano). Affianca le aziende industriali lungo tutta la vita di un prodotto: progettazione CAD 3D, prototipazione, procurement, marketing, vendite e business development, in Italia e in Europa, con agenti a provvigione in Francia e Spagna. Nata dagli oltre 30 anni di esperienza industriale e commerciale di Christian Pellegrino, è guidata insieme a Giada Pellegrino.',
-    en: 'I.Pelle² is a B2B technical and sales partner based in Rho (Milan, Italy). It supports industrial companies throughout the life of a product: 3D CAD design, prototyping, procurement, marketing, sales and business development, in Italy and across Europe, with commission-based agents in France and Spain. Built on Christian Pellegrino’s more than 30 years of industrial and sales experience, it is run together with Giada Pellegrino.',
+    it: 'I.Pelle², nata nel 2023 e con sede a Rho (Milano), offre servizi tecnici, di marketing e commerciali. Affianca le imprese con engineering, progettazione CAD 3D, prototipazione, procurement, vendite e business development in Italia e in Europa, con agenti in Francia e Spagna. Progetta, reperisce, prototipa, ingegnerizza e commercializza su commissione interruttori, ventilatori, elettronica, meccanica specializzata e sistemi di sanificazione, con supporto alla scelta anche per i privati. Nasce dall’esperienza di oltre 30 anni di Christian Pellegrino in ruoli tecnici e commerciali, con Giada Pellegrino e una rete di professionisti e partner.',
+    en: 'Founded in 2023, I.Pelle² provides technical services, marketing and sales support from Rho, near Milan, Italy. It supports businesses with engineering, 3D CAD design, prototyping, procurement, sales and business development in Italy and Europe, with agents in France and Spain. On its clients’ behalf it designs, sources, prototypes, engineers and markets switches, fans, electronics, specialized mechanics and sanitization systems, with product selection support also available to individual customers. It draws on Christian Pellegrino’s more than 30 years of technical and commercial experience, together with Giada Pellegrino and a network of specialists and partners.',
   },
   competenze: {
     it: [
@@ -45,14 +50,17 @@ export const azienda = {
       'Stampi a passo',
       'Sistemi elettrici',
       'Procurement e ricerca fornitori',
-      'Marketing B2B',
-      'Vendite B2B e reti di agenti',
+      'Marketing e posizionamento di prodotto',
+      'Sviluppo commerciale e reti di agenti',
       'Business development',
       'Interruttori e micro switch',
       'Ventilatori industriali',
       'Elettronica per apparati',
       'Meccanica di precisione',
       'Sanificazione di aria e superfici',
+      'Elettromeccanica',
+      'Apparecchiature a biomassa',
+      'Stampaggio termoplastico e termoformatura',
     ],
     en: [
       '3D CAD design',
@@ -61,14 +69,17 @@ export const azienda = {
       'Progressive dies',
       'Electrical systems',
       'Procurement and supplier sourcing',
-      'B2B marketing',
-      'B2B sales and agent networks',
+      'Marketing and product positioning',
+      'Sales development and agent networks',
       'Business development',
       'Switches and microswitches',
       'Industrial fans',
       'Electronics for equipment',
       'Precision mechanics',
       'Air and surface sanitization',
+      'Electromechanics',
+      'Biomass equipment',
+      'Thermoplastic molding and thermoforming',
     ],
   },
 } as const;
@@ -102,9 +113,9 @@ export const comuni = traduzioni({
     apriGalleria: 'Visualizza la galleria di immagini a schermo intero',
     chiudi: 'Chiudi (Esc)',
     cta: {
-      titolo: 'Pronto a far crescere il tuo business?',
+      titolo: 'Hai un progetto o cerchi una soluzione?',
       testo:
-        '<p>Vuoi raggiungere <strong>nuovi traguardi</strong>? Scopri come possiamo aiutarti a <strong>crescere e ad affrontare</strong> le sfide del mercato.</p>',
+        '<p>Raccontaci di cosa hai bisogno: ti aiutiamo a individuare i <strong>servizi, i prodotti e il supporto</strong> più adatti alle tue esigenze.</p>',
       bottone: 'CONTATTACI',
     },
   },
@@ -136,8 +147,8 @@ export const comuni = traduzioni({
     apriGalleria: 'View full-screen image gallery',
     chiudi: 'Close (Esc)',
     cta: {
-      titolo: 'Ready to grow your business?',
-      testo: '<p>Looking to reach <strong>new milestones</strong>? Discover how we can help you <strong>grow and tackle</strong> market challenges.</p>',
+      titolo: 'Have a project or need a solution?',
+      testo: '<p>Tell us what you need: we can help you find the <strong>services, products and support</strong> that suit your requirements.</p>',
       bottone: 'CONTACT US',
     },
   },

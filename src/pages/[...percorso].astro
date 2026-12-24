@@ -16,7 +16,7 @@ import { risolvi } from '../lib/router';
 
 const vista = await risolvi(Astro.url.pathname);
 if (!vista) Astro.response.status = 404;
-else if (vista.tipo === 'sposta') return Astro.redirect(vista.verso, 301);
+else if (vista.tipo === 'sposta') return new Response(null, { status: 301, headers: { Location: vista.verso, 'Cache-Control': 'no-cache' } });
 ---
 
 {!vista && <NonTrovata lingua={linguaDi(Astro.url.pathname)} />}

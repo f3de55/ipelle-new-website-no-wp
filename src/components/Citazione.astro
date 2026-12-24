@@ -2,17 +2,16 @@
 interface Props {
   testo: string;
   autore: string;
-  lang?: string;
 }
 
-const { testo, autore, lang } = Astro.props;
+const { testo, autore } = Astro.props;
 ---
 
 <figure class="citazione">
   <span class="citazione-virgolette" aria-hidden="true">
     “
   </span>
-  <blockquote {lang}>
+  <blockquote>
     <p>{testo}</p>
   </blockquote>
   <figcaption>{autore}</figcaption>

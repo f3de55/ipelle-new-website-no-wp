@@ -1,0 +1,50 @@
+.in-arrivo {
+  position: relative;
+  isolation: isolate;
+  width: max-content;
+  margin: 0 4px;
+  padding: 8px 14px;
+  color: var(--giallo);
+  font:
+    400 16px/1.15 'Tilt Warp',
+    sans-serif;
+}
+
+.in-arrivo::before,
+.in-arrivo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  transform: skewX(-12deg);
+}
+
+.in-arrivo::before {
+  border: 2px solid color-mix(in srgb, var(--giallo) 60%, transparent);
+  border-radius: 9px;
+  background: var(--nero);
+}
+
+.in-arrivo::after {
+  inset: 0 auto 0 calc(100% + 5px);
+  width: 55px;
+  background: repeating-linear-gradient(90deg, var(--giallo) 0 5px, transparent 5px 10px);
+  mask: linear-gradient(90deg, #000, rgb(0 0 0 / 0.15));
+  clip-path: inset(0 30px 0 0);
+  transition: clip-path 0.6s ease;
+}
+
+.hero .in-arrivo {
+  color: var(--nero);
+}
+
+.hero .in-arrivo::before {
+  background: var(--giallo);
+}
+
+@media (min-width: 1025px) and (hover: hover) {
+  .card-evento:hover .in-arrivo::after,
+  .card-evento:has(.card-evento-nome a:focus-visible) .in-arrivo::after {
+    clip-path: inset(0);
+  }
+}

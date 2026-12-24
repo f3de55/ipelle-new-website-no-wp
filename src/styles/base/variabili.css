@@ -2,20 +2,27 @@
   --giallo: #d9ca27;
   --bordo-foto: #cfcfcf;
   --giallo-scuro: #c2b31c;
+  --giallo-tenue: color-mix(in srgb, var(--giallo) 60%, transparent);
   --nero: #0d0e0e;
+  --misura-pattern-scuro: 640px 480px;
+  --pattern-scuro: url('/media/pattern-sezioni-scure.svg') center / var(--misura-pattern-scuro) repeat;
+  --sfondo-scuro: var(--nero) var(--pattern-scuro);
+  --fondo: #f3f3f0;
   --chiaro: #f8f8f8;
   --bianco: #fff;
   --viola: #5627d9;
   --viola-scuro: #38198c;
   --grafite: #201f1f;
-  --grigio: #979797;
   --testo-citazione: #3f444b;
   --linea: #e4e4e4;
   --velo: 75%;
   --velo-interno: 96%;
+  --velo-falchi: 80%;
 
   --font-testo: 'DM Sans', sans-serif;
   --font-titoli: 'Tilt Warp', sans-serif;
+  --interlinea-titoli: 1.2;
+  --interlinea-titoli-grandi: 1.15;
 
   --testo: 22px;
   --h1: 60px;
@@ -53,6 +60,8 @@
 
 @media (max-width: 550px) {
   :root {
+    --misura-pattern-scuro: 320px 240px;
+    --velo-falchi: 70%;
     --testo: 18px;
     --h1: 36px;
     --h2: 30px;

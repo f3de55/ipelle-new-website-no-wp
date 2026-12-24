@@ -4,6 +4,7 @@
 @import './base/layout.css';
 @import './base/tipografia.css';
 @import './componenti/bottone.css';
+@import './componenti/barrette.css';
 @import './componenti/testata.css';
 @import './componenti/piede.css';
 @import './componenti/hero.css';
@@ -15,4 +16,6 @@
 @import './componenti/cta.css';
 @import './componenti/citazione.css';
 @import './componenti/galleria.css';
+@import './componenti/cornice.css';
 @import './componenti/eventi.css';
+@import './componenti/in-arrivo.css';

@@ -1,29 +1,25 @@
 ---
-import Icona from './Icona.astro';
 import { comuni } from '../i18n/comuni';
 import type { Lingua } from '../i18n/lingue';
 import { pagine } from '../i18n/rotte';
 
 interface Props {
   lingua: Lingua;
+  testi?: { titolo: string; testo: string; bottone: string };
 }
 
-const { lingua } = Astro.props;
-const { titolo, testo, bottone } = comuni[lingua].cta;
+const { lingua, testi = comuni[lingua].cta } = Astro.props;
+const { titolo, testo, bottone } = testi;
 ---
 
 <section class="sezione sezione--scura cta">
   <div class="contenitore cta-corpo">
     <h2>{titolo}</h2>
-    <span class="cta-separatore" aria-hidden="true">
-      <span></span>
-      <span></span>
-    </span>
+    <span class="barrette" aria-hidden="true"></span>
     <div class="cta-azione">
       <div class="testo" set:html={testo} />
       <a class="bottone cta-bottone" href={pagine.contatti[lingua]}>
         {bottone}
-        <Icona nome="arrow-right" />
       </a>
     </div>
   </div>

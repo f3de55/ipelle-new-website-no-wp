@@ -19,49 +19,49 @@ const nonIndicizzare = 'follow, noindex, nosnippet';
 export const seo: Record<Pagina, Record<Lingua, Seo>> = {
   home: {
     it: {
-      titolo: 'Partner tecnico-commerciale B2B per l’industria | I.Pelle²',
+      titolo: 'Servizi tecnici, marketing e commerciali | I.Pelle²',
       descrizione:
-        'I.Pelle² unisce 30 anni di esperienza industriale a strategie progettuali e commerciali per far crescere le aziende sui mercati nazionali e internazionali.',
-      ogTitolo: 'I.Pelle²: ingegneria, marketing e vendite per l’industria',
+        'I.Pelle² a Rho: engineering, prototipazione, procurement, marketing e vendite per le imprese. Componenti e soluzioni anche per privati. Scopri cosa facciamo.',
+      ogTitolo: 'I.Pelle²: servizi tecnici, marketing e commerciali',
       ogImmagine: '/media/condivisione/ipelle.jpg',
-      ogImmagineAlt: 'I.Pelle², partner tecnico-commerciale B2B a Rho (Milano)',
+      ogImmagineAlt: 'I.Pelle², servizi tecnici, marketing e commerciali a Rho (Milano)',
     },
     en: {
-      titolo: 'B2B technical and sales partner for industry | I.Pelle²',
+      titolo: 'Technical, marketing and sales services | I.Pelle²',
       descrizione:
-        'I.Pelle² combines 30 years of industrial experience with design and sales strategies to help companies grow in national and international markets.',
-      ogTitolo: 'I.Pelle²: engineering, marketing and sales for industry',
+        'I.Pelle² in Rho, Italy: engineering, prototyping, procurement, marketing and sales for businesses. Components and solutions for individual customers too.',
+      ogTitolo: 'I.Pelle²: technical, marketing and sales services',
       ogImmagine: '/media/condivisione/ipelle.jpg',
-      ogImmagineAlt: 'I.Pelle², B2B technical and sales partner in Rho (Milan, Italy)',
+      ogImmagineAlt: 'I.Pelle², technical, marketing and sales services in Rho (Milan, Italy)',
     },
   },
   servizi: {
     it: {
-      titolo: 'Servizi B2B: engineering, marketing e vendite | I.Pelle²',
+      titolo: 'Engineering, marketing e sviluppo commerciale | I.Pelle²',
       descrizione:
-        'Engineering, prototipazione, procurement, marketing, vendite e business development: soluzioni per ottimizzare i processi e far crescere la tua azienda.',
+        'Progettazione CAD 3D, prototipazione, ricerca fornitori, marketing, vendite e business development. I servizi I.Pelle² per sviluppare prodotti e mercati.',
       ogImmagine: '/media/condivisione/servizi.jpg',
       ogImmagineAlt: 'I servizi di I.Pelle²',
     },
     en: {
-      titolo: 'B2B services: engineering, marketing and sales | I.Pelle²',
+      titolo: 'Engineering, marketing and business development | I.Pelle²',
       descrizione:
-        'Engineering, prototyping, procurement, marketing, sales and business development: solutions to optimize your processes and grow your business.',
+        '3D CAD design, prototyping, supplier sourcing, marketing, sales and business development. I.Pelle² services to support your products and market presence.',
       ogImmagine: '/media/condivisione/servizi.jpg',
       ogImmagineAlt: 'I.Pelle² services',
     },
   },
   prodotti: {
     it: {
-      titolo: 'Prodotti e componenti per l’industria | I.Pelle²',
+      titolo: 'Componenti tecnici e sistemi di sanificazione | I.Pelle²',
       descrizione:
-        'Interruttori e microswitch, ventilatori industriali, elettronica, meccanica specializzata e sanificazione senza chimica: soluzioni per l’industria.',
+        'Interruttori, ventilatori, elettronica, meccanica specializzata e sistemi di sanificazione: I.Pelle² li progetta, reperisce e commercializza su commissione.',
       ogImmagine: '/media/condivisione/ipelle.jpg',
       ogImmagineAlt: 'I prodotti di I.Pelle²',
     },
     en: {
-      titolo: 'Industrial products and components | I.Pelle²',
-      descrizione: 'Switches and microswitches, industrial fans, electronics, specialized mechanics and chemical-free sanitization: solutions for industry.',
+      titolo: 'Technical components and sanitization systems | I.Pelle²',
+      descrizione: 'Switches, fans, electronics, specialized mechanics and sanitization systems that I.Pelle² designs, sources and markets on your behalf.',
       ogImmagine: '/media/condivisione/ipelle.jpg',
       ogImmagineAlt: 'I.Pelle² products',
     },
@@ -70,14 +70,14 @@ export const seo: Record<Pagina, Record<Lingua, Seo>> = {
     it: {
       titolo: 'Chi siamo: storia, visione e network | I.Pelle²',
       descrizione:
-        'Azienda di famiglia con sede a Rho (Milano), nata dai 30 anni di esperienza industriale di Christian Pellegrino, con una rete in Italia, Francia e Spagna.',
+        'I.Pelle² a Rho: l’esperienza tecnica e commerciale di Christian Pellegrino, con Giada Pellegrino e una rete di partner in Italia e in Europa.',
       ogImmagine: '/media/condivisione/mappa.jpg',
       ogImmagineAlt: 'La rete commerciale europea di I.Pelle²',
     },
     en: {
       titolo: 'About us: story, vision and network | I.Pelle²',
       descrizione:
-        'A family business based in Rho (Milan), built on Christian Pellegrino’s 30 years of industrial experience, with a sales network in Italy, France and Spain.',
+        'I.Pelle² in Rho, Italy: Christian Pellegrino’s technical and commercial experience, with Giada Pellegrino and a network of partners in Italy and Europe.',
       ogImmagine: '/media/condivisione/mappa.jpg',
       ogImmagineAlt: 'The I.Pelle² European sales network',
     },
@@ -86,14 +86,13 @@ export const seo: Record<Pagina, Record<Lingua, Seo>> = {
     it: {
       titolo: 'Fiere ed eventi di settore | I.Pelle²',
       descrizione:
-        'Le fiere internazionali in cui incontrare I.Pelle²: HVAC e refrigerazione, automazione, elettrotecnica, food equipment ed energia, in Italia e in Europa.',
+        'Fiere e appuntamenti seguiti da I.Pelle²: componentistica, riscaldamento, agroalimentare e nuove tecnologie. Consulta date, luoghi e archivio degli eventi.',
       ogTipo: 'website',
       ogImmagine: '/media/condivisione/ipelle.jpg',
     },
     en: {
       titolo: 'Trade fairs and industry events | I.Pelle²',
-      descrizione:
-        'The international trade fairs where you can meet I.Pelle²: HVAC and refrigeration, automation, electrical engineering, food equipment and energy across Europe.',
+      descrizione: 'Trade fairs and events followed by I.Pelle²: components, heating, food and new technologies. Browse dates, venues and past events.',
       ogTipo: 'website',
       ogImmagine: '/media/condivisione/ipelle.jpg',
     },
@@ -116,14 +115,14 @@ export const seo: Record<Pagina, Record<Lingua, Seo>> = {
     it: {
       titolo: 'Archivio fiere ed eventi | I.Pelle²',
       descrizione:
-        'Le fiere e gli eventi a cui ha partecipato I.Pelle²: HVAC e refrigerazione, automazione, elettrotecnica, food equipment ed energia, in Italia e in Europa.',
+        'Consulta l’archivio I.Pelle² delle fiere e degli eventi: date, luoghi e temi degli appuntamenti dedicati a prodotti, tecnologie e relazioni commerciali.',
       ogTipo: 'website',
       ogImmagine: '/media/condivisione/ipelle.jpg',
     },
     en: {
       titolo: 'Past trade fairs and events | I.Pelle²',
       descrizione:
-        'The trade fairs and events I.Pelle² has attended: HVAC and refrigeration, automation, electrical engineering, food equipment and energy across Europe.',
+        'Browse the I.Pelle² archive of trade fairs and events: dates, venues and topics covering products, technologies and business relationships.',
       ogTipo: 'website',
       ogImmagine: '/media/condivisione/ipelle.jpg',
     },
@@ -132,14 +131,14 @@ export const seo: Record<Pagina, Record<Lingua, Seo>> = {
     it: {
       titolo: 'Contatti: richiedi una consulenza | I.Pelle²',
       descrizione:
-        'Parla con I.Pelle² del tuo progetto: telefono, e-mail e sede a Rho (Milano), in Via della Vittoria 37. Supporto tecnico, marketing e commerciale B2B.',
+        'Contatta I.Pelle² per servizi tecnici, marketing, supporto commerciale e prodotti per aziende e privati. Telefono, e-mail e sede in Via della Vittoria 37, Rho.',
       ogImmagine: '/media/condivisione/ipelle.jpg',
       ogImmagineAlt: 'Contatti I.Pelle²',
     },
     en: {
       titolo: 'Contact us: request a consultation | I.Pelle²',
       descrizione:
-        'Talk to I.Pelle² about your project: phone, e-mail and our office in Rho (Milan), Via della Vittoria 37. B2B technical, marketing and sales support.',
+        'Contact I.Pelle² for technical services, marketing, sales support and products for businesses and individuals. Phone, email and office in Rho, near Milan.',
       ogImmagine: '/media/condivisione/ipelle.jpg',
       ogImmagineAlt: 'Contact I.Pelle²',
     },

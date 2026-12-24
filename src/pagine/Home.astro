@@ -1,11 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import Icona from '../components/Icona.astro';
-import Etichetta from '../components/Etichetta.astro';
 import Sagoma from '../components/Sagoma.astro';
 import CardServizio from '../components/CardServizio.astro';
 import CardProdotto from '../components/CardProdotto.astro';
-import Punti from '../components/Punti.astro';
 import Faq from '../components/Faq.astro';
 import testi from '../i18n/pagine/home';
 import { seo } from '../i18n/seo';
@@ -15,6 +13,7 @@ import { immaginiPagine } from '../data/immagini-pagine';
 import { srcset, url } from '../lib/immagini';
 import { pubblicati } from '../lib/contenuti';
 import { nodoFaq } from '../lib/dati-strutturati';
+import type { NomeIcona } from '../lib/icone';
 import '../styles/pagine/home.css';
 
 interface Props {
@@ -26,42 +25,58 @@ const t = testi[lingua];
 const servizi = await pubblicati('servizi', lingua);
 const prodotti = await pubblicati('prodotti', lingua);
 const { 'home-hero': hero, 'home-chi-siamo': foto } = immaginiPagine;
+const misureHero = '(max-width: 1024px) 960px, 1920px';
+const iconePunti: NomeIcona[] = ['know-how', 'marketing', 'vendite'];
 ---
 
 <Base lingua={lingua} seo={seo.home[lingua]} percorsi={pagine.home} schema={[nodoFaq(new URL(pagine.home[lingua], Astro.site).href, lingua, t.faq)]}>
   <Fragment slot="head">
-    <link rel="preload" as="image" type="image/webp" imagesrcset={srcset(hero)} imagesizes="100vw" fetchpriority="high" />
+    <link rel="preload" as="image" type="image/webp" imagesrcset={srcset(hero)} imagesizes={misureHero} fetchpriority="high" />
   </Fragment>
-  <section class="home-hero sezione">
-    <img
-      class="home-hero-sfondo"
-      src={url(hero)}
-      srcset={srcset(hero)}
-      sizes="100vw"
-      width={hero.larghezza}
-      height={hero.altezza}
-      alt=""
-      fetchpriority="high"
-    />
-    <div class="contenitore">
-      <h1>{t.heroTitolo}</h1>
-      <p class="hero-sottotitolo">{t.heroSottotitolo}</p>
-      <p>
-        <a class="bottone bottone--chiaro" href={pagine.servizi[lingua]}>
-          {t.heroBottone}
-          <Icona nome="angle-right" />
-        </a>
-      </p>
-    </div>
-    <Sagoma posizione="basso" capovolta ridotta gialla />
-  </section>
+  <div class="home-apertura">
+    <section class="home-hero sezione">
+      <img
+        class="home-hero-sfondo"
+        src={url(hero)}
+        srcset={srcset(hero)}
+        sizes={misureHero}
+        width={hero.larghezza}
+        height={hero.altezza}
+        alt=""
+        fetchpriority="high"
+      />
+      <div class="contenitore">
+        <hgroup>
+          <h1>{t.heroTitolo}</h1>
+          <p>
+            <strong>{t.heroSottotitolo}</strong>
+          </p>
+        </hgroup>
+        <p>
+          <a class="bottone" href={pagine.servizi[lingua]}>
+            {t.heroBottone}
+          </a>
+        </p>
+      </div>
+      <Sagoma posizione="basso" capovolta ridotta gialla />
+    </section>
 
-  <Punti voci={t.punti} chiara />
+    <section class="home-punti sezione">
+      <ul>
+        {t.punti.map((p, i) => (
+          <li>
+            <Icona nome={iconePunti[i]!} />
+            <h2>{p.titolo}</h2>
+            <p>{p.testo}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
 
   <section class="sezione sezione--chiara home-servizi">
     <div class="contenitore">
-      <hr class="separatore" />
-      <Etichetta icona="hand-holding-usd" testo={t.serviziEtichetta} />
+      <hr class="separatore home-servizi-separatore" aria-hidden="true" />
       <h2 class="titolo-sezione">{t.serviziTitolo}</h2>
       <div class="testo testo--compatto" set:html={t.serviziTesto} />
       <div class="griglia-servizi">
@@ -76,33 +91,31 @@ const { 'home-hero': hero, 'home-chi-siamo': foto } = immaginiPagine;
   <section class="sezione sezione--scura home-chi-siamo">
     <div class="contenitore contenitore--diviso">
       <div class="home-chi-siamo-testo">
-        <Etichetta icona="user-alt" testo={t.chiSiamoEtichetta} />
         <h2 class="titolo-sezione">{t.chiSiamoTitolo}</h2>
         <div class="testo testo--compatto" set:html={t.chiSiamoTesto} />
         <p>
-          <a class="bottone bottone--chiaro" href={pagine.azienda[lingua]}>
+          <a class="bottone" href={pagine.azienda[lingua]}>
             {t.chiSiamoBottone}
-            <Icona nome="angle-right" />
           </a>
         </p>
       </div>
-      <img
-        class="home-chi-siamo-foto"
-        src={url(foto, 960)}
-        srcset={srcset(foto)}
-        sizes="(max-width: 550px) calc(100vw - 40px), 480px"
-        width={foto.larghezza}
-        height={foto.altezza}
-        alt={t.chiSiamoFoto}
-        loading="lazy"
-      />
+      <div class="cornice home-chi-siamo-foto">
+        <img
+          src={url(foto, 960)}
+          srcset={srcset(foto)}
+          sizes="(max-width: 550px) calc(100vw - 40px), 480px"
+          width={foto.larghezza}
+          height={foto.altezza}
+          alt={t.chiSiamoFoto}
+          loading="lazy"
+        />
+      </div>
     </div>
   </section>
 
   <section class="sezione sezione--chiara home-prodotti">
     <Sagoma posizione="alto" ridotta />
     <div class="contenitore">
-      <Etichetta icona="tasks" testo={t.prodottiEtichetta} />
       <h2 class="titolo-sezione">{t.prodottiTitolo}</h2>
       <div class="testo testo--compatto" set:html={t.prodottiTesto} />
       <ul class="griglia-prodotti">
@@ -127,7 +140,6 @@ const { 'home-hero': hero, 'home-chi-siamo': foto } = immaginiPagine;
 
   <section class="sezione sezione--chiara home-faq">
     <div class="contenitore">
-      <Etichetta icona="question-circle" testo={t.faqEtichetta} />
       <h2 class="titolo-sezione">{t.faqTitolo}</h2>
       <Faq voci={t.faq} />
     </div>

@@ -1,5 +1,5 @@
 ---
-import { icone, type NomeIcona } from '../lib/icone';
+import { icone, type FormaIcona, type NomeIcona } from '../lib/icone';
 
 interface Props {
   nome: NomeIcona;
@@ -7,9 +7,10 @@ interface Props {
 }
 
 const { nome, class: classe } = Astro.props;
-const { viewBox, d } = icone[nome];
+const { viewBox, d, accento }: FormaIcona = icone[nome];
 ---
 
 <svg class={classe} viewBox={viewBox} aria-hidden="true" focusable="false">
   <path d={d}></path>
+  {accento && <path class="accento" d={accento}></path>}
 </svg>

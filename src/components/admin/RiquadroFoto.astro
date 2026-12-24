@@ -1,0 +1,22 @@
+---
+import CampoImmagine from './CampoImmagine.astro';
+import Icona from '../Icona.astro';
+import type { CampoComune } from '../../lib/admin/schema';
+import { url, type Immagine } from '../../lib/immagini';
+
+interface Props {
+  campo: Extract<CampoComune, { tipo: 'immagine' }>;
+  foto?: Immagine;
+}
+
+const { campo, foto } = Astro.props;
+---
+
+<div class="card-foto" data-immagine={campo.nome}>
+  <div class:list={['card-riquadro', { 'card-riquadro--quadrato': campo.forma === 'quadrata' }]}>
+    <img src={foto ? url(foto, 960) : 'data:,'} alt="" hidden={!foto} data-foto data-propria={foto && ''} />
+    <Icona nome="carica" />
+  </div>
+  <CampoImmagine campo={campo} presente={!!foto} />
+  {campo.aiuto && <p class="foto-nota">{campo.aiuto}</p>}
+</div>

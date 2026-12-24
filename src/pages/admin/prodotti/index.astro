@@ -11,7 +11,7 @@ import Icona from '../../../components/Icona.astro';
 import { esitoElenco } from '../../../lib/admin/esito';
 import { ancora, collezioni, elencoDi, nomeVoce, testoRicerca } from '../../../lib/admin/schema';
 import { MINIMO_RICERCA, sfoglia } from '../../../lib/admin/sfoglia';
-import { leggi } from '../../../lib/contenuti';
+import { leggi, prodottoUnico } from '../../../lib/contenuti';
 import { urlQuadrata } from '../../../lib/immagini';
 import type { Categoria, Prodotto } from '../../../lib/modello';
 
@@ -95,7 +95,9 @@ const quanti = (n: number) => (n === 1 ? '1 prodotto' : `${n.toLocaleString('it'
                     )}
                   </h2>
                   <p>
-                    {categoria ? quanti(contiene) : 'Trascina questi prodotti in una categoria: finché non ce l’hanno non si trovano nel sito.'}
+                    {categoria
+                      ? quanti(contiene) + (prodottoUnico(prodotti, categoria.id, 'it') ? ': nel sito si apre direttamente' : '')
+                      : 'Trascina questi prodotti in una categoria: finché non ce l’hanno non si trovano nel sito.'}
                     {categoria && !categoria.pubblicato && <span class="segnale">Nascosta</span>}
                     {categoria && <Segnali voce={categoria} />}
                   </p>

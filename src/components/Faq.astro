@@ -3,14 +3,15 @@ import Icona from './Icona.astro';
 
 interface Props {
   voci: { domanda: string; risposta: string }[];
+  aperta?: boolean;
 }
 
-const { voci } = Astro.props;
+const { voci, aperta = false } = Astro.props;
 ---
 
 <div class="faq">
-  {voci.map(({ domanda, risposta }) => (
-    <details class="faq-voce">
+  {voci.map(({ domanda, risposta }, i) => (
+    <details class="faq-voce" open={aperta && i === 0}>
       <summary>
         <h3 class="faq-domanda">{domanda}</h3>
         <span class="faq-segno" aria-hidden="true">

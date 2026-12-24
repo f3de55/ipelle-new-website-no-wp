@@ -28,10 +28,9 @@ document.querySelectorAll<HTMLElement>('[data-elenco-eventi]').forEach((elenco) 
 
   filtri.forEach((pulsante) =>
     pulsante.addEventListener('click', () => {
-      const attivo = pulsante.getAttribute('aria-pressed') === 'true';
-      filtri.forEach((f) => f.setAttribute('aria-pressed', 'false'));
-      pulsante.setAttribute('aria-pressed', String(!attivo));
-      filtro = attivo ? '' : (pulsante.dataset.filtro ?? '');
+      const scelto = pulsante.dataset.filtro!;
+      filtro = filtro === scelto ? '' : scelto;
+      filtri.forEach((f) => f.setAttribute('aria-pressed', String(f.dataset.filtro === filtro)));
       visibili = perPagina;
       aggiorna();
     }),

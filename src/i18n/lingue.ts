@@ -8,7 +8,7 @@ export const linguaDi = (percorso: string): Lingua => lingue.find((l) => l !== l
 
 export const traduzioni = <T>(testi: { it: T } & { [L in Exclude<Lingua, 'it'>]: NoInfer<T> }): Record<Lingua, T> => testi;
 
-export const datiLingua: Record<Lingua, { codice: string; locale: string; nome: string; bandiera: string }> = {
-  it: { codice: 'IT', locale: 'it-IT', nome: 'Italiano', bandiera: '/media/bandiere/it.svg' },
-  en: { codice: 'EN', locale: 'en-US', nome: 'English', bandiera: '/media/bandiere/en.svg' },
+export const datiLingua: Record<Lingua, { locale: string; nome: string; bandiera: string }> = {
+  it: { locale: 'it-IT', nome: 'Italiano', bandiera: '/media/bandiere/it.svg' },
+  en: { locale: 'en-US', nome: 'English', bandiera: '/media/bandiere/en.svg' },
 };

@@ -1,6 +1,6 @@
 import { lingue, type Lingua } from '../i18n/lingue';
 import { pagine, prefissi, type Pagina } from '../i18n/rotte';
-import { leggi, urlCategoria, urlProdotto, urlServizio } from './contenuti';
+import { leggi, prodottoUnico, urlCategoria, urlProdotto, urlServizio } from './contenuti';
 import { urlEvento, type Categoria as CategoriaEvento } from './eventi';
 import type { Categoria, Evento, Prodotto, Servizio } from './modello';
 
@@ -21,7 +21,7 @@ const voci = [
   { tipo: 'categoria', collezione: 'categorie', url: urlCategoria },
 ] as const;
 
-type ConSlug = { pubblicato: boolean; precedenti?: Partial<Record<Lingua, string[]>> } & Partial<Record<Lingua, { slug: string }>>;
+type ConSlug = { id: string; pubblicato: boolean; precedenti?: Partial<Record<Lingua, string[]>> } & Partial<Record<Lingua, { slug: string }>>;
 
 const trova = <T extends ConSlug>(tutte: T[], lingua: Lingua, slug: string) =>
   tutte.find((v) => v.pubblicato && v[lingua]?.slug === slug) ?? tutte.find((v) => v.pubblicato && v[lingua] && v.precedenti?.[lingua]?.includes(slug));
@@ -44,7 +44,8 @@ export async function risolvi(richiesto: string): Promise<Vista | undefined> {
       const slug = slugDopo(prefissi[tipo][lingua]);
       const voce = slug && trova<ConSlug>(await leggi(collezione), lingua, slug);
       if (!voce) continue;
-      const giusto = url(voce as never, lingua)!;
+      const unico = tipo === 'categoria' && prodottoUnico(await leggi('prodotti'), voce.id, lingua);
+      const giusto = unico ? urlProdotto(unico, lingua)! : url(voce as never, lingua)!;
       return giusto === richiesto ? ({ tipo, voce, lingua } as Vista) : { tipo: 'sposta', verso: giusto };
     }
 

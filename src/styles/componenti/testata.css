@@ -40,6 +40,7 @@
   top: 0;
   z-index: 99;
   padding-inline: var(--margine);
+  border-bottom: 2px solid color-mix(in srgb, var(--giallo) 9%, transparent);
   background: var(--nero);
   box-shadow: 0 0 30px rgb(0 0 0 / 0.3);
 }
@@ -65,7 +66,6 @@
 
 .menu-voci {
   display: flex;
-  flex-wrap: wrap;
 }
 
 .menu-voci > li {
@@ -73,7 +73,8 @@
   display: flex;
 }
 
-.menu-voci a {
+.menu-voci a,
+.menu-attuale {
   display: flex;
   align-items: center;
   color: var(--chiaro);
@@ -86,38 +87,26 @@
   transition: color var(--durata);
 }
 
-.menu-voci > li > a {
+.menu-voci > li > a,
+.menu-attuale {
   padding: 13px 0;
-  margin-inline: 15px;
 }
 
-@media (max-width: 1100px) {
-  .menu-voci > li > a {
-    margin-inline: 12px;
-  }
-}
-
-.menu-voci > li:first-child > a {
-  margin-left: 0;
-}
-
-.menu-voci > li:nth-last-child(2) > a {
-  margin-right: 0;
+.menu-attuale {
+  cursor: default;
 }
 
 .menu-voci a:hover,
 .menu-voci a:focus,
-.menu-voci a[aria-current='page'] {
+.menu-voci a[aria-current='page'],
+.menu-lingua:is(:hover, :focus-within, [data-aperta]) > .menu-attuale {
   color: var(--giallo);
 }
 
 .menu-lingua img {
-  width: 18px;
-  height: 12px;
-}
-
-.menu-lingua span[lang] {
-  margin-left: 0.3em;
+  width: 24px;
+  height: 16px;
+  border-radius: 3px;
 }
 
 .menu-freccia {
@@ -129,34 +118,61 @@
 }
 
 .menu-freccia svg {
-  width: 16px;
-  height: 16px;
+  width: 11px;
+  height: 11px;
   fill: currentColor;
+  transition: transform var(--durata);
+}
+
+.menu-lingua:is(:hover, :focus-within, [data-aperta]) .menu-freccia svg {
+  transform: rotate(180deg);
 }
 
 .menu-sottomenu {
   position: absolute;
-  top: 100%;
-  left: 0;
+  top: calc(50% + 19px);
+  left: -10px;
   z-index: 3;
-  display: none;
-  background: var(--grafite);
+  display: grid;
+  gap: 6px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-6px);
+  transition:
+    opacity 0.2s,
+    transform 0.2s;
 }
 
-.menu-lingua:hover > .menu-sottomenu,
-.menu-lingua:focus-within > .menu-sottomenu {
-  display: block;
+.menu-lingua:is(:hover, :focus-within, [data-aperta]) > .menu-sottomenu {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
 }
 
 .menu-sottomenu a {
   justify-content: center;
-  padding: 16px;
-  font-size: 15px;
+  width: 44px;
+  height: 36px;
+  border: 2px solid color-mix(in srgb, var(--chiaro) 18%, transparent);
+  border-radius: 12px;
+  background: var(--nero);
+  transition: border-color var(--durata);
+}
+
+.menu-sottomenu a:is(:hover, :focus-visible) {
+  border-color: var(--giallo);
 }
 
 .menu-pulsante,
 .menu-voci > .menu-recapiti {
   display: none;
+}
+
+@media (min-width: 1025px) {
+  .menu-voci {
+    align-items: center;
+    column-gap: clamp(28px, 2.6vw, 36px);
+  }
 }
 
 @media (max-width: 1024px) {
@@ -219,7 +235,6 @@
     align-content: flex-start;
     column-gap: 10px;
     padding: 8px max(var(--margine), calc((100% - 600px) / 2)) calc(28px + env(safe-area-inset-bottom));
-    border-top: 1px solid color-mix(in srgb, var(--chiaro) 10%, transparent);
     overflow-y: auto;
     overscroll-behavior: contain;
     background: var(--nero);
@@ -253,7 +268,7 @@
 
   .menu-voci > li:not(.menu-lingua, .menu-recapiti) > a {
     margin: 0;
-    padding: 16px 0;
+    padding: 12px 0;
     font-family: var(--font-titoli);
     font-size: var(--h4);
     font-weight: 400;
@@ -281,26 +296,23 @@
     position: static;
     display: flex;
     gap: 10px;
-    background: transparent;
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
   }
 
-  .menu-voci .menu-lingua a {
-    gap: 8px;
-    min-height: 44px;
+  .menu-voci .menu-lingua :is(a, .menu-attuale) {
+    justify-content: center;
+    width: 60px;
+    height: 44px;
     margin: 0;
-    padding: 8px 12px;
+    padding: 0;
     border: 2px solid var(--giallo);
     border-radius: var(--raggio-bottone);
-    font-size: 16px;
   }
 
-  .menu-voci .menu-lingua > a[aria-current] {
+  .menu-voci .menu-lingua > .menu-attuale {
     background: var(--giallo);
-    color: var(--nero);
-  }
-
-  .menu-lingua span[lang] {
-    margin-left: 0;
   }
 
   .menu-lingua .menu-freccia {
@@ -325,26 +337,25 @@
 
   .menu-voci > .menu-recapiti {
     flex: 0 0 100%;
-    padding-top: 0;
-  }
-
-  .menu-recapiti ul {
-    margin-top: 32px;
-    padding-top: 32px;
-    border-top: 1px solid color-mix(in srgb, var(--chiaro) 30%, transparent);
+    flex-direction: column;
+    gap: 30px;
+    padding-top: 30px;
   }
 
   @media (min-width: 480px) {
     .menu-voci > .menu-recapiti {
       flex: 0 0 auto;
+      flex-direction: row;
+      align-items: center;
+      gap: 34px;
       padding-top: 28px;
     }
 
-    .menu-recapiti ul {
-      margin: 0 0 0 26px;
-      padding: 0 0 0 36px;
-      border-top: 0;
-      border-left: 1px solid color-mix(in srgb, var(--chiaro) 30%, transparent);
+    .menu-recapiti .barrette {
+      width: 13px;
+      height: 30px;
+      margin-left: 26px;
+      border-width: 0 3px;
     }
   }
 

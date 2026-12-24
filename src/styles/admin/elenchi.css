@@ -254,7 +254,11 @@
   overflow-wrap: anywhere;
 }
 
-.voce-testo p {
+.voce-testo .in-arrivo {
+  margin-top: 4px;
+}
+
+.voce-testo p:not(.in-arrivo) {
   color: var(--tenue);
   font-size: 15px;
   line-height: 1.4;

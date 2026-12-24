@@ -1,5 +1,4 @@
 ---
-import Icona from './Icona.astro';
 import InfoEvento from './InfoEvento.astro';
 import { comuni } from '../i18n/comuni';
 import type { Lingua } from '../i18n/lingue';
@@ -13,9 +12,11 @@ interface Props {
   evento: Evento;
   nascosto?: boolean;
   subito?: boolean;
+  ridotta?: boolean;
 }
 
-const { lingua, evento, nascosto = false, subito = false } = Astro.props;
+const { lingua, evento, nascosto = false, subito = false, ridotta = false } = Astro.props;
+const Titolo = ridotta ? 'h3' : 'h2';
 const testi = evento[lingua]!;
 const link = urlEvento(evento, lingua);
 ---
@@ -31,17 +32,16 @@ const link = urlEvento(evento, lingua);
     height={evento.copertina.altezza}
     loading={subito ? 'eager' : 'lazy'}
   />
-  <h2 class="card-evento-nome">
+  <Titolo class="card-evento-nome">
     <a href={link}>{testi.titolo}</a>
-  </h2>
+  </Titolo>
   <div class="card-evento-info">
-    <InfoEvento inizio={evento.inizio} fine={evento.fine} luogo={testi.luogo} />
+    <InfoEvento evento={evento} luogo={testi.luogo} />
   </div>
-  <p class="card-evento-estratto">{estratto(testi.contenuto)}</p>
+  {!ridotta && <p class="card-evento-estratto">{estratto(testi.breve || testi.contenuto)}</p>}
   <p class="card-evento-azione">
     <span class="bottone" aria-hidden="true">
       {comuni[lingua].scopriDiPiu}
-      <Icona nome="long-arrow-alt-right" />
     </span>
   </p>
 </article>

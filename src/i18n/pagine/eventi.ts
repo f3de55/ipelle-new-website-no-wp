@@ -5,7 +5,7 @@ export default traduzioni({
     hero: {
       tutti: {
         titolo: 'Fiere ed eventi di settore',
-        sottotitolo: 'Presenti sempre e ovunque: le fiere internazionali dove incontrarci.',
+        sottotitolo: 'Fiere, tecnologie e relazioni: gli appuntamenti che seguiamo in Italia e in Europa.',
       },
       next: {
         titolo: 'Prossime fiere ed eventi',
@@ -16,6 +16,9 @@ export default traduzioni({
         sottotitolo: 'Le fiere di settore a cui abbiamo partecipato in Italia e in Europa.',
       },
     },
+    partecipazione: { next: 'Perché I.Pelle² parteciperà', archivio: 'Perché I.Pelle² ha partecipato' },
+    dati: 'I dati in breve',
+    altri: 'Altri eventi',
     filtri: 'Filtra gli eventi',
     caricaAltro: 'Mostra altri eventi',
     conto: { di: 'di', eventi: 'eventi' },
@@ -25,7 +28,7 @@ export default traduzioni({
     hero: {
       tutti: {
         titolo: 'Trade fairs and industry events',
-        sottotitolo: 'Always there: the international trade fairs where you can meet us.',
+        sottotitolo: 'Trade fairs, technologies and relationships: events we follow in Italy and Europe.',
       },
       next: {
         titolo: 'Upcoming trade fairs and events',
@@ -36,6 +39,9 @@ export default traduzioni({
         sottotitolo: 'The industry trade fairs we have attended in Italy and across Europe.',
       },
     },
+    partecipazione: { next: 'Why I.Pelle² will take part', archivio: 'Why I.Pelle² took part' },
+    dati: 'Key facts',
+    altri: 'More events',
     filtri: 'Filter events',
     caricaAltro: 'Show more events',
     conto: { di: 'of', eventi: 'events' },

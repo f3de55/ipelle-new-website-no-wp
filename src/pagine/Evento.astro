@@ -1,16 +1,24 @@
 ---
 import Base from '../layouts/Base.astro';
+import CardEvento from '../components/CardEvento.astro';
 import Hero from '../components/Hero.astro';
 import InfoEvento from '../components/InfoEvento.astro';
+import Faq from '../components/Faq.astro';
+import Sagoma from '../components/Sagoma.astro';
+import TabellaDati from '../components/TabellaDati.astro';
+import testi from '../i18n/pagine/eventi';
 import { briciola } from '../i18n/comuni';
 import { pagine } from '../i18n/rotte';
 import type { Lingua } from '../i18n/lingue';
 import { traduci } from '../lib/contenuti';
-import { categoria, nomiCategoria, percorsiEvento } from '../lib/eventi';
+import { categoria, eventiVicini, nomiCategoria, percorsiEvento } from '../lib/eventi';
 import type { Evento } from '../lib/modello';
 import { seoVoce } from '../lib/seo';
 import { sfondoDi } from '../lib/sfondo';
-import { nodoEvento } from '../lib/dati-strutturati';
+import { nodoEvento, nodoFaq } from '../lib/dati-strutturati';
+import { srcset, url as urlImmagine } from '../lib/immagini';
+import { datiDi, sezioniDi } from '../lib/testo';
+import '../styles/pagine/evento.css';
 
 interface Props {
   lingua: Lingua;
@@ -30,26 +38,96 @@ const briciole = [
   ...(cat ? [{ nome: nomiCategoria[lingua][cat], href: pagine[cat === 'next' ? 'eventiNext' : 'eventiArchivio'][lingua] }] : []),
   { nome: e.titolo },
 ];
+const foto = voce.foto ?? voce.copertina;
+const dati = datiDi(e.dati);
+const [apertura, edizione, ...altre] = sezioniDi(e.contenuto);
+const domande = altre.map((s) => ({ domanda: s.titolo, risposta: s.testo }));
+const altri = await eventiVicini(voce, lingua);
 const evento =
-  voce.inizio || voce.fine
+  !voce.inArrivo && (voce.inizio || voce.fine)
     ? nodoEvento(url, Astro.site!, {
         titolo: e.titolo,
         luogo: e.luogo,
         inizio: voce.inizio,
         fine: voce.fine,
-        descrizione: meta.descrizione,
+        descrizione: e.breve || meta.descrizione,
         immagine: meta.ogImmagine,
       })
     : undefined;
 ---
 
-<Base lingua={lingua} seo={meta} percorsi={percorsi} briciole={briciole} principale={evento}>
+<Base
+  lingua={lingua}
+  seo={meta}
+  percorsi={percorsi}
+  briciole={briciole}
+  principale={evento}
+  schema={evento && domande.length ? [nodoFaq(url, lingua, domande)] : undefined}
+>
   <Hero {sfondo} briciole={briciole} titolo={e.titolo}>
-    <InfoEvento inizio={voce.inizio} fine={voce.fine} luogo={e.luogo} />
+    <InfoEvento evento={voce} luogo={e.luogo} />
   </Hero>
-  <section class="sezione sezione--chiara evento-corpo">
-    <div class="contenitore">
-      <div class="contenuto" set:html={e.contenuto} />
+  <section class="sezione sezione--chiara">
+    <div class="contenitore contenitore--diviso evento-apertura">
+      <div class="evento-testo">
+        {apertura?.titolo && <h2>{apertura.titolo}</h2>}
+        <div class="contenuto">
+          {e.breve && (
+            <p>
+              <strong>{e.breve}</strong>
+            </p>
+          )}
+          <Fragment set:html={apertura?.testo} />
+        </div>
+      </div>
+      <div class="cornice">
+        <img
+          src={urlImmagine(foto, 960)}
+          srcset={srcset(foto)}
+          sizes="(max-width: 550px) calc(100vw - 40px), 480px"
+          width={foto.larghezza}
+          height={foto.altezza}
+          alt={foto.didascalia ?? e.titolo}
+        />
+      </div>
     </div>
+    {e.partecipazione && (
+      <div class="contenitore evento-partecipazione">
+        <hr class="separatore" />
+        <h2>{testi[lingua].partecipazione[cat ?? 'next']}</h2>
+        <div class="contenuto" set:html={e.partecipazione} />
+      </div>
+    )}
+    {edizione && <Sagoma posizione="basso" ridotta />}
   </section>
+  {edizione && (
+    <section class="sezione sezione--scura evento-edizione">
+      <div class:list={['contenitore', { 'contenitore--diviso': dati.length }]}>
+        <div class="evento-testo">
+          <h2>{edizione.titolo}</h2>
+          <div class="contenuto" set:html={edizione.testo} />
+        </div>
+        {dati.length > 0 && <TabellaDati titolo={testi[lingua].dati} dati={dati} />}
+      </div>
+    </section>
+  )}
+  {(domande.length > 0 || altri.length > 0) && (
+    <section class="sezione sezione--chiara evento-seguito">
+      {edizione && <Sagoma posizione="alto" ridotta />}
+      <div class="contenitore">
+        {domande.length > 0 && <Faq voci={domande} aperta />}
+        {domande.length > 0 && altri.length > 0 && <hr class="separatore" />}
+        {altri.length > 0 && (
+          <>
+            <h2>{testi[lingua].altri}</h2>
+            <div class="griglia-eventi griglia-eventi--altri">
+              {altri.map((a) => (
+                <CardEvento lingua={lingua} evento={a} ridotta />
+              ))}
+            </div>
+          </>
+        )}
+      </div>
+    </section>
+  )}
 </Base>

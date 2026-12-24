@@ -2,9 +2,9 @@ import type { Immagine } from '../lib/immagini';
 
 export const immaginiPagine = {
   'home-hero': {
-    src: '/media/pagine/home-hero',
+    src: '/media/pagine/home-hero-centrale',
     larghezza: 1920,
-    altezza: 540,
+    altezza: 640,
     larghezze: [480, 960, 1440, 1920],
   },
   'home-chi-siamo': {
@@ -22,14 +22,8 @@ export const immaginiPagine = {
   'contatti-hero': {
     src: '/media/pagine/contatti-hero',
     larghezza: 1920,
-    altezza: 365,
+    altezza: 459,
     larghezze: [480, 960, 1440, 1920],
-  },
-  mappa: {
-    src: '/media/pagine/mappa',
-    larghezza: 1917,
-    altezza: 925,
-    larghezze: [480, 960, 1440, 1917],
   },
   'servizi-hero': {
     src: '/media/pagine/servizi-hero',

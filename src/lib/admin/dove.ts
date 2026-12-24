@@ -1,6 +1,7 @@
 import { oggi } from '../date';
 
-export function dove(inizio: string, fine: string) {
+export function dove(inizio: string, fine: string, inArrivo: boolean) {
+  if (inArrivo) return 'È sempre il primo, sia in Next sia in Archivio, con l’etichetta al posto di date e luogo.';
   if (!inizio && !fine) return 'Senza date compare sia in Next sia in Archivio.';
   if (!fine) return 'Senza la data di fine resta sempre in Next.';
   if (fine < oggi()) return 'È già finito: compare in Archivio.';

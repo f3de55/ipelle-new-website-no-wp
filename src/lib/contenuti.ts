@@ -60,3 +60,11 @@ export const urlCategoria = (c: Categoria, lingua: Lingua) => c[lingua] && perco
 
 export const percorsiDi = <T>(voce: T, url: (v: T, l: Lingua) => string | undefined): Partial<Record<Lingua, string>> =>
   Object.fromEntries(lingue.flatMap((l) => (url(voce, l) ? [[l, url(voce, l)]] : [])));
+
+export function prodottoUnico(prodotti: Prodotto[], categoria: string, lingua: Lingua) {
+  const suoi = prodotti.filter((p) => p.pubblicato && p[lingua] && p.categoria === categoria);
+  return suoi.length === 1 ? suoi[0] : undefined;
+}
+
+export const percorsiCategoria = (categoria: Categoria, prodotti: Prodotto[]) =>
+  percorsiDi(categoria, (c, l) => (prodottoUnico(prodotti, c.id, l) ? undefined : urlCategoria(c, l)));

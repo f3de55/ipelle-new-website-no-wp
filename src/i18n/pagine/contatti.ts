@@ -4,8 +4,6 @@ export default traduzioni({
   it: {
     titolo: 'Richiedi una consulenza',
     sottotitolo: 'Chiamaci, scrivici o vieni a trovarci a Rho, alle porte di Milano.',
-    intestazione: 'Parliamo del tuo progetto',
-    introduzione: 'Scegli il recapito più comodo per te: ti risponderemo il prima possibile.',
     ufficio: 'Ufficio',
     mobile: 'Mobile',
     email: 'E-mail',
@@ -19,8 +17,6 @@ export default traduzioni({
   en: {
     titolo: 'Request a consultation',
     sottotitolo: 'Call us, write to us or visit us in Rho, just outside Milan.',
-    intestazione: 'Let’s talk about your project',
-    introduzione: 'Choose the contact that suits you best: we will get back to you as soon as possible.',
     ufficio: 'Office',
     mobile: 'Mobile',
     email: 'E-mail',
