@@ -3,10 +3,6 @@
   gap: 20px;
 }
 
-:is(.evento-testo, .evento-partecipazione) .contenuto > :last-child {
-  margin-bottom: 0;
-}
-
 .evento-apertura img {
   aspect-ratio: 4 / 3;
   object-fit: cover;

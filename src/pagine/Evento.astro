@@ -53,6 +53,7 @@ const evento =
         fine: voce.fine,
         descrizione: testoSemplice(e.breve ?? '') || meta.descrizione,
         immagine: meta.ogImmagine,
+        organizzatore: dati.find((d) => /^organi[sz]/i.test(d.nome))?.valore,
       })
     : undefined;
 ---

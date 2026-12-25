@@ -107,8 +107,6 @@ export async function salvaVoce(nome: NomeCollezione, dati: FormData): Promise<s
   if (!voce.en || cambiato('en') || dati.get('rivista') === '1') delete voce.daRivedere;
   else if (esistente?.en && cambiato('it')) voce.daRivedere = true;
 
-  if (nome === 'eventi' && !esistente) voce.creato = new Date().toISOString().slice(0, 10);
-
   const daCaricare: { nome: string; file: File }[] = [];
   const sostituite: (Immagine | undefined)[] = [];
   for (const campo of c.comuni) {

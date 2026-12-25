@@ -19,8 +19,8 @@ export const GET: APIRoute = async ({ site }) => {
 
   const voci = gruppi.flatMap((percorsi) => {
     const presenti = lingue.filter((l) => percorsi[l]);
-    const alternativi =
-      presenti.length > 1 ? presenti.map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${assoluto(percorsi[l]!)}"/>`).join('') : '';
+    const alternativa = (hreflang: string, l: Lingua) => `<xhtml:link rel="alternate" hreflang="${hreflang}" href="${assoluto(percorsi[l]!)}"/>`;
+    const alternativi = presenti.length > 1 ? [...presenti.map((l) => alternativa(l, l)), alternativa('x-default', linguaPredefinita)].join('') : '';
     return presenti.map((l) => `<url><loc>${assoluto(percorsi[l]!)}</loc>${alternativi}</url>`);
   });
 

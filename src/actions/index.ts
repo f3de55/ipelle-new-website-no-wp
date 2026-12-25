@@ -103,7 +103,7 @@ export const server = {
       handler: async ({ collezione, id, verso }, contesto) => {
         await richiediAccesso(contesto);
         await spostaVoce(collezione, id, verso, contesto.url.searchParams.get('stato') ?? '');
-        return { collezione, id, verso };
+        return { collezione, id };
       },
     }),
     perData: defineAction({

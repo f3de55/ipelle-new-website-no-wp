@@ -65,10 +65,6 @@
   -webkit-line-clamp: 3;
 }
 
-.card-servizio strong {
-  font-weight: 700;
-}
-
 .card-servizio .bottone {
   align-self: flex-start;
 }

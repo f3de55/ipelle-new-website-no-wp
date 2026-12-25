@@ -11,7 +11,7 @@ interface Props {
 
 const { evento, luogo } = Astro.props;
 const { inArrivo } = evento;
-const [prima, seconda] = [...new Set([evento.inizio, evento.fine])].filter(Boolean).map((d) => dataBreve(d!));
+const date = [...new Set([evento.inizio, evento.fine])].filter((d) => d !== null);
 ---
 
 {inArrivo && (
@@ -19,12 +19,19 @@ const [prima, seconda] = [...new Set([evento.inizio, evento.fine])].filter(Boole
     <InArrivo />
   </div>
 )}
-{!inArrivo && (prima || luogo) && (
+{!inArrivo && (date.length > 0 || luogo) && (
   <div class="info-evento">
-    {prima && (
+    {date.length > 0 && (
       <p class="info-evento-date">
         <Icona nome="calendario" />
-        <span>{seconda ? `${prima} \u00a0-\u00a0 ${seconda}` : prima}</span>
+        <span>
+          {date.map((d, i) => (
+            <>
+              {i > 0 && ' \u00a0-\u00a0 '}
+              <time datetime={d}>{dataBreve(d)}</time>
+            </>
+          ))}
+        </span>
       </p>
     )}
     {luogo && (

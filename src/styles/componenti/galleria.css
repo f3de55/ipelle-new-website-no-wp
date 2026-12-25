@@ -7,10 +7,6 @@
   cursor: zoom-in;
 }
 
-.galleria-immagine > picture {
-  display: contents;
-}
-
 .galleria-immagine img {
   display: block;
   width: 100%;
@@ -30,11 +26,6 @@
 
 .galleria-immagine:hover .galleria-lente {
   --taglio: 100%;
-}
-
-.galleria-lente svg {
-  width: 16px;
-  height: 16px;
 }
 
 .galleria-dialogo {
@@ -65,7 +56,6 @@ html:has(.galleria-dialogo[open]) {
   justify-content: center;
   gap: 12px;
   height: 100%;
-  margin: 0;
   padding: 64px 20px 32px;
 }
 

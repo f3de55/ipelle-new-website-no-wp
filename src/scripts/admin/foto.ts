@@ -1,4 +1,5 @@
-const PESO_MASSIMO = 20 * 1024 * 1024;
+import { PESO_MASSIMO } from '../../lib/immagini';
+
 const LARGHEZZA_CONSIGLIATA = { sfondo: 1600, altre: 800 };
 
 const conFile = (e: DragEvent) => e.dataTransfer?.types.includes('Files');

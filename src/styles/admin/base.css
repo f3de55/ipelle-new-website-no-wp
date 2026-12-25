@@ -60,7 +60,6 @@ svg {
 
 button,
 input,
-select,
 textarea {
   color: inherit;
   font: inherit;
@@ -233,7 +232,7 @@ button {
 }
 
 .cerca input[type='search'],
-.campo :is(input, select, textarea),
+.campo :is(input, textarea),
 .accesso input {
   display: block;
   width: 100%;
@@ -245,7 +244,7 @@ button {
   background: var(--bianco);
 }
 
-:is(.cerca, .campo, .accesso) :is(input, select, textarea):focus {
+:is(.cerca, .campo, .accesso) :is(input, textarea):focus {
   border-color: var(--viola);
   outline: none;
   box-shadow: var(--anello);

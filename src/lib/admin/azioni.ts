@@ -65,7 +65,6 @@ export async function duplicaVoce(nome: NomeCollezione, id: string) {
     copia = structuredClone(tutte[i]);
     copia.pubblicato = false;
     delete copia.precedenti;
-    if ('creato' in copia) copia.creato = new Date().toISOString().slice(0, 10);
     for (const [lingua, coda] of [
       ['it', ' (copia)'],
       ['en', ' (copy)'],

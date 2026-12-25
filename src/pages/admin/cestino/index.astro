@@ -5,7 +5,7 @@ import Icona from '../../../components/Icona.astro';
 import { leggiCestino, MASSIMO_CESTINO } from '../../../lib/admin/cestino';
 import { esitoElenco } from '../../../lib/admin/esito';
 import { collezioni, immagineVoce, nomeVoce } from '../../../lib/admin/schema';
-import { urlQuadrata } from '../../../lib/immagini';
+import { url } from '../../../lib/immagini';
 import { sfondoDi } from '../../../lib/sfondo';
 
 const { vai, avviso } = esitoElenco(Astro, '/admin/cestino/');
@@ -48,7 +48,7 @@ const quante = eliminate.length === 1 ? 'la voce' : `le ${eliminate.length} voci
           const titolo = nomeVoce(c, e.voce);
           return (
             <li>
-              <img src={urlQuadrata(immagineVoce(c, e.voce) ?? sfondoDi(e.voce))} alt="" width="64" height="64" loading="lazy" />
+              <img src={url(immagineVoce(c, e.voce) ?? sfondoDi(e.voce), 480)} alt="" width="64" height="64" loading="lazy" />
               <div>
                 <h2>{titolo}</h2>
                 <p>

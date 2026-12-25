@@ -25,7 +25,7 @@ const fissa = (v: Briciola, i: number) => (i <= 1 && v.nome.length <= 12) || und
       )}
       {v.href ? (
         <a href={v.href} title={v.nome} data-fissa={fissa(v, i)}>
-          <span class="briciole-nome">{v.nome}</span>
+          {v.nome}
         </a>
       ) : (
         <span aria-current="page" title={v.nome} data-fissa={fissa(v, i)}>

@@ -7,7 +7,6 @@ export interface Seo {
   robots?: string;
   ogTipo?: string;
   ogTitolo?: string;
-  ogDescrizione?: string;
   ogImmagine?: string;
   ogImmagineAlt?: string;
 }
@@ -83,24 +82,20 @@ export const seo: Record<Pagina, Record<Lingua, Seo>> = {
       titolo: 'Fiere ed eventi di settore | I.Pelle²',
       descrizione:
         'Fiere e appuntamenti seguiti da I.Pelle²: componentistica, riscaldamento, agroalimentare e nuove tecnologie. Consulta date, luoghi e archivio degli eventi.',
-      ogTipo: 'website',
     },
     en: {
       titolo: 'Trade fairs and industry events | I.Pelle²',
       descrizione: 'Trade fairs and events followed by I.Pelle²: components, heating, food and new technologies. Browse dates, venues and past events.',
-      ogTipo: 'website',
     },
   },
   eventiNext: {
     it: {
       titolo: 'Prossime fiere ed eventi | I.Pelle²',
       descrizione: 'Le prossime fiere di settore a cui partecipa I.Pelle²: date e luoghi per fissare un incontro con il nostro team.',
-      ogTipo: 'website',
     },
     en: {
       titolo: 'Upcoming trade fairs and events | I.Pelle²',
       descrizione: 'The upcoming industry trade fairs I.Pelle² will attend: dates and venues to arrange a meeting with our team.',
-      ogTipo: 'website',
     },
   },
   eventiArchivio: {
@@ -108,13 +103,11 @@ export const seo: Record<Pagina, Record<Lingua, Seo>> = {
       titolo: 'Archivio fiere ed eventi | I.Pelle²',
       descrizione:
         'Consulta l’archivio I.Pelle² delle fiere e degli eventi: date, luoghi e temi degli appuntamenti dedicati a prodotti, tecnologie e relazioni commerciali.',
-      ogTipo: 'website',
     },
     en: {
       titolo: 'Past trade fairs and events | I.Pelle²',
       descrizione:
         'Browse the I.Pelle² archive of trade fairs and events: dates, venues and topics covering products, technologies and business relationships.',
-      ogTipo: 'website',
     },
   },
   contatti: {

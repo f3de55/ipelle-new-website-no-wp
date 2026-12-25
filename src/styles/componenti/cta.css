@@ -25,10 +25,6 @@
   text-wrap: pretty;
 }
 
-.cta .testo > :last-child {
-  margin-bottom: 0;
-}
-
 .cta-bottone {
   --tinta: var(--giallo);
   --tinta-hover: var(--giallo-scuro);

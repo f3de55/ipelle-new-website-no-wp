@@ -27,7 +27,6 @@ const sito = Astro.site!;
 const assoluto = (p: string) => new URL(p, sito).href;
 const canonico = assoluto(percorsi[lingua] ?? Astro.url.pathname);
 const immagine = assoluto(seo.ogImmagine ?? '/media/condivisione/ipelle.jpg');
-const descrizioneOg = seo.ogDescrizione ?? seo.descrizione;
 const alternativi = lingue.filter((l) => percorsi[l]);
 const indicizzabile = !seo.robots?.includes('noindex');
 const servizi = (await pubblicati('servizi', lingua)).map((s) => ({ nome: s.nome, url: percorso('servizio', lingua, s.slug) }));
@@ -78,7 +77,7 @@ const grafo: Nodo[] = [
       ))}
     <meta property="og:type" content={seo.ogTipo ?? 'website'} />
     <meta property="og:title" content={seo.ogTitolo ?? seo.titolo} />
-    {descrizioneOg && <meta property="og:description" content={descrizioneOg} />}
+    {seo.descrizione && <meta property="og:description" content={seo.descrizione} />}
     <meta property="og:url" content={canonico} />
     <meta property="og:site_name" content={marchio} />
     <meta property="og:image" content={immagine} />

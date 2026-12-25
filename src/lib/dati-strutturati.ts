@@ -76,6 +76,8 @@ export const nodoSito = (sito: URL, lingua: Lingua): Nodo => ({
   publisher: { '@id': idAzienda(sito) },
 });
 
+const chiSiamo = new Set<TipoPagina>(['AboutPage', 'ContactPage']);
+
 export function nodoPagina(
   sito: URL,
   lingua: Lingua,
@@ -92,7 +94,7 @@ export function nodoPagina(
     about: { '@id': idAzienda(sito) },
     primaryImageOfPage: dati.immagine ? { '@type': 'ImageObject', url: dati.immagine } : undefined,
     breadcrumb: dati.briciole ? { '@id': `${dati.url}#briciole` } : undefined,
-    mainEntity: dati.principale && { '@id': dati.principale['@id'] },
+    mainEntity: dati.principale ? { '@id': dati.principale['@id'] } : chiSiamo.has(dati.tipo) ? { '@id': idAzienda(sito) } : undefined,
   };
 }
 
@@ -131,7 +133,7 @@ export const nodoElenco = (sito: URL, pagina: string, voci: { tipo: keyof typeof
   }),
 });
 
-export const nodoServizio = (url: string, sito: URL, lingua: Lingua, s: { nome: string; titolo: string; descrizione?: string }): Nodo => ({
+export const nodoServizio = (url: string, sito: URL, s: { nome: string; titolo: string; descrizione?: string }): Nodo => ({
   '@type': 'Service',
   '@id': `${url}#servizio`,
   name: s.nome,
@@ -140,9 +142,7 @@ export const nodoServizio = (url: string, sito: URL, lingua: Lingua, s: { nome: 
   url,
   serviceType: s.nome,
   provider: { '@id': idAzienda(sito) },
-  areaServed: [{ '@type': 'Place', name: 'Europe' }],
-  availableLanguage: lingue.map((l) => datiLingua[l].locale),
-  inLanguage: datiLingua[lingua].locale,
+  areaServed: { '@type': 'Place', name: 'Europe' },
 });
 
 export const nodoProdotto = (url: string, sito: URL, p: { nome: string; descrizione?: string; immagine: Immagine }): Nodo => ({
@@ -158,7 +158,7 @@ export const nodoProdotto = (url: string, sito: URL, p: { nome: string; descrizi
 export const nodoEvento = (
   url: string,
   sito: URL,
-  e: { titolo: string; luogo?: string; inizio?: string | null; fine?: string | null; descrizione?: string; immagine?: string },
+  e: { titolo: string; luogo?: string; inizio?: string | null; fine?: string | null; descrizione?: string; immagine?: string; organizzatore?: string },
 ): Nodo => ({
   '@type': 'Event',
   '@id': `${url}#evento`,
@@ -169,6 +169,7 @@ export const nodoEvento = (
   eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
   eventStatus: 'https://schema.org/EventScheduled',
   image: e.immagine && new URL(e.immagine, sito).href,
+  organizer: e.organizzatore && { '@type': 'Organization', name: e.organizzatore },
   attendee: { '@id': idAzienda(sito) },
   location: e.luogo ? { '@type': 'Place', name: e.luogo, address: e.luogo } : undefined,
   url,

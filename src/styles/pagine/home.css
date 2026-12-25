@@ -230,10 +230,6 @@
   }
 }
 
-.home-citazione {
-  background: var(--sfondo-scuro);
-}
-
 .home-citazione > .sagoma {
   --colore-sagoma: var(--fondo);
 }
@@ -363,10 +359,6 @@
     text-wrap: balance;
   }
 
-  .home-hero hgroup {
-    gap: 24px;
-  }
-
   .home-hero hgroup p {
     line-height: 1.4;
   }
@@ -379,7 +371,6 @@
 
   .home-citazione figure {
     align-items: flex-start;
-    padding-top: 0;
     padding-bottom: 80px;
     text-align: start;
   }

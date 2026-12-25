@@ -54,7 +54,6 @@ interface TestiEvento {
 }
 
 export interface Evento extends Voce<TestiEvento> {
-  creato: string;
   inizio: string | null;
   fine: string | null;
   sfondo?: Immagine;

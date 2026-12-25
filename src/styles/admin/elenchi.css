@@ -377,6 +377,8 @@
 }
 
 .cestino img {
+  height: 64px;
+  object-fit: cover;
   border-radius: 14px;
 }
 

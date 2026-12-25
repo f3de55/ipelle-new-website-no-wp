@@ -3,7 +3,7 @@ import { readdir, unlink } from 'node:fs/promises';
 import path from 'node:path';
 import { leggi } from '../contenuti';
 import { elaboraImmagine } from '../elaborazione-immagini';
-import type { Immagine } from '../immagini';
+import { PESO_MASSIMO, type Immagine } from '../immagini';
 import type { Contenuti, NomeCollezione } from '../modello';
 import { percorsi } from '../storage';
 import { leggiCestino } from './cestino';
@@ -11,7 +11,6 @@ import { errore } from './errore';
 import { collezioni, valore } from './schema';
 
 const CARTELLA_PUBBLICA = '/media/caricate';
-const PESO_MASSIMO = 20 * 1024 * 1024;
 
 export async function caricaImmagine(file: File, base: string) {
   if (!file.type.startsWith('image/')) throw errore(`«${file.name}» non è un’immagine.`);

@@ -9,10 +9,6 @@
   line-height: 1.2;
 }
 
-.contenuto strong {
-  font-weight: 700;
-}
-
 :is(.testo, .contenuto) :is(ul, ol) {
   margin: 0 0 1em;
   padding: 0;
@@ -89,23 +85,6 @@
   }
 }
 
-.contenuto figure {
-  margin: 0 0 1em;
-}
-
-.contenuto img {
-  border-radius: var(--raggio-card);
-}
-
-.contenuto p + figure {
-  margin-top: 30px;
-  margin-bottom: 0;
-}
-
-.contenuto figure + p {
-  margin-top: 30px;
-}
-
 .contenuto * + h2 {
   margin-top: 2.5rem;
 }
@@ -114,6 +93,7 @@
 .contenuto > :first-child {
   margin-top: 0;
 }
+
 .testo > :last-child,
 .contenuto > :last-child {
   margin-bottom: 0;

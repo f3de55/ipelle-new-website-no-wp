@@ -30,7 +30,7 @@ const briciole = [briciola('home', lingua), briciola('servizi', lingua), { nome:
   seo={meta}
   percorsi={percorsiDi(voce, urlServizio)}
   briciole={briciole}
-  principale={nodoServizio(url, Astro.site!, lingua, { nome: s.nome, titolo: s.titolo, descrizione: meta.descrizione })}
+  principale={nodoServizio(url, Astro.site!, { nome: s.nome, titolo: s.titolo, descrizione: meta.descrizione })}
 >
   <Hero {sfondo} briciole={briciole} titolo={s.titolo} sottotitolo={s.sottotitolo} />
   <section class="sezione sezione--chiara">

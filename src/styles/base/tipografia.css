@@ -16,10 +16,6 @@ h1,
   margin-bottom: 0;
 }
 
-.testo strong {
-  font-weight: 700;
-}
-
 .testo a:not(.bottone),
 .contenuto a:not(.bottone) {
   text-decoration: underline;
