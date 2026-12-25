@@ -4,27 +4,25 @@ import type { Lingua } from '../i18n/lingue';
 import { percorso } from '../i18n/rotte';
 import { srcset, url } from '../lib/immagini';
 import Icona from './Icona.astro';
-import type { Categoria, Prodotto, Tradotto } from '../lib/modello';
+import type { Prodotto, Tradotto } from '../lib/modello';
 
 interface Props {
   lingua: Lingua;
-  voce: Tradotto<Prodotto> | Tradotto<Categoria>;
-  tipo: 'prodotto' | 'categoria';
+  voce: Tradotto<Prodotto>;
   livello?: 2 | 3;
 }
 
-const { lingua, voce, tipo, livello = 3 } = Astro.props;
+const { lingua, voce, livello = 3 } = Astro.props;
 const Titolo = livello === 2 ? 'h2' : 'h3';
-const t = comuni[lingua];
-const href = percorso(tipo, lingua, voce.slug);
+const href = percorso('prodotto', lingua, voce.slug);
 ---
 
 <li>
-  <a class="card-prodotto" href={href} aria-label={tipo === 'categoria' ? t.visitaCategoria(voce.nome) : t.leggiDiPiuSu(voce.nome)}>
+  <a class="card-prodotto" href={href}>
     <img
       src={url(voce.immagine, 960)}
       srcset={srcset(voce.immagine)}
-      sizes="(max-width: 550px) calc(100vw - 40px), (max-width: 1024px) calc((100vw - 80px) / 2), 370px"
+      sizes="(max-width: 767px) min(92vw, 400px), (max-width: 1024px) calc((100vw - 80px) / 2), 370px"
       width={voce.immagine.larghezza}
       height={voce.immagine.altezza}
       alt=""
@@ -34,6 +32,9 @@ const href = percorso(tipo, lingua, voce.slug);
       <Titolo class="card-prodotto-nome">{voce.nome}</Titolo>
       <span class="tondo" aria-hidden="true">
         <Icona nome="freccia" />
+      </span>
+      <span class="bottone" aria-hidden="true">
+        {comuni[lingua].leggiDiPiu}
       </span>
     </div>
   </a>

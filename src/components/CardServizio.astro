@@ -3,6 +3,7 @@ import { comuni } from '../i18n/comuni';
 import type { Lingua } from '../i18n/lingue';
 import { percorso } from '../i18n/rotte';
 import type { Servizio, Tradotto } from '../lib/modello';
+import { conPuntini } from '../lib/testo';
 
 interface Props {
   lingua: Lingua;
@@ -19,7 +20,7 @@ const href = percorso('servizio', lingua, servizio.slug);
   <Titolo class="card-servizio-nome">
     <a href={href}>{servizio.nome}</a>
   </Titolo>
-  <p>{servizio.estratto}</p>
+  <div class="card-servizio-testo" set:html={conPuntini(servizio.estratto)} />
   <span class="bottone" aria-hidden="true">
     {comuni[lingua].leggiTutto}
   </span>

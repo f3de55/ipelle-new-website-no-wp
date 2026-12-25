@@ -4,16 +4,12 @@ import Diagonale from './Diagonale.astro';
 interface Props {
   posizione: 'alto' | 'basso';
   capovolta?: boolean;
-  ridotta?: boolean;
   gialla?: boolean;
 }
 
-const { posizione, capovolta = false, ridotta = false, gialla = false } = Astro.props;
+const { posizione, capovolta = false, gialla = false } = Astro.props;
 ---
 
-<div
-  class:list={['sagoma', `sagoma--${posizione}`, { 'sagoma--capovolta': capovolta, 'sagoma--ridotta': ridotta, 'sagoma--gialla': gialla }]}
-  aria-hidden="true"
->
+<div class:list={['sagoma', `sagoma--${posizione}`, { 'sagoma--capovolta': capovolta, 'sagoma--gialla': gialla }]} aria-hidden="true">
   <Diagonale />
 </div>

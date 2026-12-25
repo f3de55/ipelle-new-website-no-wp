@@ -119,7 +119,7 @@ export const nodoFaq = (url: string, lingua: Lingua, voci: { domanda: string; ri
   })),
 });
 
-const ancore = { Service: 'servizio', Product: 'prodotto', CollectionPage: 'pagina' };
+const ancore = { Service: 'servizio', Product: 'prodotto' };
 
 export const nodoElenco = (sito: URL, pagina: string, voci: { tipo: keyof typeof ancore; nome: string; url: string }[]): Nodo => ({
   '@type': 'ItemList',
@@ -145,12 +145,11 @@ export const nodoServizio = (url: string, sito: URL, lingua: Lingua, s: { nome: 
   inLanguage: datiLingua[lingua].locale,
 });
 
-export const nodoProdotto = (url: string, sito: URL, p: { nome: string; descrizione?: string; categoria?: string; immagine: Immagine }): Nodo => ({
+export const nodoProdotto = (url: string, sito: URL, p: { nome: string; descrizione?: string; immagine: Immagine }): Nodo => ({
   '@type': 'Product',
   '@id': `${url}#prodotto`,
   name: p.nome,
   description: p.descrizione,
-  category: p.categoria,
   image: new URL(urlImmagine(p.immagine, 1440), sito).href,
   url,
   mainEntityOfPage: { '@id': `${url}#pagina` },

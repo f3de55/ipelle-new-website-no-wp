@@ -1,0 +1,118 @@
+.hero .contenitore:has(> .errore-numero) {
+  align-items: flex-start;
+}
+
+.errore-numero {
+  display: grid;
+  order: -1;
+  margin: 0;
+  color: var(--giallo);
+  font-family: var(--font-titoli);
+  font-size: clamp(120px, 20vw, 280px);
+  line-height: 0.9;
+  user-select: none;
+}
+
+.hero .contenitore:has(> .errore-numero) > .briciole {
+  order: -2;
+}
+
+.errore-numero span {
+  grid-area: 1 / 1;
+  clip-path: polygon(0 0, calc(50% + 0.18em) 0, calc(50% - 0.22em) 100%, 0 100%);
+  translate: -0.028em 0.045em;
+  animation: errore-taglio 0.8s ease-out;
+}
+
+.errore-numero span + span {
+  clip-path: polygon(calc(50% + 0.22em) 0, 100% 0, 100% 100%, calc(50% - 0.18em) 100%);
+  translate: 0.028em -0.045em;
+}
+
+@keyframes errore-taglio {
+  from {
+    translate: 0;
+  }
+}
+
+.errore-voce {
+  display: grid;
+  grid-template-columns: minmax(0, 0.6fr) minmax(0, 1.4fr) 40px;
+  align-items: center;
+  gap: 24px;
+  padding: 24px 0;
+  color: var(--nero);
+}
+
+.errore-indice li + li {
+  border-top: 2px solid color-mix(in srgb, var(--nero) 18%, transparent);
+}
+
+.errore-voce:focus-visible {
+  outline: 2px solid var(--nero);
+  outline-offset: 4px;
+}
+
+.errore-voce-nome {
+  font-family: var(--font-titoli);
+  font-size: var(--h4);
+  line-height: 1.2;
+}
+
+@media (hover: hover) {
+  .errore-voce:hover .tondo {
+    --taglio: 100%;
+  }
+
+  .errore-voce:hover .tondo svg {
+    translate: 14px;
+    mask-position: -14px 0;
+  }
+}
+
+@media (min-width: 768px) {
+  .hero .contenitore:has(> .errore-numero) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 48px;
+    justify-items: start;
+  }
+
+  .hero .contenitore:has(> .errore-numero) > * {
+    grid-column: 1;
+  }
+
+  .hero .contenitore:has(> .errore-numero) > h1 {
+    max-width: none;
+  }
+
+  .hero .contenitore:has(> .errore-numero) > .hero-sottotitolo {
+    max-width: 34ch;
+  }
+
+  .hero .contenitore > .errore-numero {
+    grid-area: 1 / 2 / span 4;
+    align-self: center;
+    margin-right: 0.028em;
+  }
+}
+
+@media (max-width: 767px) {
+  .errore-voce {
+    grid-template-columns: minmax(0, 1fr) 40px;
+    gap: 4px 16px;
+    padding: 20px 0;
+  }
+
+  .errore-voce-nome {
+    font-size: var(--h3);
+  }
+
+  .errore-voce-testo {
+    grid-area: 2 / 1;
+  }
+
+  .errore-voce .tondo {
+    grid-area: 1 / 2 / span 2;
+  }
+}

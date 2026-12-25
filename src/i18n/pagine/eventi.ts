@@ -4,19 +4,19 @@ export default traduzioni({
   it: {
     hero: {
       tutti: {
-        titolo: 'Fiere ed eventi di settore',
-        sottotitolo: 'Fiere, tecnologie e relazioni: gli appuntamenti che seguiamo in Italia e in Europa.',
+        titolo: 'Fiere ed eventi',
+        sottotitolo: 'Gli appuntamenti che I.Pelle² segue in Italia e in Europa.',
       },
       next: {
-        titolo: 'Prossime fiere ed eventi',
-        sottotitolo: 'Le prossime fiere a cui parteciperemo: fissa un incontro con noi.',
+        titolo: 'Prossime fiere',
+        sottotitolo: 'I.Pelle² ci sarà: fissa un incontro con noi.',
       },
       archivio: {
-        titolo: 'Archivio fiere ed eventi',
-        sottotitolo: 'Le fiere di settore a cui abbiamo partecipato in Italia e in Europa.',
+        titolo: 'Archivio fiere',
+        sottotitolo: 'Dove è stata I.Pelle², in Italia e in Europa.',
       },
     },
-    partecipazione: { next: 'Perché I.Pelle² parteciperà', archivio: 'Perché I.Pelle² ha partecipato' },
+    partecipazione: { next: 'Perché ci saremo', archivio: 'Perché c’eravamo' },
     dati: 'I dati in breve',
     altri: 'Altri eventi',
     filtri: 'Filtra gli eventi',
@@ -27,19 +27,19 @@ export default traduzioni({
   en: {
     hero: {
       tutti: {
-        titolo: 'Trade fairs and industry events',
-        sottotitolo: 'Trade fairs, technologies and relationships: events we follow in Italy and Europe.',
+        titolo: 'Trade fairs and events',
+        sottotitolo: 'The events I.Pelle² follows in Italy and Europe.',
       },
       next: {
-        titolo: 'Upcoming trade fairs and events',
-        sottotitolo: 'The upcoming trade fairs we will attend: book a meeting with us.',
+        titolo: 'Upcoming trade fairs',
+        sottotitolo: 'I.Pelle² will be there: book a meeting with us.',
       },
       archivio: {
-        titolo: 'Past trade fairs and events',
-        sottotitolo: 'The industry trade fairs we have attended in Italy and across Europe.',
+        titolo: 'Past trade fairs',
+        sottotitolo: 'Where I.Pelle² has been, in Italy and Europe.',
       },
     },
-    partecipazione: { next: 'Why I.Pelle² will take part', archivio: 'Why I.Pelle² took part' },
+    partecipazione: { next: 'Why we will be there', archivio: 'Why we were there' },
     dati: 'Key facts',
     altri: 'More events',
     filtri: 'Filter events',

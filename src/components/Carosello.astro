@@ -1,8 +1,7 @@
 ---
 import { srcset, url, type Immagine } from '../lib/immagini';
 import type { Lingua } from '../i18n/lingue';
-import { comuni } from '../i18n/comuni';
-import Icona from './Icona.astro';
+import Frecce from './Frecce.astro';
 
 interface Props {
   voci: { immagine: Immagine; didascalia: string }[];
@@ -11,7 +10,6 @@ interface Props {
 }
 
 const { voci, etichetta, lingua } = Astro.props;
-const t = comuni[lingua];
 ---
 
 <div class="carosello" data-carosello>
@@ -35,14 +33,7 @@ const t = comuni[lingua];
       ))}
     </ul>
   </section>
-  <div class="carosello-frecce">
-    <button class="carosello-freccia" type="button" aria-label={t.precedente} data-prec>
-      <Icona nome="freccia" class="verso-sinistra" />
-    </button>
-    <button class="carosello-freccia" type="button" aria-label={t.successiva} data-succ>
-      <Icona nome="freccia" />
-    </button>
-  </div>
+  <Frecce lingua={lingua} />
 </div>
 
 <script>

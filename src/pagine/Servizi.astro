@@ -4,6 +4,7 @@ import Hero from '../components/Hero.astro';
 import Sagoma from '../components/Sagoma.astro';
 import CardServizio from '../components/CardServizio.astro';
 import Carosello from '../components/Carosello.astro';
+import Scorrevole from '../components/Scorrevole.astro';
 import Cta from '../components/Cta.astro';
 import testi from '../i18n/pagine/servizi';
 import { briciola, etichetta } from '../i18n/comuni';
@@ -39,17 +40,19 @@ const immaginiTecnologie = [
 
   <section class="sezione sezione--chiara">
     <div class="contenitore">
-      <div class="griglia-servizi">
-        {servizi.map((s) => (
-          <CardServizio lingua={lingua} servizio={s} livello={2} />
-        ))}
-      </div>
+      <Scorrevole lingua={lingua}>
+        <div class="griglia-servizi">
+          {servizi.map((s) => (
+            <CardServizio lingua={lingua} servizio={s} livello={2} />
+          ))}
+        </div>
+      </Scorrevole>
       <hr class="separatore" />
       <h2 class="titolo-sezione">{t.tecnologieTitolo}</h2>
       <div class="testo testo--compatto" set:html={t.tecnologieTesto} />
       <Carosello voci={t.tecnologie.map((didascalia, i) => ({ immagine: immaginiTecnologie[i], didascalia }))} etichetta={t.tecnologieTitolo} lingua={lingua} />
     </div>
-    <Sagoma posizione="basso" ridotta />
+    <Sagoma posizione="basso" />
   </section>
 
   <Cta lingua={lingua} />

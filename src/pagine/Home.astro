@@ -4,6 +4,7 @@ import Icona from '../components/Icona.astro';
 import Sagoma from '../components/Sagoma.astro';
 import CardServizio from '../components/CardServizio.astro';
 import CardProdotto from '../components/CardProdotto.astro';
+import Scorrevole from '../components/Scorrevole.astro';
 import Faq from '../components/Faq.astro';
 import testi from '../i18n/pagine/home';
 import { seo } from '../i18n/seo';
@@ -58,7 +59,7 @@ const iconePunti: NomeIcona[] = ['know-how', 'marketing', 'vendite'];
           </a>
         </p>
       </div>
-      <Sagoma posizione="basso" capovolta ridotta gialla />
+      <Sagoma posizione="basso" capovolta gialla />
     </section>
 
     <section class="home-punti sezione">
@@ -79,11 +80,13 @@ const iconePunti: NomeIcona[] = ['know-how', 'marketing', 'vendite'];
       <hr class="separatore home-servizi-separatore" aria-hidden="true" />
       <h2 class="titolo-sezione">{t.serviziTitolo}</h2>
       <div class="testo testo--compatto" set:html={t.serviziTesto} />
-      <div class="griglia-servizi">
-        {servizi.map((s) => (
-          <CardServizio lingua={lingua} servizio={s} />
-        ))}
-      </div>
+      <Scorrevole lingua={lingua}>
+        <div class="griglia-servizi">
+          {servizi.map((s) => (
+            <CardServizio lingua={lingua} servizio={s} />
+          ))}
+        </div>
+      </Scorrevole>
     </div>
     <Sagoma posizione="basso" capovolta />
   </section>
@@ -103,7 +106,7 @@ const iconePunti: NomeIcona[] = ['know-how', 'marketing', 'vendite'];
         <img
           src={url(foto, 960)}
           srcset={srcset(foto)}
-          sizes="(max-width: 550px) calc(100vw - 40px), 480px"
+          sizes="(max-width: 767px) calc(100vw - 40px), 480px"
           width={foto.larghezza}
           height={foto.altezza}
           alt={t.chiSiamoFoto}
@@ -114,20 +117,22 @@ const iconePunti: NomeIcona[] = ['know-how', 'marketing', 'vendite'];
   </section>
 
   <section class="sezione sezione--chiara">
-    <Sagoma posizione="alto" ridotta />
+    <Sagoma posizione="alto" />
     <div class="contenitore">
       <h2 class="titolo-sezione">{t.prodottiTitolo}</h2>
       <div class="testo testo--compatto" set:html={t.prodottiTesto} />
-      <ul class="griglia-prodotti">
-        {prodotti.map((p) => (
-          <CardProdotto lingua={lingua} voce={p} tipo="prodotto" />
-        ))}
-      </ul>
+      <Scorrevole lingua={lingua}>
+        <ul class="griglia-prodotti">
+          {prodotti.map((p) => (
+            <CardProdotto lingua={lingua} voce={p} />
+          ))}
+        </ul>
+      </Scorrevole>
     </div>
   </section>
 
   <section class="sezione sezione--scura home-citazione">
-    <Sagoma posizione="alto" ridotta />
+    <Sagoma posizione="alto" />
     <figure class="contenitore">
       <blockquote>
         <p>
@@ -135,7 +140,7 @@ const iconePunti: NomeIcona[] = ['know-how', 'marketing', 'vendite'];
         </p>
       </blockquote>
     </figure>
-    <Sagoma posizione="basso" ridotta capovolta />
+    <Sagoma posizione="basso" capovolta />
   </section>
 
   <section class="sezione sezione--chiara">

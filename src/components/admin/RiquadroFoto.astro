@@ -13,10 +13,15 @@ const { campo, foto } = Astro.props;
 ---
 
 <div class="card-foto" data-immagine={campo.nome}>
-  <div class:list={['card-riquadro', { 'card-riquadro--quadrato': campo.forma === 'quadrata' }]}>
+  <label class="card-riquadro" for={campo.nome}>
     <img src={foto ? url(foto, 960) : 'data:,'} alt="" hidden={!foto} data-foto data-propria={foto && ''} />
-    <Icona nome="carica" />
-  </div>
+    <span class="card-riquadro-invito">
+      <Icona nome="carica" />
+      Scegli una foto
+      <span class="card-riquadro-mouse">o trascinala qui</span>
+    </span>
+  </label>
   <CampoImmagine campo={campo} presente={!!foto} />
+  {!campo.facoltativa && <p class="foto-serve">Serve per salvare.</p>}
   {campo.aiuto && <p class="foto-nota">{campo.aiuto}</p>}
 </div>

@@ -3,7 +3,7 @@ import { traduzioni } from '../lingue';
 export default traduzioni({
   it: {
     titolo: 'Richiedi una consulenza',
-    sottotitolo: 'Chiamaci, scrivici o vieni a trovarci a Rho, alle porte di Milano.',
+    sottotitolo: 'Chiamaci, scrivici o vieni a trovarci a Rho.',
     ufficio: 'Ufficio',
     mobile: 'Mobile',
     email: 'E-mail',
@@ -16,7 +16,7 @@ export default traduzioni({
   },
   en: {
     titolo: 'Request a consultation',
-    sottotitolo: 'Call us, write to us or visit us in Rho, just outside Milan.',
+    sottotitolo: 'Call us, write to us or visit us in Rho.',
     ufficio: 'Office',
     mobile: 'Mobile',
     email: 'E-mail',

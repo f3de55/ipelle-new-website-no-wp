@@ -1,8 +1,9 @@
 ---
 import { actions } from 'astro:actions';
 import Admin from '../../../layouts/Admin.astro';
-import CampoComune from '../../../components/admin/CampoComune.astro';
+import CampoData from '../../../components/admin/CampoData.astro';
 import CampoImmagine from '../../../components/admin/CampoImmagine.astro';
+import Parte from '../../../components/admin/Parte.astro';
 import RiquadroFoto from '../../../components/admin/RiquadroFoto.astro';
 import CampoTesto from '../../../components/admin/CampoTesto.astro';
 import Diagonale from '../../../components/Diagonale.astro';
@@ -12,8 +13,9 @@ import { datiLingua, lingue, type Lingua } from '../../../i18n/lingue';
 import { prefissi } from '../../../i18n/rotte';
 import { dove } from '../../../lib/admin/dove';
 import { avvisoDa } from '../../../lib/admin/esito';
+import { conAzione } from '../../../lib/admin/sfoglia';
 import { impronta } from '../../../lib/admin/salva';
-import { ancora, collezioni, eCollezione, elencoDi, nomeVoce, nomiLingua, sezioni, valore, type CampoComune as Comune } from '../../../lib/admin/schema';
+import { ancora, collezioni, eCollezione, nomeVoce, nomiLingua, valore, type CampoComune } from '../../../lib/admin/schema';
 import { leggi } from '../../../lib/contenuti';
 import { url, type Immagine } from '../../../lib/immagini';
 import { sfondoGenerico } from '../../../lib/sfondo';
@@ -21,8 +23,7 @@ import { sfondoGenerico } from '../../../lib/sfondo';
 const nome = Astro.params.collezione;
 if (!eCollezione(nome)) return Astro.rewrite('/404/');
 const c = collezioni[nome];
-const elenco = elencoDi(c);
-const sezione = sezioni.find((s) => s.id === c.sezione)!;
+const elenco = `/admin/${nome}/`;
 const nuova = Astro.params.id === 'nuovo';
 const voce = nuova ? undefined : (await leggi(nome)).find((v) => v.id === Astro.params.id);
 if (!nuova && !voce) return Astro.rewrite('/404/');
@@ -34,26 +35,32 @@ const avviso = esito?.error ? { testo: esito.error.message, errore: true } : avv
 const titolo = voce ? nomeVoce(c, voce) : c.nuovo;
 const link = (l: Lingua) => (voce?.pubblicato ? c.url(voce as never, l) : undefined);
 const prefisso = (l: Lingua) => (voce && c.url(voce as never, l)?.replace(/[^/]*\/$/, '')) || prefissi[c.prefisso][l];
-const testo = (l: Lingua, campo: string) =>
-  String(valore(voce?.[l], campo) || (nome === 'categorie' && campo === 'titolo' && (valore(voce?.[l], 'seo.titolo') || valore(voce?.[l], 'nome'))) || '');
-const comune = (campo: string) => String(valore(voce, campo) ?? Astro.url.searchParams.get(campo) ?? '');
+const testo = (l: Lingua, campo: string) => String(valore(voce?.[l], campo) ?? '');
+const comune = (campo: string) => String(valore(voce, campo) ?? '');
 const foto = (campo: string) => valore(voce, campo) as Immagine | undefined;
 
 const testi = (posto?: 'hero' | 'card' | 'google') => c.testi.filter((t) => t.posto === posto);
-const immagini = c.comuni.filter((k): k is Extract<Comune, { tipo: 'immagine' }> => k.tipo === 'immagine');
-const altri = c.comuni.filter((k): k is Exclude<Comune, { tipo: 'immagine' | 'spunta' }> => k.tipo !== 'immagine' && k.tipo !== 'spunta');
+type Tipo<T extends CampoComune['tipo']> = Extract<CampoComune, { tipo: T }>;
+const immagini = c.comuni.filter((k): k is Tipo<'immagine'> => k.tipo === 'immagine');
+const date = c.comuni.filter((k): k is Tipo<'data'> => k.tipo === 'data');
 const spunta = c.comuni.find((k) => k.tipo === 'spunta');
 const spuntata = !!spunta && valore(voce, spunta.nome) === true;
 const giaInArrivo = spunta && (await leggi('eventi')).find((e) => e.inArrivo && e.id !== voce?.id);
-const opzioni = Object.fromEntries(await Promise.all(altri.flatMap((k) => (k.tipo === 'scelta' ? [k.opzioni().then((o) => [k.nome, o] as const)] : []))));
 const sfondo = immagini.find((i) => i.posto === 'hero');
-const fotoCard = immagini.find((i) => i.posto === 'card');
+const fotoCard = immagini.find((i) => i.posto === 'card')!;
 const fotoPagina = immagini.find((i) => !i.posto);
-const dateHero = altri.filter((k) => k.tipo === 'data');
+const parti = [
+  { id: 'parte-alta', titolo: c.parti.hero },
+  { id: 'parte-testi', titolo: c.parti.testi },
+  ...(fotoPagina ? [{ id: 'parte-foto', titolo: 'Foto' }] : []),
+  { id: 'parte-card', titolo: c.parti.card },
+  { id: 'parte-google', titolo: 'Google' },
+];
+const numero = (id: string) => parti.findIndex((p) => p.id === id) + 1;
 const statoInglese = voce?.daRivedere ? 'da rivedere' : voce && !voce.en ? 'manca' : '';
 ---
 
-<Admin titolo={titolo} attiva={c.sezione} avviso={avviso}>
+<Admin titolo={titolo} attiva={nome} avviso={avviso}>
   <main class="modifica">
     <h1 class="sr-only">{titolo}</h1>
     <form method="POST" action={actions.admin.salva} enctype="multipart/form-data" data-modulo data-collezione={nome}>
@@ -61,46 +68,70 @@ const statoInglese = voce?.daRivedere ? 'da rivedere' : voce && !voce.en ? 'manc
       <input type="hidden" name="id" value={voce?.id ?? ''} />
       <input type="hidden" name="impronta" value={voce && impronta(voce)} />
 
-      <div class="comandi">
-        <a class="comandi-indietro" href={voce ? `${elenco}?voce=${ancora(nome, voce.id)}#${ancora(nome, voce.id)}` : elenco}>
-          <Icona nome="indietro" />
-          <span>{sezione.titolo}</span>
-        </a>
-        <button type="submit" class="btn" data-salva>
-          Salva
-        </button>
-        <fieldset class="lingue">
-          <legend class="sr-only">Lingua dei testi</legend>
-          {lingue.map((l) => (
-            <label>
-              <input type="radio" name="vista" value={l} checked={l === (Astro.url.searchParams.get('lingua') === 'en' ? 'en' : 'it')} data-vista />
-              <img src={datiLingua[l].bandiera} alt="" width="20" height="14" />
-              <span class="lingue-nome">{nomiLingua[l]}</span>
-              {l !== 'it' && (
-                <span class="lingue-stato" data-stato-lingua>
-                  {statoInglese}
-                </span>
-              )}
+      <div class="barra">
+        <div class="comandi">
+          <a class="comandi-indietro" href={voce ? `${elenco}?voce=${ancora(nome, voce.id)}#${ancora(nome, voce.id)}` : elenco}>
+            <Icona nome="indietro" />
+            <span>{c.titolo}</span>
+          </a>
+          <button type="submit" class="btn" data-salva>
+            Salva
+          </button>
+          <p class="comandi-stato" role="status" data-stato-modulo>
+            {voce && 'Tutto salvato'}
+          </p>
+          <fieldset class="lingue">
+            <legend class="sr-only">Lingua dei testi</legend>
+            {lingue.map((l) => (
+              <label>
+                <input type="radio" name="vista" value={l} checked={l === (Astro.url.searchParams.get('lingua') === 'en' ? 'en' : 'it')} data-vista />
+                <img src={datiLingua[l].bandiera} alt="" width="20" height="14" />
+                <span class="lingue-nome">{nomiLingua[l]}</span>
+                {l !== 'it' && (
+                  <span class="lingue-stato" data-stato-lingua>
+                    {statoInglese}
+                  </span>
+                )}
+              </label>
+            ))}
+          </fieldset>
+          <div class="comandi-fine">
+            {lingue.map(
+              (l) =>
+                link(l) && (
+                  <a class="comandi-link" href={link(l)} target="_blank" rel="noopener" data-lingua={l} title={`Vedi la pagina in ${nomiLingua[l]}`}>
+                    <Icona nome="esterno" />
+                    <span>Vedi</span>
+                  </a>
+                ),
+            )}
+            <label class="interruttore">
+              <input type="checkbox" role="switch" name="pubblicato" value="1" checked={voce?.pubblicato ?? true} />
+              <span class="sr-only">Visibile sul sito</span>
+              <span class="interruttore-si" aria-hidden="true">
+                Visibile sul sito
+              </span>
+              <span class="interruttore-no" aria-hidden="true">
+                Nascosto dal sito
+              </span>
             </label>
-          ))}
-        </fieldset>
-        <div class="comandi-fine">
-          <p class="comandi-stato" role="status" data-stato-modulo></p>
-          {lingue.map(
-            (l) =>
-              link(l) && (
-                <a class="comandi-link" href={link(l)} target="_blank" rel="noopener" data-lingua={l} title={`Vedi la pagina in ${nomiLingua[l]}`}>
-                  <Icona nome="esterno" />
-                  <span>Vedi</span>
-                </a>
-              ),
-          )}
-          <label class="interruttore">
-            <input type="checkbox" role="switch" name="pubblicato" value="1" checked={voce?.pubblicato ?? true} />
-            <span>Visibile sul sito</span>
-          </label>
+          </div>
         </div>
+        <nav class="indice" aria-label="Parti della pagina">
+          {parti.map((p) => (
+            <a href={`#${p.id}`}>
+              <span>{String(numero(p.id)).padStart(2, '0')}</span>
+              {p.titolo}
+            </a>
+          ))}
+        </nav>
       </div>
+
+      {nuova && (
+        <p class="nota-nuova">
+          <strong>{c.basta}.</strong> Tutto il resto puoi aggiungerlo quando vuoi. Quando salvi va subito sul sito: se non è pronto, spegni «Visibile sul sito».
+        </p>
+      )}
 
       <div class="nota-lingua" data-lingua="en">
         <p data-manca-titolo>
@@ -115,131 +146,152 @@ const statoInglese = voce?.daRivedere ? 'da rivedere' : voce && !voce.en ? 'manc
         )}
       </div>
 
-      {sfondo && (
-        <section
-          class="hero"
-          aria-label="Parte alta della pagina"
-          style={voce && `view-transition-name:${ancora(nome, voce.id)}`}
-          data-immagine={sfondo.nome}
-          data-ripiego={url(sfondoGenerico, 1440)}
-        >
+      <section
+        class:list={['hero', { 'hero--grafica': !sfondo }]}
+        aria-labelledby="parte-alta"
+        style={voce && `view-transition-name:${ancora(nome, voce.id)}`}
+        data-immagine={sfondo?.nome}
+        data-ripiego={url(sfondoGenerico, 1440)}
+      >
+        {sfondo && (
           <img class="hero-foto" src={foto(sfondo.nome) ? url(foto(sfondo.nome)!, 1440) : 'data:,'} alt="" data-foto data-propria={foto(sfondo.nome) && ''} />
-          <div class="hero-testi">
-            {testi('hero').map((campo, i) => (
-              <>
-                {lingue.map((l) => (
-                  <CampoTesto
-                    campo={campo}
-                    lingua={l}
-                    valore={testo(l, campo.nome)}
-                    originale={testo('it', campo.nome)}
-                    principale={campo.nome === c.principale}
-                  />
-                ))}
-                {i === 0 && dateHero.length > 0 && (
-                  <>
-                    {spunta && (
-                      <div class="hero-spunta">
-                        <label class="spunta">
-                          <input type="checkbox" name={spunta.nome} value="1" checked={spuntata} data-spunta />
-                          {spunta.etichetta}
-                        </label>
-                        {giaInArrivo && <p class="hero-dove">Ce n’è uno solo: ora è «{nomeVoce(c, giaInArrivo)}». Se lo attivi qui, passa a questo evento.</p>}
-                      </div>
-                    )}
-                    <div class="hero-date">
-                      {dateHero.map((campo) => (
-                        <CampoComune campo={campo} valore={comune(campo.nome)} />
-                      ))}
-                    </div>
-                    <p class="hero-dove" data-dove>
-                      {dove(comune('inizio'), comune('fine'), spuntata)}
-                    </p>
-                  </>
-                )}
-              </>
-            ))}
-          </div>
+        )}
+        <Parte id="parte-alta" numero={1}>
+          In alto nella pagina
+        </Parte>
+        <div class="hero-testi">
+          {testi('hero').map((campo, i) => (
+            <>
+              {lingue.map((l) => (
+                <CampoTesto
+                  campo={campo}
+                  lingua={l}
+                  valore={testo(l, campo.nome)}
+                  originale={testo('it', campo.nome)}
+                  principale={campo.nome === c.principale}
+                />
+              ))}
+              {i === 0 && date.length > 0 && (
+                <>
+                  <div class="hero-date">
+                    {date.map((campo) => (
+                      <CampoData campo={campo} valore={comune(campo.nome)} />
+                    ))}
+                  </div>
+                  <p class="hero-dove" data-dove>
+                    {dove(comune('inizio'), comune('fine'), spuntata)}
+                  </p>
+                </>
+              )}
+            </>
+          ))}
+          {spunta && (
+            <div>
+              <label class="spunta">
+                <input type="checkbox" name={spunta.nome} value="1" checked={spuntata} data-spunta />
+                <span>
+                  <b>{spunta.etichetta}</b>: data e luogo non sono ancora noti
+                </span>
+              </label>
+              {giaInArrivo && <p class="hero-dove">Ce n’è uno solo: ora è «{nomeVoce(c, giaInArrivo)}». Se lo attivi qui, passa a questo evento.</p>}
+            </div>
+          )}
+        </div>
+        {sfondo && (
           <div class="hero-sfondo">
             <CampoImmagine campo={sfondo} presente={!!foto(sfondo.nome)} />
           </div>
-          <Diagonale class="sagoma" />
-        </section>
-      )}
+        )}
+        <Diagonale class="sagoma" />
+      </section>
 
       <div class="modifica-corpo">
         <div class="modifica-testi">
-          {testi().length > 0 && (
-            <section class="scheda" aria-label="Testo della pagina">
-              {testi().map((campo) =>
-                lingue.map((l) => (
-                  <CampoTesto
-                    campo={campo}
-                    lingua={l}
-                    valore={testo(l, campo.nome)}
-                    originale={testo('it', campo.nome)}
-                    principale={campo.nome === c.principale}
-                  />
-                )),
-              )}
-            </section>
-          )}
+          <section class="scheda" aria-labelledby="parte-testi">
+            <Parte id="parte-testi" numero={numero('parte-testi')}>
+              {c.parti.testi} della pagina
+            </Parte>
+            {testi().map((campo) =>
+              lingue.map((l) => <CampoTesto campo={campo} lingua={l} valore={testo(l, campo.nome)} originale={testo('it', campo.nome)} />),
+            )}
+          </section>
 
           {fotoPagina && (
-            <section class="scheda" aria-labelledby="foto-pagina">
-              <h2 id="foto-pagina">{fotoPagina.etichetta}</h2>
+            <section class="scheda scheda--foto" aria-labelledby="parte-foto">
+              <Parte id="parte-foto" numero={numero('parte-foto')}>
+                {fotoPagina.etichetta}
+              </Parte>
               <RiquadroFoto campo={fotoPagina} foto={foto(fotoPagina.nome)} />
             </section>
           )}
-
-          <section class="scheda" aria-labelledby="google">
-            <h2 id="google">Su Google</h2>
-            {lingue.map((l) => (
-              <div class="google" data-lingua={l} data-google={l}>
-                <p class="google-indirizzo">
-                  <span>www.ipelle.eu</span>
-                  <span data-google-indirizzo></span>
-                </p>
-                <p class="google-titolo" data-google-titolo></p>
-                <p class="google-descrizione" data-google-descrizione></p>
-              </div>
-            ))}
-            <details class="google-campi">
-              <summary>Personalizza</summary>
-              {testi('google').map((campo) =>
-                lingue.map((l) => (
-                  <CampoTesto campo={campo} lingua={l} valore={testo(l, campo.nome)} prefisso={campo.tipo === 'slug' ? prefisso(l) : undefined} />
-                )),
-              )}
-            </details>
-          </section>
         </div>
 
-        <aside class="scheda" aria-labelledby="card">
-          <h2 id="card">{nome === 'prodotti' ? 'Foto e categoria' : 'La card nel sito'}</h2>
+        <aside class="scheda" aria-labelledby="parte-card">
+          <Parte id="parte-card" numero={numero('parte-card')}>
+            La card sul sito
+          </Parte>
           <div class="card">
             {fotoCard && <RiquadroFoto campo={fotoCard} foto={foto(fotoCard.nome)} />}
-            {nome === 'eventi' &&
+            {nome !== 'servizi' &&
               lingue.map((l) => (
                 <div class="card-testi" data-lingua={l} data-card={l}>
                   <p class="card-titolo" data-card-titolo></p>
-                  <p data-card-date></p>
-                  <InArrivo />
-                  <p data-card-estratto></p>
+                  {nome === 'eventi' && (
+                    <>
+                      <p data-card-date></p>
+                      <InArrivo />
+                      <p data-card-estratto></p>
+                    </>
+                  )}
                 </div>
               ))}
             {testi('card').map((campo) =>
               lingue.map((l) => <CampoTesto campo={campo} lingua={l} valore={testo(l, campo.nome)} originale={testo('it', campo.nome)} />),
             )}
           </div>
-          {altri
-            .filter((k) => k.tipo === 'scelta')
-            .map((campo) => (
-              <CampoComune campo={campo} valore={comune(campo.nome)} opzioni={opzioni[campo.nome]} />
-            ))}
         </aside>
+
+        <section class="scheda modifica-google" aria-labelledby="parte-google">
+          <Parte id="parte-google" numero={numero('parte-google')}>
+            Come si vede su Google
+          </Parte>
+          <p class="campo-aiuto">Si scrive da solo con il titolo e le prime frasi del testo.</p>
+          {lingue.map((l) => (
+            <div class="google" data-lingua={l} data-google={l}>
+              <p class="google-indirizzo">
+                <span>www.ipelle.eu</span>
+                <span data-google-indirizzo></span>
+              </p>
+              <p class="google-titolo" data-google-titolo></p>
+              <p class="google-descrizione" data-google-descrizione></p>
+            </div>
+          ))}
+          <details class="google-campi">
+            <summary>Voglio scriverlo io</summary>
+            {testi('google').map((campo) =>
+              lingue.map((l) => (
+                <CampoTesto campo={campo} lingua={l} valore={testo(l, campo.nome)} prefisso={campo.tipo === 'slug' ? prefisso(l) : undefined} />
+              )),
+            )}
+          </details>
+        </section>
       </div>
     </form>
+
+    {voce && (
+      <form class="modifica-fine" method="POST">
+        <input type="hidden" name="collezione" value={nome} />
+        <input type="hidden" name="id" value={voce.id} />
+        <button type="submit" class="btn btn--secondario" formaction={conAzione(elenco, actions.admin.duplica)}>
+          <Icona nome="duplica" />
+          Duplica {c.uno}
+        </button>
+        <button type="submit" class="btn btn--pericolo" formaction={conAzione(elenco, actions.admin.elimina)}>
+          <Icona nome="cestino" />
+          Sposta nel cestino
+        </button>
+      </form>
+    )}
   </main>
 
   <dialog class="finestra" data-finestra-link aria-labelledby="finestra-link">

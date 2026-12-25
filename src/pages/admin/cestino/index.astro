@@ -11,7 +11,7 @@ import { sfondoDi } from '../../../lib/sfondo';
 const { vai, avviso } = esitoElenco(Astro, '/admin/cestino/');
 if (vai) return Astro.redirect(vai);
 
-const tipi = { servizi: 'Servizio', categorie: 'Categoria', prodotti: 'Prodotto', eventi: 'Evento' };
+const tipi = { servizi: 'Servizio', prodotti: 'Prodotto', eventi: 'Evento' };
 const quando = new Intl.DateTimeFormat('it', { dateStyle: 'long', timeStyle: 'short', timeZone: 'Europe/Rome' });
 const eliminate = await leggiCestino();
 const quante = eliminate.length === 1 ? 'la voce' : `le ${eliminate.length} voci`;
@@ -19,8 +19,8 @@ const quante = eliminate.length === 1 ? 'la voce' : `le ${eliminate.length} voci
 
 <Admin titolo="Cestino" attiva="cestino" avviso={avviso}>
   <main class="principale principale--stretta" data-risultati data-cestino>
-    <div class="testa">
-      <h1>Cestino</h1>
+    <h1>Cestino</h1>
+    <div class="cestino-testa">
       {eliminate.length > 0 && (
         <>
           <p>

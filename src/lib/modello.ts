@@ -29,19 +29,6 @@ export interface Servizio extends Voce<TestiServizio> {
   sfondo?: Immagine;
 }
 
-interface TestiCategoria {
-  slug: string;
-  nome: string;
-  titolo?: string;
-  sottotitolo: string;
-  seo: Seo;
-}
-
-export interface Categoria extends Voce<TestiCategoria> {
-  sfondo?: Immagine;
-  immagine: Immagine;
-}
-
 interface TestiProdotto {
   slug: string;
   nome: string;
@@ -52,7 +39,6 @@ interface TestiProdotto {
 }
 
 export interface Prodotto extends Voce<TestiProdotto> {
-  categoria: string;
   immagine: Immagine;
 }
 
@@ -80,7 +66,6 @@ export interface Evento extends Voce<TestiEvento> {
 
 export interface Contenuti {
   servizi: Servizio[];
-  categorie: Categoria[];
   prodotti: Prodotto[];
   eventi: Evento[];
 }

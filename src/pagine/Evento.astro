@@ -5,6 +5,7 @@ import Hero from '../components/Hero.astro';
 import InfoEvento from '../components/InfoEvento.astro';
 import Faq from '../components/Faq.astro';
 import Sagoma from '../components/Sagoma.astro';
+import Scorrevole from '../components/Scorrevole.astro';
 import TabellaDati from '../components/TabellaDati.astro';
 import testi from '../i18n/pagine/eventi';
 import { briciola } from '../i18n/comuni';
@@ -17,7 +18,7 @@ import { seoVoce } from '../lib/seo';
 import { sfondoDi } from '../lib/sfondo';
 import { nodoEvento, nodoFaq } from '../lib/dati-strutturati';
 import { srcset, url as urlImmagine } from '../lib/immagini';
-import { datiDi, sezioniDi } from '../lib/testo';
+import { datiDi, sezioniDi, testoSemplice } from '../lib/testo';
 import '../styles/pagine/evento.css';
 
 interface Props {
@@ -50,7 +51,7 @@ const evento =
         luogo: e.luogo,
         inizio: voce.inizio,
         fine: voce.fine,
-        descrizione: e.breve || meta.descrizione,
+        descrizione: testoSemplice(e.breve ?? '') || meta.descrizione,
         immagine: meta.ogImmagine,
       })
     : undefined;
@@ -70,13 +71,9 @@ const evento =
   <section class="sezione sezione--chiara">
     <div class="contenitore contenitore--diviso evento-apertura">
       <div class="evento-testo">
-        {apertura?.titolo && <h2>{apertura.titolo}</h2>}
+        {apertura?.titolo && <h2 class="titolo-sezione">{apertura.titolo}</h2>}
         <div class="contenuto">
-          {e.breve && (
-            <p>
-              <strong>{e.breve}</strong>
-            </p>
-          )}
+          <Fragment set:html={e.breve} />
           <Fragment set:html={apertura?.testo} />
         </div>
       </div>
@@ -84,7 +81,7 @@ const evento =
         <img
           src={urlImmagine(foto, 960)}
           srcset={srcset(foto)}
-          sizes="(max-width: 550px) calc(100vw - 40px), 480px"
+          sizes="(max-width: 767px) calc(100vw - 40px), 480px"
           width={foto.larghezza}
           height={foto.altezza}
           alt={foto.didascalia ?? e.titolo}
@@ -94,17 +91,17 @@ const evento =
     {e.partecipazione && (
       <div class="contenitore evento-partecipazione">
         <hr class="separatore" />
-        <h2>{testi[lingua].partecipazione[cat ?? 'next']}</h2>
+        <h2 class="titolo-sezione">{testi[lingua].partecipazione[cat ?? 'next']}</h2>
         <div class="contenuto" set:html={e.partecipazione} />
       </div>
     )}
-    {edizione && <Sagoma posizione="basso" ridotta />}
+    {edizione && <Sagoma posizione="basso" />}
   </section>
   {edizione && (
     <section class="sezione sezione--scura evento-edizione">
       <div class:list={['contenitore', { 'contenitore--diviso': dati.length }]}>
         <div class="evento-testo">
-          <h2>{edizione.titolo}</h2>
+          <h2 class="titolo-sezione">{edizione.titolo}</h2>
           <div class="contenuto" set:html={edizione.testo} />
         </div>
         {dati.length > 0 && <TabellaDati titolo={testi[lingua].dati} dati={dati} />}
@@ -113,18 +110,20 @@ const evento =
   )}
   {(domande.length > 0 || altri.length > 0) && (
     <section class="sezione sezione--chiara evento-seguito">
-      {edizione && <Sagoma posizione="alto" ridotta />}
+      {edizione && <Sagoma posizione="alto" />}
       <div class="contenitore">
         {domande.length > 0 && <Faq voci={domande} aperta />}
         {domande.length > 0 && altri.length > 0 && <hr class="separatore" />}
         {altri.length > 0 && (
           <>
-            <h2>{testi[lingua].altri}</h2>
-            <div class="griglia-eventi griglia-eventi--altri">
-              {altri.map((a) => (
-                <CardEvento lingua={lingua} evento={a} ridotta />
-              ))}
-            </div>
+            <h2 class="titolo-sezione">{testi[lingua].altri}</h2>
+            <Scorrevole lingua={lingua}>
+              <div class="griglia-eventi griglia-eventi--altri">
+                {altri.map((a) => (
+                  <CardEvento lingua={lingua} evento={a} ridotta />
+                ))}
+              </div>
+            </Scorrevole>
           </>
         )}
       </div>

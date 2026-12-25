@@ -1,11 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
+import Icona from '../components/Icona.astro';
 import testi from '../i18n/pagine/non-trovata';
 import { briciola } from '../i18n/comuni';
 import type { Lingua } from '../i18n/lingue';
-import { immaginiPagine } from '../data/immagini-pagine';
-import '../styles/pagine/legale.css';
+import '../styles/pagine/non-trovata.css';
 
 interface Props {
   lingua: Lingua;
@@ -14,17 +14,38 @@ interface Props {
 const { lingua } = Astro.props;
 const t = testi[lingua];
 const home = briciola('home', lingua);
+const voci = (['servizi', 'prodotti', 'azienda', 'eventi', 'contatti'] as const).map((pagina) => ({
+  ...briciola(pagina, lingua),
+  descrizione: t.descrizioni[pagina],
+}));
 ---
 
 <Base lingua={lingua} seo={{ titolo: t.titoloPagina, robots: 'noindex, follow' }} percorsi={{}}>
-  <Hero sfondo={immaginiPagine['legale-hero']} briciole={[home, { nome: '404' }]} titolo={t.titolo} sottotitolo={t.testo} />
-  <section class="sezione legale">
+  <Hero briciole={[home, { nome: '404' }]} titolo={t.titolo} sottotitolo={t.testo}>
+    <a class="bottone cta-bottone" href={home.href}>
+      {t.bottone}
+    </a>
+    <p class="errore-numero" aria-hidden="true">
+      <span>404</span>
+      <span>404</span>
+    </p>
+  </Hero>
+  <section class="sezione sezione--chiara">
     <div class="contenitore">
-      <p>
-        <a class="bottone" href={home.href}>
-          {t.bottone}
-        </a>
-      </p>
+      <h2 class="titolo-sezione">{t.indice}</h2>
+      <ul class="errore-indice">
+        {voci.map(({ nome, href, descrizione }) => (
+          <li>
+            <a class="errore-voce" href={href}>
+              <span class="errore-voce-nome">{nome}</span>
+              <span class="errore-voce-testo">{descrizione}</span>
+              <span class="tondo" aria-hidden="true">
+                <Icona nome="freccia" />
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 </Base>

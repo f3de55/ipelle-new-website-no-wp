@@ -29,14 +29,15 @@
   --h3: 41px;
   --h4: 33px;
   --h6: 27px;
-  --bottone: 15px;
+  --testo-grande: 25px;
+  --testo-medio: 19px;
+  --testo-piccolo: 17px;
 
   --contenuto: 1140px;
   --margine: 20px;
   --spazio: 30px;
   --sezione-media: 96px;
-  --altezza-sagoma: 60px;
-  --altezza-sagoma-ridotta: var(--altezza-sagoma);
+  --altezza-sagoma: 48px;
 
   --raggio-bottone: 15px;
   --raggio-card: 20px;
@@ -51,9 +52,12 @@
     --h2: 36px;
     --h3: 31px;
     --h4: 25px;
-    --h6: 20px;
+    --h6: 22px;
+    --testo-grande: 22px;
+    --testo-medio: 18px;
+    --testo-piccolo: 16px;
     --sezione-media: 72px;
-    --altezza-sagoma-ridotta: 40px;
+    --altezza-sagoma: 36px;
   }
 }
 
@@ -66,7 +70,9 @@
     --h2: 30px;
     --h3: 26px;
     --h4: 22px;
-    --h6: 18px;
+    --h6: 20px;
+    --testo-grande: 20px;
+    --testo-medio: 17px;
     --sezione-media: 56px;
   }
 }

@@ -1,6 +1,6 @@
-import { leggi, modifica } from '../contenuti';
+import { modifica } from '../contenuti';
 import { aMano, compareIn, inOrdine, type Categoria } from '../eventi';
-import type { Contenuti, Evento, NomeCollezione, Prodotto } from '../modello';
+import type { Contenuti, Evento, NomeCollezione } from '../modello';
 import { cestina, prendiDalCestino } from './cestino';
 import { errore } from './errore';
 import { immaginiDi, pulisciImmagini } from './file-immagini';
@@ -19,11 +19,6 @@ function posto(tutte: Voce[], id: string) {
 }
 
 export async function eliminaVoce(nome: NomeCollezione, id: string) {
-  if (nome === 'categorie') {
-    const usata = (await leggi('prodotti')).filter((p) => p.categoria === id).length;
-    if (usata)
-      throw errore(`Questa categoria ha ${usata === 1 ? 'un prodotto: spostalo' : `${usata} prodotti: spostali`} in un’altra categoria prima di eliminarla.`);
-  }
   let i = -1;
   let voce: Voce;
   await modifica(nome, (tutte: Voce[]) => {
@@ -93,8 +88,6 @@ export const mostraVoce = (nome: NomeCollezione, id: string, pubblicato: boolean
     tutte[i] = { ...tutte[i], pubblicato };
   });
 
-const gruppo = (v: Voce) => ('categoria' in v ? v.categoria : '');
-
 function scavalcabile(v: Voce, filtro: string) {
   const e = v as Evento;
   if (e.inArrivo) return false;
@@ -118,18 +111,16 @@ export const spostaVoce = (nome: NomeCollezione, id: string, verso: 'su' | 'giu'
     const i = posto(tutte, id);
     const passo = verso === 'su' ? -1 : 1;
     let j = i + passo;
-    while (tutte[j] && (gruppo(tutte[j]) !== gruppo(tutte[i]) || !scavalcabile(tutte[j], filtro))) j += passo;
+    while (tutte[j] && !scavalcabile(tutte[j], filtro)) j += passo;
     if (tutte[j]) tutte.splice(j, 0, ...tutte.splice(i, 1));
   });
 
-export async function ordinaVoce(nome: NomeCollezione, id: string, vicine: { dopo?: string; prima?: string }, categoria?: string) {
-  if (nome === 'prodotti' && categoria && !(await leggi('categorie')).some((c) => c.id === categoria)) throw errore('Questa categoria non esiste più.');
+export async function ordinaVoce(nome: NomeCollezione, id: string, vicine: { dopo?: string; prima?: string }) {
   await modifica(nome, (tutte: Voce[]) => {
     fissaOrdine(nome, tutte);
     const [voce] = tutte.splice(posto(tutte, id), 1);
     const dopo = tutte.findIndex((v) => v.id === vicine.dopo);
     const prima = tutte.findIndex((v) => v.id === vicine.prima);
-    const nuova = nome === 'prodotti' && categoria ? ({ ...voce, categoria } as Prodotto) : voce;
-    tutte.splice(dopo >= 0 ? dopo + 1 : prima >= 0 ? prima : tutte.length, 0, nuova);
+    tutte.splice(dopo >= 0 ? dopo + 1 : prima >= 0 ? prima : tutte.length, 0, voce);
   });
 }

@@ -8,7 +8,7 @@ export default traduzioni({
     punti: [
       {
         titolo: 'Know-how tecnico',
-        testo: 'Dalla progettazione alla scelta\ndi componenti e soluzioni',
+        testo: 'Progettazione e scelta\ndi componenti e soluzioni',
       },
       {
         titolo: 'Marketing e posizionamento',
@@ -23,48 +23,48 @@ export default traduzioni({
       verbi: 'Ascoltiamo, progettiamo, trasformiamo, vendiamo:',
       seguito: 'connettiamo idee, mercato e innovazione per accompagnarti nel tuo percorso di evoluzione.',
     },
-    serviziTitolo: 'Un solo partner, dall’idea al mercato',
+    serviziTitolo: 'Dall’idea al mercato',
     serviziTesto:
-      '<p><strong>Engineering, prototipazione, procurement, marketing, vendite e business development</strong>: affianchiamo le imprese nello sviluppo dei prodotti, nella ricerca dei fornitori e nell’incontro con i propri clienti.</p><p>Uniamo <strong>competenze tecniche e commerciali</strong> per dare continuità al percorso dall’idea al mercato.</p>',
-    chiSiamoTitolo: 'Un’azienda di famiglia con una visione internazionale',
+      '<p><strong>Un solo partner</strong> per sviluppare i prodotti, trovare i fornitori e raggiungere i clienti. Uniamo <strong>competenze tecniche e commerciali</strong>, dal primo disegno alla vendita.</p>',
+    chiSiamoTitolo: 'Un’azienda di famiglia',
     chiSiamoTesto:
-      '<p>I.Pelle² nasce dall’esperienza di <strong>Christian Pellegrino</strong>: oltre 30 anni di attività tecnica e commerciale.</p><p>Con <strong>Giada Pellegrino</strong> e una rete di professionisti, da <strong>Rho</strong> lavoriamo in Italia e in Europa.</p>',
+      '<p>I.Pelle² nasce dagli oltre <strong>30 anni di esperienza</strong> di Christian Pellegrino, prima in ruoli tecnici e poi alla direzione commerciale.</p><p>Con Giada Pellegrino e una rete di professionisti, da <strong>Rho</strong> lavoriamo in Italia e in Europa.</p>',
     chiSiamoBottone: 'La nostra storia',
     chiSiamoFoto: 'Il team di I.Pelle²',
-    prodottiTitolo: 'Prodotti e soluzioni per esigenze diverse',
+    prodottiTitolo: 'I nostri prodotti sono i vostri',
     prodottiTesto:
-      '<p><strong>I nostri prodotti sono i vostri</strong>: interruttori, ventilatori, elettronica, meccanica specializzata e sistemi di sanificazione che <strong>progettiamo, reperiamo, prototipiamo, ingegnerizziamo e commercializziamo</strong> su vostra commissione.</p><p>Lavoriamo per le imprese e, in base al prodotto, anche per i <strong>privati</strong>.</p>',
-    faqTitolo: 'Le risposte alle tue domande',
+      '<p>Interruttori, ventilatori, elettronica, meccanica e sanificazione: li <strong>progettiamo, reperiamo, prototipiamo, ingegnerizziamo e commercializziamo</strong> su vostra commissione. Lavoriamo per le imprese e, in base al prodotto, anche per i privati.</p>',
+    faqTitolo: 'Domande frequenti',
     faq: [
       {
         domanda: 'Che cosa fa I.Pelle²?',
         risposta:
-          '<p>I.Pelle², con sede a Rho, in provincia di Milano, offre <strong>servizi tecnici, di marketing e commerciali</strong>. Si occupa di engineering, prototipazione, procurement, vendite e business development.</p><p>Affianca le imprese nello sviluppo di prodotti e mercati e propone <strong>componenti e soluzioni anche ai privati</strong>, secondo le esigenze e l’applicazione.</p>',
+          '<p>I.Pelle², con sede a Rho, in provincia di Milano, offre <strong>servizi tecnici, di marketing e commerciali</strong>:</p><ul><li>engineering</li><li>prototipazione</li><li>procurement</li><li>marketing</li><li>vendite</li><li>business development</li></ul><p>Proponiamo anche <strong>componenti e soluzioni</strong>, per aziende e privati.</p>',
       },
       {
-        domanda: 'Siete in grado di progettare parti in plastica, metallo e piccoli cinematismi?',
+        domanda: 'Progettate parti in plastica e metallo?',
         risposta:
-          '<p>Sì. Progettiamo con software <strong>CAD 3D componenti in plastica e metallo</strong> e piccoli cinematismi. La scelta dei materiali e delle tecnologie di realizzazione dipende dalle caratteristiche del progetto. Possiamo affiancarti anche nella <strong>prototipazione</strong> e nella ricerca dei fornitori.</p>',
+          '<p>Sì, con software <strong>CAD 3D</strong>, piccoli cinematismi compresi. Materiali e tecnologie si scelgono in base al progetto. Ti affianchiamo anche nella <strong>prototipazione</strong> e nella ricerca dei fornitori.</p>',
       },
       {
-        domanda: 'Vi limitate a seguire il cliente nella fase di vendita o anche successivamente?',
+        domanda: 'Seguite il cliente anche dopo la vendita?',
         risposta:
-          '<p>Il nostro lavoro comprende il <strong>supporto prima e dopo la vendita</strong>. Per le aziende organizziamo e gestiamo reti commerciali dirette e tramite agenti; nella scelta dei prodotti affianchiamo il cliente con un confronto tecnico sulle sue esigenze.</p>',
+          '<p>Sì, il supporto continua <strong>prima e dopo la vendita</strong>. Per le aziende gestiamo reti commerciali dirette e tramite agenti; nella scelta dei prodotti ti aiutiamo con un confronto tecnico.</p>',
       },
       {
         domanda: 'Come gestite il marketing?',
         risposta:
-          '<p>Lavoriamo con <strong>professionisti specializzati</strong>, in collegamento con l’area tecnica e commerciale. Studiamo il prodotto, il mercato e il pubblico a cui si rivolge, per definire il posizionamento e <strong>comunicare i vantaggi in modo comprensibile</strong>, sia a un cliente professionale sia al consumatore finale.</p>',
+          '<p>Con <strong>professionisti specializzati</strong>, insieme all’area tecnica e commerciale. Studiamo prodotto, mercato e pubblico, poi <strong>comunichiamo i vantaggi in modo chiaro</strong>, al professionista come al consumatore finale.</p>',
       },
       {
-        domanda: 'Con quali mezzi e tecniche sviluppate il business?',
+        domanda: 'Come sviluppate il business?',
         risposta:
-          '<p>Partiamo dall’<strong>analisi del prodotto, del mercato e dei clienti</strong> e definiamo un piano commerciale su misura. Mettiamo a disposizione esperienza tecnica, relazioni con produttori e partner e una <strong>rete di contatti in Italia e in Europa</strong>, con collaborazioni commerciali anche in Francia e Spagna.</p>',
+          '<p>Analizziamo <strong>prodotto, mercato e clienti</strong> e definiamo un piano su misura. Mettiamo a disposizione esperienza tecnica, relazioni con i produttori e una <strong>rete di contatti in Italia e in Europa</strong>, anche in Francia e Spagna.</p>',
       },
       {
-        domanda: 'Lavorate solo con aziende o anche con privati?',
+        domanda: 'Lavorate anche con i privati?',
         risposta:
-          '<p>Ci rivolgiamo ad <strong>aziende e privati</strong>. I servizi di sviluppo prodotto, marketing e organizzazione delle vendite accompagnano le esigenze delle imprese.</p><p>Anche i privati possono contattarci per conoscere i prodotti e individuare le soluzioni adatte al proprio utilizzo. <a href="/contatti/">Raccontaci di cosa hai bisogno</a>: verifichiamo insieme come aiutarti.</p>',
+          '<p>Sì. I servizi accompagnano soprattutto le imprese, ma anche i <strong>privati</strong> possono chiederci il prodotto adatto al loro utilizzo. <a href="/contatti/">Raccontaci di cosa hai bisogno</a>.</p>',
       },
     ],
   },
@@ -75,63 +75,63 @@ export default traduzioni({
     punti: [
       {
         titolo: 'Technical know-how',
-        testo: 'From design to the selection\nof components and solutions',
+        testo: 'Design and selection\nof components and solutions',
       },
       {
         titolo: 'Marketing and positioning',
-        testo: 'We help your business and products\nreach the right audience',
+        testo: 'Your business and products\nfor the right audience',
       },
       {
         titolo: 'Sales support',
-        testo: 'Sales networks in Italy and Europe,\nand growth strategies',
+        testo: 'Sales networks and growth\nin Italy and Europe',
       },
     ],
     citazione: {
       verbi: 'We listen, design, transform and sell:',
       seguito: 'we connect ideas, markets and innovation to support you at every stage of your evolution.',
     },
-    serviziTitolo: 'One partner, from idea to market',
+    serviziTitolo: 'From idea to market',
     serviziTesto:
-      '<p><strong>Engineering, prototyping, procurement, marketing, sales and business development</strong>: we support businesses in developing products, finding suppliers and reaching their customers.</p><p>We combine <strong>technical and commercial expertise</strong> to connect every stage from idea to market.</p>',
-    chiSiamoTitolo: 'A family business with an international vision',
+      '<p><strong>A single partner</strong> to develop products, find suppliers and reach customers. We combine <strong>technical and commercial expertise</strong>, from the first drawing to the sale.</p>',
+    chiSiamoTitolo: 'A family business',
     chiSiamoTesto:
-      '<p>I.Pelle² grew out of <strong>Christian Pellegrino</strong>’s experience: more than 30 years in technical and commercial roles.</p><p>With <strong>Giada Pellegrino</strong> and a network of specialists, we work from <strong>Rho</strong>, near Milan, across Italy and Europe.</p>',
+      '<p>I.Pelle² grew out of Christian Pellegrino’s <strong>30-plus years of experience</strong>, first in technical roles and then in sales management.</p><p>With Giada Pellegrino and a network of specialists, we work from <strong>Rho</strong>, near Milan, across Italy and Europe.</p>',
     chiSiamoBottone: 'Our story',
     chiSiamoFoto: 'The I.Pelle² team',
-    prodottiTitolo: 'Products and solutions for different needs',
+    prodottiTitolo: 'Our products are yours',
     prodottiTesto:
-      '<p><strong>Our products are yours</strong>: switches, fans, electronics, specialized mechanics and sanitization systems that we <strong>design, source, prototype, engineer and market</strong> on your behalf.</p><p>We work for businesses and, depending on the product, for <strong>individual customers</strong> too.</p>',
-    faqTitolo: 'Answers to your questions',
+      '<p>Switches, fans, electronics, mechanics and sanitization: we <strong>design, source, prototype, engineer and market</strong> them on your behalf. We work for businesses and, depending on the product, for individual customers too.</p>',
+    faqTitolo: 'Frequently asked questions',
     faq: [
       {
         domanda: 'What does I.Pelle² do?',
         risposta:
-          '<p>I.Pelle² provides <strong>technical services, marketing and sales support</strong> from Rho, near Milan, Italy. Its services include engineering, prototyping, procurement, sales and business development.</p><p>It helps businesses develop products and markets and also offers <strong>components and solutions to individual customers</strong>, according to their needs and application.</p>',
+          '<p>From Rho, near Milan, Italy, I.Pelle² provides <strong>technical, marketing and sales services</strong>:</p><ul><li>engineering</li><li>prototyping</li><li>procurement</li><li>marketing</li><li>sales</li><li>business development</li></ul><p>We also offer <strong>components and solutions</strong>, for businesses and individuals.</p>',
       },
       {
-        domanda: 'Are you able to design plastic parts, metal components, and small mechanisms?',
+        domanda: 'Do you design plastic and metal parts?',
         risposta:
-          '<p>Yes. We use <strong>3D CAD</strong> software to design <strong>plastic and metal components</strong> and small mechanisms. Materials and manufacturing technologies are selected according to the project. We can also support you with <strong>prototyping</strong> and supplier sourcing.</p>',
+          '<p>Yes, with <strong>3D CAD</strong> software, small mechanisms included. Materials and technologies are chosen according to the project. We also support you with <strong>prototyping</strong> and supplier sourcing.</p>',
       },
       {
-        domanda: 'Do you only support the client during the sales phase, or also afterward?',
+        domanda: 'Do you support customers after the sale?',
         risposta:
-          '<p>Our work includes <strong>support before and after the sale</strong>. For businesses, we organize and manage direct sales networks and agent networks. When selecting products, we help customers assess their requirements through technical advice.</p>',
+          '<p>Yes, support continues <strong>before and after the sale</strong>. For businesses, we manage direct sales networks and agent networks; when choosing products, we help you with technical advice.</p>',
       },
       {
         domanda: 'How do you manage marketing?',
         risposta:
-          '<p>We work with <strong>specialist professionals</strong> alongside the technical and sales teams. We study the product, market and intended audience to define its positioning and <strong>communicate its benefits clearly</strong>, whether the buyer is a professional customer or an end consumer.</p>',
+          '<p>With <strong>specialist professionals</strong>, alongside the technical and sales teams. We study product, market and audience, then <strong>communicate the benefits clearly</strong>, to professionals and end consumers alike.</p>',
       },
       {
-        domanda: 'What tools and techniques do you use to develop the business?',
+        domanda: 'How do you develop the business?',
         risposta:
-          '<p>We start by <strong>analyzing the product, market and customers</strong> and define a tailored sales plan. We bring technical experience, relationships with manufacturers and partners, and a <strong>network of contacts in Italy and Europe</strong>, including commercial collaborations in France and Spain.</p>',
+          '<p>We analyze <strong>product, market and customers</strong> and define a tailored plan. We bring technical experience, relationships with manufacturers and a <strong>network of contacts in Italy and Europe</strong>, including France and Spain.</p>',
       },
       {
-        domanda: 'Do you work only with businesses or with individuals too?',
+        domanda: 'Do you work with individuals too?',
         risposta:
-          '<p>We work with <strong>businesses and individual customers</strong>. Product development, marketing and sales organization services support business needs.</p><p>Individuals can also contact us to learn about products and find solutions suited to their intended use. <a href="/en/contacts/">Tell us what you need</a> so we can assess how to help.</p>',
+          '<p>Yes. Our services mainly support businesses, but <strong>individuals</strong> can also ask us for the right product for their use. <a href="/en/contacts/">Tell us what you need</a>.</p>',
       },
     ],
   },

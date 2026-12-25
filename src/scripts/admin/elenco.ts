@@ -1,7 +1,7 @@
 import { avvisaErrore, riprendi } from './avvisi';
-import { ordinamento, preparaElenchi } from './trascina';
+import { ordinamento, preparaElenco } from './trascina';
 
-const PARTI = ['[data-menu]', '[data-testa]', '[data-filtri]', '[data-conteggio]', '[data-risultati]'];
+const PARTI = ['[data-menu]', '[data-filtri]', '[data-conteggio]', '[data-risultati]'];
 
 async function mostra(risposta: Response, anima = true) {
   const nuova = new DOMParser().parseFromString(await risposta.text(), 'text/html');
@@ -11,7 +11,7 @@ async function mostra(risposta: Response, anima = true) {
       const [vecchia, altra] = [document.querySelector(parte), nuova.querySelector(parte)];
       if (vecchia && altra) vecchia.replaceWith(altra);
     }
-    preparaElenchi();
+    preparaElenco();
   };
   if (anima && document.startViewTransition) await document.startViewTransition(cambia).updateCallbackDone;
   else cambia();
@@ -21,9 +21,12 @@ async function mostra(risposta: Response, anima = true) {
 
 const ricarica = async () => {
   const risposta = await fetch(location.href).catch(() => undefined);
+  const pulsante = document.activeElement as HTMLButtonElement | null;
+  const scheda = pulsante?.closest('[data-voce]')?.id;
   if (risposta?.ok) await mostra(risposta, false);
+  if (scheda) document.getElementById(scheda)?.querySelector<HTMLElement>(`[data-ordine] [value="${pulsante!.value}"]`)?.focus({ preventScroll: true });
 };
-preparaElenchi();
+preparaElenco();
 ordinamento(ricarica);
 
 document.addEventListener('submit', async (e) => {

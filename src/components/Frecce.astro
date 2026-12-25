@@ -1,0 +1,20 @@
+---
+import { comuni } from '../i18n/comuni';
+import type { Lingua } from '../i18n/lingue';
+import Icona from './Icona.astro';
+
+interface Props {
+  lingua: Lingua;
+}
+
+const t = comuni[Astro.props.lingua];
+---
+
+<div class="frecce">
+  <button type="button" aria-label={t.precedente} data-prec>
+    <Icona nome="freccia" class="verso-sinistra" />
+  </button>
+  <button type="button" aria-label={t.successiva} data-succ>
+    <Icona nome="freccia" />
+  </button>
+</div>

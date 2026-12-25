@@ -6,7 +6,6 @@ import Servizi from '../pagine/Servizi.astro';
 import Azienda from '../pagine/Azienda.astro';
 import Contatti from '../pagine/Contatti.astro';
 import Prodotti from '../pagine/Prodotti.astro';
-import Categoria from '../pagine/Categoria.astro';
 import Prodotto from '../pagine/Prodotto.astro';
 import Eventi from '../pagine/Eventi.astro';
 import Evento from '../pagine/Evento.astro';
@@ -27,7 +26,6 @@ else if (vista.tipo === 'sposta') return new Response(null, { status: 301, heade
 {vista?.tipo === 'pagina' && vista.pagina === 'azienda' && <Azienda lingua={vista.lingua} />}
 {vista?.tipo === 'pagina' && vista.pagina === 'contatti' && <Contatti lingua={vista.lingua} />}
 {vista?.tipo === 'pagina' && vista.pagina === 'prodotti' && <Prodotti lingua={vista.lingua} />}
-{vista?.tipo === 'categoria' && <Categoria lingua={vista.lingua} voce={vista.voce} />}
 {vista?.tipo === 'prodotto' && <Prodotto lingua={vista.lingua} voce={vista.voce} />}
 {vista?.tipo === 'eventi' && <Eventi lingua={vista.lingua} filtro={vista.filtro} />}
 {vista?.tipo === 'evento' && <Evento lingua={vista.lingua} voce={vista.voce} />}

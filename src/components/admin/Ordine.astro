@@ -12,20 +12,19 @@ interface Props {
   stato: Stato;
   primo?: boolean;
   ultimo?: boolean;
-  verticale?: boolean;
 }
 
-const { collezione, id, titolo, qui, stato, primo, ultimo, verticale } = Astro.props;
+const { collezione, id, titolo, qui, stato, primo, ultimo } = Astro.props;
 const azione = conAzione(indirizzo(qui, stato), actions.admin.sposta);
 ---
 
 <form class="ordine" method="POST" action={azione} data-ordine>
   <input type="hidden" name="collezione" value={collezione} />
   <input type="hidden" name="id" value={id} />
-  <button type="submit" name="verso" value="su" disabled={primo} data-nome="Sposta prima" aria-label={`Sposta «${titolo}» prima`}>
-    <Icona nome={verticale ? 'su' : 'indietro'} />
+  <button type="submit" name="verso" value="su" disabled={primo} title="Sposta prima" aria-label={`Sposta «${titolo}» prima`}>
+    <Icona nome="indietro" />
   </button>
-  <button type="submit" name="verso" value="giu" disabled={ultimo} data-nome="Sposta dopo" aria-label={`Sposta «${titolo}» dopo`}>
-    <Icona nome={verticale ? 'giu' : 'arrow-right'} />
+  <button type="submit" name="verso" value="giu" disabled={ultimo} title="Sposta dopo" aria-label={`Sposta «${titolo}» dopo`}>
+    <Icona nome="arrow-right" />
   </button>
 </form>

@@ -1,6 +1,6 @@
 # I.Pelle² – sito web
 
-Sito di [ipelle.eu](https://www.ipelle.eu) in [Astro](https://astro.build), con una dashboard propria (`/admin/`) per servizi, prodotti, categorie ed eventi. Niente WordPress, niente CMS esterni, niente database: i contenuti sono file JSON.
+Sito di [ipelle.eu](https://www.ipelle.eu) in [Astro](https://astro.build), con una dashboard propria (`/admin/`) per servizi, prodotti ed eventi. Niente WordPress, niente CMS esterni, niente database: i contenuti sono file JSON.
 
 ## Avvio
 

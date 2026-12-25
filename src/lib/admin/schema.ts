@@ -1,6 +1,6 @@
 import { lingue, type Lingua } from '../../i18n/lingue';
 import { prefissi } from '../../i18n/rotte';
-import { leggi, urlCategoria, urlProdotto, urlServizio } from '../contenuti';
+import { urlProdotto, urlServizio } from '../contenuti';
 import { dataBreve } from '../date';
 import { categoria as categoriaEvento, nomiCategoria, urlEvento } from '../eventi';
 import type { NomeIcona } from '../icone';
@@ -10,22 +10,17 @@ import type { Contenuti, Evento, NomeCollezione } from '../modello';
 type Posto = 'hero' | 'card' | 'google';
 
 export type CampoComune = { nome: string; etichetta: string; posto?: Posto; aiuto?: string } & (
-  | {
-      tipo: 'immagine';
-      forma: 'larga' | 'quadrata';
-      facoltativa?: boolean;
-      mancante?: string;
-    }
-  | { tipo: 'data' }
-  | { tipo: 'spunta' }
-  | { tipo: 'scelta'; opzioni: () => Promise<{ valore: string; etichetta: string }[]> }
+  { tipo: 'immagine'; facoltativa?: boolean; mancante?: string } | { tipo: 'data' } | { tipo: 'spunta' }
 );
 
 export interface CampoTesto {
   nome: string;
   etichetta: string;
-  tipo: 'riga' | 'area' | 'ricco' | 'slug';
+  tipo: 'riga' | 'area' | 'ricco' | 'righe' | 'slug';
   posto?: Posto;
+  grande?: boolean;
+  soloStile?: boolean;
+  aParti?: boolean;
   aiuto?: string;
   max?: number;
 }
@@ -40,9 +35,11 @@ export const sezioni = [
 export type Sezione = (typeof sezioni)[number]['id'];
 
 export interface Collezione {
-  sezione: Sezione;
   titolo: string;
   nuovo: string;
+  uno: string;
+  basta: string;
+  parti: { hero: string; testi: string; card: string };
   nome: string;
   principale: string;
   prefisso: keyof typeof prefissi;
@@ -78,62 +75,52 @@ const google: CampoTesto[] = [
   },
 ];
 
-const titolo: CampoTesto = { nome: 'titolo', etichetta: 'Titolo', tipo: 'riga', posto: 'hero', max: 120 };
-const sottotitolo: CampoTesto = {
-  nome: 'sottotitolo',
-  etichetta: 'Sottotitolo',
-  tipo: 'area',
-  posto: 'hero',
-  max: 200,
-  aiuto: 'Una frase che dice di cosa parla la pagina.',
-};
-const nomeCard: CampoTesto = {
-  nome: 'nome',
-  etichetta: 'Nome breve',
-  tipo: 'riga',
-  posto: 'card',
-  max: 80,
-  aiuto: 'Nelle card, nel menu e nei percorsi. Se vuoto è uguale al titolo.',
-};
-const sfondo: CampoComune = { nome: 'sfondo', etichetta: 'Foto di sfondo', tipo: 'immagine', forma: 'larga', posto: 'hero', facoltativa: true };
+const titolo: CampoTesto = { nome: 'titolo', etichetta: 'Titolo', tipo: 'riga', posto: 'hero', grande: true, max: 120 };
+const sfondo: CampoComune = { nome: 'sfondo', etichetta: 'Foto di sfondo', tipo: 'immagine', posto: 'hero', facoltativa: true };
 
 export const collezioni: Record<NomeCollezione, Collezione> = {
   servizi: {
-    sezione: 'servizi',
     titolo: 'Servizi',
     prefisso: 'servizio',
     nuovo: 'Nuovo servizio',
+    uno: 'questo servizio',
+    basta: 'Basta il titolo',
+    parti: { hero: 'Titolo', testi: 'Testo', card: 'Card' },
     nome: 'nome',
     principale: 'titolo',
     anteprima: 'sfondo',
     comuni: [sfondo],
     testi: [
       titolo,
-      sottotitolo,
-      nomeCard,
-      { nome: 'estratto', etichetta: 'Testo della card', tipo: 'area', posto: 'card', max: 300 },
-      { nome: 'contenuto', etichetta: 'Testo della pagina', tipo: 'ricco' },
+      {
+        nome: 'sottotitolo',
+        etichetta: 'Frase sotto il titolo',
+        tipo: 'area',
+        posto: 'hero',
+        max: 200,
+        aiuto: 'Una frase breve che dice di cosa parla la pagina.',
+      },
+      { nome: 'contenuto', etichetta: 'Testo', tipo: 'ricco', aiuto: 'Dividilo in blocchi: un titolo e sotto due o tre frasi.' },
+      { nome: 'nome', etichetta: 'Nome nella card', tipo: 'riga', posto: 'card', max: 80, aiuto: 'Due o tre parole. Se vuoto è uguale al titolo.' },
+      {
+        nome: 'estratto',
+        etichetta: 'Testo della card',
+        tipo: 'ricco',
+        posto: 'card',
+        soloStile: true,
+        aiuto: 'Una frase, con le parole importanti in grassetto.',
+      },
       ...google,
     ],
     url: urlServizio,
   },
-  categorie: {
-    sezione: 'prodotti',
-    titolo: 'Categorie',
-    prefisso: 'categoria',
-    nuovo: 'Nuova categoria',
-    nome: 'nome',
-    principale: 'titolo',
-    anteprima: 'immagine',
-    comuni: [sfondo, { nome: 'immagine', etichetta: 'Foto della card', tipo: 'immagine', forma: 'quadrata', posto: 'card', mancante: 'la foto della card' }],
-    testi: [titolo, sottotitolo, nomeCard, ...google],
-    url: urlCategoria,
-  },
   prodotti: {
-    sezione: 'prodotti',
     titolo: 'Prodotti',
     prefisso: 'prodotto',
     nuovo: 'Nuovo prodotto',
+    uno: 'questo prodotto',
+    basta: 'Bastano il nome e la foto',
+    parti: { hero: 'Nome e titolo', testi: 'Testo', card: 'Foto e card' },
     nome: 'nome',
     principale: 'nome',
     anteprima: 'immagine',
@@ -142,39 +129,35 @@ export const collezioni: Record<NomeCollezione, Collezione> = {
         nome: 'immagine',
         etichetta: 'Foto del prodotto',
         tipo: 'immagine',
-        forma: 'quadrata',
         posto: 'card',
         mancante: 'la foto del prodotto',
-        aiuto: 'Quadrata nella card; nella pagina del prodotto si vede intera.',
-      },
-      {
-        nome: 'categoria',
-        etichetta: 'Categoria',
-        tipo: 'scelta',
-        posto: 'card',
-        opzioni: async () => (await leggi('categorie')).map((c) => ({ valore: c.id, etichetta: c.it?.nome ?? c.id })),
+        aiuto: 'La stessa foto va nella card e nella pagina del prodotto.',
       },
     ],
     testi: [
-      { nome: 'titolo', etichetta: 'Titolo in alto', tipo: 'riga', max: 60, aiuto: 'Una frase breve in cima alla pagina. Se vuoto c’è il nome del prodotto.' },
-      { nome: 'nome', etichetta: 'Nome del prodotto', tipo: 'riga', max: 120 },
+      { nome: 'nome', etichetta: 'Nome del prodotto', tipo: 'riga', posto: 'hero', max: 120, aiuto: 'Compare nella card e nel percorso in alto.' },
       {
-        nome: 'sottotitolo',
-        etichetta: 'Titolo del testo',
+        nome: 'titolo',
+        etichetta: 'Titolo grande',
         tipo: 'riga',
-        max: 80,
-        aiuto: 'Una frase sopra la descrizione. Se vuoto c’è il nome del prodotto.',
+        posto: 'hero',
+        grande: true,
+        max: 60,
+        aiuto: 'Due o tre parole a effetto. Se vuoto c’è il nome.',
       },
-      { nome: 'descrizione', etichetta: 'Descrizione', tipo: 'ricco' },
+      { nome: 'sottotitolo', etichetta: 'Titolo sopra il testo', tipo: 'riga', max: 80, aiuto: 'Una frase breve. Se vuoto c’è il nome del prodotto.' },
+      { nome: 'descrizione', etichetta: 'Descrizione', tipo: 'ricco', aiuto: 'Due paragrafi brevi: che cos’è e per chi è.' },
       ...google,
     ],
     url: urlProdotto,
   },
   eventi: {
-    sezione: 'eventi',
     titolo: 'Eventi',
     prefisso: 'evento',
     nuovo: 'Nuovo evento',
+    uno: 'questo evento',
+    basta: 'Bastano il titolo e la foto della card',
+    parti: { hero: 'Titolo e date', testi: 'Testi', card: 'Card' },
     nome: 'titolo',
     principale: 'titolo',
     anteprima: 'copertina',
@@ -183,12 +166,11 @@ export const collezioni: Record<NomeCollezione, Collezione> = {
       { nome: 'inizio', etichetta: 'Dal', tipo: 'data', posto: 'hero' },
       { nome: 'fine', etichetta: 'Al', tipo: 'data', posto: 'hero' },
       sfondo,
-      { nome: 'copertina', etichetta: 'Foto della card', tipo: 'immagine', forma: 'larga', posto: 'card', mancante: 'la foto della card' },
+      { nome: 'copertina', etichetta: 'Foto della card', tipo: 'immagine', posto: 'card', mancante: 'la foto della card' },
       {
         nome: 'foto',
         etichetta: 'Foto nella pagina',
         tipo: 'immagine',
-        forma: 'larga',
         facoltativa: true,
         aiuto: 'Accanto al primo testo. Se manca si usa la foto della card.',
       },
@@ -199,30 +181,24 @@ export const collezioni: Record<NomeCollezione, Collezione> = {
       {
         nome: 'breve',
         etichetta: 'In breve',
-        tipo: 'area',
-        max: 240,
-        aiuto: 'Che cos’è, dove, quando e il dato più importante. Apre la pagina, accanto alla foto; le prime 13 parole compaiono nella card.',
+        tipo: 'ricco',
+        soloStile: true,
+        aiuto: 'Una o due frasi: che cos’è, dove e quando. Aprono la pagina; le prime parole si leggono anche nella card.',
       },
       {
         nome: 'partecipazione',
-        etichetta: 'I.Pelle² alla fiera',
+        etichetta: 'Perché I.Pelle² partecipa',
         tipo: 'ricco',
-        aiuto: 'Perché ci siamo andati e che cosa abbiamo fatto.',
+        aiuto: 'Due frasi. Il titolo si scrive da solo: «Perché ci saremo» prima della fiera, «Perché c’eravamo» dopo.',
       },
       {
         nome: 'contenuto',
-        etichetta: 'Testo della pagina',
+        etichetta: 'La fiera, un argomento alla volta',
         tipo: 'ricco',
-        aiuto:
-          'Un titolo e sotto due o tre frasi per ogni argomento. Il primo va accanto alla foto, il secondo nella fascia nera, gli altri diventano domande da aprire.',
+        aParti: true,
+        aiuto: 'Per ogni argomento un titolo e sotto due o tre frasi. L’etichetta gialla dice dove finisce sul sito.',
       },
-      {
-        nome: 'dati',
-        etichetta: 'Tabella dei dati',
-        tipo: 'area',
-        max: 400,
-        aiuto: 'Una riga per ogni dato, con i due punti. Esempio: Espositori: 350 da 24 Paesi.',
-      },
+      { nome: 'dati', etichetta: 'Tabella dei dati', tipo: 'righe', max: 1000, aiuto: 'Compare accanto al secondo argomento, nella fascia nera.' },
       ...google,
     ],
     url: urlEvento,
@@ -256,7 +232,5 @@ export function testoRicerca(c: Collezione, v: Voce) {
   if (!v.pubblicato) parti.push('nascosto');
   return parti.filter(Boolean).join(' ');
 }
-
-export const elencoDi = (c: Collezione) => `/admin/${c.sezione}/`;
 
 export const nomiLingua: Record<Lingua, string> = { it: 'italiano', en: 'inglese' };

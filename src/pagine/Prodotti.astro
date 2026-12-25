@@ -2,13 +2,14 @@
 import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import CardProdotto from '../components/CardProdotto.astro';
+import Scorrevole from '../components/Scorrevole.astro';
 import testi from '../i18n/pagine/prodotti';
 import { briciola, etichetta } from '../i18n/comuni';
 import { seo } from '../i18n/seo';
 import { pagine, percorso } from '../i18n/rotte';
 import type { Lingua } from '../i18n/lingue';
 import { immaginiPagine } from '../data/immagini-pagine';
-import { leggi, prodottoUnico, pubblicati, traduci } from '../lib/contenuti';
+import { pubblicati } from '../lib/contenuti';
 import { nodoElenco } from '../lib/dati-strutturati';
 
 interface Props {
@@ -17,20 +18,12 @@ interface Props {
 
 const { lingua } = Astro.props;
 const t = testi[lingua];
-const prodotti = await leggi('prodotti');
-const voci = (await pubblicati('categorie', lingua)).map((c) => {
-  const unico = prodottoUnico(prodotti, c.id, lingua);
-  return unico ? { tipo: 'prodotto' as const, voce: traduci(unico, lingua)! } : { tipo: 'categoria' as const, voce: c };
-});
+const prodotti = await pubblicati('prodotti', lingua);
 const briciole = [briciola('home', lingua), { nome: etichetta('prodotti', lingua) }];
 const elenco = nodoElenco(
   Astro.site!,
   pagine.prodotti[lingua],
-  voci.map(({ tipo, voce }) => ({
-    tipo: tipo === 'prodotto' ? 'Product' : 'CollectionPage',
-    nome: voce.nome,
-    url: percorso(tipo, lingua, voce.slug),
-  })),
+  prodotti.map((p) => ({ tipo: 'Product', nome: p.nome, url: percorso('prodotto', lingua, p.slug) })),
 );
 ---
 
@@ -38,11 +31,13 @@ const elenco = nodoElenco(
   <Hero sfondo={immaginiPagine['prodotti-hero']} briciole={briciole} titolo={t.titolo} sottotitolo={t.sottotitolo} />
   <section class="sezione">
     <div class="contenitore">
-      <ul class="griglia-prodotti">
-        {voci.map(({ tipo, voce }) => (
-          <CardProdotto lingua={lingua} voce={voce} tipo={tipo} livello={2} />
-        ))}
-      </ul>
+      <Scorrevole lingua={lingua}>
+        <ul class="griglia-prodotti">
+          {prodotti.map((p) => (
+            <CardProdotto lingua={lingua} voce={p} livello={2} />
+          ))}
+        </ul>
+      </Scorrevole>
     </div>
   </section>
 </Base>

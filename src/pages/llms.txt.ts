@@ -4,7 +4,7 @@ import type { Lingua } from '../i18n/lingue';
 import home from '../i18n/pagine/home';
 import { pagine, percorso } from '../i18n/rotte';
 import { seo } from '../i18n/seo';
-import { leggi, prodottoUnico, pubblicati } from '../lib/contenuti';
+import { pubblicati } from '../lib/contenuti';
 import { eventiPubblicati, urlEvento } from '../lib/eventi';
 import { seoVoce } from '../lib/seo';
 import { testoSemplice } from '../lib/testo';
@@ -14,13 +14,7 @@ export const GET: APIRoute = async ({ site }) => {
   const voce = (nome: string, url: string, descrizione?: string) => `- [${nome}](${assoluto(url)})${descrizione ? `: ${descrizione}` : ''}`;
 
   async function sezione(lingua: Lingua) {
-    const [servizi, categorie, prodotti, eventi] = await Promise.all([
-      pubblicati('servizi', lingua),
-      pubblicati('categorie', lingua),
-      pubblicati('prodotti', lingua),
-      eventiPubblicati(lingua),
-    ]);
-    const tutti = await leggi('prodotti');
+    const [servizi, prodotti, eventi] = await Promise.all([pubblicati('servizi', lingua), pubblicati('prodotti', lingua), eventiPubblicati(lingua)]);
     const it = lingua === 'it';
     return [
       `## ${it ? 'Competenze' : 'Expertise'}`,
@@ -30,11 +24,10 @@ export const GET: APIRoute = async ({ site }) => {
       ...servizi.map((s) => voce(`${s.nome}: ${s.titolo}`, percorso('servizio', lingua, s.slug), seoVoce(s).descrizione)),
       '',
       `## ${it ? 'Prodotti' : 'Products'}`,
-      ...categorie.filter((c) => !prodottoUnico(tutti, c.id, lingua)).map((c) => voce(c.nome, percorso('categoria', lingua, c.slug), seoVoce(c).descrizione)),
       ...prodotti.map((p) => voce(p.nome, percorso('prodotto', lingua, p.slug), seoVoce(p).descrizione)),
       '',
       `## ${it ? 'Fiere ed eventi' : 'Trade fairs and events'}`,
-      ...eventi.map((e) => voce(e[lingua]!.titolo, urlEvento(e, lingua)!, e[lingua]!.breve || seoVoce(e[lingua]!).descrizione)),
+      ...eventi.map((e) => voce(e[lingua]!.titolo, urlEvento(e, lingua)!, testoSemplice(e[lingua]!.breve ?? '') || seoVoce(e[lingua]!).descrizione)),
       '',
       `## ${it ? 'Pagine' : 'Pages'}`,
       ...menu.map(({ pagina, etichetta }) => voce(etichetta[lingua], pagine[pagina][lingua], seo[pagina][lingua].descrizione)),

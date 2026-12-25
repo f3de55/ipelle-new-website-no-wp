@@ -28,17 +28,17 @@ const cestino = (await leggiCestino()).length;
     ))}
   </nav>
   <div class="menu-fondo">
-    <a href="/admin/cestino/" aria-current={attiva === 'cestino' ? 'page' : undefined} title="Cestino">
+    <a href="/admin/cestino/" aria-current={attiva === 'cestino' ? 'page' : undefined}>
       <Icona nome="cestino" />
       <span>Cestino</span>
       {cestino > 0 && <span class="menu-numero">{cestino}</span>}
     </a>
-    <a href="/" target="_blank" rel="noopener" title="Vedi il sito">
+    <a href="/" target="_blank" rel="noopener">
       <Icona nome="esterno" />
-      <span>Vedi il sito</span>
+      <span>Vai al sito</span>
     </a>
     <form method="POST" action={`/admin/accedi/${actions.admin.esci}`}>
-      <button type="submit" title="Esci">
+      <button type="submit">
         <Icona nome="esci" />
         <span>Esci</span>
       </button>

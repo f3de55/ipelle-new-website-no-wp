@@ -1,4 +1,5 @@
 ---
+import Icona from '../Icona.astro';
 import type { Contenuti, NomeCollezione } from '../../lib/modello';
 
 interface Props {
@@ -8,5 +9,11 @@ interface Props {
 const { voce } = Astro.props;
 ---
 
+{!voce.pubblicato && (
+  <span class="segnale segnale--nascosta">
+    <Icona nome="occhio-barrato" />
+    Nascosto dal sito
+  </span>
+)}
 {!voce.en && <span class="segnale">Manca l’inglese</span>}
 {voce.en && voce.daRivedere && <span class="segnale">Inglese da rivedere</span>}

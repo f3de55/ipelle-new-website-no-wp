@@ -1,21 +1,29 @@
 @media (max-width: 1180px) {
   .modifica-corpo {
-    grid-template-columns: minmax(0, 1fr) 300px;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 40px 28px;
+  }
+
+  .interruttore {
+    line-height: 1.15;
+  }
+
+  .interruttore span:not(.sr-only) {
+    width: min-content;
+  }
+
+  .comandi-stato:not([data-stato]) {
+    display: none;
   }
 
   .comandi-stato {
     position: absolute;
-    top: 100%;
+    top: calc(100% + 8px);
     right: 44px;
-    padding: 2px 12px;
-    border-radius: 0 0 10px 10px;
-    background: var(--nero);
-    color: var(--bianco);
-    font-size: 14px;
   }
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1023px) {
   .con-menu {
     display: block;
     padding-bottom: 68px;
@@ -45,18 +53,18 @@
   }
 
   .menu-fondo :is(a, button) {
+    flex-direction: column;
     justify-content: center;
-    width: 46px;
-    padding: 0;
-    font-size: 18px;
+    gap: 5px;
+    height: 60px;
+    padding: 0 10px;
+    font-size: 15px;
+    line-height: 1.1;
+    white-space: nowrap;
   }
 
-  .menu-fondo span {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
+  .menu-fondo svg {
+    font-size: 17px;
   }
 
   .menu-sezioni {
@@ -100,6 +108,18 @@
     max-width: none;
   }
 
+  .modifica {
+    --barra: 67px;
+  }
+
+  .barra {
+    top: -56px;
+  }
+
+  .indice {
+    display: none;
+  }
+
   .con-menu:has([data-modulo]) {
     padding-bottom: 0;
   }
@@ -123,7 +143,7 @@
 
   .lingue {
     flex-basis: 100%;
-    order: 3;
+    order: -1;
   }
 
   .lingue label {
@@ -131,10 +151,7 @@
     justify-content: center;
   }
 
-  .editor-strumenti {
-    top: 125px;
-  }
-
+  .nota-nuova,
   .nota-lingua > * {
     padding-inline: 24px;
   }
@@ -145,11 +162,17 @@
 
   .modifica-corpo {
     grid-template-columns: minmax(0, 1fr);
-    padding: 28px 24px 64px;
+    padding: 32px 24px 48px;
   }
 
-  aside.scheda {
-    max-width: 420px;
+  .modifica-corpo > aside {
+    grid-row: auto;
+    grid-column: 1;
+    max-width: 480px;
+  }
+
+  .modifica-fine {
+    padding: 0 24px 64px;
   }
 }
 
@@ -177,81 +200,56 @@
     padding-inline: 16px;
   }
 
-  .testa h1 {
+  .principale h1 {
+    margin-bottom: 16px;
     font-size: 36px;
   }
 
-  .testa-azioni {
+  .cerca,
+  .cerca input[type='search'] {
     flex: 1 1 100%;
-    gap: 10px;
-  }
-
-  .testa-azioni .btn {
-    flex: 1;
-    padding: 0 8px;
-    font-size: 15px;
   }
 
   .griglia {
-    gap: 16px;
-  }
-
-  .griglia--prodotti {
     grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
   }
 
-  .griglia--prodotti .voce-foto {
-    aspect-ratio: 16 / 10;
+  .voce {
+    display: grid;
+    grid-template-columns: 116px minmax(0, 1fr);
   }
 
-  .aggiungi a {
-    min-height: 72px;
+  .voce .in-arrivo::after {
+    content: none;
   }
 
-  .voce-comandi,
-  .categoria-testa {
-    flex-wrap: wrap;
+  .voce-foto {
+    min-height: 136px;
+    border-radius: 17px 0 0;
+    aspect-ratio: auto;
   }
 
-  .ordine button,
-  .azioni :is(a, button) {
-    width: 42px;
+  .voce-foto img {
+    position: absolute;
+    inset: 0;
+  }
+
+  .ordine {
+    inset: auto auto 8px 14px;
+  }
+
+  .ordine button {
+    width: 44px;
     height: 44px;
   }
 
-  .categoria-testa {
-    display: grid;
-    grid-template-columns: auto auto minmax(0, 1fr);
-    gap: 10px;
-    padding-right: 12px;
+  .ordine svg {
+    rotate: 90deg;
   }
 
-  .categoria-testa .numero {
-    grid-row: 1 / 3;
-    min-width: 56px;
-    padding-inline: 12px 22px;
-    font-size: 22px;
-  }
-
-  .categoria-testa > img {
-    display: none;
-  }
-
-  .categoria-testo {
-    grid-column: 2 / 4;
-    padding-top: 4px;
-  }
-
-  .categoria-testa > .azioni {
-    justify-self: start;
-  }
-
-  .categoria-testa :is(.ordine button, .azioni :is(a, button)) {
-    width: 38px;
-  }
-
-  .categoria-testa + .griglia {
-    padding: 12px;
+  .azioni {
+    grid-column: 1 / -1;
   }
 
   .comandi {
@@ -263,18 +261,22 @@
     gap: 12px;
   }
 
-  .comandi-link,
-  .comandi-indietro {
+  .comandi-link {
+    flex-direction: column;
     justify-content: center;
-    width: 44px;
+    gap: 3px;
+    line-height: 1.1;
+    text-decoration: none;
   }
 
   .comandi-indietro {
+    justify-content: center;
+    width: 44px;
     margin-left: -12px;
     font-size: 18px;
   }
 
-  :is(.comandi-link, .comandi-indietro) span {
+  .comandi-indietro span {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -283,31 +285,65 @@
   }
 
   .interruttore {
-    gap: 6px;
-    font-size: 14px;
-    line-height: 1.15;
-  }
-
-  .interruttore span {
-    max-width: 62px;
+    gap: 8px;
+    font-size: 15px;
   }
 
   .hero {
     padding-inline: 16px;
   }
 
+  .nota-nuova,
   .nota-lingua > *,
-  .modifica-corpo {
+  .modifica-corpo,
+  .modifica-fine {
     padding-inline: 16px;
   }
 
-  aside.scheda {
+  .modifica-corpo > aside {
     max-width: none;
   }
 
+  .parte {
+    font-size: 24px;
+  }
+
+  .editor-strumenti {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
   .editor-strumenti button {
-    flex: 1;
-    height: 44px;
+    grid-column: span 3;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    min-height: 46px;
+    padding: 0;
+    font-size: 15px;
+    line-height: 1.1;
+  }
+
+  .editor-strumenti button:nth-child(n + 5) {
+    grid-column: span 4;
+  }
+
+  .editor--breve .editor-strumenti button {
+    grid-column: span 6;
+  }
+
+  .riga {
+    grid-template-columns: minmax(0, 1fr) 46px;
+    gap: 6px 10px;
+  }
+
+  .riga :nth-child(2) {
+    grid-row: 2;
+  }
+
+  .riga-togli {
+    grid-row: 1 / 3;
+    grid-column: 2;
   }
 
   .editor-testo {
@@ -331,12 +367,34 @@
   }
 }
 
-@media (max-width: 420px) {
-  .categoria-testa .numero {
-    grid-row: 1 / 4;
+@media (max-width: 370px) {
+  .menu-logo {
+    padding: 0 8px 0 16px;
   }
 
-  .categoria-testa > .azioni {
-    grid-column: 2 / 4;
+  .menu-logo img {
+    width: 92px;
+  }
+
+  .menu-fondo :is(a, button) {
+    padding: 0 7px;
+  }
+
+  .comandi,
+  .comandi-fine {
+    column-gap: 9px;
+  }
+
+  .comandi .btn {
+    padding-inline: 14px;
+  }
+
+  .hero-date input {
+    padding-inline: 9px;
+  }
+
+  .parte {
+    gap: 10px;
+    font-size: 22px;
   }
 }

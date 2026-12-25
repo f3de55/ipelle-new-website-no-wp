@@ -150,7 +150,7 @@ button {
 .menu-numero {
   margin-left: auto;
   font-family: var(--font-testo);
-  font-size: 14px;
+  font-size: 15px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -172,8 +172,7 @@ button {
   padding: 0 24px;
   border: 0;
   background: none;
-  color: #b9b9c2;
-  font-size: 15px;
+  color: #c9c9ce;
 }
 
 .menu-fondo :is(a, button):hover,
@@ -253,13 +252,20 @@ button {
 }
 
 .segnale {
-  display: inline-block;
-  padding: 1px 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 2px 10px;
   border-radius: 10px;
   background: var(--nota);
   color: var(--nota-testo);
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
+}
+
+.segnale--nascosta {
+  background: var(--nero);
+  color: var(--bianco);
 }
 
 .sagoma {

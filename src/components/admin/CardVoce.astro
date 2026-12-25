@@ -6,7 +6,7 @@ import Segnali from './Segnali.astro';
 import Icona from '../Icona.astro';
 import { ancora, collezioni, immagineVoce, nomeVoce } from '../../lib/admin/schema';
 import type { Stato } from '../../lib/admin/sfoglia';
-import { url, urlQuadrata } from '../../lib/immagini';
+import { url } from '../../lib/immagini';
 import type { Contenuti, NomeCollezione } from '../../lib/modello';
 import { sfondoDi } from '../../lib/sfondo';
 
@@ -20,20 +20,18 @@ interface Props {
   fissa?: boolean;
   primo?: boolean;
   ultimo?: boolean;
-  quadrata?: boolean;
 }
 
-const { collezione, voce, qui, stato, numero, ordinabile, fissa, primo, ultimo, quadrata } = Astro.props;
+const { collezione, voce, qui, stato, numero, ordinabile, fissa, primo, ultimo } = Astro.props;
 const c = collezioni[collezione];
 const spostabile = ordinabile && !fissa;
 const titolo = nomeVoce(c, voce);
 const foto = immagineVoce(c, voce) ?? sfondoDi(voce);
-const Titolo = collezione === 'prodotti' ? 'h3' : 'h2';
 const id = ancora(collezione, voce.id);
 ---
 
 <li
-  class:list={['voce', { 'voce--nascosta': !voce.pubblicato, 'voce--quadrata': quadrata }]}
+  class:list={['voce', { 'voce--nascosta': !voce.pubblicato }]}
   id={id}
   style={`view-transition-name:${id}`}
   data-voce={voce.id}
@@ -41,26 +39,22 @@ const id = ancora(collezione, voce.id);
   data-fissa={fissa ? '' : undefined}
 >
   <div class="voce-foto">
-    <img src={quadrata ? urlQuadrata(foto) : url(foto, 480)} alt="" loading="lazy" draggable="false" />
+    <img src={url(foto, 480)} alt="" loading="lazy" draggable="false" />
     <Numero numero={numero} />
-    {!voce.pubblicato && (
-      <span class="voce-stato">
-        <Icona nome="occhio-barrato" />
-        Nascosto
-      </span>
-    )}
+    {spostabile && <Ordine collezione={collezione} id={voce.id} titolo={titolo} qui={qui} stato={stato} primo={primo} ultimo={ultimo} />}
   </div>
   <div class="voce-testo">
-    <Titolo>
+    <h2>
       <a href={`/admin/${collezione}/${voce.id}/`} draggable="false">
         {titolo}
       </a>
-    </Titolo>
+    </h2>
     <slot />
     <Segnali voce={voce} />
+    <span class="voce-modifica" aria-hidden="true">
+      <Icona nome="matita" />
+      Modifica
+    </span>
   </div>
-  <div class="voce-comandi">
-    {spostabile && <Ordine collezione={collezione} id={voce.id} titolo={titolo} qui={qui} stato={stato} primo={primo} ultimo={ultimo} />}
-    <Azioni collezione={collezione} voce={voce} titolo={titolo} qui={qui} stato={stato} />
-  </div>
+  <Azioni collezione={collezione} voce={voce} titolo={titolo} qui={qui} stato={stato} />
 </li>

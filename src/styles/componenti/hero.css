@@ -1,8 +1,13 @@
 .hero {
+  --spazio-hero: 44px;
   isolation: isolate;
-  padding-block: 60px 120px;
+  padding-block: var(--spazio-hero) calc(var(--spazio-hero) + var(--altezza-sagoma));
   overflow: hidden;
   background: var(--nero) url('/media/hero-mobile.svg') center / cover no-repeat;
+}
+
+.hero .contenitore {
+  gap: 24px;
 }
 
 .hero > picture {
@@ -114,7 +119,7 @@
 
 @media (max-width: 1024px) {
   .hero {
-    padding-block: 40px 80px;
+    --spazio-hero: 28px;
   }
 }
 
@@ -124,25 +129,4 @@
   color: var(--chiaro);
   line-height: 1.45;
   text-wrap: pretty;
-}
-
-@media (max-width: 550px) {
-  .briciole > a[data-intermedia] {
-    flex-shrink: 0;
-    min-width: 0;
-    max-width: none;
-  }
-
-  .briciole > a[data-intermedia] .briciole-nome {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-
-  .briciole > a[data-intermedia]::after {
-    content: '…' / '';
-  }
 }

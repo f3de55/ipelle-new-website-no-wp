@@ -1,5 +1,6 @@
 ---
 import Icona from '../Icona.astro';
+import Righe from './Righe.astro';
 import { nomiLingua, type CampoTesto } from '../../lib/admin/schema';
 import type { Lingua } from '../../i18n/lingue';
 
@@ -27,29 +28,39 @@ const comuni = {
   'data-campo': campo.nome,
 };
 const strumenti = [
-  { comando: 'formatBlock', valore: 'p', icona: 'paragrafo', titolo: 'Paragrafo' },
-  { comando: 'formatBlock', valore: 'h2', icona: 'titolo', titolo: 'Titolo' },
-  { comando: 'bold', icona: 'grassetto', titolo: 'Grassetto (Ctrl+B)' },
-  { comando: 'italic', icona: 'corsivo', titolo: 'Corsivo (Ctrl+I)' },
-  { comando: 'insertUnorderedList', icona: 'elenco', titolo: 'Elenco puntato' },
-  { comando: 'insertOrderedList', icona: 'elenco-numerato', titolo: 'Elenco numerato' },
-  { comando: 'createLink', icona: 'link', titolo: 'Link' },
+  { comando: 'formatBlock', valore: 'h2', icona: 'titolo', nome: 'Titolo' },
+  { comando: 'formatBlock', valore: 'p', icona: 'paragrafo', nome: 'Testo' },
+  { comando: 'bold', icona: 'grassetto', nome: 'Grassetto' },
+  { comando: 'italic', icona: 'corsivo', nome: 'Corsivo' },
+  { comando: 'insertUnorderedList', icona: 'elenco', nome: 'Elenco' },
+  { comando: 'insertOrderedList', icona: 'elenco-numerato', nome: 'Numerato' },
+  { comando: 'createLink', icona: 'link', nome: 'Link' },
 ] as const;
+const aGruppo = campo.tipo === 'ricco' || campo.tipo === 'righe';
+const visibili = campo.soloStile ? strumenti.filter((s) => s.comando === 'bold' || s.comando === 'italic') : strumenti;
 ---
 
-<div class:list={['campo', { 'campo--principale': principale }]} data-lingua={lingua}>
-  {campo.tipo === 'ricco' ? (
+<div class:list={['campo', { 'campo--grande': campo.grande }]} data-lingua={lingua}>
+  {aGruppo ? (
     <span class="campo-etichetta" id={`${id}-etichetta`}>
       {campo.etichetta}
     </span>
   ) : (
-    <label for={id}>{campo.etichetta}</label>
+    <label for={id}>
+      {campo.etichetta}
+      {obbligatorio && <span class="campo-serve">obbligatorio</span>}
+    </label>
+  )}
+  {campo.aiuto && (
+    <p class="campo-aiuto" id={aiuto}>
+      {campo.aiuto}
+    </p>
   )}
   {campo.tipo === 'riga' &&
-    (principale ? (
-      <textarea {...comuni} rows="1" required={obbligatorio} data-principale data-una-riga set:text={valore} />
+    (campo.grande ? (
+      <textarea {...comuni} rows="1" required={obbligatorio} data-principale={principale ? '' : undefined} data-una-riga set:text={valore} />
     ) : (
-      <input type="text" {...comuni} value={valore} />
+      <input type="text" {...comuni} value={valore} required={obbligatorio} data-principale={principale ? '' : undefined} />
     ))}
   {campo.tipo === 'area' && <textarea {...comuni} rows="2" set:text={valore} />}
   {campo.tipo === 'slug' && (
@@ -58,19 +69,14 @@ const strumenti = [
       <input type="text" {...comuni} value={valore} maxlength="80" autocapitalize="none" spellcheck="false" data-slug />
     </div>
   )}
+  {campo.tipo === 'righe' && <Righe campo={comuni} etichetta={`${id}-etichetta`} valore={valore} />}
   {campo.tipo === 'ricco' && (
-    <div class="editor" data-editor>
+    <div class:list={['editor', { 'editor--breve': campo.soloStile, 'editor--parti': campo.aParti }]} data-editor>
       <div class="editor-strumenti" role="toolbar" aria-label="Formattazione">
-        {strumenti.map((s) => (
-          <button
-            type="button"
-            data-comando={s.comando}
-            data-valore={'valore' in s ? s.valore : undefined}
-            title={s.titolo}
-            aria-label={s.titolo}
-            aria-pressed="false"
-          >
+        {visibili.map((s) => (
+          <button type="button" data-comando={s.comando} data-valore={'valore' in s ? s.valore : undefined} aria-pressed="false">
             <Icona nome={s.icona} />
+            {s.nome}
           </button>
         ))}
       </div>
@@ -86,17 +92,12 @@ const strumenti = [
       <textarea name={nome} hidden data-campo={campo.nome} set:text={valore} />
     </div>
   )}
-  {(aiuto || conta) && (
-    <div class="campo-sotto">
-      {campo.aiuto && <p id={aiuto}>{campo.aiuto}</p>}
-      {conta && (
-        <p class="campo-conta" id={conta} data-conta={id}>
-          {valore.length} / {campo.max}
-        </p>
-      )}
-    </div>
+  {conta && (
+    <p class="campo-conta" id={conta} data-conta={id}>
+      {valore.length} / {campo.max}
+    </p>
   )}
-  {campo.tipo === 'ricco' && lingua !== 'it' && originale && (
+  {aGruppo && lingua !== 'it' && originale && (
     <details class="originale">
       <summary>Leggi il testo in {nomiLingua.it}</summary>
       <div lang="it" set:html={originale} />

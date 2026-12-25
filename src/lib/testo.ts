@@ -2,6 +2,9 @@ const ENTITA: Record<string, string> = { nbsp: ' ', amp: '&', lt: '<', gt: '>', 
 
 export const testoSemplice = (html: string) =>
   html
+    .replace(/<\/?(?:strong|b|em|i|u|a)\b[^>]*>/gi, '')
+    .replace(/[.;,]?\s*<\/li>\s*<li[^>]*>/gi, '; ')
+    .replace(/[.;,]?\s*<\/li>\s*<\/[uo]l>/gi, '. ')
     .replace(/<[^>]+>/g, ' ')
     .replace(/&(?:#(\d+)|#x([\da-f]+)|([a-z]+));/gi, (entita, dec, hex, nome) =>
       dec || hex ? String.fromCodePoint(parseInt(dec ?? hex, dec ? 10 : 16)) : (ENTITA[nome.toLowerCase()] ?? entita),
@@ -22,8 +25,9 @@ export const datiDi = (righe = '') =>
     return valore.length ? [{ nome: nome.trim(), valore: valore.join(':').trim() }] : [];
   });
 
-export function estratto(html: string, parole = 13) {
+export const conPuntini = (html: string) => html.trim() && html.replace(/[.,;:!?…\s]*((?:<\/\w+>\s*)*)$/, '...$1');
+
+export function estratto(html: string, lettere = 88) {
   const testo = testoSemplice(html);
-  const lista = testo.split(' ');
-  return lista.length > parole ? lista.slice(0, parole).join(' ') + '...' : testo;
+  return testo.length > lettere ? conPuntini(testo.slice(0, testo.lastIndexOf(' ', lettere))) : testo;
 }

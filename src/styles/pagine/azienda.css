@@ -8,3 +8,7 @@
   flex-direction: column;
   gap: 20px;
 }
+
+.azienda-network img {
+  object-position: center 60%;
+}

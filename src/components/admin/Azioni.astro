@@ -11,10 +11,9 @@ interface Props {
   titolo: string;
   qui: string;
   stato: Stato;
-  impedito?: string;
 }
 
-const { collezione, voce, titolo, qui, stato, impedito } = Astro.props;
+const { collezione, voce, titolo, qui, stato } = Astro.props;
 const azione = (a: { toString(): string }) => conAzione(indirizzo(qui, stato), a);
 const link = voce.pubblicato ? collezioni[collezione].url(voce as never, 'it') : undefined;
 ---
@@ -24,29 +23,21 @@ const link = voce.pubblicato ? collezioni[collezione].url(voce as never, 'it') :
   <input type="hidden" name="id" value={voce.id} />
   <input type="hidden" name="pubblicato" value={voce.pubblicato ? '0' : '1'} />
   {link && (
-    <a href={link} target="_blank" rel="noopener" data-nome="Vedi sul sito" aria-label={`Vedi «${titolo}» sul sito`}>
+    <a href={link} target="_blank" rel="noopener" aria-label={`Vedi «${titolo}» sul sito`}>
       <Icona nome="esterno" />
+      Vedi
     </a>
   )}
-  <button
-    type="submit"
-    formaction={azione(actions.admin.mostra)}
-    data-nome={voce.pubblicato ? 'Nascondi' : 'Mostra'}
-    aria-label={`${voce.pubblicato ? 'Nascondi' : 'Mostra'} «${titolo}»`}
-  >
-    <Icona nome={voce.pubblicato ? 'occhio' : 'occhio-barrato'} />
+  <button type="submit" formaction={azione(actions.admin.mostra)} aria-label={`${voce.pubblicato ? 'Nascondi' : 'Mostra'} «${titolo}»`}>
+    <Icona nome={voce.pubblicato ? 'occhio-barrato' : 'occhio'} />
+    {voce.pubblicato ? 'Nascondi' : 'Mostra'}
   </button>
-  <button type="submit" formaction={azione(actions.admin.duplica)} data-nome="Duplica" aria-label={`Duplica «${titolo}»`}>
+  <button type="submit" formaction={azione(actions.admin.duplica)} aria-label={`Duplica «${titolo}»`}>
     <Icona nome="duplica" />
+    Duplica
   </button>
-  <button
-    type="submit"
-    class="azioni-elimina"
-    formaction={azione(actions.admin.elimina)}
-    disabled={!!impedito}
-    data-nome={impedito ?? 'Sposta nel cestino'}
-    aria-label={`Sposta nel cestino «${titolo}»${impedito ? `: ${impedito}` : ''}`}
-  >
+  <button type="submit" class="azioni-elimina" formaction={azione(actions.admin.elimina)} aria-label={`Elimina «${titolo}»: va nel cestino`}>
     <Icona nome="cestino" />
+    Elimina
   </button>
 </form>

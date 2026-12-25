@@ -1,6 +1,6 @@
 import { larghezzaRighe } from './righe';
 
-const impilati = window.matchMedia('(max-width: 899px)');
+const impilati = window.matchMedia('(max-width: 767px)');
 
 const larghezza = (elemento: Element) => (elemento instanceof SVGElement ? elemento.getBoundingClientRect().width : larghezzaRighe(elemento));
 

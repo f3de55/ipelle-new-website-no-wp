@@ -29,7 +29,7 @@
 }
 
 .galleria-immagine:hover .galleria-lente {
-  background: var(--giallo-scuro);
+  --taglio: 100%;
 }
 
 .galleria-lente svg {
@@ -91,7 +91,7 @@ html:has(.galleria-dialogo[open]) {
 
 .galleria-dialogo figcaption {
   color: #ccc;
-  font-size: 14px;
+  font-size: var(--testo-piccolo);
   text-align: center;
 }
 

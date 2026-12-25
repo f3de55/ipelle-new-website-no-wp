@@ -2,11 +2,11 @@ import { traduzioni } from '../lingue';
 
 export default traduzioni({
   it: {
-    titolo: 'Servizi tecnici, marketing e commerciali',
-    sottotitolo: 'Soluzioni intelligenti per ogni sfida: un solo partner dall’idea al mercato.',
-    tecnologieTitolo: 'Tecnologie di riferimento',
+    titolo: 'I nostri servizi',
+    sottotitolo: 'Tecnica, marketing e vendite: con I.Pelle² dall’idea al mercato.',
+    tecnologieTitolo: 'Le tecnologie',
     tecnologieTesto:
-      '<p>L’esperienza di Christian Pellegrino in ruoli tecnici, di qualità e commerciali ci permette di collegare <strong>processi produttivi e applicazioni</strong>.</p><p>Le competenze comprendono elettromeccanica, stampaggio termoplastico, termoformatura, sistemi elettrici e stampi a passo: conoscenze che mettiamo al servizio dello <strong>sviluppo dei prodotti</strong>.</p>',
+      '<p>Grazie all’esperienza di Christian Pellegrino conosciamo <strong>processi produttivi e applicazioni</strong>, e li mettiamo al servizio del tuo prodotto:</p><ul><li>elettromeccanica</li><li>stampaggio termoplastico</li><li>termoformatura</li><li>sistemi elettrici</li><li>stampi a passo</li></ul>',
     tecnologie: ['Sistemi elettrici', 'Stampi a passo', 'Prototipazione rapida'],
     cta: {
       titolo: 'Hai un progetto da sviluppare?',
@@ -15,11 +15,11 @@ export default traduzioni({
     },
   },
   en: {
-    titolo: 'Technical, marketing and sales services',
-    sottotitolo: 'Smart solutions for every challenge: one partner from idea to market.',
-    tecnologieTitolo: 'Reference technologies',
+    titolo: 'Our services',
+    sottotitolo: 'Technical, marketing and sales: with I.Pelle², from idea to market.',
+    tecnologieTitolo: 'Our technologies',
     tecnologieTesto:
-      '<p>Christian Pellegrino’s experience in technical, quality and commercial roles helps us connect <strong>manufacturing processes and applications</strong>.</p><p>Our expertise includes electromechanics, thermoplastic molding, thermoforming, electrical systems and progressive dies: knowledge that supports <strong>product development</strong>.</p>',
+      '<p>Thanks to Christian Pellegrino’s experience, we know <strong>manufacturing processes and applications</strong>, and put them to work for your product:</p><ul><li>electromechanics</li><li>thermoplastic molding</li><li>thermoforming</li><li>electrical systems</li><li>progressive dies</li></ul>',
     tecnologie: ['Electrical systems', 'Progressive dies', 'Rapid prototyping'],
     cta: {
       titolo: 'Have a project to develop?',

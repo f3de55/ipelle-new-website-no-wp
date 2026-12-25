@@ -3,9 +3,8 @@ import Base from '../layouts/Base.astro';
 import Galleria from '../components/Galleria.astro';
 import Hero from '../components/Hero.astro';
 import { briciola, comuni } from '../i18n/comuni';
-import { percorso } from '../i18n/rotte';
 import type { Lingua } from '../i18n/lingue';
-import { leggi, percorsiDi, prodottoUnico, traduci, urlProdotto } from '../lib/contenuti';
+import { percorsiDi, traduci, urlProdotto } from '../lib/contenuti';
 import type { Prodotto } from '../lib/modello';
 import { nodoProdotto } from '../lib/dati-strutturati';
 import { seoVoce } from '../lib/seo';
@@ -20,17 +19,10 @@ const { lingua, voce } = Astro.props;
 const p = traduci(voce, lingua)!;
 const t = comuni[lingua];
 const titoloTesto = p.sottotitolo || (p.titolo && p.nome);
-const categoria = (await leggi('categorie')).find((c) => c.id === voce.categoria && c.pubblicato)?.[lingua];
-const unico = prodottoUnico(await leggi('prodotti'), voce.categoria, lingua);
-const briciole = [
-  briciola('home', lingua),
-  briciola('prodotti', lingua),
-  ...(categoria && !unico ? [{ nome: categoria.nome, href: percorso('categoria', lingua, categoria.slug) }] : []),
-  { nome: p.nome },
-];
+const briciole = [briciola('home', lingua), briciola('prodotti', lingua), { nome: p.nome }];
 const seo = { ...seoVoce(p, voce.immagine), ogTipo: 'product' as const };
 const url = new URL(urlProdotto(voce, lingua)!, Astro.site).href;
-const prodotto = nodoProdotto(url, Astro.site!, { nome: p.nome, descrizione: seo.descrizione, categoria: categoria?.nome, immagine: voce.immagine });
+const prodotto = nodoProdotto(url, Astro.site!, { nome: p.nome, descrizione: seo.descrizione, immagine: voce.immagine });
 ---
 
 <Base lingua={lingua} seo={seo} percorsi={percorsiDi(voce, urlProdotto)} tipo="ItemPage" briciole={briciole} principale={prodotto}>

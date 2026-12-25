@@ -133,7 +133,7 @@
 }
 
 .recapito-etichetta {
-  font-size: 15px;
+  font-size: var(--testo-piccolo);
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -142,7 +142,7 @@
 .recapito-valore {
   margin-top: 4px;
   font-family: var(--font-titoli);
-  font-size: 24px;
+  font-size: min(2.2vw, var(--testo-grande));
   line-height: 1.25;
   overflow-wrap: anywhere;
 }
@@ -155,7 +155,7 @@
   padding-top: 22px;
   color: var(--viola);
   font-family: var(--font-titoli);
-  font-size: var(--bottone);
+  font-size: var(--testo-piccolo);
   line-height: 1;
   text-transform: uppercase;
   transition:
@@ -279,7 +279,7 @@
   display: block;
   margin-bottom: 4px;
   color: var(--grigio-scuro);
-  font-size: 13px;
+  font-size: var(--testo-piccolo);
   font-weight: 700;
   letter-spacing: 0.06em;
   text-transform: uppercase;
@@ -336,10 +336,6 @@
     padding: 24px;
   }
 
-  .recapito-valore {
-    font-size: 20px;
-  }
-
   .contatti-sede {
     padding: 26px;
   }
@@ -353,6 +349,10 @@
   .contatti-recapiti {
     grid-template-columns: 1fr;
     gap: 0;
+  }
+
+  .contatti-recapiti li:first-child .recapito {
+    padding-top: 0;
   }
 
   .contatti-recapiti li + li {
@@ -406,18 +406,13 @@
     height: 20px;
   }
 
-  .recapito-etichetta {
-    font-size: 13px;
-  }
-
   .recapito-valore {
     margin-top: 2px;
-    font-size: 19px;
+    font-size: var(--testo-grande);
   }
 
   .recapito-azione {
     padding-top: 10px;
-    font-size: 13px;
   }
 
   .contatti-sede {

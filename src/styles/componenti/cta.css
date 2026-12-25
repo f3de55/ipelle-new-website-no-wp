@@ -35,7 +35,7 @@
   --filo: var(--chiaro);
   padding: 20px 36px;
   color: var(--nero);
-  font-size: 18px;
+  font-size: var(--testo-medio);
 }
 
 @media (min-width: 1025px) {
@@ -62,6 +62,5 @@
 
   .cta-bottone {
     padding: 16px 28px;
-    font-size: 16px;
   }
 }

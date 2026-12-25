@@ -1,0 +1,15 @@
+---
+import type { CampoComune } from '../../lib/admin/schema';
+
+interface Props {
+  campo: Extract<CampoComune, { tipo: 'data' }>;
+  valore: string;
+}
+
+const { campo, valore } = Astro.props;
+---
+
+<div class="campo">
+  <label for={campo.nome}>{campo.etichetta}</label>
+  <input type="date" id={campo.nome} name={campo.nome} value={valore} max="2999-12-31" />
+</div>

@@ -1,0 +1,29 @@
+---
+import Icona from '../Icona.astro';
+
+interface Props {
+  campo: Record<string, unknown>;
+  etichetta: string;
+  valore: string;
+}
+
+const { campo, etichetta, valore } = Astro.props;
+---
+
+<div class="righe" role="group" aria-labelledby={etichetta} data-righe>
+  <div class="righe-elenco" data-righe-elenco></div>
+  <template data-modello-riga>
+    <div class="riga">
+      <input type="text" aria-label="Nome del dato" placeholder="Espositori" />
+      <input type="text" aria-label="Valore" placeholder="350 da 24 Paesi" />
+      <button type="button" class="riga-togli" aria-label="Togli questa riga" title="Togli questa riga">
+        <Icona nome="chiudi" />
+      </button>
+    </div>
+  </template>
+  <button type="button" class="btn btn--secondario" data-aggiungi-riga hidden>
+    <Icona nome="plus" />
+    Aggiungi una riga
+  </button>
+  <textarea {...campo} rows="4" data-righe-testo set:text={valore} />
+</div>

@@ -115,10 +115,10 @@ export const server = {
       },
     }),
     ordina: defineAction({
-      input: voce.extend({ dopo: z.string().optional(), prima: z.string().optional(), categoria: z.string().optional() }),
-      handler: async ({ collezione, id, dopo, prima, categoria }, contesto) => {
+      input: voce.extend({ dopo: z.string().optional(), prima: z.string().optional() }),
+      handler: async ({ collezione, id, dopo, prima }, contesto) => {
         await richiediAccesso(contesto);
-        await ordinaVoce(collezione, id, { dopo, prima }, categoria);
+        await ordinaVoce(collezione, id, { dopo, prima });
       },
     }),
   },

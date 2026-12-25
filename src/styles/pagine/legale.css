@@ -4,24 +4,21 @@
 
 .legale ol {
   margin: 0;
-  padding-left: 40px;
 }
 
 .legale li {
-  padding-left: 8px;
   line-height: 1.6;
 }
 
-.legale li + li {
+.legale ol > li + li {
   margin-top: 32px;
 }
 
-.legale li::marker {
-  font-weight: 700;
+.legale ul {
+  margin: 10px 0;
 }
 
-.legale li > strong:first-child {
-  display: inline-block;
-  margin-bottom: 6px;
+.legale ol > li > strong:first-child,
+.legale ol > li::before {
   font-size: 1.1em;
 }

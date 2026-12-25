@@ -12,6 +12,8 @@ interface Props {
 const { lingua, percorsi } = Astro.props;
 const t = comuni[lingua];
 const qui = Astro.url.pathname;
+const home = pagine.home[lingua];
+const Logo = qui === home ? 'div' : 'a';
 const altre = lingue.filter((l) => l !== lingua && percorsi[l]);
 const rapidi = [
   { href: contatti.telefono.link, icona: 'telefono', testo: `${t.ufficio} ${contatti.telefono.numero}` },
@@ -34,9 +36,9 @@ const rapidi = [
 </aside>
 <header class="testata">
   <div class="testata-barra">
-    <a class="testata-logo" href={pagine.home[lingua]}>
+    <Logo class="testata-logo" href={qui === home ? undefined : home}>
       <img src="/media/logo-ipelle.svg" alt="I.Pelle²" width="350" height="100" />
-    </a>
+    </Logo>
     <nav class="menu" aria-label={t.navigazione} data-menu>
       <button
         class="menu-pulsante"

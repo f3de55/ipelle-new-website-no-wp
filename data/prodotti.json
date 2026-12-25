@@ -2,7 +2,6 @@
   {
     "id": "interruttori",
     "pubblicato": true,
-    "categoria": "interruttori",
     "immagine": {
       "src": "/media/prodotti/interruttori",
       "larghezza": 2560,
@@ -21,7 +20,7 @@
       "nome": "Interruttori",
       "titolo": "Ogni clic conta",
       "sottotitolo": "Piccoli gesti, comandi sicuri",
-      "descrizione": "<p>Ti guidiamo nella scelta di <strong>interruttori e micro switch</strong> progettati per garantire sicurezza, precisione e lunga durata.</p><p>Partiamo da dove li userai: carico elettrico, numero di azionamenti e ambiente di lavoro. Così <a href=\"/contatti/\">troviamo insieme il modello adatto</a>.</p>",
+      "descrizione": "<p>I.Pelle² ti guida nella scelta di <strong>interruttori e micro switch</strong> progettati per garantire sicurezza, precisione e lunga durata.</p><p>Partiamo da dove li userai:</p><ul><li>carico elettrico</li><li>numero di azionamenti</li><li>ambiente di lavoro</li></ul><p>Così <a href=\"/contatti/\">troviamo insieme il modello adatto</a>.</p>",
       "seo": {
         "titolo": "Interruttori e micro switch: scelta e fornitura",
         "descrizione": "Interruttori e micro switch per la tua applicazione. I.Pelle² ti affianca nella scelta e nel confronto sulle esigenze tecniche e di fornitura."
@@ -32,17 +31,24 @@
       "nome": "Switches",
       "titolo": "Every click counts",
       "sottotitolo": "Small gestures, reliable control",
-      "descrizione": "<p>We help you choose <strong>switches and microswitches</strong> designed for safety, precision and long service life.</p><p>We start with where you will use them: electrical load, number of operations and working environment. That is how <a href=\"/en/contacts/\">we find the right model together</a>.</p>",
+      "descrizione": "<p>I.Pelle² helps you choose <strong>switches and microswitches</strong> designed for safety, precision and long service life.</p><p>We start with where you will use them:</p><ul><li>electrical load</li><li>number of operations</li><li>working environment</li></ul><p>That is how <a href=\"/en/contacts/\">we find the right model together</a>.</p>",
       "seo": {
         "titolo": "Switches and microswitches: selection and supply",
         "descrizione": "Switches and microswitches for your application. I.Pelle² helps you select components and assess technical and supply requirements."
       }
+    },
+    "precedenti": {
+      "it": [
+        "03-interruttori"
+      ],
+      "en": [
+        "03-switches"
+      ]
     }
   },
   {
     "id": "sanificazione-ambientale",
     "pubblicato": true,
-    "categoria": "sistemi-sanificazione",
     "immagine": {
       "src": "/media/prodotti/sanificazione-ambientale",
       "larghezza": 2560,
@@ -61,7 +67,7 @@
       "nome": "Sanificazione ambientale",
       "titolo": "Cura degli spazi",
       "sottotitolo": "L’aria che respiri, le superfici che tocchi",
-      "descrizione": "<p>Dispositivi per la <strong>sanificazione di aria e superfici</strong> senza sostanze chimiche, per gli ambienti in cui si vive, si lavora e si producono alimenti.</p><p>Per aziende e privati valutiamo spazi, utilizzo e scheda tecnica di ogni dispositivo, così sai che cosa aspettarti. <a href=\"/contatti/\">Parlaci dei tuoi ambienti</a>.</p>",
+      "descrizione": "<p>I.Pelle² propone dispositivi per la <strong>sanificazione di aria e superfici</strong> senza sostanze chimiche, per gli ambienti in cui si vive, si lavora e si producono alimenti.</p><p>Per aziende e privati valutiamo:</p><ul><li>gli spazi</li><li>il loro utilizzo</li><li>la scheda tecnica di ogni dispositivo</li></ul><p>Così sai che cosa aspettarti. <a href=\"/contatti/\">Parlaci dei tuoi ambienti</a>.</p>",
       "seo": {
         "titolo": "Sanificazione ambientale per aziende e privati",
         "descrizione": "Soluzioni di sanificazione per aria e superfici, ambienti di vita, lavoro e agroalimentare. I.Pelle² guida aziende e privati nella scelta del dispositivo."
@@ -72,17 +78,24 @@
       "nome": "Environmental sanitization",
       "titolo": "Care for your spaces",
       "sottotitolo": "The air you breathe, the surfaces you touch",
-      "descrizione": "<p>Devices for <strong>air and surface sanitization</strong> without chemical substances, for the places where people live, work and produce food.</p><p>For businesses and individuals, we assess the spaces, their use and the data sheet of each device, so you know what to expect. <a href=\"/en/contacts/\">Tell us about your spaces</a>.</p>",
+      "descrizione": "<p>I.Pelle² offers devices for <strong>air and surface sanitization</strong> without chemical substances, for the places where people live, work and produce food.</p><p>For businesses and individuals, we assess:</p><ul><li>the spaces</li><li>their use</li><li>the data sheet of each device</li></ul><p>That way you know what to expect. <a href=\"/en/contacts/\">Tell us about your spaces</a>.</p>",
       "seo": {
         "titolo": "Environmental sanitization solutions",
         "descrizione": "Air and surface sanitization for living spaces, workplaces and the food sector. I.Pelle² helps businesses and individuals choose a suitable device."
       }
+    },
+    "precedenti": {
+      "it": [
+        "01-sistemi-sanificazione"
+      ],
+      "en": [
+        "01-sanitization-systems"
+      ]
     }
   },
   {
     "id": "meccanica-specializzata",
     "pubblicato": true,
-    "categoria": "meccanica-specializzata",
     "immagine": {
       "src": "/media/prodotti/meccanica-specializzata",
       "larghezza": 2560,
@@ -101,7 +114,7 @@
       "nome": "Meccanica specializzata",
       "titolo": "Precisione su misura",
       "sottotitolo": "Dove ogni tolleranza conta",
-      "descrizione": "<p>Ti affianchiamo nella definizione di <strong>soluzioni meccaniche su misura</strong> per applicazioni ad alta precisione: ingranaggi, componenti e sistemi.</p><p>Scegliamo insieme materiali, tolleranze e lavorazioni, dalla <a href=\"/servizio/engineering/\">progettazione</a> alla <a href=\"/servizio/procurement/\">ricerca dei fornitori</a>. Hai un disegno o solo un’idea? <a href=\"/contatti/\">Partiamo da lì</a>.</p>",
+      "descrizione": "<p>I.Pelle² ti affianca nella definizione di <strong>soluzioni meccaniche su misura</strong> per applicazioni ad alta precisione: ingranaggi, componenti e sistemi.</p><p>Scegliamo insieme materiali, tolleranze e lavorazioni, dalla <a href=\"/servizio/engineering/\">progettazione</a> alla <a href=\"/servizio/procurement/\">ricerca dei fornitori</a>. Hai un disegno o solo un’idea? <a href=\"/contatti/\">Partiamo da lì</a>.</p>",
       "seo": {
         "titolo": "Componenti meccanici di precisione",
         "descrizione": "Ingranaggi, componenti e sistemi meccanici per applicazioni industriali di precisione. Supporto nella scelta di materiali, tolleranze e processi produttivi."
@@ -112,17 +125,24 @@
       "nome": "Specialized mechanics",
       "titolo": "Tailored precision",
       "sottotitolo": "Where every tolerance matters",
-      "descrizione": "<p>We help you define <strong>tailored mechanical solutions</strong> for high-precision applications: gears, components and systems.</p><p>Together we choose materials, tolerances and machining, from <a href=\"/en/service/engineering/\">design</a> to <a href=\"/en/service/procurement/\">supplier sourcing</a>. Do you have a drawing, or just an idea? <a href=\"/en/contacts/\">Let’s start there</a>.</p>",
+      "descrizione": "<p>I.Pelle² helps you define <strong>tailored mechanical solutions</strong> for high-precision applications: gears, components and systems.</p><p>Together we choose materials, tolerances and machining, from <a href=\"/en/service/engineering/\">design</a> to <a href=\"/en/service/procurement/\">supplier sourcing</a>. Do you have a drawing, or just an idea? <a href=\"/en/contacts/\">Let’s start there</a>.</p>",
       "seo": {
         "titolo": "Precision mechanical components",
         "descrizione": "Gears, components and mechanical systems for precision industrial applications. Guidance on materials, tolerances and manufacturing processes."
       }
+    },
+    "precedenti": {
+      "it": [
+        "02-meccanica-specializzata"
+      ],
+      "en": [
+        "02-specialized-mechanics"
+      ]
     }
   },
   {
     "id": "ventilatori",
     "pubblicato": true,
-    "categoria": "apparati-ventilanti",
     "immagine": {
       "src": "/media/prodotti/ventilatori",
       "larghezza": 2560,
@@ -141,7 +161,7 @@
       "nome": "Ventilatori",
       "titolo": "Aria in movimento",
       "sottotitolo": "Il flusso giusto, nel giusto silenzio",
-      "descrizione": "<p>Ti orientiamo tra <strong>ventilatori industriali tangenziali, assiali e centrifughi</strong>, per ventilare impianti e raffreddare macchinari.</p><p>Li scegliamo con te in base a portata d’aria, spazio disponibile, efficienza e silenziosità. <a href=\"/contatti/\">Parlaci della tua applicazione</a>.</p>",
+      "descrizione": "<p>I.Pelle² ti orienta tra <strong>ventilatori industriali tangenziali, assiali e centrifughi</strong>, per ventilare impianti e raffreddare macchinari.</p><p>Li scegliamo con te in base a:</p><ul><li>portata d’aria</li><li>spazio disponibile</li><li>efficienza</li><li>silenziosità</li></ul><p><a href=\"/contatti/\">Parlaci della tua applicazione</a>.</p>",
       "seo": {
         "titolo": "Ventilatori tangenziali, assiali e centrifughi",
         "descrizione": "Ventilatori industriali per impianti e macchinari: tangenziali, assiali e centrifughi. I.Pelle² ti orienta nella scelta in base alla tua applicazione."
@@ -152,17 +172,24 @@
       "nome": "Fans",
       "titolo": "Air in motion",
       "sottotitolo": "The right airflow, the right quiet",
-      "descrizione": "<p>We guide you through <strong>tangential, axial and centrifugal industrial fans</strong> for plant ventilation and machinery cooling.</p><p>We choose them with you according to airflow, available space, efficiency and noise. <a href=\"/en/contacts/\">Tell us about your application</a>.</p>",
+      "descrizione": "<p>I.Pelle² guides you through <strong>tangential, axial and centrifugal industrial fans</strong> for plant ventilation and machinery cooling.</p><p>We choose them with you according to:</p><ul><li>airflow</li><li>available space</li><li>efficiency</li><li>noise</li></ul><p><a href=\"/en/contacts/\">Tell us about your application</a>.</p>",
       "seo": {
         "titolo": "Tangential, axial and centrifugal fans",
         "descrizione": "Industrial fans for plants and machinery: tangential, axial and centrifugal. I.Pelle² helps you select a solution according to your application."
       }
+    },
+    "precedenti": {
+      "it": [
+        "05-apparati-ventilanti"
+      ],
+      "en": [
+        "05-ventilation-systems"
+      ]
     }
   },
   {
     "id": "elettronica",
     "pubblicato": true,
-    "categoria": "elettronica",
     "immagine": {
       "src": "/media/prodotti/elettronica",
       "larghezza": 2560,
@@ -181,7 +208,7 @@
       "nome": "Elettronica",
       "titolo": "Intelligenza a bordo",
       "sottotitolo": "Il controllo nasce dal progetto",
-      "descrizione": "<p>Ti supportiamo nella <strong>progettazione e nella scelta dell’elettronica</strong> e della componentistica elettromeccanica per i tuoi apparati.</p><p>Schede, comandi e parti meccaniche devono lavorare insieme: controllo e integrazione si definiscono fin dall’inizio. <a href=\"/contatti/\">Raccontaci il tuo progetto</a>.</p>",
+      "descrizione": "<p>I.Pelle² ti supporta nella <strong>progettazione e nella scelta dell’elettronica</strong> e della componentistica elettromeccanica per i tuoi apparati.</p><p>Schede, comandi e parti meccaniche devono lavorare insieme: controllo e integrazione si definiscono fin dall’inizio. <a href=\"/contatti/\">Raccontaci il tuo progetto</a>.</p>",
       "seo": {
         "titolo": "Elettronica: progettazione e scelta componenti",
         "descrizione": "Supporto nella progettazione e nella scelta dell’elettronica per i tuoi apparati. I.Pelle² collega esigenze funzionali e integrazione nel prodotto."
@@ -192,11 +219,19 @@
       "nome": "Electronics",
       "titolo": "Intelligence on board",
       "sottotitolo": "Control starts with the design",
-      "descrizione": "<p>We support you in <strong>designing and selecting electronics</strong> and electromechanical components for your equipment.</p><p>Boards, controls and mechanical parts must work together: control and integration are defined from the start. <a href=\"/en/contacts/\">Tell us about your project</a>.</p>",
+      "descrizione": "<p>I.Pelle² supports you in <strong>designing and selecting electronics</strong> and electromechanical components for your equipment.</p><p>Boards, controls and mechanical parts must work together: control and integration are defined from the start. <a href=\"/en/contacts/\">Tell us about your project</a>.</p>",
       "seo": {
         "titolo": "Electronics: design and component selection",
         "descrizione": "Support with designing and selecting electronics for your equipment. I.Pelle² connects functional requirements with integration into the product."
       }
+    },
+    "precedenti": {
+      "it": [
+        "04-elettronica"
+      ],
+      "en": [
+        "04-electronics"
+      ]
     }
   }
 ]

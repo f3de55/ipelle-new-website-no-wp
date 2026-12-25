@@ -118,6 +118,10 @@ Messe Frankfurt consente l’uso gratuito delle foto stampa per parlare dell’e
 
 Non usate: le foto di IVS e Fiera Bolzano (riuso vietato dalle note legali), di Ecomondo e SIGEP (solo uso giornalistico), del Salone del Mobile (solo uso editoriale) e quelle delle fiere che non indicano condizioni. Per averle serve il permesso dell’ufficio stampa.
 
+## Sintesi dei testi (25 dicembre 2026)
+
+Su richiesta dell’utente titoli e blocchi di testo sono stati accorciati in italiano e in inglese, senza aggiungere informazioni: pagine statiche, sei servizi, 20 fiere. Riferimenti: il sito ufficiale e la presentazione del cliente. Nelle fiere i numeri tolti dal testo restano nella tabella. Restano le frasi del cliente su commissione, produzione e partner strategici.
+
 ## Verifiche
 
 La build e il controllo Astro sono riusciti: zero errori e zero warning; rimangono nove suggerimenti relativi alle API dell’editor amministrativo preesistente. Verifiche delle pagine, screenshot e corrispondenza dell’anteprima pubblica sono descritte nella consegna. L’archivio della scansione e gli screenshot di confronto sono conservati fuori dal repository nella cartella temporanea ipelle-audit-fonti.

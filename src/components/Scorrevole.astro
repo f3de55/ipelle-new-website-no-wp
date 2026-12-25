@@ -1,0 +1,24 @@
+---
+import type { Lingua } from '../i18n/lingue';
+import Frecce from './Frecce.astro';
+
+interface Props {
+  lingua: Lingua;
+}
+
+const { lingua } = Astro.props;
+---
+
+<div class="scorrevole" data-scorrevole>
+  <slot />
+  <div class="scorrevole-comandi" data-comandi hidden>
+    <span class="tacche" aria-hidden="true">
+      <span data-barra></span>
+    </span>
+    <Frecce lingua={lingua} />
+  </div>
+</div>
+
+<script>
+  import '../scripts/scorrevole';
+</script>

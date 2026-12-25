@@ -4,7 +4,8 @@
   initial-value: -12%;
 }
 
-.bottone {
+.bottone,
+.tondo {
   background: linear-gradient(
     113deg,
     var(--tinta-hover) var(--taglio),
@@ -30,7 +31,7 @@
   border-radius: var(--raggio-bottone);
   color: var(--chiaro);
   font-family: var(--font-titoli);
-  font-size: var(--bottone);
+  font-size: var(--testo-piccolo);
   line-height: 1;
   text-transform: uppercase;
   cursor: pointer;
@@ -50,14 +51,15 @@
 }
 
 .tondo {
+  --tinta: var(--giallo);
+  --tinta-hover: var(--giallo-scuro);
+  --filo: var(--chiaro);
   display: grid;
   width: 40px;
   height: 40px;
   place-items: center;
   border-radius: 50%;
-  background: var(--giallo);
   color: var(--nero);
-  transition: background-color var(--durata);
 }
 
 .tondo svg {

@@ -1,24 +1,23 @@
 import { lingue, type Lingua } from '../i18n/lingue';
 import { pagine, prefissi, type Pagina } from '../i18n/rotte';
-import { leggi, prodottoUnico, urlCategoria, urlProdotto, urlServizio } from './contenuti';
-import { urlEvento, type Categoria as CategoriaEvento } from './eventi';
-import type { Categoria, Evento, Prodotto, Servizio } from './modello';
+import { leggi, urlProdotto, urlServizio } from './contenuti';
+import { urlEvento, type Categoria } from './eventi';
+import type { Evento, Prodotto, Servizio } from './modello';
 
 type Vista =
   | { tipo: 'pagina'; pagina: Exclude<Pagina, 'eventi' | 'eventiNext' | 'eventiArchivio'>; lingua: Lingua }
-  | { tipo: 'eventi'; lingua: Lingua; filtro?: CategoriaEvento }
+  | { tipo: 'eventi'; lingua: Lingua; filtro?: Categoria }
   | { tipo: 'servizio'; voce: Servizio; lingua: Lingua }
   | { tipo: 'prodotto'; voce: Prodotto; lingua: Lingua }
-  | { tipo: 'categoria'; voce: Categoria; lingua: Lingua }
   | { tipo: 'evento'; voce: Evento; lingua: Lingua }
   | { tipo: 'sposta'; verso: string };
 
-const filtri: Partial<Record<Pagina, CategoriaEvento | null>> = { eventi: null, eventiNext: 'next', eventiArchivio: 'archivio' };
+const filtri: Partial<Record<Pagina, Categoria | null>> = { eventi: null, eventiNext: 'next', eventiArchivio: 'archivio' };
 
 const voci = [
-  { tipo: 'servizio', collezione: 'servizi', url: urlServizio },
-  { tipo: 'prodotto', collezione: 'prodotti', url: urlProdotto },
-  { tipo: 'categoria', collezione: 'categorie', url: urlCategoria },
+  { tipo: 'servizio', prefisso: 'servizio', collezione: 'servizi', url: urlServizio },
+  { tipo: 'prodotto', prefisso: 'prodotto', collezione: 'prodotti', url: urlProdotto },
+  { tipo: 'prodotto', prefisso: 'prodottoPrima', collezione: 'prodotti', url: urlProdotto },
 ] as const;
 
 type ConSlug = { id: string; pubblicato: boolean; precedenti?: Partial<Record<Lingua, string[]>> } & Partial<Record<Lingua, { slug: string }>>;
@@ -40,12 +39,11 @@ export async function risolvi(richiesto: string): Promise<Vista | undefined> {
   for (const lingua of lingue) {
     const slugDopo = (prefisso: string) => (richiesto.startsWith(prefisso) ? richiesto.slice(prefisso.length).match(/^([^/]+)\/$/)?.[1] : undefined);
 
-    for (const { tipo, collezione, url } of voci) {
-      const slug = slugDopo(prefissi[tipo][lingua]);
+    for (const { tipo, prefisso, collezione, url } of voci) {
+      const slug = slugDopo(prefissi[prefisso][lingua]);
       const voce = slug && trova<ConSlug>(await leggi(collezione), lingua, slug);
       if (!voce) continue;
-      const unico = tipo === 'categoria' && prodottoUnico(await leggi('prodotti'), voce.id, lingua);
-      const giusto = unico ? urlProdotto(unico, lingua)! : url(voce as never, lingua)!;
+      const giusto = url(voce as never, lingua)!;
       return giusto === richiesto ? ({ tipo, voce, lingua } as Vista) : { tipo: 'sposta', verso: giusto };
     }
 

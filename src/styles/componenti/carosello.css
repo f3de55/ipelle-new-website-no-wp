@@ -56,57 +56,19 @@
 
 .carosello figcaption {
   color: var(--nero);
-  font-size: 16px;
+  font-size: var(--testo-medio);
   font-style: italic;
   line-height: 1.4;
 }
 
-.carosello-frecce {
+.carosello .frecce {
   display: none;
   justify-content: center;
-  gap: 12px;
   margin-top: 24px;
 }
 
-.carosello--scorrevole .carosello-frecce {
+.carosello--scorrevole .frecce {
   display: flex;
-}
-
-.carosello-freccia {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 2px solid var(--giallo);
-  border-radius: 50%;
-  background: transparent;
-  color: var(--nero);
-  cursor: pointer;
-  transition:
-    background-color var(--durata),
-    opacity var(--durata);
-}
-
-.carosello-freccia:hover:not(:disabled),
-.carosello-freccia:focus-visible {
-  background: var(--giallo);
-}
-
-.carosello-freccia:focus-visible {
-  outline: 2px solid var(--viola);
-  outline-offset: 3px;
-}
-
-.carosello-freccia:disabled {
-  opacity: 0.35;
-  cursor: default;
-}
-
-.carosello-freccia svg {
-  width: 16px;
-  height: 16px;
-  fill: currentColor;
 }
 
 @media (max-width: 1024px) {

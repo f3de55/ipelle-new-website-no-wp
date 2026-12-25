@@ -5,7 +5,7 @@
   margin: 0 4px;
   padding: 8px 14px;
   color: var(--giallo);
-  font: 400 16px/1.15 var(--font-titoli);
+  font: 400 var(--testo-medio)/1.15 var(--font-titoli);
 }
 
 .in-arrivo::before,
@@ -30,6 +30,10 @@
   mask: linear-gradient(90deg, #000, rgb(0 0 0 / 0.15));
   clip-path: inset(0 30px 0 0);
   transition: clip-path 0.6s ease;
+}
+
+.hero .info-evento:has(.in-arrivo) {
+  padding-block: calc((1lh - 1cap) / 2);
 }
 
 .hero .in-arrivo {

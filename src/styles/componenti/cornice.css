@@ -23,3 +23,11 @@
   opacity: 0.22;
   transform: rotate(-6deg);
 }
+
+@media (max-width: 767px) {
+  .cornice > img,
+  .cornice .galleria-immagine img {
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+  }
+}

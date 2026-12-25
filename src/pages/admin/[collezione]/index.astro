@@ -7,7 +7,7 @@ import Pagine from '../../../components/admin/Pagine.astro';
 import Icona from '../../../components/Icona.astro';
 import InArrivo from '../../../components/InArrivo.astro';
 import { esitoElenco } from '../../../lib/admin/esito';
-import { ancora, collezioni, eCollezione, elencoDi, periodo, testoRicerca } from '../../../lib/admin/schema';
+import { ancora, collezioni, eCollezione, periodo, testoRicerca } from '../../../lib/admin/schema';
 import { conAzione, indirizzo, MINIMO_RICERCA, PER_PAGINA, sfoglia } from '../../../lib/admin/sfoglia';
 import { leggi } from '../../../lib/contenuti';
 import { aMano, categoria, inOrdine } from '../../../lib/eventi';
@@ -16,8 +16,7 @@ import type { Contenuti, Evento, NomeCollezione } from '../../../lib/modello';
 const nome = Astro.params.collezione;
 if (!eCollezione(nome)) return Astro.rewrite('/404/');
 const c = collezioni[nome];
-const qui = elencoDi(c);
-if (c.sezione !== nome) return Astro.redirect(qui);
+const qui = `/admin/${nome}/`;
 const { vai, avviso } = esitoElenco(Astro, qui);
 if (vai) return Astro.redirect(vai);
 
@@ -54,19 +53,18 @@ const perData = conAzione(indirizzo(qui, stato), actions.admin.perData);
 const mobili = voci.filter((v) => !('inArrivo' in v));
 const ordinabile = !stato.cerca && mobili.length > 1;
 const manuale = eventi && aMano(tutte as Evento[]);
+const comeSiSposta = 'Per spostare una card trascinala, oppure usa le frecce.';
 ---
 
-<Admin titolo={c.titolo} attiva={c.sezione} avviso={avviso}>
+<Admin titolo={c.titolo} attiva={nome} avviso={avviso}>
   <main class="principale">
-    <div class="testa" data-testa>
-      <h1>{c.titolo}</h1>
+    <h1>{c.titolo}</h1>
+
+    <div class="strumenti">
       <a class="btn" href={`${qui}nuovo/`}>
         <Icona nome="plus" />
         {c.nuovo}
       </a>
-    </div>
-
-    <div class="filtri">
       {eventi && tutte.length > 0 && (
         <nav class="filtri-schede" aria-label="Quali eventi" data-filtri>
           {filtri.map(
@@ -92,16 +90,29 @@ const manuale = eventi && aMano(tutte as Evento[]);
     </div>
 
     <div data-risultati>
-      {ordinabile && manuale && (
-        <form class="ordine-nota" method="POST" data-azione data-conferma="Rimettere tutti gli eventi in ordine di data? L’ordine scelto da te andrà perso.">
-          <button type="submit" class="btn btn--secondario" formaction={perData}>
-            <Icona nome="calendario" />
-            Rimetti in ordine di data
-          </button>
-        </form>
+      {ordinabile && (
+        <div class="ordine-nota">
+          <p>
+            {!eventi ? 'Stesso ordine del sito.' : manuale ? 'L’ordine è quello scelto da te.' : 'Gli eventi sono in ordine di data, come sul sito.'}{' '}
+            {comeSiSposta}
+          </p>
+          {manuale && (
+            <form method="POST" data-azione data-conferma="Rimettere tutti gli eventi in ordine di data? L’ordine scelto da te andrà perso.">
+              <button type="submit" class="btn btn--secondario" formaction={perData}>
+                <Icona nome="calendario" />
+                Rimetti in ordine di data
+              </button>
+            </form>
+          )}
+        </div>
       )}
       {stato.totale ? (
-        <ul class="griglia" data-ordina={ordinabile ? nome : undefined} data-da={(stato.pagina - 1) * PER_PAGINA + 1}>
+        <ul
+          class="griglia"
+          data-ordina={ordinabile ? nome : undefined}
+          data-per-data={eventi && !manuale ? '' : undefined}
+          data-da={(stato.pagina - 1) * PER_PAGINA + 1}
+        >
           {stato.voci.map((v) => (
             <CardVoce
               collezione={nome}

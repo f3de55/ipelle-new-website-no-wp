@@ -1,0 +1,13 @@
+---
+interface Props {
+  id: string;
+  numero: number;
+}
+
+const { id, numero } = Astro.props;
+---
+
+<h2 class="parte" id={id}>
+  <span class="numero">{String(numero).padStart(2, '0')}</span>
+  <slot />
+</h2>

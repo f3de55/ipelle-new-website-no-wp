@@ -24,8 +24,7 @@ const [prima, seconda] = [...new Set([evento.inizio, evento.fine])].filter(Boole
     {prima && (
       <p class="info-evento-date">
         <Icona nome="calendario" />
-        <span>{seconda ? `${prima} \u00a0\u00a0-\u00a0\u00a0` : prima}</span>
-        {seconda && <span>{seconda}</span>}
+        <span>{seconda ? `${prima} \u00a0-\u00a0 ${seconda}` : prima}</span>
       </p>
     )}
     {luogo && (

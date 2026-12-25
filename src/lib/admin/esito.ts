@@ -1,7 +1,7 @@
 import { actions } from 'astro:actions';
 import type { AstroGlobal } from 'astro';
 import type { NomeCollezione } from '../modello';
-import { ancora, collezioni, elencoDi } from './schema';
+import { ancora } from './schema';
 import { indirizzo, statoDi } from './sfoglia';
 
 export interface Avviso {
@@ -49,7 +49,7 @@ export function esitoElenco(Astro: AstroGlobal, qui: string): { vai?: string; av
   if (ripristinata?.data) {
     const { collezione, id } = ripristinata.data;
     const voce = ancora(collezione, id);
-    return { vai: `${elencoDi(collezioni[collezione])}?voce=${voce}&esito=ripristinato#${voce}` };
+    return { vai: `/admin/${collezione}/?voce=${voce}&esito=ripristinato#${voce}` };
   }
 
   const distrutta = Astro.getActionResult(actions.admin.eliminaPerSempre);

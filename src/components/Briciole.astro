@@ -13,7 +13,6 @@ interface Props {
 
 const { voci } = Astro.props;
 const fissa = (v: Briciola, i: number) => (i <= 1 && v.nome.length <= 12) || undefined;
-const intermedia = (v: Briciola, i: number) => (i >= 2 && v.nome.length > 12) || undefined;
 ---
 
 <nav class="briciole" aria-label={comuni[linguaDi(Astro.url.pathname)].briciole}>
@@ -25,7 +24,7 @@ const intermedia = (v: Briciola, i: number) => (i >= 2 && v.nome.length > 12) ||
         </span>
       )}
       {v.href ? (
-        <a href={v.href} title={v.nome} data-fissa={fissa(v, i)} data-intermedia={intermedia(v, i)}>
+        <a href={v.href} title={v.nome} data-fissa={fissa(v, i)}>
           <span class="briciole-nome">{v.nome}</span>
         </a>
       ) : (

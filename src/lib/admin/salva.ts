@@ -119,10 +119,6 @@ export async function salvaVoce(nome: NomeCollezione, dati: FormData): Promise<s
     } else if (campo.tipo === 'spunta') {
       if (dati.get(campo.nome) === '1') voce[campo.nome] = true;
       else delete voce[campo.nome];
-    } else if (campo.tipo === 'scelta') {
-      const v = testo(dati, campo.nome);
-      if (!(await campo.opzioni()).some((o) => o.valore === v)) throw errore(`Scegli «${campo.etichetta}».`);
-      voce[campo.nome] = v;
     } else {
       const file = dati.get(campo.nome);
       const presente = file instanceof File && file.size > 0;

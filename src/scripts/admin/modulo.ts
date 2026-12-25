@@ -8,6 +8,7 @@ import { slugDa } from '../../lib/slug';
 import { spiegaErrore, togliErrore } from './avvisi';
 import { preparaEditor } from './editor';
 import { preparaFoto } from './foto';
+import { preparaRighe } from './righe';
 
 type Campo = HTMLInputElement | HTMLTextAreaElement;
 
@@ -25,7 +26,8 @@ const nomeDi = (l: Lingua) => testoDi(l, 'nome') || principale(l).value.trim();
 let modificato = false;
 function segnaModificato() {
   modificato = true;
-  statoModulo.textContent = 'Modifiche non salvate';
+  statoModulo.textContent = 'Modifiche da salvare';
+  statoModulo.dataset.stato = 'da-salvare';
 }
 
 const vista = (l: Lingua) => (modulo.querySelector<HTMLInputElement>(`[data-vista][value="${l}"]`)!.checked = true);
@@ -44,6 +46,7 @@ modulo.addEventListener(
 );
 
 preparaEditor(modulo);
+preparaRighe(modulo);
 preparaFoto(modulo, segnaModificato);
 
 modulo.querySelectorAll('[data-una-riga]').forEach((campo) =>
@@ -67,7 +70,7 @@ function aggiorna() {
   for (const l of lingue) {
     const indirizzo = campi[l].slug as HTMLInputElement;
     indirizzo.placeholder = slugDa(nomeDi(l));
-    if (campi[l].nome && campi[l].nome !== principale(l)) campi[l].nome.placeholder = principale(l).value.trim() || (l === 'en' ? 'Da tradurre' : '');
+    for (const campo of [campi[l].nome, campi[l].titolo]) if (campo && campo !== principale(l)) campo.placeholder = principale(l).value.trim();
 
     const google = modulo.querySelector<HTMLElement>(`[data-google="${l}"]`)!;
     const parti = `${indirizzo.parentElement!.querySelector('[data-prefisso]')!.textContent}${slugDa(indirizzo.value) || indirizzo.placeholder}`;
@@ -86,15 +89,16 @@ function aggiorna() {
   for (const l of lingue) {
     const card = modulo.querySelector<HTMLElement>(`[data-card="${l}"]`);
     if (!card) continue;
-    const date = [...new Set(dateEvento.map((d) => dataBreve(d!.value)))].filter(Boolean);
     card.querySelector('[data-card-titolo]')!.textContent = nomeDi(l) || 'Titolo';
+    if (!dateEvento[0]) continue;
+    const date = [...new Set(dateEvento.map((d) => dataBreve(d!.value)))].filter(Boolean);
     card.querySelector('[data-card-date]')!.textContent = [date.join(' - '), testoDi(l, 'luogo')].filter(Boolean).join(', ');
     card.querySelector('[data-card-estratto]')!.textContent = estratto(testoDi(l, 'breve') || testoDi(l, 'contenuto'));
   }
 
   for (const [nome, campo] of Object.entries(campi.en)) {
-    if (nome === 'slug' || nome === 'nome' || nome.startsWith('seo.')) continue;
-    campo.placeholder = testoDi('it', nome) && `Da tradurre: ${testoDi('it', nome)}`;
+    if (nome === 'slug' || nome.startsWith('seo.')) continue;
+    if (testoDi('it', nome)) campo.placeholder = `Da tradurre: ${testoDi('it', nome)}`;
   }
 
   const manca = !nomeDi('en');

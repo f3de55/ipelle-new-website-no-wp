@@ -1,24 +1,19 @@
 .info-evento :is(.info-evento-date, .info-evento-luogo) {
   display: flex;
-  align-items: center;
+  gap: 0.5em;
   margin: 0;
+  font-style: italic;
 }
 
 .info-evento svg {
   flex-shrink: 0;
-  width: 14px;
-  height: 14px;
-  margin-right: 3.5px;
+  width: 1.1em;
+  height: 1lh;
   fill: currentColor;
 }
 
-.info-evento-date span:first-of-type,
-.info-evento-luogo span {
-  padding-left: 5px;
-}
-
-.info-evento-date {
-  flex-wrap: wrap;
+.info-evento-date + .info-evento-luogo {
+  margin-top: 10px;
 }
 
 .card-evento .info-evento-date + .info-evento-luogo {
@@ -105,18 +100,31 @@
   font-size: var(--h4);
 }
 
+@media (max-width: 1024px) {
+  .card-evento-nome {
+    font-size: var(--h3);
+  }
+}
+
 .card-evento-nome a {
   color: var(--nero);
 }
 
 .card-evento .info-evento {
-  font-size: 15px;
+  font-size: var(--testo-medio);
   line-height: 1.5;
 }
 
 .card-evento-estratto,
 .card-evento-azione {
   margin: 0;
+}
+
+.card-evento-estratto {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
 }
 
 .card-evento-azione {
@@ -189,7 +197,7 @@
 
 .filtro-quanti {
   font-family: var(--font-testo);
-  font-size: 14px;
+  font-size: var(--testo-piccolo);
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
@@ -220,27 +228,8 @@
 
 .elenco-eventi-conto {
   margin: 0;
-  font-size: 15px;
+  font-size: var(--testo-medio);
   letter-spacing: 0.02em;
-}
-
-.elenco-eventi-barra {
-  display: block;
-  width: min(240px, 100%);
-  height: 14px;
-  background: color-mix(in srgb, var(--nero) 14%, transparent);
-  mask: repeating-linear-gradient(90deg, #000 0 5px, transparent 5px 10px);
-  transform: skewX(-24deg);
-}
-
-.elenco-eventi-barra > span {
-  display: block;
-  width: 100%;
-  height: 100%;
-  background: var(--giallo);
-  transform: scaleX(var(--quota, 0));
-  transform-origin: left;
-  transition: transform 0.6s ease;
 }
 
 .elenco-eventi-carica {
@@ -253,13 +242,13 @@
   background: none;
   color: var(--nero);
   font-family: var(--font-titoli);
-  font-size: 18px;
+  font-size: var(--testo);
   cursor: pointer;
 }
 
 .elenco-eventi-freccia {
   transition:
-    background-color var(--durata),
+    --taglio 0.45s ease,
     transform var(--durata);
 }
 
@@ -270,7 +259,7 @@
 
 .elenco-eventi-carica:hover .elenco-eventi-freccia,
 .elenco-eventi-carica:focus-visible .elenco-eventi-freccia {
-  background: var(--giallo-scuro);
+  --taglio: 100%;
   transform: translateY(3px);
 }
 
@@ -291,14 +280,39 @@
   }
 }
 
-@media (max-width: 550px) {
-  .griglia-eventi {
-    --spazio-eventi: 24px;
-    --spazio-card: 18px;
-    grid-template-columns: 1fr;
+@media (max-width: 767px) {
+  .card-evento {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spazio-card);
   }
 
-  .card-evento-immagine {
-    max-height: 180px;
+  .card-evento-nome,
+  .card-evento .info-evento,
+  .card-evento-azione {
+    padding-top: 0;
+  }
+
+  .card-evento-nome,
+  .card-evento-estratto {
+    text-box: trim-both cap alphabetic;
+  }
+
+  .card-evento .info-evento {
+    line-height: 1.3;
+  }
+
+  .card-evento-estratto {
+    margin-block: -6px;
+    padding-block: 6px;
+  }
+
+  .card-evento-azione {
+    align-self: start;
+    margin-top: auto;
+  }
+
+  .elenco-eventi-altro {
+    display: none;
   }
 }

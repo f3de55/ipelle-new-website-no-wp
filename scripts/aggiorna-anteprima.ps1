@@ -12,6 +12,7 @@ function Get-QuickTunnel($process) {
     $connections = @(Get-NetTCPConnection -State Listen -OwningProcess $process.ProcessId -ErrorAction SilentlyContinue)
     foreach ($connection in $connections) {
         try {
+            Invoke-RestMethod -Uri "http://127.0.0.1:$($connection.LocalPort)/ready" -TimeoutSec 3 | Out-Null
             $quick = Invoke-RestMethod -Uri "http://127.0.0.1:$($connection.LocalPort)/quicktunnel" -TimeoutSec 3
             if ($quick.hostname -match '^(?:[a-z0-9-]+\.)+trycloudflare\.com$') {
                 return "https://$($quick.hostname)"
@@ -80,6 +81,7 @@ try {
     if ($local.Content.Contains('/@vite/client')) { throw 'Il server sta ancora servendo la versione di sviluppo.' }
 
     if (-not $publicUrl) {
+        if ($tunnel) { Stop-Process -Id $tunnel.ProcessId -Force }
         $cloudflared = (Get-Command cloudflared.exe -ErrorAction Stop).Source
         $newTunnel = Start-Process -FilePath $cloudflared `
             -ArgumentList @('tunnel', '--url', "http://127.0.0.1:$port", '--no-autoupdate') `
