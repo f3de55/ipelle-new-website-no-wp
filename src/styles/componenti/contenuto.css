@@ -51,37 +51,32 @@
   margin-top: 0.35em;
 }
 
-:is(.testo, .contenuto):not(.legale *) ul:has(> :nth-child(4)) {
-  --righe: 2;
-  display: grid;
-  grid-template-rows: repeat(var(--righe), auto);
-  grid-auto-columns: minmax(min-content, max-content);
-  grid-auto-flow: column;
-  gap: 0.35em clamp(16px, 4vw, 56px);
-}
-
-:is(.testo, .contenuto):not(.legale *) ul:has(> :nth-child(5)) {
-  --righe: 3;
-}
-
-:is(.testo, .contenuto):not(.legale *) ul:has(> :nth-child(7)) {
-  --righe: 4;
-}
-
-:is(.testo, .contenuto):not(.legale *) ul:has(> :nth-child(9)) {
-  display: block;
-  columns: 2;
-}
-
-:is(.testo, .contenuto):not(.legale *) ul:has(> :nth-child(4)) > li {
-  margin-top: 0;
-  break-inside: avoid;
-}
-
-@media (max-width: 350px) {
+@media (min-width: 768px) {
   :is(.testo, .contenuto):not(.legale *) ul:has(> :nth-child(4)) {
-    grid-template-rows: none;
-    grid-auto-flow: row;
+    --righe: 2;
+    display: grid;
+    grid-template-rows: repeat(var(--righe), auto);
+    grid-auto-columns: minmax(min-content, max-content);
+    grid-auto-flow: column;
+    gap: 0.35em clamp(16px, 4vw, 56px);
+  }
+
+  :is(.testo, .contenuto):not(.legale *) ul:has(> :nth-child(5)) {
+    --righe: 3;
+  }
+
+  :is(.testo, .contenuto):not(.legale *) ul:has(> :nth-child(7)) {
+    --righe: 4;
+  }
+
+  :is(.testo, .contenuto):not(.legale *) ul:has(> :nth-child(9)) {
+    display: block;
+    columns: 2;
+  }
+
+  :is(.testo, .contenuto):not(.legale *) ul:has(> :nth-child(4)) > li {
+    margin-top: 0;
+    break-inside: avoid;
   }
 }
 
