@@ -36,7 +36,7 @@
   --contenuto: 1140px;
   --margine: 20px;
   --spazio: 30px;
-  --sezione-media: 96px;
+  --sezione-media: 80px;
   --altezza-sagoma: 48px;
 
   --raggio-bottone: 15px;
@@ -56,7 +56,7 @@
     --testo-grande: 22px;
     --testo-medio: 18px;
     --testo-piccolo: 16px;
-    --sezione-media: 72px;
+    --sezione-media: 60px;
     --altezza-sagoma: 36px;
   }
 }
@@ -73,6 +73,6 @@
     --h6: 20px;
     --testo-grande: 20px;
     --testo-medio: 17px;
-    --sezione-media: 56px;
+    --sezione-media: 48px;
   }
 }
