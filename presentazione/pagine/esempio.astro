@@ -1,0 +1,33 @@
+---
+import Assistente from '../componenti/Assistente.astro';
+import Concorrente from '../componenti/Concorrente.astro';
+import Cruscotto from '../componenti/Cruscotto.astro';
+import Mappa from '../componenti/Mappa.astro';
+import SitoNuovo from '../componenti/SitoNuovo.astro';
+import SitoVecchio from '../componenti/SitoVecchio.astro';
+import { cliente } from '../contenuti';
+import Documento from '../componenti/Documento.astro';
+import '../stili/esempi.css';
+
+const pagine = {
+  vecchio: SitoVecchio,
+  errore: SitoVecchio,
+  nuovo: SitoNuovo,
+  percorso: SitoNuovo,
+  eventi: SitoNuovo,
+  contatti: SitoNuovo,
+  concorrente: Concorrente,
+  assistente: Assistente,
+  mappa: Mappa,
+  dashboard: Cruscotto,
+};
+const pagina = Astro.params.pagina ?? '';
+if (!Object.hasOwn(pagine, pagina)) return new Response(null, { status: 404 });
+const Pagina = pagine[pagina as keyof typeof pagine];
+---
+
+<Documento titolo={`${cliente.nome} · Sito di esempio`}>
+  <div class="esempio" style={`--marca: ${cliente.colore}`}>
+    <Pagina pagina={pagina} />
+  </div>
+</Documento>

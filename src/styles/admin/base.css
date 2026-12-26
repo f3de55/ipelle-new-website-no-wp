@@ -113,6 +113,26 @@ button {
   padding: 0 24px;
 }
 
+.menu-pannello {
+  position: static;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  width: auto;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+
+.menu-pulsante,
+.menu .barrette {
+  display: none;
+}
+
 .menu-sezioni {
   display: flex;
   flex-direction: column;

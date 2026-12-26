@@ -1,12 +1,15 @@
 // @ts-check
 import { defineConfig, envField, sessionDrivers } from 'astro/config';
 import node from '@astrojs/node';
+import presentazione from './presentazione/index.mjs';
+import revisione from './revisione/index.mjs';
 
 export default defineConfig({
   site: 'https://www.ipelle.eu',
 
   output: 'server',
   adapter: node({ mode: 'standalone' }),
+  integrations: [presentazione({ sessione: 'dashboard', accesso: '/admin/accedi/' }), revisione()],
 
   trailingSlash: 'always',
   build: { inlineStylesheets: 'always' },

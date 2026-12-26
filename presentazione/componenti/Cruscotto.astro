@@ -1,0 +1,56 @@
+---
+import Icona from './Icona.astro';
+import { cliente } from '../contenuti';
+
+const sezioni = {
+  eventi: { titolo: 'Eventi', nuovo: 'Nuovo evento', voci: ['Fiera di settore', 'Porte aperte', 'Nuovo prodotto'] },
+  documenti: { titolo: 'Documenti', nuovo: 'Carica un PDF', voci: ['Catalogo.pdf', 'Scheda tecnica.pdf', 'Condizioni di vendita.pdf'] },
+  squadra: { titolo: 'Squadra', nuovo: 'Nuova persona', voci: ['Nome Cognome', 'Nome Cognome', 'Nome Cognome'] },
+  domande: { titolo: 'Domande', nuovo: '', voci: [] },
+};
+const richiesta = Astro.url.searchParams.get('sezione') ?? '';
+const attiva = (Object.hasOwn(sezioni, richiesta) ? richiesta : 'eventi') as keyof typeof sezioni;
+const { titolo, nuovo, voci } = sezioni[attiva];
+const settimana = [35, 60, 45, 80, 70, 25, 15];
+---
+
+<div class="cruscotto">
+  <nav class="cruscotto-menu">
+    <strong>{cliente.nome}</strong>
+    {Object.entries(sezioni).map(([id, s]) => (
+      <a href={`/presentazione/esempio/dashboard/?sezione=${id}`} aria-current={id === attiva ? 'page' : undefined}>
+        {s.titolo}
+      </a>
+    ))}
+  </nav>
+  <main>
+    <h1>{titolo}</h1>
+    {nuovo && (
+      <span class="pulsante cruscotto-nuovo">
+        <Icona nome="nuovo" />
+        {nuovo}
+      </span>
+    )}
+    {voci.length > 0 && (
+      <ul class="cruscotto-elenco">
+        {voci.map((v) => (
+          <li>
+            <div class="foto" />
+            <strong>{v}</strong>
+            <span>Modifica</span>
+          </li>
+        ))}
+      </ul>
+    )}
+    {attiva === 'domande' && (
+      <div class="cruscotto-grafico">
+        <h2>Domande della settimana (dati di esempio)</h2>
+        <div>
+          {settimana.map((v, i) => (
+            <span style={`--v: ${v}%`}>{['L', 'M', 'M', 'G', 'V', 'S', 'D'][i]}</span>
+          ))}
+        </div>
+      </div>
+    )}
+  </main>
+</div>

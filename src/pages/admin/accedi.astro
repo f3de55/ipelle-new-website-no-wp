@@ -7,7 +7,7 @@ import { autenticato } from '../../lib/admin/accesso';
 import { conAzione } from '../../lib/admin/sfoglia';
 
 const richiesta = Astro.url.searchParams.get('da') ?? '';
-const destinazione = /^\/admin\/[a-z]/.test(richiesta) ? richiesta : '/admin/';
+const destinazione = /^\/[a-z]/.test(richiesta) ? richiesta : '/admin/';
 const esito = Astro.getActionResult(actions.admin.accedi);
 if ((esito && !esito.error) || (!esito && (await autenticato(Astro.session)))) return Astro.redirect(destinazione);
 if (esito?.error) Astro.response.status = 401;

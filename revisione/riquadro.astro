@@ -1,0 +1,117 @@
+---
+import Icona from '../src/components/Icona.astro';
+import { leggi } from './dati';
+import './riquadro.css';
+
+const { google } = await leggi();
+---
+
+<div class="rev" data-rev>
+  <div class="rev-cornice" aria-hidden="true"></div>
+  <button type="button" class="rev-linguetta" aria-haspopup="dialog" data-rev-apri>
+    <Icona nome="matita" />
+    <span data-rev-etichetta>Revisione</span>
+  </button>
+  <div class="rev-avviso" role="status" data-rev-avviso>
+    <svg viewBox="0 0 42 34" aria-hidden="true">
+      <path d="M2.5 16.5L15 29L39.3 2.3" pathLength="1" />
+    </svg>
+    <strong data-rev-grazie></strong>
+  </div>
+
+  <button type="button" class="rev-cita" hidden data-rev-cita>
+    <Icona nome="rispondi" />
+    Cambia questo testo
+  </button>
+
+  <dialog class="rev-pannello" aria-labelledby="rev-titolo" data-rev-pannello>
+    <div class="rev-testa" data-rev-testa>
+      <button
+        type="button"
+        class="rev-sposta"
+        aria-label="Sposta il riquadro: trascina, usa le frecce o premi per cambiare lato"
+        title="Trascina per spostare"
+        data-rev-sposta
+      >
+        <Icona nome="sposta" />
+      </button>
+      <h2 id="rev-titolo">Che cosa cambiamo?</h2>
+      <button type="button" class="rev-chiudi" aria-label="Chiudi" data-rev-chiudi>
+        <Icona nome="chiudi" />
+      </button>
+    </div>
+    <form novalidate data-rev-modulo>
+      <div class="rev-campo">
+        <span class="rev-etichetta" id="rev-dove">
+          Dove
+        </span>
+        <div class="rev-dove">
+          <button
+            type="button"
+            role="combobox"
+            aria-labelledby="rev-dove"
+            aria-haspopup="listbox"
+            aria-expanded="false"
+            aria-controls="rev-lista"
+            data-rev-dove
+          >
+            <span data-rev-scritta></span>
+            <Icona nome="freccia" />
+          </button>
+          <ul id="rev-lista" role="listbox" aria-labelledby="rev-dove" hidden data-rev-lista></ul>
+        </div>
+      </div>
+
+      <div class="rev-campo">
+        <label for="rev-testo">Testo nuovo o richiesta</label>
+        <textarea
+          id="rev-testo"
+          rows="6"
+          maxlength="20000"
+          placeholder="Scrivi che cosa vuoi cambiare. Per indicare una frase, selezionala nella pagina."
+          data-rev-testo
+        ></textarea>
+      </div>
+
+      {google ? (
+        <div class="rev-campo">
+          <input class="sr-only" type="file" id="rev-file" multiple data-rev-file />
+          <label class="rev-scegli" for="rev-file">
+            <Icona nome="carica" />
+            Aggiungi foto, video o documenti
+          </label>
+          <ul class="rev-elenco" aria-label="File scelti" data-rev-elenco></ul>
+        </div>
+      ) : (
+        <p class="rev-nota">
+          Per mandare foto e video va prima <a href="/admin/revisione/">collegato Google Drive</a>.
+        </p>
+      )}
+
+      <div class="rev-avanzamento" hidden data-rev-avanzamento>
+        <progress max="1" value="0" aria-label="Avanzamento dell’invio" data-rev-barra></progress>
+        <span data-rev-resta></span>
+        <strong data-rev-percento></strong>
+      </div>
+
+      <p class="rev-errore" role="alert" data-rev-errore></p>
+      <button type="submit" class="bottone rev-invia" data-rev-invia>
+        Invia
+      </button>
+    </form>
+  </dialog>
+
+  <template data-rev-modello>
+    <li>
+      <span></span>
+      <small></small>
+      <button type="button">
+        <Icona nome="chiudi" />
+      </button>
+    </li>
+  </template>
+</div>
+
+<script>
+  import './riquadro';
+</script>

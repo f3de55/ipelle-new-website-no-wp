@@ -5,6 +5,7 @@
 .vscode
 assets
 data/sessioni
+data/revisione.json
 dist
 docs
 node_modules

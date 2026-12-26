@@ -1,0 +1,181 @@
+---
+import Icona from './Icona.astro';
+import { cliente, visitatori } from '../contenuti';
+
+interface Props {
+  pagina: string;
+}
+
+const { pagina } = Astro.props;
+const parametri = Astro.url.searchParams;
+const visitatore = visitatori[Number(parametri.get('n')) - 1] ?? visitatori[0];
+const revisione = parametri.has('revisione');
+const base = '/presentazione/esempio/';
+const menu = [
+  ['Servizi', 'percorso/'],
+  ['Azienda', 'nuovo/'],
+  ['Eventi', 'eventi/'],
+  ['Contatti', 'contatti/'],
+];
+const giorni = ['Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab', 'Dom'];
+const eventi: Record<number, string> = { 9: 'Fiera di settore', 18: 'Porte aperte', 26: 'Nuovo prodotto' };
+const orari = [
+  ['Lunedì – venerdì', '9:00 – 18:00'],
+  ['Sabato', '9:00 – 12:30'],
+  ['Domenica', 'Chiuso'],
+];
+---
+
+<div class="nuovo">
+  <aside class="nuovo-fascia" aria-label="Novità">
+    <Icona nome="calendario" />
+    <span>
+      <strong>Prossimo evento:</strong> nome dell’evento, giorno e luogo
+    </span>
+  </aside>
+  <header class="nuovo-testata">
+    <a class="nuovo-logo" href={`${base}nuovo/`}>
+      {cliente.nome}
+    </a>
+    <nav>
+      {menu.map(([voce, url]) => (
+        <a href={base + url}>{voce}</a>
+      ))}
+    </nav>
+    <a class="pulsante" href={`${base}contatti/`}>
+      Contattaci
+    </a>
+  </header>
+  <main>
+    {pagina === 'nuovo' && (
+      <Fragment>
+        <section class="nuovo-hero foto">
+          <div class="nuovo-hero-testo">
+            <p>{cliente.settore}</p>
+            <h1>Quello che fai, detto in una frase</h1>
+            <p>Per chi lavori, dove, e perché scegliere te.</p>
+            <a class="pulsante" href={`${base}percorso/`}>
+              Scopri i servizi
+            </a>
+            <a class="pulsante pulsante--chiaro" href={`${base}contatti/`}>
+              Contattaci
+            </a>
+          </div>
+        </section>
+        <section class="nuovo-sezione">
+          <h2>Da dove vuoi iniziare?</h2>
+          <div class="nuovo-porte">
+            {visitatori.map((v) => (
+              <a href={v.url}>
+                <strong>{v.nome}</strong>
+                {v.domanda}
+              </a>
+            ))}
+          </div>
+        </section>
+        <section class="nuovo-sezione">
+          <h2>Il nostro lavoro</h2>
+          <div class="nuovo-galleria">
+            {['Persone', 'Prodotti', 'Lavorazioni', 'Sede'].map((f) => (
+              <div class="foto">{f}</div>
+            ))}
+          </div>
+        </section>
+        <section class="nuovo-sezione nuovo-recensioni">
+          <h2>
+            0,0 <span aria-label="su 5 stelle">★★★★★</span>
+          </h2>
+          <div class="nuovo-porte">
+            {[1, 2, 3].map((n) => (
+              <blockquote>
+                <span>★★★★★</span>
+                «Qui compare il testo vero di una recensione di Google.»
+                <cite>Cliente {n}</cite>
+              </blockquote>
+            ))}
+          </div>
+        </section>
+      </Fragment>
+    )}
+    {pagina === 'percorso' && (
+      <Fragment>
+        <section class="nuovo-hero foto">
+          <div class="nuovo-hero-testo">
+            <p>{visitatore.nome}</p>
+            <h1>{visitatore.domanda}</h1>
+            <p>La risposta a questa domanda, subito, con parole semplici.</p>
+            <a class="pulsante" href={`${base}contatti/`}>
+              Parliamone
+            </a>
+          </div>
+        </section>
+        <section class="nuovo-sezione">
+          <h2>Che cosa trovi qui</h2>
+          <div class="nuovo-porte">
+            {['Il servizio adatto', 'Tempi e fasi', 'Un contatto diretto'].map((v) => (
+              <div>
+                <strong>{v}</strong>
+                Due righe chiare, senza giri di parole.
+              </div>
+            ))}
+          </div>
+        </section>
+      </Fragment>
+    )}
+    {pagina === 'eventi' && (
+      <section class="nuovo-sezione">
+        <h1>Eventi</h1>
+        <div class="calendario">
+          {giorni.map((g) => (
+            <strong>{g}</strong>
+          ))}
+          {Array.from({ length: 28 }, (_, i) => (
+            <div data-evento={i + 1 in eventi || undefined}>
+              {i + 1}
+              {eventi[i + 1] && <span>{eventi[i + 1]}</span>}
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+    {pagina === 'contatti' && (
+      <section class="nuovo-sezione nuovo-contatti">
+        <div>
+          <h1>Contatti</h1>
+          <p>Via dell’azienda 1, Città</p>
+          <p>+39 000 000 0000</p>
+          <p>info@{cliente.dominio.replace('www.', '')}</p>
+        </div>
+        <div class="orari">
+          <p class="orari-stato">Aperto adesso</p>
+          <dl>
+            {orari.map(([giorno, ora]) => (
+              <div>
+                <dt>{giorno}</dt>
+                <dd>{ora}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </section>
+    )}
+  </main>
+  <footer class="nuovo-piede">
+    {cliente.nome} · {cliente.dominio}
+  </footer>
+  <aside class="nuovo-assistente" aria-label="Assistente">
+    <Icona nome="lente" />
+    Hai una domanda?
+  </aside>
+  {revisione && (
+    <aside class="revisione" aria-label="Revisione">
+      <h2>Revisione</h2>
+      <p>Sezione: apertura della pagina</p>
+      <div class="revisione-campo">Scrivi qui il nuovo testo…</div>
+      <div class="revisione-campo revisione-campo--foto">
+        <Icona nome="carica" /> Aggiungi una foto
+      </div>
+      <span class="pulsante">Invia</span>
+    </aside>
+  )}
+</div>

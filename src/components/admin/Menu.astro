@@ -6,7 +6,7 @@ import { sezioni, type Sezione } from '../../lib/admin/schema';
 import { leggi } from '../../lib/contenuti';
 
 interface Props {
-  attiva: Sezione | 'cestino';
+  attiva: Sezione | 'cestino' | 'revisione';
 }
 
 const { attiva } = Astro.props;
@@ -18,30 +18,48 @@ const cestino = (await leggiCestino()).length;
   <a class="menu-logo" href="/admin/" aria-label="Dashboard I.Pelle²">
     <img src="/media/logo-ipelle.svg" alt="" width="132" height="37" />
   </a>
-  <nav class="menu-sezioni" aria-label="Sezioni">
-    {sezioni.map((s, i) => (
-      <a href={`/admin/${s.id}/`} aria-current={s.id === attiva ? 'page' : undefined}>
-        <Icona nome={s.icona} />
-        <span>{s.titolo}</span>
-        <span class="menu-numero">{quante[i].toLocaleString('it')}</span>
+  <button class="menu-pulsante" type="button" popovertarget="menu-pannello" aria-label="Menu">
+    <Icona nome="menu" class="menu-apri" />
+    <Icona nome="chiudi" class="menu-chiudi" />
+  </button>
+  <div class="menu-pannello" id="menu-pannello" popover>
+    <nav class="menu-sezioni" aria-label="Sezioni">
+      {sezioni.map((s, i) => (
+        <a href={`/admin/${s.id}/`} aria-current={s.id === attiva ? 'page' : undefined}>
+          <Icona nome={s.icona} />
+          <span>{s.titolo}</span>
+          <span class="menu-numero">{quante[i].toLocaleString('it')}</span>
+        </a>
+      ))}
+    </nav>
+    <span class="barrette" aria-hidden="true"></span>
+    <div class="menu-fondo">
+      <a href="/admin/revisione/" aria-current={attiva === 'revisione' ? 'page' : undefined}>
+        <Icona nome="matita" />
+        <span>Revisione</span>
       </a>
-    ))}
-  </nav>
-  <div class="menu-fondo">
-    <a href="/admin/cestino/" aria-current={attiva === 'cestino' ? 'page' : undefined}>
-      <Icona nome="cestino" />
-      <span>Cestino</span>
-      {cestino > 0 && <span class="menu-numero">{cestino}</span>}
-    </a>
-    <a href="/" target="_blank" rel="noopener">
-      <Icona nome="esterno" />
-      <span>Vai al sito</span>
-    </a>
-    <form method="POST" action={`/admin/accedi/${actions.admin.esci}`}>
-      <button type="submit">
-        <Icona nome="esci" />
-        <span>Esci</span>
-      </button>
-    </form>
+      <a href="/admin/cestino/" aria-current={attiva === 'cestino' ? 'page' : undefined}>
+        <Icona nome="cestino" />
+        <span>Cestino</span>
+        {cestino > 0 && <span class="menu-numero">{cestino}</span>}
+      </a>
+      <a href="/" target="_blank" rel="noopener">
+        <Icona nome="esterno" />
+        <span>Vai al sito</span>
+      </a>
+      <form method="POST" action={`/admin/accedi/${actions.admin.esci}`}>
+        <button type="submit">
+          <Icona nome="esci" />
+          <span>Esci</span>
+        </button>
+      </form>
+    </div>
   </div>
 </header>
+
+<script>
+  const chiudi = () => document.querySelector<HTMLElement>('.menu-pannello:popover-open')?.hidePopover();
+
+  matchMedia('(max-width: 1023px)').addEventListener('change', chiudi);
+  addEventListener('pageshow', chiudi);
+</script>

@@ -1,0 +1,187 @@
+---
+import Admin from '../src/layouts/Admin.astro';
+import Icona from '../src/components/Icona.astro';
+import { accendi, collega, Errore, leggi, spedisci } from './dati';
+import codice from './google.gs?raw';
+import './pannello.css';
+
+const QUI = '/admin/revisione/';
+const esiti: Record<string, string> = {
+  accesa: 'Revisione accesa: apri il sito e premi «Revisione» in basso.',
+  spenta: 'Revisione spenta: sul sito non si vede più.',
+  collegato: 'Google Drive è collegato.',
+  spedite: 'Tutto è arrivato su Google Drive.',
+};
+
+let errore = '';
+let link = '';
+if (Astro.request.method === 'POST') {
+  const dati = await Astro.request.formData();
+  const azione = String(dati.get('azione'));
+  link = String(dati.get('link') ?? '').trim();
+  try {
+    if (azione === 'collegato') await collega(link);
+    else if (azione === 'spedite') await spedisci();
+    else await accendi(azione === 'accesa');
+    return Astro.redirect(`${QUI}?esito=${azione}`, 303);
+  } catch (e) {
+    if (!(e instanceof Errore)) throw e;
+    errore = e.message;
+  }
+}
+
+const { attiva, google, cartella, richieste } = await leggi();
+const inAttesa = richieste.filter((r) => !r.suDrive).length;
+const quando = new Intl.DateTimeFormat('it', { dateStyle: 'long', timeStyle: 'short', timeZone: 'Europe/Rome' });
+const riuscito = esiti[Astro.url.searchParams.get('esito') ?? ''];
+const avviso = errore ? { testo: errore, errore: true } : riuscito ? { testo: riuscito } : undefined;
+---
+
+<Admin titolo="Revisione" attiva="revisione" avviso={avviso}>
+  <main class="principale principale--stretta revisione">
+    <h1>Revisione</h1>
+    <p>
+      Apri una pagina del sito, scegli la parte da cambiare, o seleziona una frase, e scrivi il testo nuovo o aggiungi foto, video e documenti. Il sito non
+      cambia da solo: le richieste arrivano su Google Drive. I visitatori non vedono niente.
+    </p>
+    <p>
+      Nella tabella su Drive, spunta <strong>Fatto</strong> e dopo qualche secondo la richiesta passa da sola nel foglio <strong>Archivio</strong>. Se togli la
+      spunta, torna tra le richieste da fare.
+    </p>
+
+    <form class="revisione-stato" method="POST">
+      {attiva ? (
+        <>
+          <a class="btn" href="/" target="_blank" rel="noopener">
+            <Icona nome="esterno" />
+            Apri il sito in revisione
+          </a>
+          <button class="btn btn--secondario" name="azione" value="spenta">
+            Spegni la revisione
+          </button>
+        </>
+      ) : (
+        <button class="btn" name="azione" value="accesa">
+          Accendi la revisione
+        </button>
+      )}
+      {cartella && (
+        <a class="btn btn--secondario" href={cartella} target="_blank" rel="noopener">
+          Apri la cartella su Drive
+        </a>
+      )}
+    </form>
+
+    <details class="revisione-google" open={!google || !!errore}>
+      <summary>{google ? 'Google Drive è collegato: cambia collegamento' : 'Collega Google Drive'}</summary>
+      <p>Si fa una volta sola, da un computer. Cartella e tabella si creano da sole.</p>
+      <ol>
+        <li>
+          Entra in Google con l’account che deve ricevere i file, poi apri{' '}
+          <a href="https://script.google.com/create" target="_blank" rel="noopener">
+            un nuovo progetto Apps Script
+          </a>
+          .
+        </li>
+        <li>
+          <button type="button" class="btn btn--secondario" data-copia>
+            <Icona nome="duplica" />
+            <span role="status">Copia il codice</span>
+          </button>
+          <span>Nel progetto cancella quello che c’è, incolla e salva con Ctrl+S.</span>
+          <textarea class="sr-only" aria-hidden="true" tabindex="-1" readonly data-codice set:text={codice} />
+        </li>
+        <li>
+          A sinistra premi <strong>+</strong> accanto a <strong>Servizi</strong>, scegli <strong>Google Sheets API</strong> e premi <strong>Aggiungi</strong>.
+        </li>
+        <li>
+          In alto scegli la funzione <strong>prepara</strong> e premi <strong>Esegui</strong>. Google chiede il permesso: scegli il tuo account, poi{' '}
+          <strong>Avanzate</strong>, <strong>Vai a… (non sicuro)</strong> e consenti tutto. L’avviso è normale: il codice è tuo e non è passato dalla verifica
+          di Google.
+        </li>
+        <li>
+          Premi <strong>Esegui il deployment</strong>, <strong>Nuovo deployment</strong>, ingranaggio, <strong>App web</strong>. Esegui come:{' '}
+          <strong>Me</strong>. Chi può accedere: <strong>Chiunque</strong>, non «Chiunque con un account Google». Conferma e copia l’
+          <strong>URL dell’app web</strong>.
+        </li>
+        <li>
+          <form method="POST" class="campo revisione-link">
+            <label for="link">Incolla qui l’URL</label>
+            <input id="link" name="link" type="url" required autocomplete="off" placeholder="https://script.google.com/macros/s/…/exec" value={link} />
+            <button class="btn" name="azione" value="collegato">
+              Collega
+            </button>
+          </form>
+        </li>
+      </ol>
+      {google && (
+        <p>
+          Se il codice cambia, il link resta lo stesso: rifai i passi 2, 3 e 4 nel progetto che hai già, poi <strong>Esegui il deployment</strong>,{' '}
+          <strong>Gestisci i deployment</strong>, matita, Versione: <strong>Nuova versione</strong>, <strong>Esegui il deployment</strong>.
+        </p>
+      )}
+      <p>Il link vale come una password: non pubblicarlo.</p>
+    </details>
+
+    <section>
+      <h2>Richieste inviate</h2>
+      {google && inAttesa > 0 && (
+        <form method="POST" class="revisione-attesa">
+          <p>{inAttesa === 1 ? 'Una richiesta non è ancora' : `${inAttesa} richieste non sono ancora`} su Google Drive.</p>
+          <button class="btn btn--secondario" name="azione" value="spedite">
+            Riprova
+          </button>
+        </form>
+      )}
+      {richieste.length ? (
+        <ul class="revisione-richieste">
+          {richieste.toReversed().map((r) => (
+            <li>
+              <h3>
+                <a href={r.indirizzo} target="_blank" rel="noopener">
+                  {r.pagina}
+                </a>
+              </h3>
+              <p class="revisione-dove">
+                {r.sezione} · {quando.format(new Date(r.quando))}
+              </p>
+              {r.testo && <p class="revisione-testo">{r.testo}</p>}
+              {r.file.length > 0 && (
+                <p class="revisione-file">
+                  {r.file.map((f) => (
+                    <a href={f.url} target="_blank" rel="noopener">
+                      {f.nome}
+                    </a>
+                  ))}
+                </p>
+              )}
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <div class="vuoto">
+          <p>Ancora nessuna richiesta.</p>
+        </div>
+      )}
+    </section>
+  </main>
+</Admin>
+
+<script>
+  import '../src/scripts/admin/avvisi';
+
+  const copia = document.querySelector('[data-copia]')!;
+  const codice = document.querySelector<HTMLTextAreaElement>('[data-codice]')!;
+  const scritta = copia.querySelector('span')!;
+
+  copia.addEventListener('click', async () => {
+    await navigator.clipboard.writeText(codice.value);
+    scritta.textContent = 'Copiato';
+    setTimeout(() => (scritta.textContent = 'Copia il codice'), 3000);
+  });
+
+  document.addEventListener('submit', (e) => {
+    const pulsante = (e as SubmitEvent).submitter as HTMLButtonElement;
+    setTimeout(() => (pulsante.disabled = true));
+  });
+</script>

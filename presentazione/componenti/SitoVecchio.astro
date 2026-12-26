@@ -1,0 +1,52 @@
+---
+import { cliente } from '../contenuti';
+
+interface Props {
+  pagina: string;
+}
+
+const { pagina } = Astro.props;
+const menu = ['Home', 'Chi siamo', 'La filosofia', 'Aree', 'Altri servizi', 'Info varie', 'Rassegna', 'Link utili', 'Contatti'];
+---
+
+<div class="vecchio">
+  <header class="vecchio-menu">
+    <nav>
+      {menu.map((v) => (
+        <a href="/presentazione/esempio/errore/">{v} ▾</a>
+      ))}
+    </nav>
+  </header>
+  {pagina === 'errore' ? (
+    <main class="errore">
+      <h1>404</h1>
+      <p>Not Found: la pagina richiesta non esiste.</p>
+    </main>
+  ) : (
+    <main>
+      <section class="vecchio-apertura">
+        <h1 class="vecchio-titolo">{cliente.nome}</h1>
+        <p class="vecchio-testo">
+          {cliente.nome} è una realtà dinamica che da anni opera nel proprio settore con passione e professionalità, rivolgendosi a privati, aziende,
+          rivenditori e partner con un’offerta completa e articolata di prodotti e servizi, pensata per rispondere alle esigenze più diverse e in continua
+          evoluzione del mercato. La nostra filosofia mette al centro la persona, la qualità e l’attenzione al dettaglio, in un percorso di crescita condiviso
+          che ci porta ogni giorno a migliorare e a proporre soluzioni sempre nuove, su misura e all’avanguardia. Il nostro personale qualificato è a
+          disposizione per ogni necessità, dalla consulenza iniziale fino all’assistenza, con la cortesia e la competenza che da sempre ci contraddistinguono.
+          Lavoriamo con i privati che cercano un consiglio, con le aziende che hanno un progetto, con i rivenditori che vogliono ampliare la loro offerta e con
+          i partner che condividono i nostri valori, perché crediamo che solo insieme si possano raggiungere grandi risultati.
+        </p>
+      </section>
+      <section class="vecchio-foto">
+        {[1, 2, 3].map(() => (
+          <div class="foto" />
+        ))}
+      </section>
+      <section class="vecchio-partner">
+        {['Partner 1', 'Partner 2', 'Partner 3', 'Partner 4'].map((p) => (
+          <span>{p}</span>
+        ))}
+      </section>
+    </main>
+  )}
+  <footer class="vecchio-piede">{cliente.nome} · Tutti i diritti riservati</footer>
+</div>

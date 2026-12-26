@@ -1,0 +1,17 @@
+---
+import { icone, type NomeIcona } from '../icone';
+
+interface Props {
+  nome: NomeIcona;
+  barrata?: boolean;
+}
+
+const { nome, barrata } = Astro.props;
+const { viewBox, d } = icone[nome];
+const barra = 'M8 45.5L40 2.5';
+---
+
+<svg viewBox={viewBox} data-barrata={barrata || undefined} aria-hidden="true" focusable="false">
+  <path fill-rule="evenodd" d={d}></path>
+  {barrata && [<path class="barra barra--vuoto" pathLength="1" d={barra} />, <path class="barra" pathLength="1" d={barra} />]}
+</svg>

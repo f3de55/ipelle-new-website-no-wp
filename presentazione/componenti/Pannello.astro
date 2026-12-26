@@ -1,0 +1,91 @@
+---
+import Icona from './Icona.astro';
+import { compreso, conto, escluso, mancano, motivi, tappe, type Pannello, type Percorso } from '../contenuti';
+import { foto } from '../foto';
+
+interface Props {
+  nome: Pannello;
+  percorso: Percorso;
+}
+
+const { nome, percorso } = Astro.props;
+---
+
+{nome === 'perche' && (
+  <ol class="pres-tappe pres-tappe--tre">
+    {motivi[percorso].map(([icona, titolo, testo]) => (
+      <li>
+        <Icona nome={icona} barrata={percorso === 'restyling'} />
+        <h3>{titolo}</h3>
+        <p>{testo}</p>
+      </li>
+    ))}
+  </ol>
+)}
+
+{nome === 'costo' && (
+  <div class="pres-colonne">
+    <div>
+      <h3>Il compenso</h3>
+      <p class="pres-cifra">
+        {conto[0][1]} <small>+ IVA</small>
+      </p>
+      <dl class="pres-conto">
+        {conto.map(([voce, importo]) => (
+          <div>
+            <dt>{voce}</dt>
+            <dd>{importo}</dd>
+          </div>
+        ))}
+      </dl>
+      <button type="button" class="pres-anteprima pres-anteprima--foglio" data-apri aria-label="Ingrandisci il modello del documento">
+        <img src={foto('documento-costo')} alt="" loading="lazy" />
+        <Icona nome="lente" />
+      </button>
+    </div>
+    <div>
+      <h3>Che cosa comprende</h3>
+      <ul class="pres-righe">
+        {compreso.map((v) => (
+          <li>{v}</li>
+        ))}
+      </ul>
+      <h3>Che cosa non comprende</h3>
+      <ul class="pres-righe">
+        {escluso.map((v) => (
+          <li>{v}</li>
+        ))}
+      </ul>
+    </div>
+  </div>
+)}
+
+{nome === 'pagamento' && (
+  <ol class="pres-tappe">
+    {tappe.map(([titolo, testo], i) => (
+      <li>
+        <h3>
+          {i + 1} · {titolo}
+        </h3>
+        <p set:html={testo} />
+      </li>
+    ))}
+  </ol>
+)}
+
+{nome === 'mancano' && (
+  <ul class="pres-righe">
+    <li>Testi, icone e immagini da rivedere, come vi mostriamo subito dopo</li>
+    {mancano[percorso].map(({ testo, documento }) => (
+      <li>
+        <span>{testo}</span>
+        {documento && (
+          <button type="button" class="pres-anteprima" data-apri aria-label={`Ingrandisci: ${testo}`}>
+            <img src={foto(documento)} alt="" loading="lazy" />
+            <Icona nome="lente" />
+          </button>
+        )}
+      </li>
+    ))}
+  </ul>
+)}

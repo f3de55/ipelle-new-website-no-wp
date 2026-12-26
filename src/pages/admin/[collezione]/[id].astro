@@ -109,10 +109,10 @@ const statoInglese = voce?.daRivedere ? 'da rivedere' : voce && !voce.en ? 'manc
               <input type="checkbox" role="switch" name="pubblicato" value="1" checked={voce?.pubblicato ?? true} />
               <span class="sr-only">Visibile sul sito</span>
               <span class="interruttore-si" aria-hidden="true">
-                Visibile sul sito
+                Visibile <span class="interruttore-resto">sul sito</span>
               </span>
               <span class="interruttore-no" aria-hidden="true">
-                Nascosto dal sito
+                Nascosto <span class="interruttore-resto">dal sito</span>
               </span>
             </label>
           </div>

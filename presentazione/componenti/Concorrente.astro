@@ -1,0 +1,31 @@
+---
+import { concorrenti } from '../contenuti';
+
+const { nome, stile } = concorrenti[Number(Astro.url.searchParams.get('n'))] ?? concorrenti[0];
+---
+
+<div class="concorrente" data-stile={stile}>
+  <header>
+    <strong>{nome}</strong>
+    <nav>
+      {['Home', 'Azienda', 'Prodotti', 'News', 'Info', 'Contatti'].map((v) => (
+        <span>{v}</span>
+      ))}
+    </nav>
+  </header>
+  <main>
+    <section class="foto">
+      <h1>Benvenuti</h1>
+      <p>Leader nel settore dal 1900</p>
+    </section>
+    <section class="concorrente-blocchi">
+      {['Qualità', 'Esperienza', 'Servizio', 'Prodotti', 'Assistenza', 'News'].map((v) => (
+        <article>
+          <div class="foto" />
+          <h2>{v}</h2>
+          <p>Testo generico che potrebbe stare sul sito di qualunque altra azienda, senza dire che cosa cambia per chi legge.</p>
+        </article>
+      ))}
+    </section>
+  </main>
+</div>

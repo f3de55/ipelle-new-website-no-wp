@@ -4,14 +4,6 @@
     gap: 40px 28px;
   }
 
-  .interruttore {
-    line-height: 1.15;
-  }
-
-  .interruttore span:not(.sr-only) {
-    width: min-content;
-  }
-
   .comandi-stato:not([data-stato]) {
     display: none;
   }
@@ -23,77 +15,101 @@
   }
 }
 
+@media (min-width: 1024px) and (max-width: 1180px), (max-width: 440px) {
+  .interruttore-resto {
+    display: none;
+  }
+}
+
 @media (max-width: 1023px) {
   .con-menu {
     display: block;
-    padding-bottom: 68px;
+  }
+
+  html:has(.menu-pannello:popover-open) {
+    overflow: hidden;
   }
 
   .menu {
-    position: static;
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
     height: 60px;
-    padding: 0 8px 0 0;
+    padding: 0 16px;
   }
 
   .menu-logo {
-    padding: 0 20px;
+    padding: 0;
   }
 
   .menu-logo img {
-    width: 108px;
-    height: auto;
+    display: block;
+  }
+
+  .menu-pulsante {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-right: -11px;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font-size: 22px;
+  }
+
+  .menu-chiudi,
+  .menu:has(:popover-open) .menu-apri {
+    display: none;
+  }
+
+  .menu:has(:popover-open) .menu-chiudi {
+    display: block;
+  }
+
+  .menu-pannello {
+    position: fixed;
+    inset: 60px 0 0;
+    padding: 12px 16px 32px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--nero);
+  }
+
+  .menu-pannello:not(:popover-open) {
+    display: none;
+  }
+
+  .menu-pannello::backdrop {
+    background: none;
+  }
+
+  .menu-sezioni {
+    margin: 0 -16px;
+  }
+
+  .menu-sezioni a {
+    min-height: 60px;
+    margin: 0;
+    padding: 0 32px 0 16px;
+    font-size: 24px;
+  }
+
+  .menu .barrette {
+    display: block;
+    margin-block: 24px 16px;
   }
 
   .menu-fondo {
-    flex-direction: row;
     margin: 0;
   }
 
   .menu-fondo :is(a, button) {
-    flex-direction: column;
-    justify-content: center;
-    gap: 5px;
-    height: 60px;
-    padding: 0 10px;
-    font-size: 15px;
-    line-height: 1.1;
-    white-space: nowrap;
-  }
-
-  .menu-fondo svg {
-    font-size: 17px;
-  }
-
-  .menu-sezioni {
-    position: fixed;
-    inset: auto 0 0;
-    z-index: 40;
-    flex-direction: row;
-    gap: 0;
-    margin: 0;
-    background: var(--nero);
-  }
-
-  .menu-sezioni a {
-    flex: 1;
-    flex-direction: column;
-    justify-content: center;
-    gap: 3px;
-    height: 68px;
-    margin: 0;
-    padding: 0;
-    font-size: 15px;
-  }
-
-  .menu-sezioni a[aria-current] {
-    clip-path: polygon(0 0, 100% 10px, 100% 100%, 0 100%);
-  }
-
-  .menu-numero {
-    display: none;
+    min-height: 52px;
+    padding: 0 16px 0 0;
+    font-size: 18px;
   }
 
   .principale {
@@ -102,7 +118,7 @@
 
   .avvisi {
     right: 16px;
-    bottom: 84px;
+    bottom: 16px;
     left: 16px;
     align-items: center;
     max-width: none;
@@ -120,16 +136,8 @@
     display: none;
   }
 
-  .con-menu:has([data-modulo]) {
-    padding-bottom: 0;
-  }
-
-  .con-menu:has([data-modulo]) .menu-sezioni {
-    display: none;
-  }
-
-  .con-menu:has([data-modulo]) .avvisi {
-    bottom: 16px;
+  .con-menu:has([data-modulo]) .menu:not(:has(:popover-open)) {
+    position: static;
   }
 
   .comandi {
@@ -261,14 +269,6 @@
     gap: 12px;
   }
 
-  .comandi-link {
-    flex-direction: column;
-    justify-content: center;
-    gap: 3px;
-    line-height: 1.1;
-    text-decoration: none;
-  }
-
   .comandi-indietro {
     justify-content: center;
     width: 44px;
@@ -367,19 +367,7 @@
   }
 }
 
-@media (max-width: 370px) {
-  .menu-logo {
-    padding: 0 8px 0 16px;
-  }
-
-  .menu-logo img {
-    width: 92px;
-  }
-
-  .menu-fondo :is(a, button) {
-    padding: 0 7px;
-  }
-
+@media (max-width: 385px) {
   .comandi,
   .comandi-fine {
     column-gap: 9px;
@@ -387,6 +375,10 @@
 
   .comandi .btn {
     padding-inline: 14px;
+  }
+
+  .comandi-link svg {
+    display: none;
   }
 
   .hero-date input {

@@ -159,6 +159,7 @@
   align-items: center;
   gap: 10px;
   min-height: 44px;
+  white-space: nowrap;
   cursor: pointer;
 }
 
