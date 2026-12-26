@@ -1,0 +1,140 @@
+---
+import Cornice from 'presentazione-cornice';
+import { impronta, leggi, pronti, trova } from '../archivio';
+import Icona from '../componenti/Icona.astro';
+import { passi } from '../passi';
+import { nomiEsempi } from '../schema';
+import Avviso from './Avviso.astro';
+import Campo from './Campo.astro';
+import './gestione.css';
+
+const ELENCO = '/admin/presentazione/';
+const id = Astro.params.voce ?? '';
+const dentro = Astro.url.searchParams.get('dentro');
+const contenuti = await leggi();
+const voce = trova(contenuti, id, dentro);
+if (!voce) return Astro.redirect(ELENCO);
+
+const { posto, parti, dati } = voce;
+const pronte = pronti(contenuti);
+const { capitoli } = pronte;
+const { titolo } = trova(pronte, id, dentro)!;
+const nuova = ['nuova-slide', 'nuovo-capitolo'].includes(id);
+const chiesto = Astro.url.searchParams.get('percorso') ?? dati.percorso ?? ('capitolo' in posto && posto.capitolo?.percorso);
+const percorso = chiesto === 'nuovo' ? 'nuovo' : 'restyling';
+const fila = posto.tipo === 'esempio' ? Object.keys(nomiEsempi).map((k) => `esempio-${k}`) : passi(contenuti, percorso).map((p) => p.id);
+const qui = fila.indexOf(id);
+const vicine = [
+  ['indietro', 'Precedente', fila[qui - 1]],
+  ['avanti', 'Successiva', qui < 0 ? undefined : fila[qui + 1]],
+] as const;
+const verso = `?percorso=${percorso}`;
+const nomeCapitolo = 'capitolo' in posto && posto.tipo === 'slide' && capitoli.find((c) => c.id === posto.capitolo?.id)?.titolo;
+const sopra = posto.tipo === 'esempio' ? 'Sito di esempio' : posto.tipo === 'capitolo' ? 'Capitolo' : nomeCapitolo;
+---
+
+<Cornice titolo={titolo} attiva="presentazione">
+  <form
+    class="mod mod-modifica"
+    novalidate
+    data-modulo
+    data-id={id}
+    data-dentro={dentro}
+    data-nuova={nuova || undefined}
+    data-verso={verso}
+    data-impronta={nuova ? '' : impronta(voce)}
+  >
+    <div class="mod-barra">
+      <a class="mod-indietro" href={`${ELENCO}${verso}#${nuova ? dentro : id}`}>
+        <Icona nome="indietro" />
+        <span>Presentazione</span>
+      </a>
+      <button type="submit" class="mod-btn" data-salva>
+        Salva
+      </button>
+      <span class="mod-stato" role="status" data-stato>
+        {nuova ? 'Da salvare' : 'Tutto salvato'}
+      </span>
+      {!nuova && (
+        <nav class="mod-vicine" aria-label="Altre slide">
+          {vicine.map(([icona, nome, altra]) => (
+            <a
+              href={altra && `${ELENCO}${altra}/${verso}`}
+              role={altra ? undefined : 'link'}
+              aria-disabled={altra ? undefined : 'true'}
+              aria-label={nome}
+              title={nome}
+            >
+              <Icona nome={icona} />
+            </a>
+          ))}
+        </nav>
+      )}
+      {posto.tipo !== 'esempio' && qui >= 0 && (
+        <a class="mod-vedi" href={`/presentazione/${verso}#passo-${qui}`} target="_blank" rel="noopener">
+          <Icona nome="esterno" />
+          Vedi
+        </a>
+      )}
+    </div>
+
+    <div class="mod-corpo">
+      <aside class="mod-anteprima" aria-label="Anteprima" data-anteprima>
+        <div class="mod-quadro" data-quadro></div>
+        <div class="mod-scelte mod-schermo">
+          <label>
+            <input type="radio" name="schermo" value="pc" checked />
+            Computer
+          </label>
+          <label>
+            <input type="radio" name="schermo" value="telefono" />
+            Telefono
+          </label>
+        </div>
+      </aside>
+
+      <div class="mod-campi">
+        <header>
+          {sopra && <p>{sopra}</p>}
+          <h1>{titolo}</h1>
+        </header>
+        {parti.map((parte, i) => (
+          <section class="mod-parte" data-pagina={parte.pagina} data-mira={parte.mira}>
+            <h2>
+              <b>{String(i + 1).padStart(2, '0')}</b>
+              {parte.titolo}
+            </h2>
+            {parte.campi.map((campo) => (
+              <Campo campo={campo} dati={dati} gruppo="voce" />
+            ))}
+            {posto.tipo === 'slide' && i === parti.length - 1 && (
+              <label class="mod-campo">
+                <span class="mod-etichetta">Capitolo</span>
+                <select data-capitolo>
+                  {capitoli.map((c) => (
+                    <option value={c.id} selected={c.id === posto.capitolo?.id}>
+                      {c.titolo}
+                      {c.percorso && ` (${c.percorso === 'nuovo' ? 'nuovo sito' : 'restyling'})`}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
+          </section>
+        ))}
+        <p class="mod-aiuto">
+          Scrivi <code>{'{cliente}'}</code>, <code>{'{dominio}'}</code> o <code>{'{studio}'}</code> dove vuoi che compaiano da soli.
+        </p>
+      </div>
+    </div>
+  </form>
+  <Avviso>
+    <button type="button" data-annulla hidden>
+      Annulla
+    </button>
+  </Avviso>
+</Cornice>
+
+<script>
+  import './modifica';
+</script>

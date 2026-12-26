@@ -1,0 +1,13 @@
+---
+import Documento from '../componenti/Documento.astro';
+
+interface Props {
+  titolo: string;
+}
+
+const { titolo } = Astro.props;
+---
+
+<Documento titolo={titolo}>
+  <slot />
+</Documento>

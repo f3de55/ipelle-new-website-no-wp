@@ -1,36 +1,50 @@
 ---
-import { assistenti, cliente } from '../contenuti';
+import type { Contenuti } from '../contenuti';
 
+interface Props {
+  contenuti: Contenuti;
+}
+
+const { cliente, esempi } = Astro.props.contenuti;
+const { domanda, google, risultati, risultatiOggi, assistenti, nota } = esempi.ricerca;
 const assente = Astro.url.searchParams.has('assente');
-const n = Number(Astro.url.searchParams.get('n'));
-const nome = assistenti[n] ?? assistenti[0];
+const assistente = assistenti[Number(Astro.url.searchParams.get('n')) - 1];
+const nome = assistente?.nome ?? google;
+const inHtml = cliente.nome.replaceAll('&', '&amp;');
+const risposta = (assente ? assistente?.oggi : assistente?.risposta)?.replaceAll(inHtml, () => `<mark>${inHtml}</mark>`);
 ---
 
 <main class="assistente">
   <h1>{nome}</h1>
-  <p class="assistente-domanda">{cliente.domanda}</p>
-  {n === 0 ? (
+  <p class="assistente-domanda">{domanda}</p>
+  {assistente ? (
+    <div class="assistente-risposta">
+      {risposta ? (
+        <p set:html={risposta} />
+      ) : (
+        <Fragment>
+          <p>Qui va la risposta vera di {nome}, copiata parola per parola.</p>
+          <span class="riga" />
+          <span class="riga" />
+          <span class="riga" />
+          <p>
+            <mark>{cliente.nome}</mark> {assente ? 'non compare nella risposta.' : 'compare nella risposta?'}
+          </p>
+          <span class="riga" />
+          <span class="riga" />
+        </Fragment>
+      )}
+    </div>
+  ) : (
     <ol class="assistente-risultati">
-      {['Concorrente 1', 'Concorrente 2', assente ? 'Concorrente 3' : cliente.nome, assente ? 'Concorrente 4' : 'Concorrente 3'].map((r) => (
-        <li data-cliente={r === cliente.nome || undefined}>
-          <strong>{r}</strong>
+      {(assente ? risultatiOggi : risultati).map((r) => (
+        <li data-cliente={r.nome === cliente.nome || undefined}>
+          <strong>{r.nome}</strong>
           <span class="riga" />
           <span class="riga" />
         </li>
       ))}
     </ol>
-  ) : (
-    <div class="assistente-risposta">
-      <p>Qui va la risposta vera di {nome}, copiata parola per parola.</p>
-      <span class="riga" />
-      <span class="riga" />
-      <span class="riga" />
-      <p>
-        <mark>{cliente.nome}</mark> {assente ? 'non compare nella risposta.' : 'compare nella risposta?'}
-      </p>
-      <span class="riga" />
-      <span class="riga" />
-    </div>
   )}
-  <small>Schermata di esempio</small>
+  <small>{nota}</small>
 </main>

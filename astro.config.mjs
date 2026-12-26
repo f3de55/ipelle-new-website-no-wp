@@ -9,7 +9,7 @@ export default defineConfig({
 
   output: 'server',
   adapter: node({ mode: 'standalone' }),
-  integrations: [presentazione({ sessione: 'dashboard', accesso: '/admin/accedi/' }), revisione()],
+  integrations: [presentazione({ sessione: 'dashboard', accesso: '/admin/accedi/', cornice: './src/layouts/Admin.astro' }), revisione()],
 
   trailingSlash: 'always',
   build: { inlineStylesheets: 'always' },

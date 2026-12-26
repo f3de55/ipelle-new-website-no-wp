@@ -1,0 +1,25 @@
+---
+import Icona from './Icona.astro';
+import { ePdf, foto } from '../foto';
+
+interface Props {
+  documento: string;
+  nome: string;
+  foglio?: boolean;
+}
+
+const { documento, nome, foglio } = Astro.props;
+const classi = ['pres-anteprima', { 'pres-anteprima--foglio': foglio }];
+---
+
+{ePdf(documento) ? (
+  <a class:list={[...classi, 'pres-anteprima--pdf']} href={documento} target="_blank" rel="noopener" data-apri aria-label={`Apri il PDF: ${nome}`}>
+    <Icona nome="pagina" />
+    PDF
+  </a>
+) : (
+  <button type="button" class:list={classi} data-apri aria-label={`Ingrandisci: ${nome}`}>
+    <img src={foto(documento)} alt="" loading="lazy" />
+    <Icona nome="lente" />
+  </button>
+)}

@@ -1,0 +1,48 @@
+---
+import Azioni from './Azioni.astro';
+import Miniatura from './Miniatura.astro';
+import Icona from '../componenti/Icona.astro';
+import type { Percorso, Slide } from '../contenuti';
+
+interface Props {
+  id: string;
+  titolo: string;
+  percorso: Percorso;
+  numero?: number;
+  sotto?: string;
+  copertina?: boolean;
+  foto?: string;
+  esempio?: string;
+  slide?: Slide;
+  dentro?: string;
+  prima?: string;
+  dopo?: string;
+}
+
+const { id, titolo, percorso, numero, sotto, copertina, foto, esempio, slide, dentro, prima, dopo } = Astro.props;
+---
+
+<li
+  class="mod-scheda"
+  id={copertina ? `copertina-${id}` : id}
+  data-slide={slide && id}
+  data-nascosta={slide?.nascosta || undefined}
+  draggable={slide && 'true'}
+>
+  <Miniatura slide={slide} foto={foto} esempio={esempio} />
+  {numero !== undefined && <b class="mod-numero">{numero}</b>}
+  {slide?.nascosta && <em class="mod-segno mod-segno--nascosta">Nascosta</em>}
+  <div class="mod-scheda-testo">
+    <h3>
+      <a href={`/admin/presentazione/${id}/?percorso=${percorso}`} draggable="false">
+        {titolo}
+      </a>
+    </h3>
+    {sotto && <p>{sotto}</p>}
+    <span class="mod-modifica-link" aria-hidden="true">
+      <Icona nome="matita" />
+      Modifica
+    </span>
+  </div>
+  {slide && <Azioni id={id} nascosta={slide.nascosta} dentro={dentro} prima={prima} dopo={dopo} />}
+</li>

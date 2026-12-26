@@ -1,24 +1,32 @@
 ---
 import Icona from './Icona.astro';
-import { cliente } from '../contenuti';
+import type { Contenuti } from '../contenuti';
+import { conFoto } from '../foto';
+import { ESEMPIO } from '../passi';
 
+interface Props {
+  contenuti: Contenuti;
+}
+
+const { cliente, esempi } = Astro.props.contenuti;
+const d = esempi.dashboard;
 const sezioni = {
-  eventi: { titolo: 'Eventi', nuovo: 'Nuovo evento', voci: ['Fiera di settore', 'Porte aperte', 'Nuovo prodotto'] },
-  documenti: { titolo: 'Documenti', nuovo: 'Carica un PDF', voci: ['Catalogo.pdf', 'Scheda tecnica.pdf', 'Condizioni di vendita.pdf'] },
-  squadra: { titolo: 'Squadra', nuovo: 'Nuova persona', voci: ['Nome Cognome', 'Nome Cognome', 'Nome Cognome'] },
-  domande: { titolo: 'Domande', nuovo: '', voci: [] },
+  eventi: { titolo: d.eventiTitolo, nuovo: d.eventiPulsante, voci: d.eventi },
+  documenti: { titolo: d.documentiTitolo, nuovo: d.documentiPulsante, voci: d.documenti },
+  squadra: { titolo: d.squadraTitolo, nuovo: d.squadraPulsante, voci: d.squadra },
+  domande: { titolo: d.domandeTitolo, nuovo: '', voci: [] },
 };
 const richiesta = Astro.url.searchParams.get('sezione') ?? '';
 const attiva = (Object.hasOwn(sezioni, richiesta) ? richiesta : 'eventi') as keyof typeof sezioni;
 const { titolo, nuovo, voci } = sezioni[attiva];
-const settimana = [35, 60, 45, 80, 70, 25, 15];
+const altezza = (valore: string) => Math.min(100, Math.max(0, Number(valore) || 0));
 ---
 
 <div class="cruscotto">
   <nav class="cruscotto-menu">
     <strong>{cliente.nome}</strong>
     {Object.entries(sezioni).map(([id, s]) => (
-      <a href={`/presentazione/esempio/dashboard/?sezione=${id}`} aria-current={id === attiva ? 'page' : undefined}>
+      <a href={`${ESEMPIO}dashboard/?sezione=${id}`} aria-current={id === attiva ? 'page' : undefined}>
         {s.titolo}
       </a>
     ))}
@@ -35,8 +43,8 @@ const settimana = [35, 60, 45, 80, 70, 25, 15];
       <ul class="cruscotto-elenco">
         {voci.map((v) => (
           <li>
-            <div class="foto" />
-            <strong>{v}</strong>
+            <div class="foto" {...conFoto(v.foto)} />
+            <strong>{v.nome}</strong>
             <span>Modifica</span>
           </li>
         ))}
@@ -44,10 +52,10 @@ const settimana = [35, 60, 45, 80, 70, 25, 15];
     )}
     {attiva === 'domande' && (
       <div class="cruscotto-grafico">
-        <h2>Domande della settimana (dati di esempio)</h2>
+        <h2>{d.graficoTitolo}</h2>
         <div>
-          {settimana.map((v, i) => (
-            <span style={`--v: ${v}%`}>{['L', 'M', 'M', 'G', 'V', 'S', 'D'][i]}</span>
+          {d.grafico.map(({ giorno, valore }) => (
+            <span style={`--v: ${altezza(valore)}%`}>{giorno}</span>
           ))}
         </div>
       </div>

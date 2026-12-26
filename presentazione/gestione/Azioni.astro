@@ -1,0 +1,45 @@
+---
+import Icona from '../componenti/Icona.astro';
+
+interface Props {
+  id: string;
+  nascosta?: boolean;
+  capitolo?: boolean;
+  dentro?: string;
+  prima?: string;
+  dopo?: string;
+}
+
+const { id, nascosta, capitolo, dentro = '', prima, dopo } = Astro.props;
+const frecce = [
+  ['su', capitolo ? 'Sposta su' : 'Sposta indietro', prima],
+  ['giu', capitolo ? 'Sposta giù' : 'Sposta avanti', dopo],
+] as const;
+const azioni = [
+  ['nascondi', nascosta ? 'occhio' : 'occhio-barrato', nascosta ? 'Mostra' : 'Nascondi'],
+  ['duplica', 'duplica', 'Duplica'],
+  ['elimina', 'cestino', 'Elimina'],
+] as const;
+---
+
+<div class:list={['mod-azioni', { 'mod-azioni--capitolo': capitolo }]}>
+  {frecce.map(([icona, nome, davanti]) => (
+    <form method="POST" data-azione>
+      <input type="hidden" name="id" value={id} />
+      <input type="hidden" name="dentro" value={dentro} />
+      <input type="hidden" name="prima" value={davanti} />
+      <button name="azione" value="porta" disabled={davanti === undefined} aria-label={nome} title={nome} data-verso={icona}>
+        <Icona nome={icona} />
+      </button>
+    </form>
+  ))}
+  {azioni.map(([azione, icona, nome]) => (
+    <form method="POST" data-azione>
+      <input type="hidden" name="id" value={id} />
+      <button name="azione" value={azione}>
+        <Icona nome={icona} />
+        {nome}
+      </button>
+    </form>
+  ))}
+</div>

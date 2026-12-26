@@ -1,0 +1,16 @@
+---
+import Icona from '../componenti/Icona.astro';
+
+interface Props {
+  testo?: string;
+  errore?: boolean;
+}
+
+const { testo, errore } = Astro.props;
+---
+
+<div class="mod-avviso" role="status" data-avviso data-errore={errore || undefined} hidden={!testo}>
+  <Icona nome="avviso" />
+  <p data-testo>{testo}</p>
+  <slot />
+</div>

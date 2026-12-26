@@ -1,0 +1,183 @@
+---
+import Cornice from 'presentazione-cornice';
+import { duplica, elimina, idEliminata, leggi, nascondi, porta, pronti, ripristina } from '../archivio';
+import Icona from '../componenti/Icona.astro';
+import type { Capitolo, Slide } from '../contenuti';
+import { foto } from '../foto';
+import { passi, percorsoDa, visibile } from '../passi';
+import { Errore, nomiEsempi } from '../schema';
+import Avviso from './Avviso.astro';
+import Azioni from './Azioni.astro';
+import Scheda from './Scheda.astro';
+import './gestione.css';
+
+const percorso = percorsoDa(Astro.url);
+const qui = `/admin/presentazione/?percorso=${percorso}`;
+let errore = '';
+
+if (Astro.request.method === 'POST') {
+  const modulo = await Astro.request.formData();
+  const [azione, id, dentro, prima] = ['azione', 'id', 'dentro', 'prima'].map((nome) => String(modulo.get(nome) ?? ''));
+  try {
+    if (azione === 'porta') await porta(id, dentro, prima);
+    else if (azione === 'nascondi') await nascondi(id);
+    else if (azione === 'elimina') await elimina(id);
+    else if (azione === 'ripristina') await ripristina(id);
+    const nuova = azione === 'duplica' ? await duplica(id) : id;
+    return Astro.redirect(`${qui}${azione === 'elimina' ? `&tolta=${id}` : `#${nuova}`}`, 303);
+  } catch (e) {
+    if (!(e instanceof Errore)) throw e;
+    errore = e.message;
+  }
+}
+
+const contenuti = await leggi();
+const { cliente, capitoli, eliminate } = pronti(contenuti);
+const numeri = new Map(passi(contenuti, percorso).map((p, i) => [p.id, i]));
+const mostrati = capitoli.filter((c) => visibile(c, percorso));
+const capitoliInOrdine = mostrati.filter((c) => numeri.has(c.id));
+const solo = ({ percorso: suo }: Capitolo | Slide) => suo && (suo === 'nuovo' ? 'Solo nuovo sito' : 'Solo restyling');
+const numeroCapitolo = (c: Capitolo) => (numeri.has(c.id) ? capitoliInOrdine.indexOf(c) + 1 : undefined);
+const tolta = eliminate.find((e) => idEliminata(e) === Astro.url.searchParams.get('tolta'));
+const quando = new Intl.DateTimeFormat('it', { dateStyle: 'long', timeStyle: 'short', timeZone: 'Europe/Rome' });
+const percorsi = [
+  ['restyling', cliente.restyling],
+  ['nuovo', cliente.nuovo],
+];
+---
+
+<Cornice titolo="Presentazione" attiva="presentazione">
+  <main class="mod mod-elenco" data-elenco>
+    <h1>Presentazione</h1>
+    <div class="mod-strumenti">
+      <a class="mod-btn" href={`/presentazione/?percorso=${percorso}`} target="_blank" rel="noopener">
+        <Icona nome="esterno" />
+        Apri la presentazione
+      </a>
+      <nav class="mod-percorsi" aria-label="Quale presentazione">
+        {percorsi.map(([chiave, nome]) => (
+          <a href={`?percorso=${chiave}`} aria-current={chiave === percorso ? 'true' : undefined}>
+            {nome}
+          </a>
+        ))}
+      </nav>
+    </div>
+    <p class="mod-aiuto">Tocca una slide per cambiarla. I numeri sono quelli della presentazione; le slide senza etichetta compaiono in tutte e due.</p>
+
+    <nav class="mod-indice" aria-label="Capitoli">
+      <a href="#cliente">Cliente</a>
+      {mostrati.map((c) => (
+        <a href={`#${c.id}`}>{c.titolo}</a>
+      ))}
+      <a href="#esempi">Siti di esempio</a>
+      {eliminate.length > 0 && <a href="#eliminate">Eliminate</a>}
+    </nav>
+
+    <section class="mod-capitolo" id="cliente-e-copertina">
+      <ul class="mod-griglia">
+        <Scheda id="cliente" titolo="Cliente e copertina" sotto={cliente.nome} numero={0} percorso={percorso} foto={foto(cliente.foto)} />
+      </ul>
+    </section>
+
+    {mostrati.map((c, i) => {
+      const slide = c.slide.filter((s) => visibile(s, percorso));
+      const n = numeroCapitolo(c);
+      return (
+        <details class="mod-capitolo" id={c.id} data-capitolo open>
+          <summary>
+            <h2>
+              {n && <b>{String(n).padStart(2, '0')}</b>}
+              {c.titolo}
+            </h2>
+            <span>
+              {slide.length === 1 ? '1 slide' : `${slide.length} slide`}
+              {solo(c) && <em class="mod-segno">{solo(c)}</em>}
+              {c.nascosta && <em class="mod-segno mod-segno--nascosta">Nascosto</em>}
+            </span>
+          </summary>
+          <Azioni id={c.id} nascosta={c.nascosta} capitolo prima={mostrati[i - 1]?.id} dopo={mostrati[i + 1] && (mostrati[i + 2]?.id ?? '')} />
+          <ul class="mod-griglia" data-griglia={c.id}>
+            <Scheda id={c.id} copertina titolo="Copertina" sotto={c.testo} numero={numeri.get(c.id)} percorso={percorso} foto={foto(c.foto)} />
+            {slide.map((s, j) => (
+              <Scheda
+                id={s.id}
+                titolo={s.titolo}
+                sotto={solo(s)}
+                slide={s}
+                numero={numeri.get(s.id)}
+                percorso={percorso}
+                dentro={c.id}
+                prima={slide[j - 1]?.id}
+                dopo={slide[j + 1] && (slide[j + 2]?.id ?? '')}
+              />
+            ))}
+            <li class="mod-nuova" id={`nuova-${c.id}`}>
+              <a href={`/admin/presentazione/nuova-slide/?dentro=${c.id}&percorso=${percorso}`}>
+                <Icona nome="nuovo" />
+                Aggiungi una slide
+              </a>
+            </li>
+          </ul>
+        </details>
+      );
+    })}
+
+    <p class="mod-capitolo" id="aggiungi">
+      <a class="mod-btn mod-btn--secondario" href={`/admin/presentazione/nuovo-capitolo/?percorso=${percorso}`}>
+        <Icona nome="nuovo" />
+        Aggiungi un capitolo
+      </a>
+    </p>
+
+    <section class="mod-capitolo" id="esempi">
+      <h2>Siti di esempio</h2>
+      <p class="mod-aiuto">Le pagine che si vedono dentro le slide. Per mostrare un sito vero, nella slide scegli «Un’immagine» e carica lo screenshot.</p>
+      <ul class="mod-griglia">
+        {Object.entries(nomiEsempi).map(([chiave, nome]) => (
+          <Scheda id={`esempio-${chiave}`} titolo={nome} esempio={chiave} percorso={percorso} />
+        ))}
+      </ul>
+    </section>
+
+    {eliminate.length > 0 && (
+      <section class="mod-capitolo" id="eliminate">
+        <h2>Eliminate</h2>
+        <ul class="mod-eliminate">
+          {eliminate.map((e) => (
+            <li id={`eliminata-${idEliminata(e)}`}>
+              <div>
+                <strong>{'intero' in e ? `Capitolo: ${e.intero.titolo}` : e.slide.titolo}</strong>
+                <span>{quando.format(new Date(e.quando))}</span>
+              </div>
+              <form method="POST" data-azione>
+                <input type="hidden" name="id" value={idEliminata(e)} />
+                <button class="mod-btn mod-btn--secondario" name="azione" value="ripristina">
+                  Ripristina
+                </button>
+              </form>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+    <script is:inline>
+      if (matchMedia('(max-width: 640px)').matches)
+        for (const capitolo of document.querySelectorAll('[data-capitolo]'))
+          capitolo.open = location.hash.length > 1 && !!capitolo.closest(location.hash) + !!capitolo.querySelector(location.hash) > 0;
+    </script>
+  </main>
+  <Avviso testo={errore || (tolta && ('intero' in tolta ? 'Capitolo eliminato.' : 'Slide eliminata.'))} errore={!!errore}>
+    {tolta && (
+      <form method="POST" action={qui} data-azione>
+        <input type="hidden" name="id" value={idEliminata(tolta)} />
+        <button name="azione" value="ripristina">
+          Annulla
+        </button>
+      </form>
+    )}
+  </Avviso>
+</Cornice>
+
+<script>
+  import './elenco';
+</script>

@@ -1,0 +1,167 @@
+---
+import Icona from '../componenti/Icona.astro';
+import { ePdf, foto } from '../foto';
+import { attivo, iconeSlide, type Campo, type Dati } from '../schema';
+import { gruppi, vista } from '../viste';
+import Voce from './Voce.astro';
+
+interface Props {
+  campo: Campo;
+  dati: Dati;
+  gruppo: string;
+}
+
+const { campo, dati, gruppo } = Astro.props;
+const { nome, etichetta, aiuto, serve } = campo;
+const valore = dati[nome];
+const testo = typeof valore === 'string' ? valore : '';
+const voci = Array.isArray(valore) ? valore : [];
+const semplice = ['riga', 'indirizzo', 'vista', 'colore'].includes(campo.tipo);
+const Contenitore = semplice ? 'label' : 'div';
+const tipi = `image/jpeg,image/png,image/webp,image/avif,image/gif,image/svg+xml${campo.tipo === 'immagine' && campo.pdf ? ',application/pdf' : ''}`;
+---
+
+{campo.tipo === 'spunta' ? (
+  <label class="mod-campo mod-spunta" data-campo={nome} data-tipo="spunta" data-se={campo.se && JSON.stringify(campo.se)} hidden={!attivo(campo, dati)}>
+    <input type="checkbox" data-valore checked={valore === true} />
+    {etichetta}
+  </label>
+) : (
+  <Contenitore
+    class="mod-campo"
+    data-campo={nome}
+    data-tipo={campo.tipo}
+    data-serve={serve}
+    data-se={campo.se && JSON.stringify(campo.se)}
+    hidden={!attivo(campo, dati)}
+    role={semplice ? undefined : 'group'}
+    aria-label={semplice ? undefined : etichetta}
+  >
+    <span class="mod-etichetta">
+      {etichetta}
+      {serve && <em class="mod-serve">obbligatorio</em>}
+    </span>
+    {aiuto && <span class="mod-aiuto">{aiuto}</span>}
+
+    {campo.tipo === 'riga' && <textarea rows="1" class:list={{ 'mod-grande': campo.grande }} placeholder={campo.invito} data-valore set:text={testo} />}
+    {campo.tipo === 'indirizzo' && <input type="url" inputmode="url" placeholder={campo.invito} value={testo} data-valore />}
+    {campo.tipo === 'colore' && (
+      <span class="mod-colore">
+        <input type="color" value={testo || '#1c5d99'} data-valore />
+        <input type="text" value={testo || '#1c5d99'} maxlength="7" spellcheck="false" aria-label={`${etichetta}, codice`} data-codice />
+      </span>
+    )}
+    {campo.tipo === 'vista' && (
+      <select data-valore>
+        <option value="">Scegli…</option>
+        {[...gruppi].map(([titolo, chiavi]) => (
+          <optgroup label={titolo}>
+            {chiavi.map((chiave) => (
+              <option value={chiave} selected={chiave === testo}>
+                {vista(chiave).nome}
+              </option>
+            ))}
+          </optgroup>
+        ))}
+      </select>
+    )}
+    {campo.tipo === 'scelta' && (
+      <div class="mod-scelte">
+        {campo.opzioni.map(([v, titolo], i) => (
+          <label>
+            <input type="radio" name={`${gruppo}.${nome}`} value={v} checked={v === testo || (!testo && !i)} />
+            {titolo}
+          </label>
+        ))}
+      </div>
+    )}
+    {campo.tipo === 'icona' && (
+      <div class="mod-scelte mod-scelte--icone">
+        {['' as const, ...iconeSlide].map((icona) => (
+          <label title={icona || 'Nessuna'}>
+            <input type="radio" name={`${gruppo}.${nome}`} value={icona} checked={icona === testo} aria-label={icona || 'Nessuna'} />
+            {icona ? <Icona nome={icona} /> : 'No'}
+          </label>
+        ))}
+      </div>
+    )}
+    {campo.tipo === 'testo' && (
+      <div class="mod-testo">
+        <div contenteditable="true" role="textbox" aria-multiline="true" aria-label={etichetta} data-valore set:html={testo} />
+        <button type="button" data-grassetto title="Ctrl+B">
+          <Icona nome="grassetto" />
+          Grassetto
+        </button>
+      </div>
+    )}
+    {campo.tipo === 'immagine' && (
+      <div class="mod-immagine" data-piena={testo ? (ePdf(testo) ? 'pdf' : 'foto') : undefined}>
+        <label class="mod-riquadro">
+          <img src={(!ePdf(testo) && foto(testo)) || 'data:,'} alt="" />
+          <span class="mod-pdf">
+            <Icona nome="pagina" />
+            Documento PDF
+          </span>
+          <span class="mod-invito">
+            <Icona nome="carica" />
+            {campo.pdf ? 'Scegli un’immagine o un PDF' : 'Scegli un’immagine'}
+            <small>trascinala qui o incollala con Ctrl+V</small>
+          </span>
+          <span class="mod-cambia">Cambia</span>
+          <input type="file" accept={tipi} aria-label={`${etichetta}: scegli il file`} data-file />
+        </label>
+        {!serve && (
+          <button type="button" class="mod-togli" data-svuota>
+            Togli
+          </button>
+        )}
+        <input type="hidden" value={testo} data-valore data-pdf={campo.pdf} />
+        <p class="mod-errore" role="alert" data-errore />
+      </div>
+    )}
+    {campo.tipo === 'zona' && (
+      <Fragment>
+        <span class="mod-aiuto">
+          Facoltativa. <span class="mod-mouse">Trascina sull’immagine per segnarla.</span>
+          <span class="mod-dito">Tocca due angoli opposti per segnarla.</span>
+        </span>
+        <div class="mod-zona">
+          <div data-area tabindex="0" role="application" aria-label={`${etichetta}: frecce per spostarla, Maiuscole e frecce per allargarla`}>
+            <img src="data:," alt="" draggable="false" />
+            <span data-segno hidden />
+          </div>
+        </div>
+        <button type="button" class="mod-togli" data-svuota>
+          Togli la zona
+        </button>
+        <input type="hidden" value={testo} data-valore data-di={campo.di} />
+      </Fragment>
+    )}
+    {campo.tipo === 'elenco' && (
+      <Fragment>
+        <ol
+          class:list={[
+            'mod-voci',
+            { 'mod-voci--semplici': campo.campi.length === 1, 'mod-voci--coppie': campo.campi.length === 2 && campo.campi.every((c) => c.tipo === 'riga') },
+          ]}
+          data-voci
+        >
+          {voci.map((voce, i) => (
+            <Voce campo={campo} dati={voce} gruppo={`${gruppo}.${nome}.${i}`} />
+          ))}
+        </ol>
+        {!campo.fisso && (
+          <Fragment>
+            <button type="button" class="mod-aggiungi" data-aggiungi data-massimo={campo.massimo}>
+              <Icona nome="nuovo" />
+              Aggiungi {campo.uno}
+            </button>
+            <template data-modello>
+              <Voce campo={campo} dati={{}} gruppo={`${gruppo}.${nome}.nuova`} />
+            </template>
+          </Fragment>
+        )}
+      </Fragment>
+    )}
+  </Contenitore>
+)}

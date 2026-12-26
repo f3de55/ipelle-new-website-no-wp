@@ -1,29 +1,35 @@
 ---
-import { concorrenti } from '../contenuti';
+import type { Contenuti } from '../contenuti';
+import { conFoto } from '../foto';
 
-const { nome, stile } = concorrenti[Number(Astro.url.searchParams.get('n'))] ?? concorrenti[0];
+interface Props {
+  contenuti: Contenuti;
+}
+
+const { menu, titolo, sottotitolo, blocchi, testo } = Astro.props.contenuti.esempi.concorrenti;
+const parametri = Astro.url.searchParams;
 ---
 
-<div class="concorrente" data-stile={stile}>
+<div class="concorrente" data-stile={parametri.get('stile')}>
   <header>
-    <strong>{nome}</strong>
+    <strong>{parametri.get('nome') ?? 'Concorrente'}</strong>
     <nav>
-      {['Home', 'Azienda', 'Prodotti', 'News', 'Info', 'Contatti'].map((v) => (
-        <span>{v}</span>
+      {menu.map(({ nome }) => (
+        <span>{nome}</span>
       ))}
     </nav>
   </header>
   <main>
     <section class="foto">
-      <h1>Benvenuti</h1>
-      <p>Leader nel settore dal 1900</p>
+      <h1>{titolo}</h1>
+      <p>{sottotitolo}</p>
     </section>
     <section class="concorrente-blocchi">
-      {['Qualità', 'Esperienza', 'Servizio', 'Prodotti', 'Assistenza', 'News'].map((v) => (
+      {blocchi.map((b) => (
         <article>
-          <div class="foto" />
-          <h2>{v}</h2>
-          <p>Testo generico che potrebbe stare sul sito di qualunque altra azienda, senza dire che cosa cambia per chi legge.</p>
+          <div class="foto" {...conFoto(b.foto)} />
+          <h2>{b.nome}</h2>
+          <p>{testo}</p>
         </article>
       ))}
     </section>

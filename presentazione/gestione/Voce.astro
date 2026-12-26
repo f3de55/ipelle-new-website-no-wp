@@ -1,0 +1,34 @@
+---
+import Icona from '../componenti/Icona.astro';
+import type { Campo as TipoCampo, Dati } from '../schema';
+import Campo from './Campo.astro';
+
+interface Props {
+  campo: Extract<TipoCampo, { tipo: 'elenco' }>;
+  dati: Dati;
+  gruppo: string;
+}
+
+const { campo, dati, gruppo } = Astro.props;
+---
+
+<li class="mod-voce" data-voce>
+  <div class="mod-voce-campi">
+    {campo.campi.map((c) => (
+      <Campo campo={c} dati={dati} gruppo={gruppo} />
+    ))}
+  </div>
+  {!campo.fisso && (
+    <div class="mod-voce-azioni">
+      <button type="button" data-muovi="-1" aria-label="Sposta su" title="Sposta su">
+        <Icona nome="su" />
+      </button>
+      <button type="button" data-muovi="1" aria-label="Sposta giù" title="Sposta giù">
+        <Icona nome="giu" />
+      </button>
+      <button type="button" data-elimina aria-label={`Togli ${campo.uno}`} title="Togli">
+        <Icona nome="chiudi" />
+      </button>
+    </div>
+  )}
+</li>

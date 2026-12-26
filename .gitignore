@@ -4,6 +4,7 @@ node_modules/
 .env.*
 /data/sessioni/
 /data/revisione.json
+/data/presentazione/
 .DS_Store
 Thumbs.db
 .claude/

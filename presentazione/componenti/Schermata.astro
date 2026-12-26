@@ -1,0 +1,26 @@
+---
+import type { Contenuti } from '../contenuti';
+import { foto } from '../foto';
+import { eFile, eZona } from '../schema';
+
+interface Props {
+  contenuti: Contenuti;
+}
+
+const parametri = Astro.url.searchParams;
+const file = parametri.get('file') ?? '';
+const zona = parametri.get('zona') ?? '';
+const src = eFile(file) && foto(file);
+const [x, y, larghezza, altezza] = zona.split(',');
+---
+
+<main class="schermata">
+  {src ? (
+    <div>
+      <img src={src} alt="" />
+      {eZona(zona) && <span class="schermata-zona" style={`left: ${x}%; top: ${y}%; width: ${larghezza}%; height: ${altezza}%`} />}
+    </div>
+  ) : (
+    <p>Qui va l’immagine</p>
+  )}
+</main>

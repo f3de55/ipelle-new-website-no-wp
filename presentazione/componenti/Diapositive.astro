@@ -1,0 +1,151 @@
+---
+import Icona from './Icona.astro';
+import Pannello from './Pannello.astro';
+import type { Contenuti, Percorso } from '../contenuti';
+import { foto } from '../foto';
+import { urlScelta, type Passo } from '../passi';
+import '../stili/presentazione.css';
+
+interface Props {
+  contenuti: Contenuti;
+  passi: Passo[];
+  percorso?: Percorso;
+}
+
+const { contenuti, passi, percorso } = Astro.props;
+const { cliente } = contenuti;
+const proposte = [
+  ['restyling', cliente.restyling],
+  ['nuovo', cliente.nuovo],
+];
+const quantiSchermi = Math.max(1, ...passi.map((p) => p.schermi?.length ?? 0));
+const fondali = new Set(passi.map((p) => p.sfondo).filter(Boolean));
+---
+
+<main class="pres" data-pres data-modo="copertina" data-anteprima={!percorso || undefined} tabindex="-1">
+  <h1 class="sr-only">
+    Presentazione di {cliente.studio} per {cliente.nome}
+  </h1>
+
+  {[...fondali].map((url) => (
+    <img class="pres-fondale" data-fondale={url} src={url} alt="" loading="lazy" hidden />
+  ))}
+
+  <div class="pres-scena" data-scena hidden>
+    <div class="pres-schede" role="group" aria-label="Scegli lo schermo" data-schede></div>
+    <div class="pres-schermi" data-schermi>
+      <span class="pres-vs" aria-hidden="true">
+        VS
+      </span>
+      {Array.from({ length: quantiSchermi }, () => (
+        <figure class="pres-schermo" data-schermo hidden>
+          <figcaption class="pres-nome" data-nome />
+          <div class="pres-vista" data-vista>
+            <img class="pres-telefono" src={foto('telefono')} alt="" width="1122" height="1402" />
+            <div class="pres-pagina" data-pagina>
+              <div class="pres-faro" data-faro hidden />
+            </div>
+          </div>
+        </figure>
+      ))}
+    </div>
+  </div>
+
+  {passi.map(({ sopra, copertina, slide, schermi, sfondo }, i) => {
+    const attributi = { 'data-passo': i, 'aria-labelledby': `passo-${i}`, 'data-sfondo': sfondo, hidden: i > 0 };
+    if (copertina)
+      return (
+        <section class="pres-copertina" data-modo="copertina" data-avviso={copertina.avviso || undefined} {...attributi}>
+          <img src={foto(copertina.foto)} alt="" loading={i ? 'lazy' : 'eager'} fetchpriority={i ? 'auto' : 'high'} />
+          {sopra && <p class="pres-etichetta">{sopra}</p>}
+          <h2 id={`passo-${i}`}>
+            {copertina.titolo ||
+              proposte.map(([chiave, nome], n) => (
+                <>
+                  {n > 0 && <small>{cliente.oppure}</small>}
+                  <a href={percorso && `?percorso=${chiave}#passo-1`} aria-current={chiave === (percorso ?? 'restyling') || undefined}>
+                    {nome}
+                  </a>
+                </>
+              ))}
+          </h2>
+          <p>{copertina.testo}</p>
+        </section>
+      );
+    if (!slide) return;
+    if (!schermi)
+      return (
+        <section class="pres-pannello" data-modo="pannello" tabindex="0" {...attributi}>
+          <p class="pres-etichetta">{sopra}</p>
+          <h2 id={`passo-${i}`}>{slide.titolo}</h2>
+          <Pannello slide={slide} />
+        </section>
+      );
+    const { titolo, icona, testo, scelte = [], difetti = [], difettiTitolo, riapri } = slide;
+    return (
+      <section
+        class="pres-nota"
+        data-modo="schermi"
+        data-dati={JSON.stringify(schermi)}
+        data-riapri={riapri || 'Riapri la spiegazione'}
+        data-muta={!(testo || scelte.length || difetti.length) || undefined}
+        {...attributi}
+      >
+        <button type="button" class="pres-chiudi" data-chiudi aria-label="Chiudi la spiegazione">
+          <Icona nome="chiudi" />
+        </button>
+        {difetti.length > 0 && <p class="pres-etichetta">{difettiTitolo || 'Che cosa non va'}</p>}
+        <h2 id={`passo-${i}`}>
+          {icona && <Icona nome={icona} barrata />}
+          {titolo}
+        </h2>
+        {testo && <p set:html={testo} />}
+        {scelte.length > 0 && (
+          <div class="pres-scelte">
+            {scelte.map((s) => (
+              <button type="button" data-url={urlScelta(s)}>
+                {s.foto && <img src={foto(s.foto)} alt="" width="640" height="427" />}
+                <strong>{s.nome}</strong>
+                {s.domanda && <span>«{s.domanda}»</span>}
+              </button>
+            ))}
+          </div>
+        )}
+        {difetti.length > 0 && (
+          <ul class="pres-difetti">
+            {difetti.map((d) => (
+              <li>
+                <Icona nome="chiudi" />
+                {d.testo}
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+    );
+  })}
+
+  <button type="button" class="pres-riapri" data-riapri-nota hidden></button>
+
+  <nav class="pres-comandi" aria-label="Passi della presentazione" data-comandi>
+    <button type="button" data-verso="-1" aria-label="Passo precedente">
+      <Icona nome="indietro" />
+    </button>
+    <p aria-live="polite">
+      <span data-numero>0</span> / {passi.length - 1}
+      <span class="sr-only" data-titolo></span>
+    </p>
+    <button type="button" data-verso="1" aria-label="Passo successivo">
+      <Icona nome="avanti" />
+    </button>
+  </nav>
+
+  <dialog class="pres-documento" aria-label="Documento ingrandito" data-documento>
+    <button type="button" class="pres-chiudi" aria-label="Chiudi">
+      <Icona nome="chiudi" />
+    </button>
+  </dialog>
+</main>
+<script>
+  import '../motore';
+</script>

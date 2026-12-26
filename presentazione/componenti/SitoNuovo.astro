@@ -1,38 +1,37 @@
 ---
 import Icona from './Icona.astro';
-import { cliente, visitatori } from '../contenuti';
+import type { Contenuti } from '../contenuti';
+import { conFoto } from '../foto';
+import { ESEMPIO as base, urlScelta } from '../passi';
 
 interface Props {
   pagina: string;
+  contenuti: Contenuti;
 }
 
-const { pagina } = Astro.props;
+const { pagina, contenuti } = Astro.props;
+const { cliente, capitoli } = contenuti;
+const sito = contenuti.esempi.nuovo;
+const visitatori = capitoli.flatMap((c) => c.slide).find((s) => s.scelte?.length)?.scelte ?? [];
 const parametri = Astro.url.searchParams;
-const visitatore = visitatori[Number(parametri.get('n')) - 1] ?? visitatori[0];
-const revisione = parametri.has('revisione');
-const base = '/presentazione/esempio/';
+const visitatore = { nome: parametri.get('nome') ?? visitatori[0]?.nome, domanda: parametri.get('domanda') ?? visitatori[0]?.domanda };
 const menu = [
-  ['Servizi', 'percorso/'],
-  ['Azienda', 'nuovo/'],
-  ['Eventi', 'eventi/'],
-  ['Contatti', 'contatti/'],
-];
+  [sito.menuServizi, 'percorso/'],
+  [sito.menuAzienda, 'nuovo/'],
+  [sito.menuEventi, 'eventi/'],
+  [sito.menuContatti, 'contatti/'],
+].filter(([voce]) => voce);
 const giorni = ['Lun', 'Mar', 'Mer', 'Gio', 'Ven', 'Sab', 'Dom'];
-const eventi: Record<number, string> = { 9: 'Fiera di settore', 18: 'Porte aperte', 26: 'Nuovo prodotto' };
-const orari = [
-  ['Lunedì – venerdì', '9:00 – 18:00'],
-  ['Sabato', '9:00 – 12:30'],
-  ['Domenica', 'Chiuso'],
-];
+const eventi = new Map(sito.eventi.map((e) => [Number(e.giorno), e.nome]));
 ---
 
 <div class="nuovo">
-  <aside class="nuovo-fascia" aria-label="Novità">
-    <Icona nome="calendario" />
-    <span>
-      <strong>Prossimo evento:</strong> nome dell’evento, giorno e luogo
-    </span>
-  </aside>
+  {sito.fascia && (
+    <aside class="nuovo-fascia" aria-label="Novità">
+      <Icona nome="calendario" />
+      <span set:html={sito.fascia} />
+    </aside>
+  )}
   <header class="nuovo-testata">
     <a class="nuovo-logo" href={`${base}nuovo/`}>
       {cliente.nome}
@@ -43,54 +42,58 @@ const orari = [
       ))}
     </nav>
     <a class="pulsante" href={`${base}contatti/`}>
-      Contattaci
+      {sito.contattaci}
     </a>
   </header>
   <main>
     {pagina === 'nuovo' && (
       <Fragment>
-        <section class="nuovo-hero foto">
+        <section class="nuovo-hero foto" {...conFoto(sito.foto)}>
           <div class="nuovo-hero-testo">
             <p>{cliente.settore}</p>
-            <h1>Quello che fai, detto in una frase</h1>
-            <p>Per chi lavori, dove, e perché scegliere te.</p>
+            <h1>{sito.titolo}</h1>
+            <p>{sito.testo}</p>
             <a class="pulsante" href={`${base}percorso/`}>
-              Scopri i servizi
+              {sito.pulsante}
             </a>
             <a class="pulsante pulsante--chiaro" href={`${base}contatti/`}>
-              Contattaci
+              {sito.contattaci}
             </a>
           </div>
         </section>
+        {visitatori.length > 0 && (
+          <section class="nuovo-sezione">
+            <h2>{sito.porteTitolo}</h2>
+            <div class="nuovo-porte">
+              {visitatori.map((v) => (
+                <a href={urlScelta(v)}>
+                  <strong>{v.nome}</strong>
+                  {v.domanda}
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
         <section class="nuovo-sezione">
-          <h2>Da dove vuoi iniziare?</h2>
-          <div class="nuovo-porte">
-            {visitatori.map((v) => (
-              <a href={v.url}>
-                <strong>{v.nome}</strong>
-                {v.domanda}
-              </a>
-            ))}
-          </div>
-        </section>
-        <section class="nuovo-sezione">
-          <h2>Il nostro lavoro</h2>
+          <h2>{sito.galleriaTitolo}</h2>
           <div class="nuovo-galleria">
-            {['Persone', 'Prodotti', 'Lavorazioni', 'Sede'].map((f) => (
-              <div class="foto">{f}</div>
+            {sito.galleria.map((f) => (
+              <div class="foto" {...conFoto(f.foto)}>
+                {f.nome}
+              </div>
             ))}
           </div>
         </section>
         <section class="nuovo-sezione nuovo-recensioni">
           <h2>
-            0,0 <span aria-label="su 5 stelle">★★★★★</span>
+            {sito.voto} <span aria-label="su 5 stelle">★★★★★</span>
           </h2>
           <div class="nuovo-porte">
-            {[1, 2, 3].map((n) => (
+            {sito.recensioni.map((r) => (
               <blockquote>
                 <span>★★★★★</span>
-                «Qui compare il testo vero di una recensione di Google.»
-                <cite>Cliente {n}</cite>
+                {r.testo}
+                <cite>{r.autore}</cite>
               </blockquote>
             ))}
           </div>
@@ -99,23 +102,23 @@ const orari = [
     )}
     {pagina === 'percorso' && (
       <Fragment>
-        <section class="nuovo-hero foto">
+        <section class="nuovo-hero foto" {...conFoto(sito.percorsoFoto)}>
           <div class="nuovo-hero-testo">
             <p>{visitatore.nome}</p>
             <h1>{visitatore.domanda}</h1>
-            <p>La risposta a questa domanda, subito, con parole semplici.</p>
+            <p>{sito.percorsoTesto}</p>
             <a class="pulsante" href={`${base}contatti/`}>
-              Parliamone
+              {sito.percorsoPulsante}
             </a>
           </div>
         </section>
         <section class="nuovo-sezione">
-          <h2>Che cosa trovi qui</h2>
+          <h2>{sito.percorsoTitolo}</h2>
           <div class="nuovo-porte">
-            {['Il servizio adatto', 'Tempi e fasi', 'Un contatto diretto'].map((v) => (
+            {sito.percorsoVoci.map((v) => (
               <div>
-                <strong>{v}</strong>
-                Due righe chiare, senza giri di parole.
+                <strong>{v.titolo}</strong>
+                {v.testo}
               </div>
             ))}
           </div>
@@ -124,15 +127,15 @@ const orari = [
     )}
     {pagina === 'eventi' && (
       <section class="nuovo-sezione">
-        <h1>Eventi</h1>
+        <h1>{sito.eventiTitolo}</h1>
         <div class="calendario">
           {giorni.map((g) => (
             <strong>{g}</strong>
           ))}
           {Array.from({ length: 28 }, (_, i) => (
-            <div data-evento={i + 1 in eventi || undefined}>
+            <div data-evento={eventi.has(i + 1) || undefined}>
               {i + 1}
-              {eventi[i + 1] && <span>{eventi[i + 1]}</span>}
+              {eventi.has(i + 1) && <span>{eventi.get(i + 1)}</span>}
             </div>
           ))}
         </div>
@@ -141,18 +144,18 @@ const orari = [
     {pagina === 'contatti' && (
       <section class="nuovo-sezione nuovo-contatti">
         <div>
-          <h1>Contatti</h1>
-          <p>Via dell’azienda 1, Città</p>
-          <p>+39 000 000 0000</p>
-          <p>info@{cliente.dominio.replace('www.', '')}</p>
+          <h1>{sito.contattiTitolo}</h1>
+          <p>{sito.indirizzo}</p>
+          <p>{sito.telefono}</p>
+          <p>{sito.email}</p>
         </div>
         <div class="orari">
-          <p class="orari-stato">Aperto adesso</p>
+          <p class="orari-stato">{sito.stato}</p>
           <dl>
-            {orari.map(([giorno, ora]) => (
+            {sito.orari.map(({ giorni, ore }) => (
               <div>
-                <dt>{giorno}</dt>
-                <dd>{ora}</dd>
+                <dt>{giorni}</dt>
+                <dd>{ore}</dd>
               </div>
             ))}
           </dl>
@@ -161,21 +164,23 @@ const orari = [
     )}
   </main>
   <footer class="nuovo-piede">
-    {cliente.nome} · {cliente.dominio}
+    {cliente.nome} · www.{cliente.dominio}
   </footer>
-  <aside class="nuovo-assistente" aria-label="Assistente">
-    <Icona nome="lente" />
-    Hai una domanda?
-  </aside>
-  {revisione && (
-    <aside class="revisione" aria-label="Revisione">
-      <h2>Revisione</h2>
-      <p>Sezione: apertura della pagina</p>
-      <div class="revisione-campo">Scrivi qui il nuovo testo…</div>
+  {sito.assistente && (
+    <aside class="nuovo-assistente" aria-label="Assistente">
+      <Icona nome="lente" />
+      {sito.assistente}
+    </aside>
+  )}
+  {parametri.has('revisione') && (
+    <aside class="revisione" aria-label={sito.revisioneTitolo}>
+      <h2>{sito.revisioneTitolo}</h2>
+      <p>{sito.revisioneSezione}</p>
+      <div class="revisione-campo">{sito.revisioneTesto}</div>
       <div class="revisione-campo revisione-campo--foto">
-        <Icona nome="carica" /> Aggiungi una foto
+        <Icona nome="carica" /> {sito.revisioneFoto}
       </div>
-      <span class="pulsante">Invia</span>
+      <span class="pulsante">{sito.revisionePulsante}</span>
     </aside>
   )}
 </div>

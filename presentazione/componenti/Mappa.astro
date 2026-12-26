@@ -1,25 +1,30 @@
 ---
-import { cliente } from '../contenuti';
+import type { Contenuti } from '../contenuti';
 
+interface Props {
+  contenuti: Contenuti;
+}
+
+const { cliente, esempi } = Astro.props.contenuti;
+const { pagine, esiste, manca, spiegazione } = esempi.mappa;
 const nuovo = Astro.url.searchParams.get('sito') === 'nuovo';
-const pagine = ['/', '/servizi/', '/servizi/servizio-1/', '/servizi/servizio-2/', '/servizi/servizio-3/', '/azienda/', '/eventi/', '/contatti/'];
 ---
 
 <main class="mappa">
-  <h1>{cliente.dominio}/sitemap.xml</h1>
+  <h1>www.{cliente.dominio}/sitemap.xml</h1>
   <p class="mappa-stato" data-esiste={nuovo || undefined}>
-    {nuovo ? `${pagine.length} pagine consegnate a Google` : 'Errore 404: la mappa non esiste'}
+    {nuovo ? `${pagine.length} ${esiste}` : manca}
   </p>
   {nuovo ? (
     <ol>
-      {pagine.map((p) => (
-        <li>{p}</li>
+      {pagine.map(({ indirizzo }) => (
+        <li>{indirizzo}</li>
       ))}
     </ol>
   ) : (
     <div class="errore">
       <strong>404</strong>
-      <p>Google non riceve l’elenco delle pagine: quelle che nessuno collega restano fuori.</p>
+      <p>{spiegazione}</p>
     </div>
   )}
 </main>

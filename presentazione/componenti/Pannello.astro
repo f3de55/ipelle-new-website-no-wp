@@ -1,68 +1,73 @@
 ---
+import Anteprima from './Anteprima.astro';
 import Icona from './Icona.astro';
-import { compreso, conto, escluso, mancano, motivi, tappe, type Pannello, type Percorso } from '../contenuti';
-import { foto } from '../foto';
+import type { Slide } from '../contenuti';
 
 interface Props {
-  nome: Pannello;
-  percorso: Percorso;
+  slide: Slide;
 }
 
-const { nome, percorso } = Astro.props;
+const { slide } = Astro.props;
+const { tipo, motivi = [], barrate, conto = [], documento, compreso = [], escluso = [], tappe = [], righe = [] } = slide;
+const elenchi = [
+  [slide.compresoTitolo, compreso],
+  [slide.esclusoTitolo, escluso],
+] as const;
 ---
 
-{nome === 'perche' && (
-  <ol class="pres-tappe pres-tappe--tre">
-    {motivi[percorso].map(([icona, titolo, testo]) => (
+{tipo === 'motivi' && (
+  <ol class:list={['pres-tappe', { 'pres-tappe--tre': motivi.length > 2 && motivi.length !== 4 }]}>
+    {motivi.map(({ icona, titolo, testo }) => (
       <li>
-        <Icona nome={icona} barrata={percorso === 'restyling'} />
+        {icona && <Icona nome={icona} barrata={barrate} />}
         <h3>{titolo}</h3>
-        <p>{testo}</p>
+        <p set:html={testo} />
       </li>
     ))}
   </ol>
 )}
 
-{nome === 'costo' && (
+{tipo === 'costo' && (
   <div class="pres-colonne">
     <div>
-      <h3>Il compenso</h3>
-      <p class="pres-cifra">
-        {conto[0][1]} <small>+ IVA</small>
-      </p>
-      <dl class="pres-conto">
-        {conto.map(([voce, importo]) => (
-          <div>
-            <dt>{voce}</dt>
-            <dd>{importo}</dd>
-          </div>
-        ))}
-      </dl>
-      <button type="button" class="pres-anteprima pres-anteprima--foglio" data-apri aria-label="Ingrandisci il modello del documento">
-        <img src={foto('documento-costo')} alt="" loading="lazy" />
-        <Icona nome="lente" />
-      </button>
+      {slide.contoTitolo && <h3>{slide.contoTitolo}</h3>}
+      {conto.length > 0 && (
+        <Fragment>
+          <p class="pres-cifra">
+            {conto[0].importo} <small>{slide.contoNota}</small>
+          </p>
+          <dl class="pres-conto">
+            {conto.map(({ voce, importo }) => (
+              <div>
+                <dt>{voce}</dt>
+                <dd>{importo}</dd>
+              </div>
+            ))}
+          </dl>
+        </Fragment>
+      )}
+      {documento && <Anteprima documento={documento} nome="Il documento" foglio />}
     </div>
     <div>
-      <h3>Che cosa comprende</h3>
-      <ul class="pres-righe">
-        {compreso.map((v) => (
-          <li>{v}</li>
-        ))}
-      </ul>
-      <h3>Che cosa non comprende</h3>
-      <ul class="pres-righe">
-        {escluso.map((v) => (
-          <li>{v}</li>
-        ))}
-      </ul>
+      {elenchi.map(([titolo, voci]) => (
+        <Fragment>
+          {titolo && voci.length > 0 && <h3>{titolo}</h3>}
+          {voci.length > 0 && (
+            <ul class="pres-righe">
+              {voci.map((v) => (
+                <li>{v.testo}</li>
+              ))}
+            </ul>
+          )}
+        </Fragment>
+      ))}
     </div>
   </div>
 )}
 
-{nome === 'pagamento' && (
+{tipo === 'tappe' && (
   <ol class="pres-tappe">
-    {tappe.map(([titolo, testo], i) => (
+    {tappe.map(({ titolo, testo }, i) => (
       <li>
         <h3>
           {i + 1} · {titolo}
@@ -73,18 +78,12 @@ const { nome, percorso } = Astro.props;
   </ol>
 )}
 
-{nome === 'mancano' && (
+{tipo === 'righe' && (
   <ul class="pres-righe">
-    <li>Testi, icone e immagini da rivedere, come vi mostriamo subito dopo</li>
-    {mancano[percorso].map(({ testo, documento }) => (
+    {righe.map(({ testo, documento }) => (
       <li>
         <span>{testo}</span>
-        {documento && (
-          <button type="button" class="pres-anteprima" data-apri aria-label={`Ingrandisci: ${testo}`}>
-            <img src={foto(documento)} alt="" loading="lazy" />
-            <Icona nome="lente" />
-          </button>
-        )}
+        {documento && <Anteprima documento={documento} nome={testo} />}
       </li>
     ))}
   </ul>

@@ -1,4 +1,4 @@
-import type { Schermo } from './contenuti';
+import type { Schermo } from './passi';
 
 const PC = 1280;
 const TELEFONO = { larghezza: 390, altezza: 756, sopra: 75, sotto: 16, lati: 20 };
@@ -332,7 +332,7 @@ pres.addEventListener(
 );
 
 pres.addEventListener('click', (e) => {
-  const b = (e.target as Element).closest<HTMLElement>('button, dialog');
+  const b = (e.target as Element).closest<HTMLElement>('button, dialog, a[data-apri]');
   if (!b) return;
   const { verso, url, apri, chiudi } = b.dataset;
   if (verso) vai(attuale + Number(verso));
@@ -350,7 +350,12 @@ pres.addEventListener('click', (e) => {
     viste[0].apri({ ...datiDi(passi[attuale])[0], url });
     chiudiNota();
   } else if (apri !== undefined) {
-    uno<HTMLImageElement>('img', documento).src = uno<HTMLImageElement>('img', b).src;
+    const pdf = b instanceof HTMLAnchorElement;
+    if (pdf && !(navigator.pdfViewerEnabled && matchMedia('(hover: hover)').matches)) return;
+    e.preventDefault();
+    const foglio = document.createElement(pdf ? 'iframe' : 'img');
+    foglio.src = pdf ? b.href : uno<HTMLImageElement>('img', b).src;
+    documento.replaceChildren(uno('button', documento), foglio);
     documento.showModal();
   } else documento.close();
 });

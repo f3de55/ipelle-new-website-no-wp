@@ -1,0 +1,43 @@
+---
+import { foto as fotoDi } from '../foto';
+import type { Slide } from '../contenuti';
+import { passoDi } from '../passi';
+import { partiEsempi } from '../schema';
+
+interface Props {
+  slide?: Slide;
+  foto?: string;
+  esempio?: string;
+}
+
+const { slide, foto, esempio } = Astro.props;
+const passo = slide && passoDi(slide);
+const schermi = esempio
+  ? [{ url: `/presentazione/esempio/${partiEsempi[esempio as keyof typeof partiEsempi][0].pagina}`, evidenzia: undefined, telefono: undefined }]
+  : (passo?.schermi?.slice(0, 2) ?? []);
+const telefono = !!schermi[0]?.telefono;
+const quante = slide && Math.min(4, (slide.motivi ?? slide.tappe ?? slide.righe ?? []).length || 2);
+---
+
+<div class="mod-miniatura" data-telefono={telefono || undefined} aria-hidden="true">
+  {foto ? (
+    <img src={foto} alt="" loading="lazy" draggable="false" />
+  ) : schermi.length ? (
+    <Fragment>
+      {telefono && <img src={fotoDi('fondale-telefoni')} alt="" loading="lazy" draggable="false" />}
+      {schermi.map(({ url, evidenzia }) => (
+        <span>{url.startsWith('/') ? <iframe src={url} data-mira={evidenzia} loading="lazy" tabindex="-1" title="" /> : new URL(url).hostname}</span>
+      ))}
+    </Fragment>
+  ) : (
+    <Fragment>
+      <img src={passo?.sfondo} alt="" loading="lazy" draggable="false" />
+      <div class="mod-foglio" data-tipo={slide?.tipo}>
+        <strong>{slide?.titolo}</strong>
+        {Array.from({ length: quante ?? 0 }, () => (
+          <i />
+        ))}
+      </div>
+    </Fragment>
+  )}
+</div>

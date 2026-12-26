@@ -1,0 +1,17 @@
+---
+import { bozza, trova } from '../archivio';
+import Diapositive from '../componenti/Diapositive.astro';
+import Documento from '../componenti/Documento.astro';
+import { copertina, copertinaDi, passoDi } from '../passi';
+
+const { contenuti, id } = await bozza(Astro.request);
+const posto = trova(contenuti, id)?.posto;
+if (!posto || posto.tipo === 'esempio') return Astro.redirect('/presentazione/');
+
+const slide = posto.tipo === 'slide' && posto.capitolo?.slide.find((s) => s.id === id);
+const passo = slide ? passoDi(slide, posto.capitolo) : posto.tipo === 'capitolo' ? copertinaDi(contenuti, posto.capitolo!) : copertina(contenuti);
+---
+
+<Documento titolo="Anteprima">
+  <Diapositive contenuti={contenuti} passi={[passo]} />
+</Documento>

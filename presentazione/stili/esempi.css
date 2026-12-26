@@ -42,6 +42,16 @@ blockquote {
     linear-gradient(160deg, color-mix(in srgb, var(--marca) 60%, #9fb6cc), color-mix(in srgb, var(--marca) 85%, #000));
 }
 
+.foto[data-vera] {
+  background:
+    var(--velo, none),
+    var(--foto) center / cover;
+}
+
+:is(.nuovo-hero, .vecchio-apertura, .nuovo-galleria .foto, .concorrente main > .foto) {
+  --velo: linear-gradient(rgb(13 14 14 / 0.5) 0 0);
+}
+
 .pulsante {
   display: inline-flex;
   align-items: center;
@@ -93,9 +103,12 @@ blockquote {
   gap: 4px 18px;
 }
 
+.vecchio-apertura:not([data-vera]) {
+  background: repeating-linear-gradient(113deg, #a9a49a 0 26px, #6f6a61 26px 40px, #c9c4ba 40px 70px, #827c72 70px 90px);
+}
+
 .vecchio-apertura {
   padding: 40px 20px;
-  background: repeating-linear-gradient(113deg, #a9a49a 0 26px, #6f6a61 26px 40px, #c9c4ba 40px 70px, #827c72 70px 90px);
   color: #f2efe8;
   text-align: center;
 }
@@ -137,6 +150,11 @@ blockquote {
   background: #eee;
   color: #777;
   font-size: 9px;
+}
+
+.vecchio-partner img {
+  display: block;
+  height: 14px;
 }
 
 .vecchio-piede {
@@ -797,4 +815,26 @@ blockquote {
     grid-column: 1 / -1;
     padding-bottom: 6px;
   }
+}
+
+.schermata {
+  display: grid;
+  min-height: 100vh;
+  align-content: center;
+  background: var(--nero);
+  color: var(--chiaro);
+  text-align: center;
+}
+
+.schermata div {
+  position: relative;
+}
+
+.schermata img {
+  display: block;
+  width: 100%;
+}
+
+.schermata-zona {
+  position: absolute;
 }

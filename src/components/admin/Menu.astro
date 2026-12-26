@@ -6,7 +6,7 @@ import { sezioni, type Sezione } from '../../lib/admin/schema';
 import { leggi } from '../../lib/contenuti';
 
 interface Props {
-  attiva: Sezione | 'cestino' | 'revisione';
+  attiva: Sezione | 'cestino' | 'revisione' | 'presentazione';
 }
 
 const { attiva } = Astro.props;
@@ -37,6 +37,10 @@ const cestino = (await leggiCestino()).length;
       <a href="/admin/revisione/" aria-current={attiva === 'revisione' ? 'page' : undefined}>
         <Icona nome="matita" />
         <span>Revisione</span>
+      </a>
+      <a href="/admin/presentazione/" aria-current={attiva === 'presentazione' ? 'page' : undefined}>
+        <Icona nome="presentazione" />
+        <span>Presentazione</span>
       </a>
       <a href="/admin/cestino/" aria-current={attiva === 'cestino' ? 'page' : undefined}>
         <Icona nome="cestino" />

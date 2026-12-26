@@ -6,6 +6,7 @@
 assets
 data/sessioni
 data/revisione.json
+data/presentazione
 dist
 docs
 node_modules
